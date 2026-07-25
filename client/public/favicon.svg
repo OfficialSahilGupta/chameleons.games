@@ -1,9 +1,50 @@
-<svg viewBox="-5 -5 110 110" xmlns="http://www.w3.org/2000/svg">
-  <g fill="#4ade80" stroke="#4ade80">
-    <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75" fill="none" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="#4ade80" stroke="none" />
-    <circle cx="88" cy="18" r="4" fill="#050505" stroke="none" />
-    <circle cx="89" cy="18" r="1.5" fill="#4ade80" stroke="none" />
-    <path d="M 35,20 L 25,35 M 60,12 L 65,30" strokeWidth="6" strokeLinecap="round" fill="none" />
+<svg viewBox="-10 -10 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Soft glowing shadow for depth -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Vibrant emerald to neon green gradient -->
+    <linearGradient id="chameleonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="50%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#neonGlow)">
+    <!-- Main Body Contour -->
+    <path 
+      d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75" 
+      fill="none" 
+      stroke="url(#chameleonGrad)" 
+      strokeWidth="14" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
+    />
+    
+    <!-- Top Crest -->
+    <path 
+      d="M 75,10 C 95,0 100,25 85,35 Z" 
+      fill="url(#chameleonGrad)" 
+      stroke="none" 
+    />
+    
+    <!-- Eye Background -->
+    <circle cx="88" cy="18" r="6" fill="#022c22" stroke="none" />
+    
+    <!-- Eye Pupil -->
+    <circle cx="88.5" cy="18" r="2.5" fill="#34d399" stroke="none" />
+    
+    <!-- Spikes / Detail Lines -->
+    <path 
+      d="M 35,20 L 23,37 M 60,10 L 66,31" 
+      stroke="url(#chameleonGrad)" 
+      strokeWidth="7" 
+      strokeLinecap="round" 
+      fill="none" 
+    />
   </g>
 </svg>
