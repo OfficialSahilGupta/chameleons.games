@@ -29,7 +29,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         <div className="h-24 flex items-center justify-center shrink-0">
           <button 
             onClick={() => setIsOpen(!isOpen)}
-            className="text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:text-white hover:scale-110 transition-all p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 shadow-[0_0_15px_rgba(255,255,255,0)] hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]"
+            className="text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:scale-110 transition-all p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 shadow-[0_0_15px_rgba(255,255,255,0)] hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]"
             aria-label="Toggle Menu"
           >
             {isOpen ? (
@@ -156,12 +156,12 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           {/* Preferences */}
           <button onClick={() => navigate('/preferences')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-200/50 dark:hover:bg-gray-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-slate-500 dark:text-gray-400 group-hover:text-slate-900 dark:text-white group-hover:rotate-90 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-slate-500 dark:text-gray-400 group-hover:text-slate-900 dark:group-hover:text-white group-hover:rotate-90 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="3" fill="currentColor" fillOpacity="0.2" />
                 <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
               </svg>
             </div>
-            {isOpen && <span className="font-bold text-slate-700 dark:text-gray-300 group-hover:text-slate-900 dark:text-white tracking-wide text-sm whitespace-nowrap">Preferences</span>}
+            {isOpen && <span className="font-bold text-slate-700 dark:text-gray-300 group-hover:text-slate-900 dark:group-hover:text-white tracking-wide text-sm whitespace-nowrap">Preferences</span>}
           </button>
         </div>
       </div>
