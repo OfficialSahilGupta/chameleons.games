@@ -6,10 +6,8 @@ export default function Rules() {
 
   return (
     <PageLayout title="How to Play">
-      <div className="bg-slate-900 border border-green-500/30 rounded-3xl shadow-[0_0_50px_rgba(34,197,94,0.1)] overflow-hidden">
-        <div className="p-6 md:p-10 space-y-12">
-          
-          {/* Video Placeholder Area */}
+      <div className="w-full space-y-12 pb-12">
+        {/* Video Placeholder Area */}
           <div className="w-full aspect-video bg-black rounded-2xl border-2 border-dashed border-gray-700 flex flex-col items-center justify-center text-center p-6 group cursor-pointer hover:border-green-500/50 transition-colors relative overflow-hidden">
             {/* Play Button Icon */}
             <div className="w-20 h-20 bg-green-500/20 text-green-500 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-green-500/30 transition-all z-10">
@@ -81,7 +79,6 @@ export default function Rules() {
             </button>
           </div>
 
-        </div>
       </div>
     </PageLayout>
   );

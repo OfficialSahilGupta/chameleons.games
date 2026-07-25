@@ -8,8 +8,7 @@ export default function Preferences() {
 
   return (
     <PageLayout title="Preferences">
-      <div className="bg-slate-900 border border-green-500/30 rounded-3xl shadow-[0_0_50px_rgba(34,197,94,0.1)] overflow-hidden max-w-2xl mx-auto">
-        <div className="p-8 md:p-12 space-y-10">
+      <div className="w-full space-y-10 pb-12 pt-4">
           
           <div className="flex items-center justify-between">
             <div>
@@ -50,7 +49,6 @@ export default function Preferences() {
             </button>
           </div>
 
-        </div>
       </div>
     </PageLayout>
   );

@@ -3,7 +3,7 @@ import PageLayout from '../components/PageLayout';
 export default function Leaderboards() {
   return (
     <PageLayout title="Global Leaderboards">
-      <div className="bg-slate-900 border border-green-500/30 rounded-3xl shadow-[0_0_50px_rgba(34,197,94,0.1)] p-6 md:p-10 space-y-4">
+      <div className="w-full space-y-4 pb-12 pt-4">
         {[
           { rank: 1, name: 'Phantom', score: 1420, wins: 89, color: 'text-yellow-400', bg: 'bg-yellow-400/10' },
           { rank: 2, name: 'Cipher', score: 1380, wins: 76, color: 'text-gray-300', bg: 'bg-gray-300/10' },

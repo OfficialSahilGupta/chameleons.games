@@ -3,8 +3,7 @@ import PageLayout from '../components/PageLayout';
 export default function ChangeLog() {
   return (
     <PageLayout title="Change Log">
-      <div className="bg-slate-900 border border-green-500/30 rounded-3xl shadow-[0_0_50px_rgba(34,197,94,0.1)] p-8 md:p-12">
-        <div className="space-y-12">
+      <div className="w-full space-y-12 pb-12 pt-4">
           
           <div className="relative pl-8 border-l-2 border-green-500">
             <div className="absolute -left-[11px] top-1 w-5 h-5 bg-green-500 rounded-full border-4 border-slate-900 shadow-[0_0_15px_rgba(34,197,94,0.5)]" />
@@ -46,7 +45,6 @@ export default function ChangeLog() {
             </ul>
           </div>
 
-        </div>
       </div>
     </PageLayout>
   );
