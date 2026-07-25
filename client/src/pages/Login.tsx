@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import RulesModal from '../components/RulesModal';
 
 export default function Login() {
   const [mode, setMode] = useState<'guest' | 'login' | 'register'>('guest');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isRulesOpen, setIsRulesOpen] = useState(false);
   const setAuth = useAuthStore((state) => state.setAuth);
   const navigate = useNavigate();
 
@@ -253,7 +255,7 @@ export default function Login() {
               </svg>
             </button>
             <button
-              onClick={() => alert("HOW TO PLAY:\n\n1. Everyone gets a secret word except the Chameleon.\n2. Each player says one related word to prove they know the secret.\n3. The Chameleon must deduce the word and blend in.\n4. Vote out the Chameleon — or the Chameleon wins by guessing the word!")}
+              onClick={() => setIsRulesOpen(true)}
               className="px-8 py-4 bg-transparent border border-gray-700 hover:border-gray-500 hover:bg-gray-800/50 text-gray-300 hover:text-white font-bold rounded-xl transition-all"
             >
               Learn in 2 Minutes
@@ -623,6 +625,8 @@ export default function Login() {
         </div>
 
       </div>{/* /right column */}
+
+      <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
 
     </div>
   );
