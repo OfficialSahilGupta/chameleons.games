@@ -356,7 +356,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                   ))}
                 </div>
               ) : (
-                <div className="flex flex-col items-center justify-center h-48 text-gray-600 italic gap-2 bg-slate-100 dark:bg-slate-200/50 dark:bg-gray-800/50 rounded-lg">
+                <div className="flex flex-col items-center justify-center h-48 text-gray-600 italic gap-2 bg-slate-100 dark:bg-gray-800/50 rounded-lg">
                   <span className="text-4xl">🙈</span>
                   Chameleons cannot see the live feed.
                 </div>

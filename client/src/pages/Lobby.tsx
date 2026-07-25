@@ -138,7 +138,7 @@ export default function Lobby() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 backdrop-blur-md">
+      <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-black/20 backdrop-blur-md">
         <div className="flex items-center group cursor-pointer relative" onClick={() => navigate('/')}>
           <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
             CHAMELEON LOBBY
@@ -191,7 +191,7 @@ export default function Lobby() {
                   <div className="relative group">
                     <button 
                       onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
-                      className="flex items-center gap-2 bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 border border-slate-200 dark:border-white/10 rounded-full px-5 py-2 text-xs font-bold tracking-widest text-slate-700 dark:text-gray-300 focus:outline-none focus:border-green-500 cursor-pointer hover:bg-slate-100 dark:hover:bg-white/5 transition min-w-[160px] justify-between"
+                      className="flex items-center gap-2 bg-slate-200/50 dark:bg-black/20 border border-slate-200 dark:border-white/10 rounded-full px-5 py-2 text-xs font-bold tracking-widest text-slate-700 dark:text-gray-300 focus:outline-none focus:border-green-500 cursor-pointer hover:bg-slate-100 dark:hover:bg-white/5 transition min-w-[160px] justify-between"
                     >
                       <span>{filterCategory ? filterCategory.toUpperCase() : "ALL CATEGORIES"}</span>
                       <svg className={`w-3 h-3 text-slate-400 dark:text-gray-500 transition-transform ${isCategoryDropdownOpen ? 'rotate-180 text-green-400' : 'group-hover:text-green-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -232,7 +232,7 @@ export default function Lobby() {
                   </div>
                 ) : (
                   filteredRooms.map(room => (
-                    <div key={room._id} className="group relative bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 rounded-xl p-5 border border-slate-200 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden">
+                    <div key={room._id} className="group relative bg-slate-200/50 dark:bg-black/20 rounded-xl p-5 border border-slate-200 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden">
                       {/* Top status bar */}
                       <div className="flex justify-between items-start mb-2 relative z-10">
                         <div className="flex items-center gap-2">
@@ -283,7 +283,7 @@ export default function Lobby() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-50" />
               <div className="flex items-center gap-4 mb-2">
                 <div className="relative cursor-pointer hover:scale-105 transition-transform" onClick={randomizeAvatar} title="Randomize Avatar">
-                  <div className="w-14 h-14 rounded-full bg-white/80 dark:bg-slate-200 dark:bg-black/40 border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden">
+                  <div className="w-14 h-14 rounded-full bg-white/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden">
                     <img 
                       src={user?.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} 
                       alt="avatar" 
@@ -327,7 +327,7 @@ export default function Lobby() {
                     value={joinCode}
                     onChange={e => setJoinCode(e.target.value.toLowerCase())}
                     maxLength={25}
-                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-slate-200 dark:bg-black/40 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
+                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
                   />
                   <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
                 </div>

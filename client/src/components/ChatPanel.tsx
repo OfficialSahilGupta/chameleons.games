@@ -212,7 +212,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                         : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-gray-100 border-slate-200 dark:border-white/10 rounded-tl-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
                     }`}>
                       {msg.replyTo && (
-                        <div className={`rounded mb-1 p-2.5 text-xs border-l-2 border-emerald-500/50 ${isMe ? 'bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 text-emerald-100/70' : 'bg-slate-200 dark:bg-black/30 text-slate-500 dark:text-gray-400'}`}>
+                        <div className={`rounded mb-1 p-2.5 text-xs border-l-2 border-emerald-500/50 ${isMe ? 'bg-slate-200/50 dark:bg-black/20 text-emerald-100/70' : 'bg-slate-200 dark:bg-black/30 text-slate-500 dark:text-gray-400'}`}>
                           <div className="font-black text-emerald-400 mb-0.5">@{msg.replyTo.username}</div>
                           <div className="truncate">{msg.replyTo.text}</div>
                         </div>

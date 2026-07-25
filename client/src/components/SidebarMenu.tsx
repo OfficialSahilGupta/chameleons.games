@@ -21,7 +21,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
 
       {/* Sidebar Container */}
       <div 
-        className={`fixed left-0 top-0 h-full bg-white dark:bg-white/80 dark:bg-slate-200 dark:bg-black/40 backdrop-blur-xl border-r border-slate-200 dark:border-slate-200 dark:border-white/10 z-50 transition-all duration-300 flex flex-col items-center py-8 ${
+        className={`fixed left-0 top-0 h-full bg-white dark:bg-black/40 backdrop-blur-xl border-r border-slate-200 dark:border-white/10 z-50 transition-all duration-300 flex flex-col items-center py-8 ${
           isOpen ? 'w-64' : 'w-16 md:w-20'
         }`}
       >

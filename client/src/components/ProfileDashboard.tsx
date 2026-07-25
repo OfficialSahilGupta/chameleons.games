@@ -124,7 +124,7 @@ export default function ProfileDashboard() {
       {!user.isGuest && (
         <>
           <div className="relative group">
-            <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-white/80 dark:bg-slate-200 dark:bg-black/40 flex items-center justify-center relative">
+            <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-white/80 dark:bg-black/40 flex items-center justify-center relative">
               {displayAvatar ? (
                 <img src={displayAvatar} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
@@ -162,7 +162,7 @@ export default function ProfileDashboard() {
           </div>
 
           {/* Stats Section */}
-          <div className="w-full bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 border border-slate-200 dark:border-white/5 rounded-xl p-4 grid grid-cols-2 gap-4">
+          <div className="w-full bg-slate-200/50 dark:bg-black/20 border border-slate-200 dark:border-white/5 rounded-xl p-4 grid grid-cols-2 gap-4">
             <div className="flex flex-col">
               <span className="text-[10px] font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest">Games Played</span>
               <span className="text-xl font-black text-slate-900 dark:text-white">{user.stats?.gamesPlayed || 0}</span>

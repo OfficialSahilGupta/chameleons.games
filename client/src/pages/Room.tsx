@@ -73,8 +73,8 @@ export default function Room() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-50 dark:bg-gray-900 flex items-center justify-center text-slate-900 dark:text-white">
-        <div className="text-center bg-white dark:bg-slate-100 dark:bg-gray-800 p-8 rounded-xl shadow-md dark:shadow-none">
+      <div className="min-h-screen bg-slate-50 dark:bg-gray-900 flex items-center justify-center text-slate-900 dark:text-white">
+        <div className="text-center bg-white dark:bg-gray-800 p-8 rounded-xl shadow-md dark:shadow-none">
           <h2 className="text-2xl text-red-500 mb-4">Error Joining Room</h2>
           <p className="mb-6">{error}</p>
           <button onClick={() => navigate('/lobby')} className="bg-blue-600 px-6 py-2 rounded">Back to Lobby</button>
@@ -84,7 +84,7 @@ export default function Room() {
   }
 
   if (!room) {
-    return <div className="min-h-screen bg-slate-50 dark:bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white flex items-center justify-center">Loading...</div>;
   }
 
   const currentUserId = (user as any)?._id || user?.id;
@@ -166,7 +166,7 @@ export default function Room() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 backdrop-blur-md">
+      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-black/20 backdrop-blur-md">
         <div className="flex flex-col">
           <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
             {room.name}
@@ -226,7 +226,7 @@ export default function Room() {
                       <div 
                         key={playerUserIdStr} 
                         className={`relative flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer group ${
-                          isSelected ? 'bg-slate-100 dark:bg-slate-800/80 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-700/50 hover:border-green-500/50 hover:bg-slate-100 dark:bg-slate-200/50 dark:bg-slate-800/50'
+                          isSelected ? 'bg-slate-100 dark:bg-slate-800/80 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-700/50 hover:border-green-500/50 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                         }`}
                         onClick={() => setSelectedPlayerId(isSelected ? null : playerUserIdStr)}
                       >

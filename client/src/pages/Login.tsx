@@ -262,7 +262,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => navigate('/rules')}
-              className="px-8 py-4 bg-transparent border border-slate-300 dark:border-gray-700 hover:border-slate-300 dark:border-gray-500 hover:bg-slate-100 dark:hover:bg-slate-100 dark:bg-slate-200/50 dark:bg-gray-800/50 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:text-white font-bold rounded-xl transition-all"
+              className="px-8 py-4 bg-transparent border border-slate-300 dark:border-gray-700 hover:border-slate-300 dark:hover:border-gray-500 hover:bg-slate-100 dark:hover:bg-gray-800/50 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white font-bold rounded-xl transition-all"
             >
               Learn in 2 Minutes
             </button>

@@ -137,7 +137,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                     min="3" max="20" 
                     value={maxPlayers}
                     onChange={e => setMaxPlayers(parseInt(e.target.value))}
-                    className="w-full accent-green-500 h-2 bg-slate-100 dark:bg-slate-200/50 dark:bg-slate-800/50 rounded-lg appearance-none cursor-pointer"
+                    className="w-full accent-green-500 h-2 bg-slate-100 dark:bg-slate-800/50 rounded-lg appearance-none cursor-pointer"
                   />
                   <div className="text-slate-900 dark:text-white text-xs mt-2">{maxPlayers} players</div>
                 </div>
@@ -254,7 +254,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   return (
                     <label 
                       key={cat.name} 
-                      className={`relative flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isSelected ? 'bg-green-500/10 border-green-500/50 hover:bg-green-500/20' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-600/30 hover:border-slate-500 hover:bg-slate-100 dark:bg-slate-200/50 dark:bg-slate-800/50'}`}
+                      className={`relative flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isSelected ? 'bg-green-500/10 border-green-500/50 hover:bg-green-500/20' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-600/30 hover:border-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800/50'}`}
                     >
                       <input 
                         type="radio"
