@@ -32,6 +32,11 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
     const file = e.target.files?.[0];
     if (!file || !token) return;
 
+    if (file.size > 5 * 1024 * 1024) {
+      alert('File is too large! Maximum size is 5MB.');
+      return;
+    }
+
     const formData = new FormData();
     formData.append('avatar', file);
 
@@ -42,6 +47,18 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
       });
+      
+      if (res.status === 413) {
+        alert('File is too large! Maximum size is 5MB.');
+        return;
+      }
+
+      const contentType = res.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        alert('Server returned an unexpected response. File might be too large.');
+        return;
+      }
+
       const data = await res.json();
       if (res.ok) {
         updateUser({ avatarUrl: data.avatarUrl });
@@ -49,7 +66,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
         alert(data.message || 'Failed to upload avatar');
       }
     } catch {
-      alert('Network error');
+      alert('Network error - check if your image is too large');
     } finally {
       setUploading(false);
     }
