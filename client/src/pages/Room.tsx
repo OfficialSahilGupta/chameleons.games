@@ -5,6 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import GameUI from '../components/GameUI';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import ChatPanel from '../components/ChatPanel';
+import UserMenu from '../components/UserMenu';
 
 export default function Room() {
   const { code } = useParams();
@@ -180,9 +181,10 @@ export default function Room() {
           <span className={`hidden sm:inline-block text-[10px] px-3 py-1.5 rounded-full font-bold tracking-widest uppercase ${room.status === 'lobby' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'}`}>
             {room.status === 'lobby' ? 'WAITING IN LOBBY' : 'IN GAME'}
           </span>
-          <button onClick={handleLeaveRoom} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-red-400 transition-colors ml-2 sm:ml-4">
+          <button onClick={handleLeaveRoom} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-red-400 transition-colors mx-2 sm:mx-4">
             Leave
           </button>
+          <UserMenu />
         </div>
       </header>
 

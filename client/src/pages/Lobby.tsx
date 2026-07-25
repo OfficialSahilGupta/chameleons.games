@@ -5,6 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import SidebarMenu from '../components/SidebarMenu';
 import RulesModal from '../components/RulesModal';
+import UserMenu from '../components/UserMenu';
 
 export default function Lobby() {
   const { user, token, logout } = useAuthStore();
@@ -55,11 +56,6 @@ export default function Lobby() {
       newSocket.disconnect();
     };
   }, [token, user, navigate, logout]);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/');
-  };
 
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -157,9 +153,7 @@ export default function Lobby() {
               Admin
             </button>
           )}
-          <button onClick={handleLogout} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-red-400 transition-colors">
-            Logout
-          </button>
+          <UserMenu />
         </div>
       </header>
 

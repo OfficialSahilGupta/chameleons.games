@@ -1,0 +1,164 @@
+import { useState, useRef, useEffect } from 'react';
+import { useAuthStore } from '../store/authStore';
+
+interface UserProfileModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export default function UserProfileModal({ isOpen, onClose }: UserProfileModalProps) {
+  const { user, token, updateUser } = useAuthStore();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+
+  useEffect(() => {
+    if (isOpen && token) {
+      fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/profile', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (!data.message) {
+          updateUser(data);
+        }
+      })
+      .catch(console.error);
+    }
+  }, [isOpen, token, updateUser]);
+
+  if (!isOpen || !user) return null;
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !token) return;
+
+    const formData = new FormData();
+    formData.append('avatar', file);
+
+    setUploading(true);
+    try {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: formData
+      });
+      const data = await res.json();
+      if (res.ok) {
+        updateUser({ avatarUrl: data.avatarUrl });
+      } else {
+        alert(data.message || 'Failed to upload avatar');
+      }
+    } catch {
+      alert('Network error');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleAvatarRemove = async () => {
+    if (!token) return;
+    setUploading(true);
+    try {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (res.ok) {
+        updateUser({ avatarUrl: undefined });
+      }
+    } catch {
+      alert('Network error');
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  let displayAvatar = user.avatarUrl;
+  if (displayAvatar && !displayAvatar.startsWith('http')) {
+    displayAvatar = (import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + displayAvatar;
+  }
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 fade-up">
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative w-full max-w-md bg-slate-900 border border-green-500/30 rounded-2xl shadow-[0_0_50px_rgba(34,197,94,0.15)] overflow-hidden flex flex-col">
+        <div className="p-6 border-b border-white/10 flex justify-between items-center bg-slate-950/50">
+          <h2 className="text-xl font-black text-white tracking-wide uppercase">
+            User Profile
+          </h2>
+          <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
+            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        
+        <div className="p-8 flex flex-col items-center gap-6 text-center">
+          
+          <div className="relative group">
+            <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-black/40 flex items-center justify-center relative">
+              {displayAvatar ? (
+                <img src={displayAvatar} alt="Avatar" className="w-full h-full object-cover" />
+              ) : (
+                <svg className="w-12 h-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              )}
+              
+              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 cursor-pointer">
+                <button 
+                  onClick={() => fileInputRef.current?.click()} 
+                  disabled={uploading}
+                  className="text-[10px] font-bold text-white hover:text-green-400 uppercase"
+                >
+                  Upload
+                </button>
+                {user.avatarUrl && (
+                  <button 
+                    onClick={handleAvatarRemove} 
+                    disabled={uploading}
+                    className="text-[10px] font-bold text-white hover:text-red-400 uppercase"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+            </div>
+            <input 
+              type="file" 
+              accept="image/*" 
+              ref={fileInputRef} 
+              onChange={handleAvatarUpload} 
+              className="hidden" 
+            />
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-black text-white">{user.username}</h3>
+            <p className="text-xs font-bold tracking-widest uppercase text-gray-500 mt-1">{user.isGuest ? 'Guest' : 'Registered User'}</p>
+          </div>
+
+          {/* Stats Section */}
+          <div className="w-full bg-black/20 border border-white/5 rounded-xl p-4 grid grid-cols-2 gap-4">
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Games Played</span>
+              <span className="text-xl font-black text-white">{user.stats?.gamesPlayed || 0}</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Wins</span>
+              <span className="text-xl font-black text-green-400">{user.stats?.gamesWon || 0}</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Chameleon Wins</span>
+              <span className="text-xl font-black text-purple-400">{user.stats?.timesCaughtAsChameleon || 0}</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Correct Votes</span>
+              <span className="text-xl font-black text-blue-400">{user.stats?.timesVotedCorrectly || 0}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
