@@ -1,32 +1,44 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
-import Login from './pages/Login';
-import Lobby from './pages/Lobby';
-import Admin from './pages/Admin';
-import Room from './pages/Room';
+import { lazy, Suspense } from 'react';
+
+// Lazy load components for better performance (code splitting)
+const Login = lazy(() => import('./pages/Login'));
+const Lobby = lazy(() => import('./pages/Lobby'));
+const Admin = lazy(() => import('./pages/Admin'));
+const Room = lazy(() => import('./pages/Room'));
+
+// Loading fallback component
+const PageLoader = () => (
+  <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+    <div className="w-8 h-8 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
+  </div>
+);
 
 function App() {
   const { token, user } = useAuthStore();
 
   return (
-    <Routes>
-      <Route 
-        path="/" 
-        element={token ? <Navigate to="/lobby" replace /> : <Login />} 
-      />
-      <Route 
-        path="/lobby" 
-        element={token ? <Lobby /> : <Navigate to="/" replace />} 
-      />
-      <Route 
-        path="/admin" 
-        element={token && user?.isAdmin ? <Admin /> : <Navigate to="/lobby" replace />} 
-      />
-      <Route 
-        path="/room/:code" 
-        element={token ? <Room /> : <Navigate to="/" replace />} 
-      />
-    </Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
+        <Route 
+          path="/" 
+          element={token ? <Navigate to="/lobby" replace /> : <Login />} 
+        />
+        <Route 
+          path="/lobby" 
+          element={token ? <Lobby /> : <Navigate to="/" replace />} 
+        />
+        <Route 
+          path="/admin" 
+          element={token && user?.isAdmin ? <Admin /> : <Navigate to="/lobby" replace />} 
+        />
+        <Route 
+          path="/room/:code" 
+          element={token ? <Room /> : <Navigate to="/" replace />} 
+        />
+      </Routes>
+    </Suspense>
   );
 }
 
