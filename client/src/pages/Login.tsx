@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import RulesModal from '../components/RulesModal';
+import SidebarMenu from '../components/SidebarMenu';
 
 export default function Login() {
   const [mode, setMode] = useState<'guest' | 'login' | 'register'>('guest');
@@ -90,7 +91,8 @@ export default function Login() {
   );
 
   return (
-    <div className="min-h-[100dvh] md:h-[100dvh] w-full bg-[#050505] text-white flex flex-col md:flex-row relative overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans">
+    <div className="min-h-[100dvh] md:h-[100dvh] w-full bg-[#050505] text-white flex flex-col md:flex-row relative overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans pl-16 md:pl-20">
+      <SidebarMenu onLearnToPlay={() => setIsRulesOpen(true)} />
 
       <style>{`
         @keyframes camouflage {
