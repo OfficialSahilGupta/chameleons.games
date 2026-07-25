@@ -39,3 +39,8 @@ yarn-error.log*
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Deployment
+safe_deploy.sh
+deploy.sh
+project.tar.gz
