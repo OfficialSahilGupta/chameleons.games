@@ -3,6 +3,7 @@ import { useAuthStore } from '../store/authStore';
 import RulesModal from '../components/RulesModal';
 import SidebarMenu from '../components/SidebarMenu';
 import ProfileDashboard from '../components/ProfileDashboard';
+import UserMenu from '../components/UserMenu';
 
 export default function Login() {
   const [mode, setMode] = useState<'guest' | 'login' | 'register'>('guest');
@@ -207,9 +208,9 @@ export default function Login() {
         <circle cx="-25" cy="40" r="3" />
       </svg>
 
-      {/* top bar — logo only, nav removed (panel tab switcher is the only control) */}
-      <div className="absolute top-0 w-full p-6 flex items-center z-20 pointer-events-none">
-        <div className="ml-6 md:ml-12 flex items-center drop-shadow-[0_0_10px_rgba(52,211,153,0.4)] group cursor-pointer relative">
+      {/* top bar — logo and user menu */}
+      <div className="absolute top-0 w-full p-6 flex justify-between items-center z-20 pointer-events-none">
+        <div className="ml-6 md:ml-12 flex items-center drop-shadow-[0_0_10px_rgba(52,211,153,0.4)] group cursor-pointer relative pointer-events-auto">
           <svg viewBox="0 0 100 100" className="w-9 h-9 -mr-[2px] -mt-1 z-20 text-green-400 animate-camouflage group-hover:-translate-y-1 transition-transform duration-300" fill="currentColor" style={{ filter: 'brightness(1.1)' }}>
             <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" />
@@ -228,6 +229,10 @@ export default function Login() {
             <path d="M12 10c3-4 7-6 9-4-1 3-5 5-9 4z" fill="white" opacity="0.6"/>
             <ellipse cx="12" cy="14" rx="2" ry="4" fill="currentColor"/>
           </svg>
+        </div>
+
+        <div className="pointer-events-auto mr-6 md:mr-12">
+          {user && <UserMenu />}
         </div>
       </div>
 

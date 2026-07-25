@@ -13,6 +13,11 @@ const socketAuthMiddleware = require('./middleware/socketAuth');
 
 dotenv.config({ path: '../.env' });
 
+const fs = require('fs');
+if (!fs.existsSync('uploads')) {
+  fs.mkdirSync('uploads');
+}
+
 const app = express();
 app.use(cors());
 app.use(express.json());

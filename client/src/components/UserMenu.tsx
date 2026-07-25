@@ -62,15 +62,17 @@ export default function UserMenu() {
               <p className="text-xs text-gray-500 font-bold uppercase tracking-widest mb-1">Signed in as</p>
               <p className="text-sm font-bold text-white truncate">{user.username}</p>
             </div>
-            <button 
-              onClick={() => { setIsDropdownOpen(false); setIsProfileModalOpen(true); }}
-              className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-colors text-left"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-              Profile & Stats
-            </button>
+            {!user.isGuest && (
+              <button 
+                onClick={() => { setIsDropdownOpen(false); setIsProfileModalOpen(true); }}
+                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-gray-300 hover:text-white hover:bg-white/5 transition-colors text-left"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                Profile & Stats
+              </button>
+            )}
             <button 
               onClick={handleLogout}
               className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors text-left border-t border-white/5"
