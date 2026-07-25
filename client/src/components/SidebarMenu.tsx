@@ -130,6 +130,20 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
             </div>
             {isOpen && <span className="font-bold text-gray-300 group-hover:text-teal-400 tracking-wide text-sm whitespace-nowrap">About</span>}
           </button>
+
+          {/* Support / Buy me a coffee */}
+          <button onClick={() => window.open('https://buymeacoffee.com', '_blank')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-[#FFDD00]/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+            <div className="relative shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-400 group-hover:text-[#FFDD00] group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="currentColor" fillOpacity="0.2" />
+                <line x1="6" y1="2" x2="6" y2="4" />
+                <line x1="10" y1="2" x2="10" y2="4" />
+                <line x1="14" y1="2" x2="14" y2="4" />
+              </svg>
+            </div>
+            {isOpen && <span className="font-bold text-gray-300 group-hover:text-[#FFDD00] tracking-wide text-sm whitespace-nowrap">Support us</span>}
+          </button>
         </nav>
 
         {/* Bottom Section */}
