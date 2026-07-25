@@ -191,12 +191,15 @@ export default function ProfileDashboard() {
         >
           Enter Lobby
         </button>
-        <button
-          onClick={logout}
-          className="w-full py-3 bg-transparent border border-white/10 hover:bg-white/5 text-gray-400 font-bold rounded-xl transition-all text-sm"
-        >
-          Logout
-        </button>
+        
+        {!user.isGuest && (
+          <button
+            onClick={logout}
+            className="w-full py-3 bg-transparent border border-white/10 hover:bg-white/5 text-gray-400 font-bold rounded-xl transition-all text-sm"
+          >
+            Logout
+          </button>
+        )}
       </div>
     </div>
   );
