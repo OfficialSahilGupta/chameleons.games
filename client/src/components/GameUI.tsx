@@ -196,14 +196,14 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   }
 
   return (
-    <div className="w-full h-full glass-panel rounded-2xl p-6 md:p-8 border border-white/5 shadow-2xl overflow-y-auto no-scrollbar">
-      <div className="flex flex-col md:flex-row justify-between items-center mb-8 pb-4 border-b border-gray-700 gap-4">
+    <div className="w-full h-full glass-panel rounded-2xl p-4 md:p-8 border border-white/5 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
+      <div className="flex flex-row flex-wrap justify-between items-center mb-4 md:mb-8 pb-3 md:pb-4 border-b border-gray-700 gap-2 md:gap-4 shrink-0">
         <h2 className="text-2xl font-bold text-green-400">Round {gameState.currentRoundNumber}</h2>
-        <div className="text-xl font-mono bg-gray-900 px-4 py-2 rounded text-blue-400">
+        <div className="text-sm md:text-xl font-mono bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
           Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
         </div>
         {timeLeft > 0 && (
-          <div className={`text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
+          <div className={`text-xl md:text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
             00:{timeLeft.toString().padStart(2, '0')}
           </div>
         )}
@@ -217,7 +217,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       )}
 
       {gameState.phase === 'clue_writing' && (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6 md:gap-8 min-h-0">
           {/* Avatar Strip with Ticks */}
           <div className="flex justify-center gap-4 flex-wrap">
             {gameState.players.map((p: any) => {
@@ -301,8 +301,8 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-gray-700 p-6 rounded-xl shadow-lg border border-gray-600">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
+            <div className="bg-gray-700 p-4 md:p-6 rounded-xl shadow-lg border border-gray-600">
               <h4 className="font-bold mb-4 text-xl">Clue Box</h4>
               {hasSubmittedClue ? (
                   <div className="text-green-400 font-bold text-center py-8 bg-gray-800 rounded border border-green-500/30 animate-pop-in">
@@ -321,7 +321,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                     value={clueInput}
                     onChange={e => setClueInput(e.target.value)}
                     placeholder="Enter one word or short phrase..."
-                    className="p-4 rounded-lg bg-gray-800 border border-gray-500 focus:outline-none focus:border-blue-500 text-lg shadow-inner"
+                    className="p-3 md:p-4 rounded-lg bg-gray-800 border border-gray-500 focus:outline-none focus:border-blue-500 text-base md:text-lg shadow-inner"
                     maxLength={50}
                     required
                   />
@@ -343,10 +343,10 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               )}
             </div>
 
-            <div className="bg-gray-900 p-6 rounded-xl border border-gray-700 shadow-inner">
-              <h4 className="font-bold mb-4 text-gray-400">Live Feed (Villagers Only)</h4>
+            <div className="bg-gray-900 p-4 md:p-6 rounded-xl border border-gray-700 shadow-inner flex flex-col">
+              <h4 className="font-bold mb-3 md:mb-4 text-gray-400 shrink-0">Live Feed (Villagers Only)</h4>
               {!myRoleData?.isChameleon ? (
-                <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+                <div className="space-y-3 flex-1 overflow-y-auto pr-2 max-h-[150px] lg:max-h-64 min-h-[100px]">
                   {clueFeed.length === 0 && <div className="text-sm text-gray-500 italic">No clues submitted yet...</div>}
                   {clueFeed.map((c, i) => (
                     <div key={i} className="bg-gray-800 p-3 rounded-lg border border-gray-700 flex flex-col slide-in-bottom">

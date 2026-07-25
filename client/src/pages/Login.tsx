@@ -15,7 +15,7 @@ export default function Login() {
     if (!username) return;
     setLoading(true);
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : 'http://localhost:4001') + '/api/auth/guest', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username }),
       });
@@ -31,7 +31,7 @@ export default function Login() {
     if (!username || !password) return;
     setLoading(true);
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : 'http://localhost:4001') + '/api/auth/register', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
@@ -47,7 +47,7 @@ export default function Login() {
     if (!username || !password) return;
     setLoading(true);
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : 'http://localhost:4001') + '/api/auth/login', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/login', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
       });
@@ -88,7 +88,7 @@ export default function Login() {
   );
 
   return (
-    <div className="h-[100dvh] w-full bg-[#050505] text-white flex flex-col md:flex-row relative overflow-hidden font-sans">
+    <div className="min-h-[100dvh] md:h-[100dvh] w-full bg-[#050505] text-white flex flex-col md:flex-row relative overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans">
 
       <style>{`
         @keyframes camouflage {
@@ -234,7 +234,7 @@ export default function Login() {
           <div className="inline-block px-4 py-2 mb-6 border border-green-500/30 bg-green-500/10 text-green-400 rounded-full text-xs md:text-sm font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.15)]">
             A Psychological Game of Deception
           </div>
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.05] tracking-tighter">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.05] tracking-tighter">
             TRUST <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-br from-gray-500 via-gray-300 to-white">NO ONE.</span>
           </h1>
@@ -272,7 +272,7 @@ export default function Login() {
         Chameleon reacts: head slides up, tail slides down.
       */}
         {/* ═══ TOP CHAMELEON — peeks down at the card ═══ */}
-      <div className="w-full md:w-[440px] lg:w-[480px] h-[100dvh] flex flex-col z-10 px-4 md:px-8">
+      <div className="w-full md:w-[440px] lg:w-[480px] min-h-[100dvh] md:h-[100dvh] flex flex-col z-10 px-4 md:px-8 py-12 md:py-0">
         <div className="flex-1 flex items-end justify-center overflow-hidden min-h-0 pb-3 pointer-events-none shrink">
           <div
             className={mode === 'register' ? 'ch-hide-up' : 'ch-show-up'}
@@ -281,7 +281,7 @@ export default function Login() {
             {/* ch-sway wraps the whole body for gentle swaying */}
             <div className="ch-sway">
               <svg
-                width="180" height="210"
+                className="w-[120px] sm:w-[150px] md:w-[180px] h-auto"
                 viewBox="0 0 200 220"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -563,7 +563,7 @@ export default function Login() {
             style={{ willChange: 'transform, opacity' }}
           >
             <svg
-              width="180" height="190"
+              className="w-[120px] sm:w-[150px] md:w-[180px] h-auto"
               viewBox="0 0 200 195"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"

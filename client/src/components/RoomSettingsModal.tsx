@@ -22,7 +22,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
   const [allowSpectators, setAllowSpectators] = useState(false);
 
   useEffect(() => {
-    fetch((import.meta.env.PROD ? "" : "http://localhost:4001") + '/api/categories')
+    fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/categories')
       .then(res => res.json())
       .then(data => {
         const sortedData = data.sort((a: any, b: any) => {
@@ -202,12 +202,12 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
             {/* Privacy Checkboxes */}
             <div className="flex flex-col sm:flex-row gap-6 bg-slate-800/20 p-5 rounded-xl border border-white/5">
               <div className="flex flex-col gap-4 flex-1">
-                <label className="flex items-center gap-4 cursor-pointer group">
+                <label className="relative flex items-center gap-4 cursor-pointer group">
                   <input 
                     type="checkbox"
                     checked={isPrivate}
                     onChange={e => setIsPrivate(e.target.checked)}
-                    className="sr-only"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
                   />
                   <div className={`w-6 h-6 rounded flex items-center justify-center transition-all ${isPrivate ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
                     {isPrivate && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
@@ -229,12 +229,12 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
               </div>
               
               <div className="flex-1">
-                <label className="flex items-center gap-4 cursor-pointer group">
+                <label className="relative flex items-center gap-4 cursor-pointer group">
                   <input 
                     type="checkbox"
                     checked={allowSpectators}
                     onChange={e => setAllowSpectators(e.target.checked)}
-                    className="sr-only"
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
                   />
                   <div className={`w-6 h-6 rounded flex items-center justify-center transition-all ${allowSpectators ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
                     {allowSpectators && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
@@ -254,14 +254,14 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   return (
                     <label 
                       key={cat.name} 
-                      className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isSelected ? 'bg-green-500/10 border-green-500/50 hover:bg-green-500/20' : 'bg-slate-800/30 border-slate-600/30 hover:border-slate-500 hover:bg-slate-800/50'}`}
+                      className={`relative flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${isSelected ? 'bg-green-500/10 border-green-500/50 hover:bg-green-500/20' : 'bg-slate-800/30 border-slate-600/30 hover:border-slate-500 hover:bg-slate-800/50'}`}
                     >
                       <input 
                         type="radio"
                         name="categorySelect"
                         checked={isSelected}
                         onChange={() => handleToggleCategory(cat.name)}
-                        className="sr-only"
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
                       />
                       <div className={`w-5 h-5 rounded-full flex flex-shrink-0 items-center justify-center transition-all ${isSelected ? 'border border-green-400' : 'border border-gray-600'}`}>
                         {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,1)]" />}

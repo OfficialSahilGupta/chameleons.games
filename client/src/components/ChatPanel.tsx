@@ -161,7 +161,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
 
   return (
     <div className="flex flex-col h-full bg-slate-900/60 rounded-2xl overflow-hidden backdrop-blur-xl border border-white/5 relative">
-      <div className="bg-slate-950/80 p-4 border-b border-white/10 shrink-0 flex items-center justify-between shadow-md z-20">
+      <div className="bg-slate-950/80 p-3 md:p-4 border-b border-white/10 shrink-0 flex items-center justify-between shadow-md z-20">
         <h3 className="font-black text-gray-300 text-sm tracking-widest uppercase flex items-center gap-2">
           <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
           Room Comms
@@ -199,7 +199,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                   <div className="relative group/bubble flex items-center z-10">
                     
                     {isMe && (
-                      <div className="absolute right-full mr-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-slate-900 border border-white/10 rounded-full px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
+                      <div className="absolute right-full mr-2 md:mr-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-slate-900 border border-white/10 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
                         {COMMON_EMOJIS.map(emoji => (
                           <button key={emoji} onClick={() => handleReact(msg._id, emoji)} className="hover:scale-150 transition-transform text-base">{emoji}</button>
                         ))}
@@ -223,7 +223,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                     </div>
 
                     {!isMe && (
-                      <div className="absolute left-full ml-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-slate-900 border border-white/10 rounded-full px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
+                      <div className="absolute left-full ml-2 md:ml-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-slate-900 border border-white/10 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
                         {COMMON_EMOJIS.map(emoji => (
                           <button key={emoji} onClick={() => handleReact(msg._id, emoji)} className="hover:scale-150 transition-transform text-base">{emoji}</button>
                         ))}
@@ -252,9 +252,9 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
         )}
       </div>
 
-      <div className="bg-slate-950/80 border-t border-white/10 shrink-0 flex flex-col p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.3)] z-30 relative">
+      <div className="bg-slate-950/80 border-t border-white/10 shrink-0 flex flex-col p-2 md:p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.3)] z-30 relative">
         {mentionSearch !== null && mentionCandidates.length > 0 && (
-          <div className="absolute bottom-full left-0 w-full p-2">
+          <div className="absolute bottom-full left-0 w-full p-1 md:p-2 z-50">
             <div className="bg-slate-800 border border-emerald-500/30 rounded-xl shadow-[0_-5px_30px_rgba(0,0,0,0.5)] overflow-hidden">
               <div className="px-3 py-2 text-[10px] font-black tracking-widest text-emerald-400 uppercase bg-slate-900/50">
                 Mention Player

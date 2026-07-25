@@ -30,7 +30,7 @@ export default function Lobby() {
       return;
     }
 
-    const newSocket = io(import.meta.env.PROD ? "" : "http://localhost:4001", {
+    const newSocket = io(import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`, {
       auth: { token },
     });
     
@@ -161,7 +161,7 @@ export default function Lobby() {
 
       {/* MAIN CONTENT AREA (Scrollable internally) */}
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-4 md:px-12 py-8">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 items-start">
+        <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-8 items-start">
 
           <div className="flex-1 w-full flex flex-col gap-6">
             
@@ -172,16 +172,16 @@ export default function Lobby() {
               </div>
             )}
 
-            <div className="glass-panel rounded-2xl p-6 md:p-8 flex-1 min-h-[60vh]">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <div className="glass-panel rounded-2xl p-6 md:p-8 flex-1 min-h-[60vh] relative">
+              <div className="sticky top-0 z-30 -mx-6 -mt-6 p-6 md:-mx-8 md:-mt-8 md:p-8 bg-slate-900/90 backdrop-blur-xl border-b border-white/5 rounded-t-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
                 <h2 className="text-2xl font-bold tracking-wider">ACTIVE ROOMS <span className="text-green-500 text-lg ml-2">({filteredRooms.length})</span></h2>
                 
                 <div className="flex flex-wrap gap-4 items-center">
                   {/* Custom Toggle Checkbox */}
-                  <label className="flex items-center gap-3 cursor-pointer group">
+                  <label className="relative flex items-center gap-3 cursor-pointer group">
                     <input 
                       type="checkbox" 
-                      className="sr-only"
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
                       checked={filterJoinable} 
                       onChange={e => setFilterJoinable(e.target.checked)}
                     />

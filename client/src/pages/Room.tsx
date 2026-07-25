@@ -24,7 +24,7 @@ export default function Room() {
       return;
     }
 
-    const newSocket = io(import.meta.env.PROD ? "" : "http://localhost:4001", {
+    const newSocket = io(import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`, {
       auth: { token },
     });
     setSocket(newSocket);
@@ -159,7 +159,7 @@ export default function Room() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-white/5 bg-black/20 backdrop-blur-md">
+      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-white/5 bg-black/20 backdrop-blur-md">
         <div className="flex flex-col">
           <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
             {room.name}
@@ -179,15 +179,15 @@ export default function Room() {
       </header>
 
       {/* MAIN LAYOUT */}
-      <div className="flex-1 overflow-y-auto lg:overflow-hidden p-6 md:p-8 z-10 flex flex-col">
-        <div className="max-w-7xl mx-auto w-full lg:h-full flex flex-col lg:grid lg:grid-cols-10 lg:grid-rows-1 gap-8 min-h-0">
+      <div className="flex-1 overflow-hidden p-3 md:p-6 lg:p-8 z-10 flex flex-col">
+        <div className="max-w-7xl mx-auto w-full h-full flex flex-col lg:grid lg:grid-cols-10 lg:grid-rows-1 gap-3 lg:gap-8 min-h-0">
           
           {/* Main Content Area */}
-          <div className="lg:col-span-7 flex flex-col h-[700px] lg:h-full min-h-0">
+          <div className="lg:col-span-7 flex flex-col flex-1 lg:h-full min-h-0 relative">
             {room.status !== 'lobby' ? (
               <GameUI socket={socket} code={code as string} user={user} room={room} />
             ) : (
-              <div className="glass-panel rounded-2xl p-6 md:p-8 flex flex-col h-full min-h-0">
+              <div className="glass-panel rounded-2xl p-4 md:p-8 flex flex-col h-full min-h-0">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-white/5 pb-6 gap-4 shrink-0">
                   <h2 className="text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-lg ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
                   {!isHost && room.status === 'lobby' && (
@@ -338,7 +338,7 @@ export default function Room() {
           </div>
 
           {/* Right Sidebar */}
-          <div className="lg:col-span-3 flex flex-col gap-6 h-[600px] lg:h-full min-h-0">
+          <div className="lg:col-span-3 flex flex-col gap-4 lg:gap-6 shrink-0 h-[40vh] sm:h-[45vh] lg:h-full min-h-0">
             <div className="w-full h-full glass-panel rounded-2xl overflow-hidden flex flex-col shadow-2xl">
               <ChatPanel 
                 socket={socket} 
