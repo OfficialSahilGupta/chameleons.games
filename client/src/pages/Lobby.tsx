@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
 import RoomSettingsModal from '../components/RoomSettingsModal';
+import SidebarMenu from '../components/SidebarMenu';
+import RulesModal from '../components/RulesModal';
 
 export default function Lobby() {
   const { user, token, logout } = useAuthStore();
@@ -18,6 +20,7 @@ export default function Lobby() {
   
   // UI States
   const [errorMsg, setErrorMsg] = useState('');
+  const [isRulesOpen, setIsRulesOpen] = useState(false);
 
   useEffect(() => {
     if (location.state?.errorMsg) {
@@ -107,7 +110,8 @@ export default function Lobby() {
   });
 
   return (
-    <div className="h-[100dvh] bg-gradient-to-br from-slate-900 to-slate-950 text-white relative overflow-hidden font-sans flex flex-col">
+    <div className="h-[100dvh] bg-gradient-to-br from-slate-900 to-slate-950 text-white relative overflow-hidden font-sans flex flex-col pl-16 md:pl-20">
+      <SidebarMenu onLearnToPlay={() => setIsRulesOpen(true)} />
       <style>{`
         @keyframes camouflage {
           0%   { filter: hue-rotate(0deg)   brightness(1);   }
@@ -355,6 +359,7 @@ export default function Lobby() {
         isCreateMode={true}
         initialSettings={{ name: `${user?.username}'s Room` }}
       />
+      <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
     </div>
   );
 }
