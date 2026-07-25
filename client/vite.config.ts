@@ -8,7 +8,4 @@ export default defineConfig({
   server: {
     port: 3001,
   },
-  esbuild: {
-    drop: ['console', 'debugger'],
-  },
 })
