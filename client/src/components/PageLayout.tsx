@@ -8,7 +8,7 @@ interface PageLayoutProps {
 
 export default function PageLayout({ children, title }: PageLayoutProps) {
   return (
-    <div className="flex w-full h-[100dvh] bg-[#050505] text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
+    <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
       <SidebarMenu />
       
       {/* Background styling for all pages */}
@@ -39,8 +39,8 @@ export default function PageLayout({ children, title }: PageLayoutProps) {
       <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-teal-900/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
 
       {title && (
-        <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-white/5 bg-black/20 backdrop-blur-md">
-          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+        <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-white/80 dark:bg-black/20 backdrop-blur-md">
+          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-600 uppercase">
             {title}
           </div>
         </header>

@@ -150,21 +150,21 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   // Handle Game Over differently, as it's the end of the session
   if (gameState.phase === 'game_over') {
     return (
-      <div className="w-full h-full glass-panel rounded-2xl p-6 md:p-12 border border-white/5 shadow-2xl text-center flex flex-col gap-8 overflow-y-auto no-scrollbar">
+      <div className="w-full h-full glass-panel rounded-2xl p-6 md:p-12 border border-slate-200 dark:border-white/5 shadow-2xl text-center flex flex-col gap-8 overflow-y-auto no-scrollbar">
         <h2 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400">Game Over!</h2>
         
-        <div className="bg-gray-900 rounded-2xl p-8 max-w-2xl mx-auto w-full shadow-inner border border-gray-700">
-          <h3 className="text-2xl font-bold mb-6 text-gray-300 uppercase tracking-widest border-b border-gray-800 pb-4">Final Leaderboard</h3>
+        <div className="bg-gray-900 rounded-2xl p-8 max-w-2xl mx-auto w-full shadow-inner border border-slate-300 dark:border-gray-700">
+          <h3 className="text-2xl font-bold mb-6 text-slate-700 dark:text-gray-300 uppercase tracking-widest border-b border-gray-800 pb-4">Final Leaderboard</h3>
           <div className="flex flex-col gap-4">
             {[...gameState.players].sort((a:any, b:any) => b.score - a.score).map((p: any, idx: number) => (
-              <div key={p.id} className="flex items-center justify-between bg-gray-800 p-4 rounded-xl border border-gray-700">
+              <div key={p.id} className="flex items-center justify-between bg-gray-800 p-4 rounded-xl border border-slate-300 dark:border-gray-700">
                 <div className="flex items-center gap-4">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${idx === 0 ? 'bg-yellow-500 text-black' : idx === 1 ? 'bg-gray-300 text-black' : idx === 2 ? 'bg-orange-400 text-black' : 'bg-gray-700 text-white'}`}>
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${idx === 0 ? 'bg-yellow-500 text-black' : idx === 1 ? 'bg-gray-300 text-black' : idx === 2 ? 'bg-orange-400 text-black' : 'bg-gray-700 text-slate-900 dark:text-white'}`}>
                     {idx + 1}
                   </div>
-                  <span className="text-xl font-semibold">{p.username} {p.id === user.id && <span className="text-sm text-gray-400 ml-2">(You)</span>}</span>
+                  <span className="text-xl font-semibold">{p.username} {p.id === user.id && <span className="text-sm text-slate-500 dark:text-gray-400 ml-2">(You)</span>}</span>
                 </div>
-                <div className="text-3xl font-black text-blue-400">{p.score} <span className="text-sm text-gray-500 font-normal">pts</span></div>
+                <div className="text-3xl font-black text-blue-400">{p.score} <span className="text-sm text-slate-400 dark:text-gray-500 font-normal">pts</span></div>
               </div>
             ))}
           </div>
@@ -186,7 +186,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               Play Again (Reset Room)
             </button>
           ) : (
-            <div className="px-8 py-4 rounded-xl font-bold text-lg bg-gray-800 text-gray-500 border border-gray-700 shadow-inner">
+            <div className="px-8 py-4 rounded-xl font-bold text-lg bg-gray-800 text-slate-400 dark:text-gray-500 border border-slate-300 dark:border-gray-700 shadow-inner">
               Waiting for Host to reset...
             </div>
           )}
@@ -196,14 +196,14 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   }
 
   return (
-    <div className="w-full h-full glass-panel rounded-2xl p-4 md:p-8 border border-white/5 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
-      <div className="flex flex-row flex-wrap justify-between items-center mb-4 md:mb-8 pb-3 md:pb-4 border-b border-gray-700 gap-2 md:gap-4 shrink-0">
+    <div className="w-full h-full glass-panel rounded-2xl p-4 md:p-8 border border-slate-200 dark:border-white/5 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
+      <div className="flex flex-row flex-wrap justify-between items-center mb-4 md:mb-8 pb-3 md:pb-4 border-b border-slate-300 dark:border-gray-700 gap-2 md:gap-4 shrink-0">
         <h2 className="text-2xl font-bold text-green-400">Round {gameState.currentRoundNumber}</h2>
         <div className="text-sm md:text-xl font-mono bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
           Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
         </div>
         {timeLeft > 0 && (
-          <div className={`text-xl md:text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
+          <div className={`text-xl md:text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
             00:{timeLeft.toString().padStart(2, '0')}
           </div>
         )}
@@ -212,7 +212,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       {gameState.phase === 'assigning_roles' && (
         <div className="text-center py-20">
           <h3 className="text-4xl font-bold mb-4">Shh...</h3>
-          <p className="text-gray-400 text-xl">The secret word is being chosen...</p>
+          <p className="text-slate-500 dark:text-gray-400 text-xl">The secret word is being chosen...</p>
         </div>
       )}
 
@@ -224,7 +224,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               const hasSubmitted = submittedPlayers.has(p.id);
               return (
                 <div key={p.id} className="relative flex flex-col items-center gap-1">
-                  <div className={`relative rounded-full p-1 border-2 transition-colors ${hasSubmitted ? 'border-green-500' : 'border-gray-600'}`}>
+                  <div className={`relative rounded-full p-1 border-2 transition-colors ${hasSubmitted ? 'border-green-500' : 'border-slate-300 dark:border-gray-600'}`}>
                     <img 
                       src={p.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
                       alt="avatar" 
@@ -244,7 +244,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                       </div>
                     )}
                   </div>
-                  <span className={`text-xs font-semibold ${p.isOnline === false ? 'text-red-400' : 'text-gray-400'}`}>{p.username}</span>
+                  <span className={`text-xs font-semibold ${p.isOnline === false ? 'text-red-400' : 'text-slate-500 dark:text-gray-400'}`}>{p.username}</span>
                 </div>
               );
             })}
@@ -258,19 +258,19 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             ></div>
           </div>
 
-          <div className="text-center bg-gray-900 p-6 md:p-8 rounded-2xl border border-gray-700 shadow-xl min-h-[160px] flex flex-col justify-center animate-flip-in">
-            <div className="text-gray-400 mb-2 font-semibold uppercase tracking-widest text-sm">
-              Category: <span className="font-bold text-white ml-1">{gameState.category}</span>
+          <div className="text-center bg-gray-900 p-6 md:p-8 rounded-2xl border border-slate-300 dark:border-gray-700 shadow-xl min-h-[160px] flex flex-col justify-center animate-flip-in">
+            <div className="text-slate-500 dark:text-gray-400 mb-2 font-semibold uppercase tracking-widest text-sm">
+              Category: <span className="font-bold text-slate-900 dark:text-white ml-1">{gameState.category}</span>
             </div>
             {myRoleData?.isChameleon ? (
               <div>
-                <div className="text-gray-400 mb-1">The Secret Word is:</div>
-                <h3 className="text-3xl md:text-4xl font-bold text-gray-500 tracking-wider">???????</h3>
+                <div className="text-slate-500 dark:text-gray-400 mb-1">The Secret Word is:</div>
+                <h3 className="text-3xl md:text-4xl font-bold text-slate-400 dark:text-gray-500 tracking-wider">???????</h3>
                 <p className="text-red-400 font-bold mt-2 text-sm md:text-base uppercase tracking-wide">You are the Chameleon</p>
               </div>
             ) : (
               <div>
-                <div className="text-gray-400 mb-1">The Secret Word is:</div>
+                <div className="text-slate-500 dark:text-gray-400 mb-1">The Secret Word is:</div>
                 <h3 className="text-3xl md:text-4xl font-bold text-green-400 tracking-wider bg-green-900/30 inline-block px-4 py-2 rounded-lg">{myRoleData?.word}</h3>
                 <p className="text-blue-400 font-bold mt-2 text-sm md:text-base uppercase tracking-wide">You are a Villager</p>
               </div>
@@ -279,7 +279,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             {/* 16 Words Board Grid */}
             {myRoleData?.boardWords && (
               <div className="mt-8 relative z-10">
-                <h4 className="text-xl font-bold mb-4 text-gray-300">Board Words</h4>
+                <h4 className="text-xl font-bold mb-4 text-slate-700 dark:text-gray-300">Board Words</h4>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {myRoleData.boardWords.map((bw, idx) => {
                     const isSecret = !myRoleData.isChameleon && bw === myRoleData.word;
@@ -289,7 +289,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                         className={`p-3 rounded-lg border font-bold text-center transition-all ${
                           isSecret 
                             ? 'bg-green-600/30 border-green-400 text-green-300 shadow-[0_0_15px_rgba(74,222,128,0.3)]' 
-                            : 'bg-gray-700/50 border-gray-600 text-gray-300'
+                            : 'bg-gray-700/50 border-slate-300 dark:border-gray-600 text-slate-700 dark:text-gray-300'
                         }`}
                       >
                         {bw}
@@ -302,7 +302,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
-            <div className="bg-gray-700 p-4 md:p-6 rounded-xl shadow-lg border border-gray-600">
+            <div className="bg-gray-700 p-4 md:p-6 rounded-xl shadow-lg border border-slate-300 dark:border-gray-600">
               <h4 className="font-bold mb-4 text-xl">Clue Box</h4>
               {hasSubmittedClue ? (
                   <div className="text-green-400 font-bold text-center py-8 bg-gray-800 rounded border border-green-500/30 animate-pop-in">
@@ -312,7 +312,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                       <polyline points="7,14 12,19 21,9" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
                   </span><br/>
-                  <span className="text-gray-400 text-sm font-normal">Waiting for others...</span>
+                  <span className="text-slate-500 dark:text-gray-400 text-sm font-normal">Waiting for others...</span>
                 </div>
               ) : (
                 <form onSubmit={submitClue} className="flex flex-col gap-4">
@@ -335,21 +335,21 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                     <span>👁️</span> Chameleon Intel
                   </h4>
                   {chameleonPeek ? (
-                    <p className="text-sm">Someone submitted: <span className="italic font-bold text-white text-lg">"{chameleonPeek.text}"</span></p>
+                    <p className="text-sm">Someone submitted: <span className="italic font-bold text-slate-900 dark:text-white text-lg">"{chameleonPeek.text}"</span></p>
                   ) : (
-                    <p className="text-sm text-gray-500 italic animate-pulse">Waiting for a villager to submit a clue so you can peek...</p>
+                    <p className="text-sm text-slate-400 dark:text-gray-500 italic animate-pulse">Waiting for a villager to submit a clue so you can peek...</p>
                   )}
                 </div>
               )}
             </div>
 
-            <div className="bg-gray-900 p-4 md:p-6 rounded-xl border border-gray-700 shadow-inner flex flex-col">
-              <h4 className="font-bold mb-3 md:mb-4 text-gray-400 shrink-0">Live Feed (Villagers Only)</h4>
+            <div className="bg-gray-900 p-4 md:p-6 rounded-xl border border-slate-300 dark:border-gray-700 shadow-inner flex flex-col">
+              <h4 className="font-bold mb-3 md:mb-4 text-slate-500 dark:text-gray-400 shrink-0">Live Feed (Villagers Only)</h4>
               {!myRoleData?.isChameleon ? (
                 <div className="space-y-3 flex-1 overflow-y-auto pr-2 max-h-[150px] lg:max-h-64 min-h-[100px]">
-                  {clueFeed.length === 0 && <div className="text-sm text-gray-500 italic">No clues submitted yet...</div>}
+                  {clueFeed.length === 0 && <div className="text-sm text-slate-400 dark:text-gray-500 italic">No clues submitted yet...</div>}
                   {clueFeed.map((c, i) => (
-                    <div key={i} className="bg-gray-800 p-3 rounded-lg border border-gray-700 flex flex-col slide-in-bottom">
+                    <div key={i} className="bg-gray-800 p-3 rounded-lg border border-slate-300 dark:border-gray-700 flex flex-col slide-in-bottom">
                       <span className="font-bold text-blue-400 text-xs mb-1 uppercase">{c.username}</span> 
                       <span className="italic text-lg">"{c.text}"</span>
                     </div>
@@ -370,10 +370,10 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
         <div className="flex flex-col gap-6">
           <div className="text-center relative flex flex-col md:block items-center gap-4">
             <h3 className="text-2xl font-bold mb-2">Discussion Phase</h3>
-            <p className="text-gray-400">Review the clues and find the Chameleon!</p>
+            <p className="text-slate-500 dark:text-gray-400">Review the clues and find the Chameleon!</p>
             <button 
               onClick={callVote}
-              className="md:absolute right-0 top-0 bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded transition shadow-md w-full md:w-auto"
+              className="md:absolute right-0 top-0 bg-red-600 hover:bg-red-500 text-slate-900 dark:text-white font-bold py-2 px-4 rounded transition shadow-md w-full md:w-auto"
             >
               Call a Vote Early
             </button>
@@ -382,7 +382,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             {gameState.fullClues?.map((c: any) => {
               const p = gameState.players.find((player: any) => player.id === c.userId);
               return (
-                <div key={c.userId} className="bg-gray-700 p-4 rounded-xl text-center border border-gray-600">
+                <div key={c.userId} className="bg-gray-700 p-4 rounded-xl text-center border border-slate-300 dark:border-gray-600">
                   <div className="font-bold text-blue-400 mb-2">{p?.username}</div>
                   <div className="text-xl italic">"{c.text}"</div>
                 </div>
@@ -395,7 +395,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       {gameState.phase === 'voting' && (
         <div className="flex flex-col gap-6 text-center">
           <h3 className="text-3xl font-bold text-red-500 mb-2">Vote!</h3>
-          <p className="text-gray-400 mb-6">Who is the Chameleon?</p>
+          <p className="text-slate-500 dark:text-gray-400 mb-6">Who is the Chameleon?</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {gameState.players.map((p: any) => {
               if (p.id === user.id) return null; // Don't vote for self
@@ -409,8 +409,8 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                   disabled={myVote !== null}
                   className={`p-4 rounded-xl border transition flex flex-col items-center gap-2 ${
                     isMyVote ? 'bg-red-600 border-red-400 shadow-[0_0_15px_rgba(220,38,38,0.5)]' : 
-                    myVote ? 'bg-gray-800 border-gray-700 opacity-50 cursor-not-allowed' :
-                    'bg-gray-700 hover:bg-gray-600 border-gray-600'
+                    myVote ? 'bg-gray-800 border-slate-300 dark:border-gray-700 opacity-50 cursor-not-allowed' :
+                    'bg-gray-700 hover:bg-gray-600 border-slate-300 dark:border-gray-600'
                   }`}
                 >
                   <div className="relative">
@@ -429,7 +429,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                     )}
                     {p.isOnline === false && (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="bg-red-900/80 text-white text-[10px] px-2 py-1 rounded">Offline</span>
+                        <span className="bg-red-900/80 text-slate-900 dark:text-white text-[10px] px-2 py-1 rounded">Offline</span>
                       </div>
                     )}
                   </div>
@@ -444,13 +444,13 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       {gameState.phase === 'chameleon_guess' && (
         <div className="text-center py-6 md:py-12 flex flex-col gap-6">
           <h3 className="text-3xl md:text-4xl font-bold text-red-500">The Chameleon was caught!</h3>
-          <p className="text-gray-300 text-base md:text-lg">But wait... they have one chance to guess the secret word and steal the points.</p>
+          <p className="text-slate-700 dark:text-gray-300 text-base md:text-lg">But wait... they have one chance to guess the secret word and steal the points.</p>
           
-          <div className="bg-gray-900 p-6 md:p-8 rounded-xl border border-gray-700 inline-block mx-auto w-full md:min-w-[300px]">
+          <div className="bg-gray-900 p-6 md:p-8 rounded-xl border border-slate-300 dark:border-gray-700 inline-block mx-auto w-full md:min-w-[300px]">
             {myRoleData?.isChameleon ? (
               <form onSubmit={submitGuess} className="flex flex-col gap-4">
-                <label className="font-bold text-xl text-white">What is the secret word?</label>
-                <div className="text-sm text-gray-400 mb-2">Category: <span className="text-blue-400 font-bold">{gameState.category}</span></div>
+                <label className="font-bold text-xl text-slate-900 dark:text-white">What is the secret word?</label>
+                <div className="text-sm text-slate-500 dark:text-gray-400 mb-2">Category: <span className="text-blue-400 font-bold">{gameState.category}</span></div>
                 <input 
                   type="text" 
                   value={guessInput}
@@ -468,7 +468,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               <div className="animate-pulse">
                 <div className="text-4xl mb-4">🙈</div>
                 <div className="font-bold text-xl text-yellow-500">The Chameleon is guessing...</div>
-                <div className="text-gray-500 mt-2 text-sm">Hold your breath!</div>
+                <div className="text-slate-400 dark:text-gray-500 mt-2 text-sm">Hold your breath!</div>
               </div>
             )}
           </div>
@@ -478,17 +478,17 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       {gameState.phase === 'reveal' && (
         <div className="text-center py-6 md:py-12 flex flex-col gap-6">
           <h3 className="text-4xl md:text-5xl font-bold mb-2">Round Over</h3>
-          <div className={`bg-gray-900 p-6 md:p-8 rounded-xl border border-gray-700 inline-block mx-auto w-full md:min-w-[400px] shadow-2xl ${gameState.isChameleonEliminated ? '' : 'animate-shake border-red-500'}`}>
+          <div className={`bg-gray-900 p-6 md:p-8 rounded-xl border border-slate-300 dark:border-gray-700 inline-block mx-auto w-full md:min-w-[400px] shadow-2xl ${gameState.isChameleonEliminated ? '' : 'animate-shake border-red-500'}`}>
             {gameState.isChameleonEliminated ? (
               <div className="flex flex-col gap-4">
                 <div className="text-green-400 text-2xl md:text-3xl font-bold animate-pop-in">The Villagers caught the Chameleon!</div>
                 {gameState.chameleonGuessedCorrectly === true && (
-                  <div className="text-red-400 text-xl font-bold mt-2 border-t border-gray-700 pt-4">
+                  <div className="text-red-400 text-xl font-bold mt-2 border-t border-slate-300 dark:border-gray-700 pt-4">
                     ...but the Chameleon correctly guessed the word!
                   </div>
                 )}
                 {gameState.chameleonGuessedCorrectly === false && (
-                  <div className="text-blue-400 text-xl font-bold mt-2 border-t border-gray-700 pt-4">
+                  <div className="text-blue-400 text-xl font-bold mt-2 border-t border-slate-300 dark:border-gray-700 pt-4">
                     ...and the Chameleon failed to guess the word!
                   </div>
                 )}
@@ -496,15 +496,15 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             ) : (
               <div className="flex flex-col gap-4">
                 <div className="text-red-500 text-3xl font-bold">The Chameleon Escaped!</div>
-                <div className="text-gray-400 text-lg border-t border-gray-700 pt-4">
+                <div className="text-slate-500 dark:text-gray-400 text-lg border-t border-slate-300 dark:border-gray-700 pt-4">
                   An innocent villager was eliminated.
                 </div>
               </div>
             )}
           </div>
           
-          <div className="mt-8 bg-gray-800 rounded-xl p-6 border border-gray-700 max-w-lg mx-auto w-full">
-            <h4 className="text-xl font-bold mb-4 text-gray-300">Scores</h4>
+          <div className="mt-8 bg-gray-800 rounded-xl p-6 border border-slate-300 dark:border-gray-700 max-w-lg mx-auto w-full">
+            <h4 className="text-xl font-bold mb-4 text-slate-700 dark:text-gray-300">Scores</h4>
             <div className="space-y-3">
               {[...gameState.players].sort((a:any, b:any) => b.score - a.score).map((p: any) => (
                 <div key={p.id} className="flex justify-between items-center bg-gray-700 p-3 rounded-lg">
@@ -543,7 +543,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             </div>
           </div>
 
-          <p className="text-gray-500 mt-4 animate-pulse">Waiting for the next round...</p>
+          <p className="text-slate-400 dark:text-gray-500 mt-4 animate-pulse">Waiting for the next round...</p>
         </div>
       )}
     </div>

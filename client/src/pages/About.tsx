@@ -12,13 +12,13 @@ export default function About() {
             </svg>
           </div>
           
-          <h3 className="text-3xl md:text-4xl font-black text-white tracking-tight">The Ultimate Social Deduction Game</h3>
-          <p className="text-lg md:text-xl text-gray-400 leading-relaxed max-w-2xl font-light">
+          <h3 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white tracking-tight">The Ultimate Social Deduction Game</h3>
+          <p className="text-lg md:text-xl text-slate-500 dark:text-gray-400 leading-relaxed max-w-2xl font-light">
             Chameleons is a fast-paced game of deception. Everyone knows the secret word except for the Chameleon. Blend in, manipulate the truth, or hunt down the liar.
           </p>
           
-          <div className="w-full max-w-2xl text-center pt-12 mt-12 border-t border-white/5 flex flex-col gap-3">
-            <p className="text-sm md:text-base font-bold text-gray-500 uppercase tracking-widest">Created with ❤️ by the Antigravity AI Team</p>
+          <div className="w-full max-w-2xl text-center pt-12 mt-12 border-t border-slate-200 dark:border-white/5 flex flex-col gap-3">
+            <p className="text-sm md:text-base font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest">Created with ❤️ by the Antigravity AI Team</p>
             <p className="text-xs font-medium text-gray-600 tracking-widest">VERSION 2.0.0</p>
           </div>
         {/* End of content */}

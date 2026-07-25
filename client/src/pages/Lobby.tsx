@@ -104,7 +104,7 @@ export default function Lobby() {
   });
 
   return (
-    <div className="flex w-full h-[100dvh] bg-[#050505] text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
+    <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
       <SidebarMenu />
       <style>{`
         @keyframes camouflage {
@@ -138,7 +138,7 @@ export default function Lobby() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-white/5 bg-black/20 backdrop-blur-md">
+      <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 backdrop-blur-md">
         <div className="flex items-center group cursor-pointer relative" onClick={() => navigate('/')}>
           <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
             CHAMELEON LOBBY
@@ -164,12 +164,12 @@ export default function Lobby() {
             {errorMsg && (
               <div className="glass-panel border-red-500/30 text-red-300 px-6 py-4 rounded-xl flex justify-between items-center animate-[fade-up_0.25s_ease]">
                 <span className="font-semibold text-sm tracking-wide">{errorMsg}</span>
-                <button onClick={() => setErrorMsg('')} className="text-red-400 hover:text-white transition">&times;</button>
+                <button onClick={() => setErrorMsg('')} className="text-red-400 hover:text-slate-900 dark:text-white transition">&times;</button>
               </div>
             )}
 
             <div className="glass-panel rounded-2xl p-6 md:p-8 flex-1 min-h-[60vh] relative">
-              <div className="sticky top-0 z-30 -mx-6 -mt-6 p-6 md:-mx-8 md:-mt-8 md:p-8 bg-slate-900/90 backdrop-blur-xl border-b border-white/5 rounded-t-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+              <div className="sticky top-0 z-30 -mx-6 -mt-6 p-6 md:-mx-8 md:-mt-8 md:p-8 bg-white dark:bg-slate-900/90 backdrop-blur-xl border-b border-slate-200 dark:border-white/5 rounded-t-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
                 <h2 className="text-2xl font-bold tracking-wider">ACTIVE ROOMS <span className="text-green-500 text-lg ml-2">({filteredRooms.length})</span></h2>
                 
                 <div className="flex flex-wrap gap-4 items-center">
@@ -181,20 +181,20 @@ export default function Lobby() {
                       checked={filterJoinable} 
                       onChange={e => setFilterJoinable(e.target.checked)}
                     />
-                    <div className={`w-10 h-5 rounded-full relative transition-colors duration-300 box-content ${filterJoinable ? 'bg-green-500/20 border border-green-500' : 'bg-black/30 border border-white/10'}`}>
+                    <div className={`w-10 h-5 rounded-full relative transition-colors duration-300 box-content ${filterJoinable ? 'bg-green-500/20 border border-green-500' : 'bg-slate-200 dark:bg-black/30 border border-slate-200 dark:border-white/10'}`}>
                       <div className={`absolute top-[1px] w-4 h-4 rounded-full transition-all duration-300 ${filterJoinable ? 'left-[21px] bg-green-400 shadow-[0_0_10px_rgba(74,222,128,1)]' : 'left-[1px] bg-gray-500'}`} />
                     </div>
-                    <span className="text-xs font-bold tracking-widest uppercase text-gray-400 group-hover:text-gray-200 transition">Joinable</span>
+                    <span className="text-xs font-bold tracking-widest uppercase text-slate-500 dark:text-gray-400 group-hover:text-slate-800 dark:text-gray-200 transition">Joinable</span>
                   </label>
 
                   {/* Custom Glass Dropdown */}
                   <div className="relative group">
                     <button 
                       onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
-                      className="flex items-center gap-2 bg-black/20 border border-white/10 rounded-full px-5 py-2 text-xs font-bold tracking-widest text-gray-300 focus:outline-none focus:border-green-500 cursor-pointer hover:bg-white/5 transition min-w-[160px] justify-between"
+                      className="flex items-center gap-2 bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 border border-slate-200 dark:border-white/10 rounded-full px-5 py-2 text-xs font-bold tracking-widest text-slate-700 dark:text-gray-300 focus:outline-none focus:border-green-500 cursor-pointer hover:bg-slate-100 dark:hover:bg-white/5 transition min-w-[160px] justify-between"
                     >
                       <span>{filterCategory ? filterCategory.toUpperCase() : "ALL CATEGORIES"}</span>
-                      <svg className={`w-3 h-3 text-gray-500 transition-transform ${isCategoryDropdownOpen ? 'rotate-180 text-green-400' : 'group-hover:text-green-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <svg className={`w-3 h-3 text-slate-400 dark:text-gray-500 transition-transform ${isCategoryDropdownOpen ? 'rotate-180 text-green-400' : 'group-hover:text-green-400'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
                     </button>
@@ -202,10 +202,10 @@ export default function Lobby() {
                     {isCategoryDropdownOpen && (
                       <>
                         <div className="fixed inset-0 z-10" onClick={() => setIsCategoryDropdownOpen(false)}></div>
-                        <div className="absolute right-0 mt-2 w-full min-w-[180px] bg-gray-900/95 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden z-20 shadow-[0_10px_40px_rgba(0,0,0,0.8)] animate-[fade-up_0.15s_ease-out]">
+                        <div className="absolute right-0 mt-2 w-full min-w-[180px] bg-gray-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden z-20 shadow-[0_10px_40px_rgba(0,0,0,0.8)] animate-[fade-up_0.15s_ease-out]">
                           <div 
                             onClick={() => { setFilterCategory(""); setIsCategoryDropdownOpen(false); }}
-                            className={`px-4 py-3 text-xs font-bold tracking-widest cursor-pointer transition-colors ${filterCategory === "" ? 'bg-green-500/20 text-green-400 border-l-2 border-green-500' : 'text-gray-300 hover:bg-white/5 border-l-2 border-transparent'}`}
+                            className={`px-4 py-3 text-xs font-bold tracking-widest cursor-pointer transition-colors ${filterCategory === "" ? 'bg-green-500/20 text-green-400 border-l-2 border-green-500' : 'text-slate-700 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent'}`}
                           >
                             ALL CATEGORIES
                           </div>
@@ -213,7 +213,7 @@ export default function Lobby() {
                             <div 
                               key={cat}
                               onClick={() => { setFilterCategory(cat); setIsCategoryDropdownOpen(false); }}
-                              className={`px-4 py-3 text-xs font-bold tracking-widest cursor-pointer transition-colors ${filterCategory === cat ? 'bg-green-500/20 text-green-400 border-l-2 border-green-500' : 'text-gray-300 hover:bg-white/5 border-l-2 border-transparent'}`}
+                              className={`px-4 py-3 text-xs font-bold tracking-widest cursor-pointer transition-colors ${filterCategory === cat ? 'bg-green-500/20 text-green-400 border-l-2 border-green-500' : 'text-slate-700 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent'}`}
                             >
                               {cat.toUpperCase()}
                             </div>
@@ -227,41 +227,41 @@ export default function Lobby() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredRooms.length === 0 ? (
-                  <div className="col-span-full text-center py-16 text-gray-500 font-light tracking-wide border border-dashed border-white/5 rounded-xl bg-black/10">
+                  <div className="col-span-full text-center py-16 text-slate-400 dark:text-gray-500 font-light tracking-wide border border-dashed border-slate-200 dark:border-white/5 rounded-xl bg-slate-200 dark:bg-black/10">
                     {rooms.length === 0 ? "NO ROOMS AVAILABLE. BE THE FIRST TO CREATE ONE." : "NO ROOMS MATCH YOUR FILTERS."}
                   </div>
                 ) : (
                   filteredRooms.map(room => (
-                    <div key={room._id} className="group relative bg-black/20 rounded-xl p-5 border border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden">
+                    <div key={room._id} className="group relative bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 rounded-xl p-5 border border-slate-200 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden">
                       {/* Top status bar */}
                       <div className="flex justify-between items-start mb-2 relative z-10">
                         <div className="flex items-center gap-2">
                           {room.settings.isPrivate && (
-                            <svg className="w-3.5 h-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg className="w-3.5 h-3.5 text-slate-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                           )}
-                          <h3 className="font-bold text-lg text-white truncate max-w-[150px]">{room.name}</h3>
+                          <h3 className="font-bold text-lg text-slate-900 dark:text-white truncate max-w-[150px]">{room.name}</h3>
                         </div>
                         <span className={`text-[10px] px-2 py-1 rounded font-bold tracking-widest uppercase ${room.status === 'lobby' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
                           {room.status === 'lobby' ? 'WAITING' : 'PLAYING'}
                         </span>
                       </div>
                       
-                      <div className="text-xs text-gray-500 mb-4 z-10">
-                        Host: <span className="text-gray-300">{room.hostId?.username || 'Unknown'}</span>
+                      <div className="text-xs text-slate-400 dark:text-gray-500 mb-4 z-10">
+                        Host: <span className="text-slate-700 dark:text-gray-300">{room.hostId?.username || 'Unknown'}</span>
                       </div>
 
                       {/* Bottom action row */}
                       <div className="flex justify-between items-end mt-auto z-10">
                         <div className="flex flex-col">
-                          <span className="text-[10px] text-gray-500 tracking-widest uppercase">Players</span>
-                          <span className="font-mono text-lg text-gray-200">{room.players.length}<span className="text-gray-600">/{room.settings.maxPlayers}</span></span>
+                          <span className="text-[10px] text-slate-400 dark:text-gray-500 tracking-widest uppercase">Players</span>
+                          <span className="font-mono text-lg text-slate-800 dark:text-gray-200">{room.players.length}<span className="text-gray-600">/{room.settings.maxPlayers}</span></span>
                         </div>
                         <button 
                           onClick={() => joinRoom(room.code)}
                           disabled={room.players.length >= room.settings.maxPlayers}
-                          className="bg-green-600/20 hover:bg-green-500 text-green-400 hover:text-white border border-green-500/50 hover:border-green-500 disabled:bg-black/30 disabled:border-white/5 disabled:text-gray-600 text-xs font-bold py-2 px-6 rounded-lg transition-all shadow-[0_0_15px_rgba(34,197,94,0)] hover:shadow-[0_0_20px_rgba(34,197,94,0.3)]"
+                          className="bg-green-600/20 hover:bg-green-500 text-green-400 hover:text-slate-900 dark:text-white border border-green-500/50 hover:border-green-500 disabled:bg-slate-200 dark:bg-black/30 disabled:border-slate-200 dark:border-white/5 disabled:text-gray-600 text-xs font-bold py-2 px-6 rounded-lg transition-all shadow-[0_0_15px_rgba(34,197,94,0)] hover:shadow-[0_0_20px_rgba(34,197,94,0.3)]"
                         >
                           JOIN
                         </button>
@@ -283,27 +283,27 @@ export default function Lobby() {
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-50" />
               <div className="flex items-center gap-4 mb-2">
                 <div className="relative cursor-pointer hover:scale-105 transition-transform" onClick={randomizeAvatar} title="Randomize Avatar">
-                  <div className="w-14 h-14 rounded-full bg-black/40 border border-white/10 flex items-center justify-center overflow-hidden">
+                  <div className="w-14 h-14 rounded-full bg-white/80 dark:bg-slate-200 dark:bg-black/40 border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden">
                     <img 
                       src={user?.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} 
                       alt="avatar" 
                       className="w-12 h-12"
                     />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gray-900 rounded-full border border-gray-700 flex items-center justify-center group-hover:bg-green-900 group-hover:border-green-500 transition-colors">
-                    <svg className="w-3 h-3 text-gray-400 group-hover:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gray-900 rounded-full border border-slate-300 dark:border-gray-700 flex items-center justify-center group-hover:bg-green-900 group-hover:border-green-500 transition-colors">
+                    <svg className="w-3 h-3 text-slate-500 dark:text-gray-400 group-hover:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
                   </div>
                 </div>
                 <div>
-                  <div className="text-[10px] text-gray-500 font-bold tracking-widest uppercase">Your Profile</div>
-                  <div className="text-xl font-black tracking-wide text-white">{user?.username}</div>
+                  <div className="text-[10px] text-slate-400 dark:text-gray-500 font-bold tracking-widest uppercase">Your Profile</div>
+                  <div className="text-xl font-black tracking-wide text-slate-900 dark:text-white">{user?.username}</div>
                 </div>
               </div>
             </div>
 
             {/* Initiate Operation */}
             <div className="glass-panel rounded-2xl p-6">
-              <h3 className="text-[10px] text-gray-500 font-bold tracking-widest uppercase mb-4">Host a Game</h3>
+              <h3 className="text-[10px] text-slate-400 dark:text-gray-500 font-bold tracking-widest uppercase mb-4">Host a Game</h3>
               <button 
                 onClick={() => setIsCreateModalOpen(true)}
                 className="w-full bg-green-500 hover:bg-green-400 text-black font-black py-4 px-4 rounded-xl transition-all shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(74,222,128,0.5)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
@@ -315,7 +315,7 @@ export default function Lobby() {
 
             {/* Infiltrate Room */}
             <div className="glass-panel rounded-2xl p-6">
-              <h3 className="text-[10px] text-gray-500 font-bold tracking-widest uppercase mb-4">Join Private Room</h3>
+              <h3 className="text-[10px] text-slate-400 dark:text-gray-500 font-bold tracking-widest uppercase mb-4">Join Private Room</h3>
               <form 
                 onSubmit={(e) => { e.preventDefault(); joinRoom(joinCode); }}
                 className="flex flex-col gap-3"
@@ -327,14 +327,14 @@ export default function Lobby() {
                     value={joinCode}
                     onChange={e => setJoinCode(e.target.value.toLowerCase())}
                     maxLength={25}
-                    className="w-full p-4 rounded-xl bg-black/40 border border-white/10 focus:outline-none focus:border-green-500 focus:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
+                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-slate-200 dark:bg-black/40 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
                   />
                   <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
                 </div>
                 <button 
                   type="submit"
                   disabled={joinCode.length < 5}
-                  className="w-full border border-white/20 hover:border-white/50 hover:bg-white/5 disabled:opacity-50 disabled:hover:border-white/20 disabled:hover:bg-transparent font-bold tracking-widest py-3 px-4 rounded-xl transition-all text-sm uppercase"
+                  className="w-full border border-slate-300 dark:border-white/20 hover:border-white/50 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-50 disabled:hover:border-slate-300 dark:border-white/20 disabled:hover:bg-transparent font-bold tracking-widest py-3 px-4 rounded-xl transition-all text-sm uppercase"
                 >
                   Join Room
                 </button>

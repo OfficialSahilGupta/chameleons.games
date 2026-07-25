@@ -7,9 +7,9 @@ export default function ChangeLog() {
           
           <div className="relative pl-8 border-l-2 border-green-500">
             <div className="absolute -left-[11px] top-1 w-5 h-5 bg-green-500 rounded-full border-4 border-slate-900 shadow-[0_0_15px_rgba(34,197,94,0.5)]" />
-            <h3 className="text-2xl md:text-3xl font-black text-white mb-2 tracking-wide">v2.0 - The Visual Overhaul</h3>
+            <h3 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mb-2 tracking-wide">v2.0 - The Visual Overhaul</h3>
             <span className="text-sm font-bold text-green-400 uppercase tracking-widest block mb-6">July 26, 2026</span>
-            <ul className="space-y-4 text-gray-300 text-lg">
+            <ul className="space-y-4 text-slate-700 dark:text-gray-300 text-lg">
               <li className="flex items-start gap-3">
                 <span className="text-green-500 mt-1">✦</span> 
                 <span>Added fully responsive Sidebar Navigation with beautiful dual-tone SVGs.</span>
@@ -29,11 +29,11 @@ export default function ChangeLog() {
             </ul>
           </div>
 
-          <div className="relative pl-8 border-l-2 border-gray-700">
+          <div className="relative pl-8 border-l-2 border-slate-300 dark:border-gray-700">
             <div className="absolute -left-[11px] top-1 w-5 h-5 bg-gray-600 rounded-full border-4 border-slate-900" />
-            <h3 className="text-2xl md:text-3xl font-black text-gray-400 mb-2 tracking-wide">v1.1 - Multiplayer Core</h3>
-            <span className="text-sm font-bold text-gray-500 uppercase tracking-widest block mb-6">July 10, 2026</span>
-            <ul className="space-y-4 text-gray-500 text-lg">
+            <h3 className="text-2xl md:text-3xl font-black text-slate-500 dark:text-gray-400 mb-2 tracking-wide">v1.1 - Multiplayer Core</h3>
+            <span className="text-sm font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest block mb-6">July 10, 2026</span>
+            <ul className="space-y-4 text-slate-400 dark:text-gray-500 text-lg">
               <li className="flex items-start gap-3">
                 <span className="text-gray-600 mt-1">✦</span> 
                 <span>WebSockets integrated for real-time multiplayer synchronization.</span>

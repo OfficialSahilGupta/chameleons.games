@@ -65,7 +65,7 @@ export default function Login() {
     setMode(m); setUsername(''); setPassword('');
   };
 
-  const inputCls = 'w-full pl-4 pr-4 py-3.5 rounded-lg text-white text-sm transition-all duration-200 focus:outline-none';
+  const inputCls = 'w-full pl-4 pr-4 py-3.5 rounded-lg text-slate-900 dark:text-white text-sm transition-all duration-200 focus:outline-none';
   const inputSty = { background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' } as React.CSSProperties;
   const iFocus = (e: React.FocusEvent<HTMLInputElement>) => {
     e.currentTarget.style.borderColor = 'rgba(74,222,128,0.5)';
@@ -91,7 +91,7 @@ export default function Login() {
   );
 
   return (
-    <div className="min-h-screen relative flex flex-col md:flex-row bg-[#050505] text-white overflow-hidden font-sans pl-16 md:pl-20">
+    <div className="min-h-screen relative flex flex-col md:flex-row bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white overflow-hidden font-sans pl-16 md:pl-20">
       <SidebarMenu />
 
       <style>{`
@@ -224,7 +224,7 @@ export default function Login() {
             style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'12\' height=\'12\' viewBox=\'0 0 12 12\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M6 0a6 6 0 0 0-6 6 6 6 0 0 0 6 6 6 6 0 0 0 6-6 6 6 0 0 0-6-6zm0 1.5a4.5 4.5 0 0 1 4.5 4.5 4.5 4.5 0 0 1-4.5 4.5 4.5 4.5 0 0 1-4.5-4.5 4.5 4.5 0 0 1 4.5-4.5z\' fill=\'%23ffffff\' fill-opacity=\'0.15\' fill-rule=\'evenodd\'/%3E%3C/svg%3E"), linear-gradient(to right, #4ade80, #60a5fa, #a855f7)' }}>
             HAMELEONS
           </div>
-          <svg className="absolute -right-6 top-1.5 w-4 h-4 text-gray-400 animate-pulse group-hover:opacity-0 transition-opacity duration-75 delay-[350ms]" viewBox="0 0 24 24">
+          <svg className="absolute -right-6 top-1.5 w-4 h-4 text-slate-500 dark:text-gray-400 animate-pulse group-hover:opacity-0 transition-opacity duration-75 delay-[350ms]" viewBox="0 0 24 24">
             <path d="M12 10c-3-4-7-6-9-4 1 3 5 5 9 4z" fill="white" opacity="0.6"/>
             <path d="M12 10c3-4 7-6 9-4-1 3-5 5-9 4z" fill="white" opacity="0.6"/>
             <ellipse cx="12" cy="14" rx="2" ry="4" fill="currentColor"/>
@@ -246,7 +246,7 @@ export default function Login() {
             TRUST <br/>
             <span className="text-transparent bg-clip-text bg-gradient-to-br from-gray-500 via-gray-300 to-white">NO ONE.</span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-400 mb-8 leading-relaxed max-w-xl font-light">
+          <p className="text-lg md:text-xl text-slate-500 dark:text-gray-400 mb-8 leading-relaxed max-w-xl font-light">
             A secret word is shared among everyone—except the <strong className="text-green-500 font-bold">Chameleon</strong>.{' '}
             Blend in, manipulate the truth, or hunt down the liar before they steal the game. Are you a villager, or are you hiding in plain sight?
           </p>
@@ -262,7 +262,7 @@ export default function Login() {
             </button>
             <button
               onClick={() => navigate('/rules')}
-              className="px-8 py-4 bg-transparent border border-gray-700 hover:border-gray-500 hover:bg-gray-800/50 text-gray-300 hover:text-white font-bold rounded-xl transition-all"
+              className="px-8 py-4 bg-transparent border border-slate-300 dark:border-gray-700 hover:border-gray-500 hover:bg-slate-100 dark:hover:bg-gray-800/50 text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:text-white font-bold rounded-xl transition-all"
             >
               Learn in 2 Minutes
             </button>
@@ -433,12 +433,12 @@ export default function Login() {
             {mode === 'guest' && (
               <div className="fade-up flex flex-col gap-4">
                 <div>
-                  <h2 className="text-lg font-black text-white tracking-tight">Pick your alias</h2>
-                  <p className="text-gray-500 text-sm mt-0.5">No account needed. Jump straight in.</p>
+                  <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">Pick your alias</h2>
+                  <p className="text-slate-400 dark:text-gray-500 text-sm mt-0.5">No account needed. Jump straight in.</p>
                 </div>
                 <form onSubmit={handleGuestLogin} className="flex flex-col gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.18em]">Alias</label>
+                    <label className="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-[0.18em]">Alias</label>
                     <input id="main-username" type="text" placeholder="Phantom, Cipher, Nobody…"
                       value={username} onChange={e => setUsername(e.target.value)}
                       className={inputCls} style={inputSty} onFocus={iFocus} onBlur={iBlur}
@@ -476,18 +476,18 @@ export default function Login() {
                     <path d="M18 18 L18 21 L21 21" stroke="#4ade80" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   <div>
-                    <h2 className="text-lg font-black text-white tracking-tight">Welcome back</h2>
-                    <p className="text-gray-500 text-sm mt-0.5">Resume your deception. <span className="text-green-700/80 text-xs">They never saw you leave.</span></p>
+                    <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">Welcome back</h2>
+                    <p className="text-slate-400 dark:text-gray-500 text-sm mt-0.5">Resume your deception. <span className="text-green-700/80 text-xs">They never saw you leave.</span></p>
                   </div>
                 </div>
                 <form onSubmit={handleLogin} className="flex flex-col gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.18em]">Username</label>
+                    <label className="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-[0.18em]">Username</label>
                     <input type="text" value={username} onChange={e => setUsername(e.target.value)}
                       className={inputCls} style={inputSty} onFocus={iFocus} onBlur={iBlur} required/>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.18em]">Password</label>
+                    <label className="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-[0.18em]">Password</label>
                     <input type="password" value={password} onChange={e => setPassword(e.target.value)}
                       className={inputCls} style={inputSty} onFocus={iFocus} onBlur={iBlur} required/>
                   </div>
@@ -496,7 +496,7 @@ export default function Login() {
                     style={{ background: 'linear-gradient(135deg,#fff,#e5e7eb)', color: '#050505', boxShadow: '0 0 20px rgba(255,255,255,0.07)' }}>
                     {loading ? <><Spinner /> Authenticating…</> : <>Sign In <Arrow /></>}
                   </button>
-                  <p className="text-xs text-center text-gray-500">
+                  <p className="text-xs text-center text-slate-400 dark:text-gray-500">
                     No account?{' '}
                     <button type="button" onClick={() => switchMode('register')} className="text-green-400 font-bold hover:text-green-300 transition-colors">Register free.</button>
                   </p>
@@ -508,11 +508,11 @@ export default function Login() {
             {mode === 'register' && (
               <div className="fade-up flex flex-col gap-4">
                 <div>
-                  <h2 className="text-lg font-black text-white tracking-tight">
+                  <h2 className="text-lg font-black text-slate-900 dark:text-white tracking-tight">
                     Create your cover
                     <span className="text-green-400 font-medium text-sm ml-2">— no email</span>
                   </h2>
-                  <p className="text-gray-500 text-sm mt-0.5">Your legend starts here. Make it count.</p>
+                  <p className="text-slate-400 dark:text-gray-500 text-sm mt-0.5">Your legend starts here. Make it count.</p>
                 </div>
 
                 {/* perk grid */}
@@ -525,20 +525,20 @@ export default function Login() {
                   ].map((p, i) => (
                     <div key={i} className="flex items-center gap-2 px-3 py-2.5 rounded-lg" style={{ background: 'rgba(34,197,94,0.05)', border: '1px solid rgba(34,197,94,0.1)' }}>
                       {p.svg}
-                      <span className="text-xs text-gray-400">{p.label}</span>
+                      <span className="text-xs text-slate-500 dark:text-gray-400">{p.label}</span>
                     </div>
                   ))}
                 </div>
 
                 <form onSubmit={handleRegister} className="flex flex-col gap-3.5">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.18em]">Username</label>
+                    <label className="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-[0.18em]">Username</label>
                     <input type="text" value={username} onChange={e => setUsername(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
                       className={inputCls} style={inputSty} onFocus={iFocus} onBlur={iBlur} required maxLength={15}/>
                     <p className="text-[10px] text-gray-600">Unique · alphanumeric · max 15 chars</p>
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] text-gray-500 font-bold uppercase tracking-[0.18em]">Password</label>
+                    <label className="text-[10px] text-slate-400 dark:text-gray-500 font-bold uppercase tracking-[0.18em]">Password</label>
                     <input type="password" value={password} onChange={e => setPassword(e.target.value)}
                       className={inputCls} style={inputSty} onFocus={iFocus} onBlur={iBlur} required minLength={8}/>
                     <p className="text-[10px] text-gray-600">Min 8 characters</p>
@@ -556,7 +556,7 @@ export default function Login() {
                     </svg>
                     <p className="text-[10px] text-yellow-600/80 leading-relaxed">No email = no recovery. Let your browser remember your password.</p>
                   </div>
-                  <p className="text-xs text-center text-gray-500">
+                  <p className="text-xs text-center text-slate-400 dark:text-gray-500">
                     Already have a cover?{' '}
                     <button type="button" onClick={() => switchMode('login')} className="text-green-400 font-bold hover:text-green-300 transition-colors">Sign in.</button>
                   </p>

@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 
 // Lazy load components for better performance (code splitting)
 const Login = lazy(() => import('./pages/Login'));
@@ -15,13 +15,23 @@ const Rules = lazy(() => import('./pages/Rules'));
 
 // Loading fallback component
 const PageLoader = () => (
-  <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+  <div className="min-h-screen bg-slate-100 dark:bg-slate-950 flex items-center justify-center">
     <div className="w-8 h-8 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
   </div>
 );
 
 function App() {
   const { token, user } = useAuthStore();
+
+  useEffect(() => {
+    // Initialize theme. Default is dark if not set.
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, []);
 
   return (
     <Suspense fallback={<PageLoader />}>

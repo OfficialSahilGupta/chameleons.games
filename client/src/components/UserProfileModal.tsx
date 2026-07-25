@@ -106,14 +106,14 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 fade-up">
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-md bg-slate-900 border border-green-500/30 rounded-2xl shadow-[0_0_50px_rgba(34,197,94,0.15)] overflow-hidden flex flex-col">
-        <div className="p-6 border-b border-white/10 flex justify-between items-center bg-slate-950/50">
-          <h2 className="text-xl font-black text-white tracking-wide uppercase">
+      <div className="absolute inset-0 bg-slate-200 dark:bg-black/80 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-green-500/30 rounded-2xl shadow-[0_0_50px_rgba(34,197,94,0.15)] overflow-hidden flex flex-col">
+        <div className="p-6 border-b border-slate-200 dark:border-white/10 flex justify-between items-center bg-slate-100 dark:bg-slate-950/50">
+          <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-wide uppercase">
             User Profile
           </h2>
-          <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors">
-            <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button onClick={onClose} className="p-2 hover:bg-slate-200 dark:hover:bg-white/10 rounded-full transition-colors">
+            <svg className="w-5 h-5 text-slate-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -130,19 +130,19 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
           )}
 
           <div className="relative group">
-            <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-black/40 flex items-center justify-center relative">
+            <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-white/80 dark:bg-slate-200 dark:bg-black/40 flex items-center justify-center relative">
               {displayAvatar ? (
                 <img src={displayAvatar} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
-                <svg className="w-12 h-12 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-12 h-12 text-slate-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               )}
-              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 cursor-pointer">
+              <div className="absolute inset-0 bg-slate-200 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 cursor-pointer">
                 <button 
                   onClick={() => fileInputRef.current?.click()} 
                   disabled={uploading}
-                  className="text-[10px] font-bold text-white hover:text-green-400 uppercase"
+                  className="text-[10px] font-bold text-slate-900 dark:text-white hover:text-green-400 uppercase"
                 >
                   Upload
                 </button>
@@ -150,7 +150,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
                   <button 
                     onClick={handleAvatarRemove} 
                     disabled={uploading}
-                    className="text-[10px] font-bold text-white hover:text-red-400 uppercase"
+                    className="text-[10px] font-bold text-slate-900 dark:text-white hover:text-red-400 uppercase"
                   >
                     Remove
                   </button>
@@ -167,26 +167,26 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
           </div>
 
           <div>
-            <h3 className="text-2xl font-black text-white">{user.username}</h3>
-            <p className="text-xs font-bold tracking-widest uppercase text-gray-500 mt-1">{user.isGuest ? 'Guest' : 'Registered User'}</p>
+            <h3 className="text-2xl font-black text-slate-900 dark:text-white">{user.username}</h3>
+            <p className="text-xs font-bold tracking-widest uppercase text-slate-400 dark:text-gray-500 mt-1">{user.isGuest ? 'Guest' : 'Registered User'}</p>
           </div>
 
           {/* Stats Section */}
-          <div className="w-full bg-black/20 border border-white/5 rounded-xl p-4 grid grid-cols-2 gap-4">
+          <div className="w-full bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 border border-slate-200 dark:border-white/5 rounded-xl p-4 grid grid-cols-2 gap-4">
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Games Played</span>
-              <span className="text-xl font-black text-white">{user.stats?.gamesPlayed || 0}</span>
+              <span className="text-[10px] font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest">Games Played</span>
+              <span className="text-xl font-black text-slate-900 dark:text-white">{user.stats?.gamesPlayed || 0}</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Wins</span>
+              <span className="text-[10px] font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest">Wins</span>
               <span className="text-xl font-black text-green-400">{user.stats?.gamesWon || 0}</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Chameleon Wins</span>
+              <span className="text-[10px] font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest">Chameleon Wins</span>
               <span className="text-xl font-black text-purple-400">{user.stats?.timesCaughtAsChameleon || 0}</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold text-gray-500 uppercase tracking-widest">Correct Votes</span>
+              <span className="text-[10px] font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest">Correct Votes</span>
               <span className="text-xl font-black text-blue-400">{user.stats?.timesVotedCorrectly || 0}</span>
             </div>
           </div>

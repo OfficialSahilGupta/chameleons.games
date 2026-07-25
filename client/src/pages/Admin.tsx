@@ -93,7 +93,7 @@ export default function Admin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-gray-900 text-slate-900 dark:text-white p-8">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-bold text-green-400 mb-8">Admin Dashboard - Word Bank</h1>
         
@@ -118,7 +118,7 @@ export default function Admin() {
                   className={`p-3 rounded cursor-pointer flex justify-between items-center transition-colors ${selectedCategory?._id === cat._id ? 'bg-gray-600' : 'bg-gray-700 hover:bg-gray-600'}`}
                   onClick={() => setSelectedCategory(cat)}
                 >
-                  <span className={cat.isActive ? 'text-white' : 'text-gray-500 line-through'}>
+                  <span className={cat.isActive ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-gray-500 line-through'}>
                     {cat.name} ({cat.words.length})
                   </span>
                   <button 
@@ -155,7 +155,7 @@ export default function Admin() {
                     <div 
                       key={word._id} 
                       onClick={() => toggleWord(selectedCategory._id, word._id, word.isActive)}
-                      className={`p-2 rounded text-center text-sm cursor-pointer border transition-colors ${word.isActive ? 'bg-gray-700 border-gray-600 hover:border-red-500' : 'bg-gray-900 text-gray-500 border-gray-800 line-through hover:border-green-500'}`}
+                      className={`p-2 rounded text-center text-sm cursor-pointer border transition-colors ${word.isActive ? 'bg-gray-700 border-slate-300 dark:border-gray-600 hover:border-red-500' : 'bg-gray-900 text-slate-400 dark:text-gray-500 border-gray-800 line-through hover:border-green-500'}`}
                       title={word.isActive ? "Click to disable" : "Click to enable"}
                     >
                       {word.text}
@@ -164,7 +164,7 @@ export default function Admin() {
                 </div>
               </>
             ) : (
-              <div className="text-gray-500 h-full flex items-center justify-center">
+              <div className="text-slate-400 dark:text-gray-500 h-full flex items-center justify-center">
                 Select a category to view and edit words.
               </div>
             )}
