@@ -7,6 +7,12 @@ export default function ProfileDashboard() {
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const showError = (msg: string) => {
+    setErrorMsg(msg);
+    setTimeout(() => setErrorMsg(null), 3500);
+  };
 
   useEffect(() => {
     if (token) {
@@ -30,7 +36,7 @@ export default function ProfileDashboard() {
     if (!file || !token) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      alert('File is too large! Maximum size is 5MB.');
+      showError('File is too large! Maximum size is 5MB.');
       return;
     }
 
@@ -46,13 +52,13 @@ export default function ProfileDashboard() {
       });
       
       if (res.status === 413) {
-        alert('File is too large! Maximum size is 5MB.');
+        showError('File is too large! Maximum size is 5MB.');
         return;
       }
 
       const contentType = res.headers.get('content-type');
       if (!contentType || !contentType.includes('application/json')) {
-        alert('Server returned an unexpected response. File might be too large.');
+        showError('Server returned an unexpected response. File might be too large.');
         return;
       }
 
@@ -60,10 +66,10 @@ export default function ProfileDashboard() {
       if (res.ok) {
         updateUser({ avatarUrl: data.avatarUrl });
       } else {
-        alert(data.message || 'Failed to upload avatar');
+        showError(data.message || 'Failed to upload avatar');
       }
     } catch {
-      alert('Network error - check if your image is too large');
+      showError('Network error - check if your image is too large');
     } finally {
       setUploading(false);
     }
@@ -79,9 +85,12 @@ export default function ProfileDashboard() {
       });
       if (res.ok) {
         updateUser({ avatarUrl: undefined });
+      } else {
+        const data = await res.json();
+        showError(data.message || 'Failed to remove avatar');
       }
     } catch {
-      alert('Network error');
+      showError('Network error');
     } finally {
       setUploading(false);
     }
@@ -101,6 +110,15 @@ export default function ProfileDashboard() {
         </h2>
         <p className="text-gray-500 text-sm mt-1">Ready for your next mission?</p>
       </div>
+
+      {errorMsg && (
+        <div className="w-full p-3 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-3 animate-[pulse_2s_ease-in-out_infinite]">
+          <svg className="w-5 h-5 text-red-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+          <span className="text-sm font-semibold text-red-400 text-left">{errorMsg}</span>
+        </div>
+      )}
 
       {/* Avatar Section (Only for registered users) */}
       {!user.isGuest && (

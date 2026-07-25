@@ -10,6 +10,12 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
   const { user, token, updateUser } = useAuthStore();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const showError = (msg: string) => {
+    setErrorMsg(msg);
+    setTimeout(() => setErrorMsg(null), 3500);
+  };
 
   useEffect(() => {
     if (isOpen && token) {
@@ -33,7 +39,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
     if (!file || !token) return;
 
     if (file.size > 5 * 1024 * 1024) {
-      alert('File is too large! Maximum size is 5MB.');
+      showError('File is too large! Maximum size is 5MB.');
       return;
     }
 
@@ -49,13 +55,13 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
       });
       
       if (res.status === 413) {
-        alert('File is too large! Maximum size is 5MB.');
+        showError('File is too large! Maximum size is 5MB.');
         return;
       }
 
       const contentType = res.headers.get('content-type');
       if (!contentType || !contentType.includes('application/json')) {
-        alert('Server returned an unexpected response. File might be too large.');
+        showError('Server returned an unexpected response. File might be too large.');
         return;
       }
 
@@ -63,10 +69,10 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
       if (res.ok) {
         updateUser({ avatarUrl: data.avatarUrl });
       } else {
-        alert(data.message || 'Failed to upload avatar');
+        showError(data.message || 'Failed to upload avatar');
       }
     } catch {
-      alert('Network error - check if your image is too large');
+      showError('Network error - check if your image is too large');
     } finally {
       setUploading(false);
     }
@@ -82,9 +88,12 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
       });
       if (res.ok) {
         updateUser({ avatarUrl: undefined });
+      } else {
+        const data = await res.json();
+        showError(data.message || 'Failed to remove avatar');
       }
     } catch {
-      alert('Network error');
+      showError('Network error');
     } finally {
       setUploading(false);
     }
@@ -103,15 +112,23 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
           <h2 className="text-xl font-black text-white tracking-wide uppercase">
             User Profile
           </h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-full transition-colors">
+            <svg className="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
-        
-        <div className="p-8 flex flex-col items-center gap-6 text-center">
-          
+
+        <div className="p-6 flex flex-col items-center gap-6 text-center">
+          {errorMsg && (
+            <div className="w-full p-3 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-3 animate-[pulse_2s_ease-in-out_infinite]">
+              <svg className="w-5 h-5 text-red-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <span className="text-sm font-semibold text-red-400 text-left">{errorMsg}</span>
+            </div>
+          )}
+
           <div className="relative group">
             <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-black/40 flex items-center justify-center relative">
               {displayAvatar ? (
@@ -121,7 +138,6 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
               )}
-              
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 cursor-pointer">
                 <button 
                   onClick={() => fileInputRef.current?.click()} 
