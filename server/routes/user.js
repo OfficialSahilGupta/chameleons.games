@@ -24,7 +24,7 @@ router.post('/avatar', authMiddleware, upload.single('avatar'), async (req, res)
       return res.status(400).json({ message: 'No file uploaded' });
     }
     
-    const user = await User.findById(req.user.userId);
+    const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     user.avatarUrl = `/uploads/${req.file.filename}`;
@@ -40,7 +40,7 @@ router.post('/avatar', authMiddleware, upload.single('avatar'), async (req, res)
 // Remove Avatar
 router.delete('/avatar', authMiddleware, async (req, res) => {
   try {
-    const user = await User.findById(req.user.userId);
+    const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
     
     user.avatarUrl = null;
@@ -56,7 +56,7 @@ router.delete('/avatar', authMiddleware, async (req, res) => {
 // Get Profile
 router.get('/profile', authMiddleware, async (req, res) => {
   try {
-    const user = await User.findById(req.user.userId).select('-passwordHash');
+    const user = await User.findById(req.user.id).select('-passwordHash');
     if (!user) return res.status(404).json({ message: 'User not found' });
     res.json(user);
   } catch (error) {
