@@ -93,13 +93,13 @@ export default function Admin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-slate-900 dark:text-white p-8">
+    <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white p-8">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-bold text-green-400 mb-8">Admin Dashboard - Word Bank</h1>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Categories List */}
-          <div className="bg-gray-800 rounded-xl p-6 shadow-xl col-span-1">
+          <div className="bg-slate-100 dark:bg-gray-800 rounded-xl p-6 shadow-xl col-span-1">
             <h2 className="text-xl font-semibold mb-4">Categories</h2>
             <form onSubmit={createCategory} className="flex gap-2 mb-4">
               <input 
@@ -107,7 +107,7 @@ export default function Admin() {
                 value={newCategoryName}
                 onChange={e => setNewCategoryName(e.target.value)}
                 placeholder="New Category"
-                className="flex-1 p-2 rounded bg-gray-700 focus:outline-none"
+                className="flex-1 p-2 rounded bg-slate-200 dark:bg-gray-700 focus:outline-none"
               />
               <button type="submit" className="bg-green-600 px-4 py-2 rounded font-bold">+</button>
             </form>
@@ -115,7 +115,7 @@ export default function Admin() {
               {categories.map(cat => (
                 <div 
                   key={cat._id} 
-                  className={`p-3 rounded cursor-pointer flex justify-between items-center transition-colors ${selectedCategory?._id === cat._id ? 'bg-gray-600' : 'bg-gray-700 hover:bg-gray-600'}`}
+                  className={`p-3 rounded cursor-pointer flex justify-between items-center transition-colors ${selectedCategory?._id === cat._id ? 'bg-gray-600' : 'bg-slate-200 dark:bg-gray-700 hover:bg-slate-300 dark:hover:bg-gray-600'}`}
                   onClick={() => setSelectedCategory(cat)}
                 >
                   <span className={cat.isActive ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-gray-500 line-through'}>
@@ -133,7 +133,7 @@ export default function Admin() {
           </div>
 
           {/* Words Editor */}
-          <div className="bg-gray-800 rounded-xl p-6 shadow-xl col-span-1 md:col-span-2">
+          <div className="bg-slate-100 dark:bg-gray-800 rounded-xl p-6 shadow-xl col-span-1 md:col-span-2">
             {selectedCategory ? (
               <>
                 <h2 className="text-xl font-semibold mb-4">Words in "{selectedCategory.name}"</h2>
@@ -143,7 +143,7 @@ export default function Admin() {
                     value={newWordsInput}
                     onChange={e => setNewWordsInput(e.target.value)}
                     placeholder="Paste words here (comma or newline separated)"
-                    className="w-full p-3 rounded bg-gray-700 focus:outline-none h-24"
+                    className="w-full p-3 rounded bg-slate-200 dark:bg-gray-700 focus:outline-none h-24"
                   />
                   <button type="submit" className="bg-green-600 hover:bg-green-500 font-bold py-2 px-4 rounded w-full sm:w-auto self-end">
                     Add Words
@@ -155,7 +155,7 @@ export default function Admin() {
                     <div 
                       key={word._id} 
                       onClick={() => toggleWord(selectedCategory._id, word._id, word.isActive)}
-                      className={`p-2 rounded text-center text-sm cursor-pointer border transition-colors ${word.isActive ? 'bg-gray-700 border-slate-300 dark:border-gray-600 hover:border-red-500' : 'bg-gray-900 text-slate-400 dark:text-gray-500 border-gray-800 line-through hover:border-green-500'}`}
+                      className={`p-2 rounded text-center text-sm cursor-pointer border transition-colors ${word.isActive ? 'bg-slate-200 dark:bg-gray-700 border-slate-300 dark:border-gray-600 hover:border-red-500' : 'bg-slate-50 dark:bg-gray-900 text-slate-400 dark:text-gray-500 border-slate-300 dark:border-gray-800 line-through hover:border-green-500'}`}
                       title={word.isActive ? "Click to disable" : "Click to enable"}
                     >
                       {word.text}

@@ -73,8 +73,8 @@ export default function Room() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center text-slate-900 dark:text-white">
-        <div className="text-center bg-gray-800 p-8 rounded-xl">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-50 dark:bg-gray-900 flex items-center justify-center text-slate-900 dark:text-white">
+        <div className="text-center bg-white dark:bg-slate-100 dark:bg-gray-800 p-8 rounded-xl shadow-md dark:shadow-none">
           <h2 className="text-2xl text-red-500 mb-4">Error Joining Room</h2>
           <p className="mb-6">{error}</p>
           <button onClick={() => navigate('/lobby')} className="bg-blue-600 px-6 py-2 rounded">Back to Lobby</button>
@@ -84,7 +84,7 @@ export default function Room() {
   }
 
   if (!room) {
-    return <div className="min-h-screen bg-gray-900 text-slate-900 dark:text-white flex items-center justify-center">Loading...</div>;
+    return <div className="min-h-screen bg-slate-50 dark:bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white flex items-center justify-center">Loading...</div>;
   }
 
   const currentUserId = (user as any)?._id || user?.id;
@@ -137,15 +137,20 @@ export default function Room() {
   const canStart = room.players.length >= room.settings.minPlayers && allReady;
 
   return (
-    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-900 to-slate-950 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col">
+    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-950 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col">
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .glass-panel {
-          background: rgba(255,255,255,0.025);
-          border: 1px solid rgba(255,255,255,0.05);
+          background: rgba(255,255,255,0.7);
+          border: 1px solid rgba(0,0,0,0.05);
           backdrop-filter: blur(20px);
           -webkit-backdrop-filter: blur(20px);
+          box-shadow: 0 0 40px rgba(0,0,0,0.05);
+        }
+        .dark .glass-panel {
+          background: rgba(255,255,255,0.025);
+          border: 1px solid rgba(255,255,255,0.05);
           box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 0 40px rgba(0,0,0,0.5);
         }
       `}</style>
@@ -229,7 +234,7 @@ export default function Room() {
                           <img 
                             src={p.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
                             alt="avatar" 
-                            className="w-12 h-12 rounded-full bg-white/80 dark:bg-slate-200 dark:bg-black/40 border border-slate-200 dark:border-white/10"
+                            className="w-12 h-12 rounded-full bg-white dark:bg-black/40 border border-slate-200 dark:border-white/10"
                           />
                           {isPlayerHost && (
                             <div className="absolute -top-2 -right-2 bg-yellow-500 rounded-full p-1 shadow-[0_0_10px_rgba(234,179,8,0.5)]">

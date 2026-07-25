@@ -202,7 +202,7 @@ export default function Lobby() {
                     {isCategoryDropdownOpen && (
                       <>
                         <div className="fixed inset-0 z-10" onClick={() => setIsCategoryDropdownOpen(false)}></div>
-                        <div className="absolute right-0 mt-2 w-full min-w-[180px] bg-gray-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden z-20 shadow-[0_10px_40px_rgba(0,0,0,0.8)] animate-[fade-up_0.15s_ease-out]">
+                        <div className="absolute right-0 mt-2 w-full min-w-[180px] bg-slate-50 dark:bg-gray-900/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden z-20 shadow-[0_10px_40px_rgba(0,0,0,0.8)] animate-[fade-up_0.15s_ease-out]">
                           <div 
                             onClick={() => { setFilterCategory(""); setIsCategoryDropdownOpen(false); }}
                             className={`px-4 py-3 text-xs font-bold tracking-widest cursor-pointer transition-colors ${filterCategory === "" ? 'bg-green-500/20 text-green-400 border-l-2 border-green-500' : 'text-slate-700 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-white/5 border-l-2 border-transparent'}`}
@@ -290,7 +290,7 @@ export default function Lobby() {
                       className="w-12 h-12"
                     />
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-gray-900 rounded-full border border-slate-300 dark:border-gray-700 flex items-center justify-center group-hover:bg-green-900 group-hover:border-green-500 transition-colors">
+                  <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-slate-50 dark:bg-gray-900 rounded-full border border-slate-300 dark:border-gray-700 flex items-center justify-center group-hover:bg-green-900 group-hover:border-green-500 transition-colors">
                     <svg className="w-3 h-3 text-slate-500 dark:text-gray-400 group-hover:text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
                   </div>
                 </div>

@@ -32,7 +32,7 @@ export default function Preferences() {
             </div>
             <button 
               onClick={toggleTheme} 
-              className={`w-14 h-7 rounded-full transition-colors relative ${isLightMode ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-gray-700'}`}
+              className={`w-14 h-7 rounded-full transition-colors relative ${isLightMode ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-200 dark:bg-gray-700'}`}
             >
               <div className={`w-5 h-5 rounded-full bg-white absolute top-1 transition-transform ${isLightMode ? 'translate-x-8' : 'translate-x-1'}`} />
             </button>
@@ -45,7 +45,7 @@ export default function Preferences() {
             </div>
             <button 
               onClick={() => setSfx(!sfx)} 
-              className={`w-14 h-7 rounded-full transition-colors relative ${sfx ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-gray-700'}`}
+              className={`w-14 h-7 rounded-full transition-colors relative ${sfx ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-200 dark:bg-gray-700'}`}
             >
               <div className={`w-5 h-5 rounded-full bg-white absolute top-1 transition-transform ${sfx ? 'translate-x-8' : 'translate-x-1'}`} />
             </button>
@@ -58,7 +58,7 @@ export default function Preferences() {
             </div>
             <button 
               onClick={() => setMusic(!music)} 
-              className={`w-14 h-7 rounded-full transition-colors relative ${music ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-gray-700'}`}
+              className={`w-14 h-7 rounded-full transition-colors relative ${music ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-200 dark:bg-gray-700'}`}
             >
               <div className={`w-5 h-5 rounded-full bg-white absolute top-1 transition-transform ${music ? 'translate-x-8' : 'translate-x-1'}`} />
             </button>
@@ -71,7 +71,7 @@ export default function Preferences() {
             </div>
             <button 
               onClick={() => setAnimations(!animations)} 
-              className={`w-14 h-7 rounded-full transition-colors relative ${animations ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-gray-700'}`}
+              className={`w-14 h-7 rounded-full transition-colors relative ${animations ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-200 dark:bg-gray-700'}`}
             >
               <div className={`w-5 h-5 rounded-full bg-white absolute top-1 transition-transform ${animations ? 'translate-x-8' : 'translate-x-1'}`} />
             </button>

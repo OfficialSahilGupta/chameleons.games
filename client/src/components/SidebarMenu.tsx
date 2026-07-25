@@ -154,7 +154,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* Preferences */}
-          <button onClick={() => navigate('/preferences')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-gray-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/preferences')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-200/50 dark:hover:bg-gray-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-slate-500 dark:text-gray-400 group-hover:text-slate-900 dark:text-white group-hover:rotate-90 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="3" fill="currentColor" fillOpacity="0.2" />

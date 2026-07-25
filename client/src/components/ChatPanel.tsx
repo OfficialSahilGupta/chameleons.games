@@ -209,7 +209,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                     <div className={`px-5 py-3 text-[15px] rounded-2xl shadow-xl border backdrop-blur-md flex flex-col gap-2 ${
                       isMe 
                         ? 'bg-emerald-900/30 text-emerald-50 border-emerald-500/30 rounded-tr-sm shadow-[0_4px_20px_rgba(16,185,129,0.15)]' 
-                        : 'bg-slate-100 dark:bg-slate-800/80 text-gray-100 border-slate-200 dark:border-white/10 rounded-tl-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
+                        : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-gray-100 border-slate-200 dark:border-white/10 rounded-tl-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
                     }`}>
                       {msg.replyTo && (
                         <div className={`rounded mb-1 p-2.5 text-xs border-l-2 border-emerald-500/50 ${isMe ? 'bg-slate-200/50 dark:bg-slate-200 dark:bg-black/20 text-emerald-100/70' : 'bg-slate-200 dark:bg-black/30 text-slate-500 dark:text-gray-400'}`}>
@@ -237,7 +237,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                         <button 
                           key={r.emoji} 
                           onClick={() => handleReact(msg._id, r.emoji)}
-                          className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 border border-slate-200 dark:border-white/10 rounded-full px-2.5 py-1 text-xs flex items-center gap-1.5 transition-colors shadow-md"
+                          className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-white/10 rounded-full px-2.5 py-1 text-xs flex items-center gap-1.5 transition-colors shadow-md"
                         >
                           <span>{r.emoji}</span>
                           <span className="text-slate-700 dark:text-gray-300 font-bold">{r.userIds.length}</span>
@@ -291,7 +291,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
             placeholder={disabled ? "Comms offline..." : "Type message or @player..."}
             disabled={disabled}
             maxLength={200}
-            className="w-full bg-white dark:bg-slate-900/80 border border-slate-700/50 rounded-xl pl-5 pr-14 py-4 text-[15px] focus:outline-none focus:border-emerald-500/50 focus:bg-slate-100 dark:bg-slate-800 transition-all disabled:opacity-50 text-slate-900 dark:text-white placeholder-gray-500 shadow-inner font-medium"
+            className="w-full bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/50 rounded-xl pl-5 pr-14 py-4 text-[15px] focus:outline-none focus:border-emerald-500/50 focus:bg-slate-50 dark:focus:bg-slate-800 transition-all disabled:opacity-50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 shadow-inner font-medium"
           />
           <button 
             type="submit" 
