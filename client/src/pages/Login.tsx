@@ -1,6 +1,6 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
-import RulesModal from '../components/RulesModal';
 import SidebarMenu from '../components/SidebarMenu';
 import ProfileDashboard from '../components/ProfileDashboard';
 import UserMenu from '../components/UserMenu';
@@ -10,8 +10,8 @@ export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [isRulesOpen, setIsRulesOpen] = useState(false);
   const { setAuth, user } = useAuthStore();
+  const navigate = useNavigate();
 
   const handleGuestLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,7 +92,7 @@ export default function Login() {
 
   return (
     <div className="min-h-screen relative flex flex-col md:flex-row bg-[#050505] text-white overflow-hidden font-sans pl-16 md:pl-20">
-      <SidebarMenu onLearnToPlay={() => setIsRulesOpen(true)} />
+      <SidebarMenu />
 
       <style>{`
         @keyframes camouflage {
@@ -256,12 +256,12 @@ export default function Login() {
               className="px-8 py-4 bg-green-500 hover:bg-green-400 text-slate-950 font-bold rounded-xl shadow-[0_0_30px_rgba(22,163,74,0.3)] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
             >
               Play Now
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 group-hover:scale-110 group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </button>
             <button
-              onClick={() => setIsRulesOpen(true)}
+              onClick={() => navigate('/rules')}
               className="px-8 py-4 bg-transparent border border-gray-700 hover:border-gray-500 hover:bg-gray-800/50 text-gray-300 hover:text-white font-bold rounded-xl transition-all"
             >
               Learn in 2 Minutes
@@ -605,7 +605,7 @@ export default function Login() {
               {/* ── Body stub (just below card) ── */}
               <path d="M 72,0 C 72,12 75,18 80,22 C 85,25 90,27 100,27 C 110,27 115,25 120,22 C 125,18 128,12 128,0" fill="#166534" opacity="0.8"/>
 
-              {/* ── TAIL — coiled downward, slow swing ── */}
+              {/* ── TAIL — coiled downward, slow swing ═══ */}
               <g className="tail-swing">
                 {/* Main tail arc — first curl */}
                 <path
@@ -636,8 +636,6 @@ export default function Login() {
         </div>
 
       </div>{/* /right column */}
-
-      <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
 
     </div>
   );

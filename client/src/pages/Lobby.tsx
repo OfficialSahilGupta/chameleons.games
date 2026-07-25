@@ -4,7 +4,6 @@ import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import SidebarMenu from '../components/SidebarMenu';
-import RulesModal from '../components/RulesModal';
 import UserMenu from '../components/UserMenu';
 
 export default function Lobby() {
@@ -21,7 +20,6 @@ export default function Lobby() {
   
   // UI States
   const [errorMsg, setErrorMsg] = useState('');
-  const [isRulesOpen, setIsRulesOpen] = useState(false);
 
   useEffect(() => {
     if (location.state?.errorMsg) {
@@ -107,7 +105,7 @@ export default function Lobby() {
 
   return (
     <div className="flex w-full h-[100dvh] bg-[#050505] text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
-      <SidebarMenu onLearnToPlay={() => setIsRulesOpen(true)} />
+      <SidebarMenu />
       <style>{`
         @keyframes camouflage {
           0%   { filter: hue-rotate(0deg)   brightness(1);   }
@@ -353,7 +351,6 @@ export default function Lobby() {
         isCreateMode={true}
         initialSettings={{ name: `${user?.username}'s Room` }}
       />
-      <RulesModal isOpen={isRulesOpen} onClose={() => setIsRulesOpen(false)} />
     </div>
   );
 }

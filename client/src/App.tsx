@@ -7,6 +7,11 @@ const Login = lazy(() => import('./pages/Login'));
 const Lobby = lazy(() => import('./pages/Lobby'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Room = lazy(() => import('./pages/Room'));
+const About = lazy(() => import('./pages/About'));
+const ChangeLog = lazy(() => import('./pages/ChangeLog'));
+const Leaderboards = lazy(() => import('./pages/Leaderboards'));
+const Preferences = lazy(() => import('./pages/Preferences'));
+const Rules = lazy(() => import('./pages/Rules'));
 
 // Loading fallback component
 const PageLoader = () => (
@@ -38,6 +43,11 @@ function App() {
             path="/room/:code" 
             element={token ? <Room /> : <Navigate to="/" replace />} 
           />
+          <Route path="/about" element={<About />} />
+          <Route path="/changelog" element={<ChangeLog />} />
+          <Route path="/leaderboards" element={<Leaderboards />} />
+          <Route path="/preferences" element={<Preferences />} />
+          <Route path="/rules" element={<Rules />} />
         </Routes>
       </main>
     </Suspense>

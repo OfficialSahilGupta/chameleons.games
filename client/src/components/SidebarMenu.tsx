@@ -1,22 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import LeaderboardsModal from './LeaderboardsModal';
-import ChangeLogModal from './ChangeLogModal';
-import AboutModal from './AboutModal';
-import PreferencesModal from './PreferencesModal';
 
 interface SidebarMenuProps {
-  onLearnToPlay?: () => void;
+  // empty for now
 }
 
-export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
+export default function SidebarMenu({}: SidebarMenuProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
-  
-  const [isLeaderboardsOpen, setIsLeaderboardsOpen] = useState(false);
-  const [isChangeLogOpen, setIsChangeLogOpen] = useState(false);
-  const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
-  
   const navigate = useNavigate();
 
   return (
@@ -28,12 +18,6 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
           onClick={() => setIsOpen(false)}
         />
       )}
-
-      {/* Modals */}
-      <LeaderboardsModal isOpen={isLeaderboardsOpen} onClose={() => setIsLeaderboardsOpen(false)} />
-      <ChangeLogModal isOpen={isChangeLogOpen} onClose={() => setIsChangeLogOpen(false)} />
-      <AboutModal isOpen={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
-      <PreferencesModal isOpen={isPreferencesOpen} onClose={() => setIsPreferencesOpen(false)} />
 
       {/* Sidebar Container */}
       <div 
@@ -73,7 +57,7 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
           </button>
 
           {/* Learn to play */}
-          <button onClick={() => { if (onLearnToPlay) onLearnToPlay(); }} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-blue-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/rules')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-blue-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-400 group-hover:text-blue-400 group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" fill="currentColor" fillOpacity="0.2" />
@@ -84,7 +68,7 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
           </button>
 
           {/* Leaderboards */}
-          <button onClick={() => setIsLeaderboardsOpen(true)} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-yellow-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/leaderboards')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-yellow-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-400 group-hover:text-yellow-400 group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M8 21h8" fill="currentColor" fillOpacity="0.2" />
@@ -96,7 +80,7 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
           </button>
 
           {/* Change log */}
-          <button onClick={() => setIsChangeLogOpen(true)} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-purple-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/changelog')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-purple-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-400 group-hover:text-purple-400 group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2" fill="currentColor" fillOpacity="0.2" />
@@ -120,7 +104,7 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
           </button>
 
           {/* About */}
-          <button onClick={() => setIsAboutOpen(true)} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-teal-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/about')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-teal-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-400 group-hover:text-teal-400 group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" fill="currentColor" fillOpacity="0.2" />
@@ -168,7 +152,7 @@ export default function SidebarMenu({ onLearnToPlay }: SidebarMenuProps) {
           </button>
 
           {/* Preferences */}
-          <button onClick={() => setIsPreferencesOpen(true)} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-gray-500/20 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/preferences')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-gray-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-gray-400 group-hover:text-white group-hover:rotate-90 transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="3" fill="currentColor" fillOpacity="0.2" />
