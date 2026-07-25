@@ -17,6 +17,7 @@ export default function Room() {
   const [gamePhase, setGamePhase] = useState<string>('lobby');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<{id: string, text: string}[]>([]);
+  const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
 
   useEffect(() => {
     if (!token || !user) {
@@ -135,7 +136,7 @@ export default function Room() {
   const canStart = room.players.length >= room.settings.minPlayers && allReady;
 
   return (
-    <div className="h-[100dvh] bg-gradient-to-br from-slate-900 to-slate-950 text-white relative overflow-hidden font-sans flex flex-col">
+    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-900 to-slate-950 text-white relative lg:overflow-hidden font-sans flex flex-col">
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -168,26 +169,33 @@ export default function Room() {
             CODE: <span className="text-green-400 font-mono bg-green-900/20 px-2 py-0.5 rounded border border-green-500/20 ml-2">{room.code}</span>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <button 
+            className="lg:hidden flex items-center gap-1.5 bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 border border-blue-500/30 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-colors"
+            onClick={() => setIsMobileChatOpen(true)}
+          >
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            Chat
+          </button>
           <span className={`hidden sm:inline-block text-[10px] px-3 py-1.5 rounded-full font-bold tracking-widest uppercase ${room.status === 'lobby' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20'}`}>
             {room.status === 'lobby' ? 'WAITING IN LOBBY' : 'IN GAME'}
           </span>
-          <button onClick={handleLeaveRoom} className="text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-red-400 transition-colors ml-4">
+          <button onClick={handleLeaveRoom} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gray-500 hover:text-red-400 transition-colors ml-2 sm:ml-4">
             Leave
           </button>
         </div>
       </header>
 
       {/* MAIN LAYOUT */}
-      <div className="flex-1 overflow-hidden p-3 md:p-6 lg:p-8 z-10 flex flex-col">
-        <div className="max-w-7xl mx-auto w-full h-full flex flex-col lg:grid lg:grid-cols-10 lg:grid-rows-1 gap-3 lg:gap-8 min-h-0">
+      <div className="flex-1 lg:overflow-hidden p-3 md:p-6 lg:p-8 z-10 flex flex-col">
+        <div className="max-w-7xl mx-auto w-full h-full flex flex-col lg:grid lg:grid-cols-10 lg:grid-rows-1 gap-3 lg:gap-8 lg:min-h-0">
           
           {/* Main Content Area */}
-          <div className="lg:col-span-7 flex flex-col flex-1 lg:h-full min-h-0 relative">
+          <div className="lg:col-span-7 flex flex-col flex-1 lg:h-full lg:min-h-0 relative">
             {room.status !== 'lobby' ? (
               <GameUI socket={socket} code={code as string} user={user} room={room} />
             ) : (
-              <div className="glass-panel rounded-2xl p-4 md:p-8 flex flex-col h-full min-h-0">
+              <div className="glass-panel rounded-2xl p-4 md:p-8 flex flex-col h-full lg:min-h-0 min-h-[400px]">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-white/5 pb-6 gap-4 shrink-0">
                   <h2 className="text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-lg ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
                   {!isHost && room.status === 'lobby' && (
@@ -200,7 +208,7 @@ export default function Room() {
                   )}
                 </div>
 
-                <div className="flex-1 overflow-y-auto no-scrollbar min-h-0">
+                <div className="flex-1 lg:overflow-y-auto no-scrollbar lg:min-h-0 min-h-[200px]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {room.players.map((p: any) => {
                     const isPlayerHost = String(p.userId._id || p.userId) === String(room.hostId._id || room.hostId);
@@ -337,8 +345,8 @@ export default function Room() {
             )}
           </div>
 
-          {/* Right Sidebar */}
-          <div className="lg:col-span-3 flex flex-col gap-4 lg:gap-6 shrink-0 h-[40vh] sm:h-[45vh] lg:h-full min-h-0">
+          {/* Desktop Right Sidebar */}
+          <div className="hidden lg:flex lg:col-span-3 flex-col gap-4 lg:gap-6 shrink-0 h-full min-h-0">
             <div className="w-full h-full glass-panel rounded-2xl overflow-hidden flex flex-col shadow-2xl">
               <ChatPanel 
                 socket={socket} 
@@ -348,6 +356,28 @@ export default function Room() {
                 currentUsername={user?.username}
               />
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Chat Drawer */}
+      <div className={`lg:hidden fixed inset-0 z-50 transition-transform duration-300 ease-out ${isMobileChatOpen ? 'translate-y-0' : 'translate-y-full'}`}>
+        <div 
+          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
+          onClick={() => setIsMobileChatOpen(false)} 
+        />
+        <div className="absolute inset-x-0 bottom-0 h-[85dvh] bg-slate-900 border-t border-slate-700 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
+          <div className="flex justify-center p-4 shrink-0 bg-slate-800/80 cursor-pointer border-b border-white/5" onClick={() => setIsMobileChatOpen(false)}>
+            <div className="w-12 h-1.5 bg-slate-600 rounded-full"></div>
+          </div>
+          <div className="flex-1 min-h-0 bg-slate-900">
+            <ChatPanel 
+              socket={socket} 
+              code={code as string} 
+              disabled={gamePhase === 'clue_writing'}
+              players={room.players.map((p: any) => p.userId.username)}
+              currentUsername={user?.username}
+            />
           </div>
         </div>
       </div>
