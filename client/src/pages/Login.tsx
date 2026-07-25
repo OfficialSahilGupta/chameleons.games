@@ -245,7 +245,7 @@ export default function Login() {
           <div className="flex flex-col sm:flex-row gap-4">
             <button
               onClick={() => { switchMode('guest'); setTimeout(() => document.getElementById('main-username')?.focus(), 50); }}
-              className="px-8 py-4 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl shadow-[0_0_30px_rgba(22,163,74,0.3)] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+              className="px-8 py-4 bg-green-500 hover:bg-green-400 text-slate-950 font-bold rounded-xl shadow-[0_0_30px_rgba(22,163,74,0.3)] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
             >
               Play Now
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -20,24 +20,26 @@ function App() {
 
   return (
     <Suspense fallback={<PageLoader />}>
-      <Routes>
-        <Route 
-          path="/" 
-          element={token ? <Navigate to="/lobby" replace /> : <Login />} 
-        />
-        <Route 
-          path="/lobby" 
-          element={token ? <Lobby /> : <Navigate to="/" replace />} 
-        />
-        <Route 
-          path="/admin" 
-          element={token && user?.isAdmin ? <Admin /> : <Navigate to="/lobby" replace />} 
-        />
-        <Route 
-          path="/room/:code" 
-          element={token ? <Room /> : <Navigate to="/" replace />} 
-        />
-      </Routes>
+      <main>
+        <Routes>
+          <Route 
+            path="/" 
+            element={token ? <Navigate to="/lobby" replace /> : <Login />} 
+          />
+          <Route 
+            path="/lobby" 
+            element={token ? <Lobby /> : <Navigate to="/" replace />} 
+          />
+          <Route 
+            path="/admin" 
+            element={token && user?.isAdmin ? <Admin /> : <Navigate to="/lobby" replace />} 
+          />
+          <Route 
+            path="/room/:code" 
+            element={token ? <Room /> : <Navigate to="/" replace />} 
+          />
+        </Routes>
+      </main>
     </Suspense>
   );
 }
