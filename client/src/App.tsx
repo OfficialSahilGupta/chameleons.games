@@ -24,7 +24,7 @@ function App() {
         <Routes>
           <Route 
             path="/" 
-            element={token ? <Navigate to="/lobby" replace /> : <Login />} 
+            element={<Login />} 
           />
           <Route 
             path="/lobby" 
