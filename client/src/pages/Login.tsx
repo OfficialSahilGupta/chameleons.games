@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import RulesModal from '../components/RulesModal';
 import SidebarMenu from '../components/SidebarMenu';
+import ProfileDashboard from '../components/ProfileDashboard';
 
 export default function Login() {
   const [mode, setMode] = useState<'guest' | 'login' | 'register'>('guest');
@@ -10,8 +10,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [isRulesOpen, setIsRulesOpen] = useState(false);
-  const setAuth = useAuthStore((state) => state.setAuth);
-  const navigate = useNavigate();
+  const { setAuth, user } = useAuthStore();
 
   const handleGuestLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,7 +22,7 @@ export default function Login() {
         body: JSON.stringify({ username }),
       });
       const data = await res.json();
-      if (res.ok) { setAuth(data.token, data.user); navigate('/lobby'); }
+      if (res.ok) { setAuth(data.token, data.user); }
       else alert(data.message || 'Login failed');
     } catch { alert('Network error'); }
     finally { setLoading(false); }
@@ -39,7 +38,7 @@ export default function Login() {
         body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
-      if (res.ok) { setAuth(data.token, data.user); navigate('/lobby'); }
+      if (res.ok) { setAuth(data.token, data.user); }
       else alert(data.message || 'Registration failed');
     } catch { alert('Network error'); }
     finally { setLoading(false); }
@@ -55,7 +54,7 @@ export default function Login() {
         body: JSON.stringify({ username, password }),
       });
       const data = await res.json();
-      if (res.ok) { setAuth(data.token, data.user); navigate('/lobby'); }
+      if (res.ok) { setAuth(data.token, data.user); }
       else alert(data.message || 'Login failed');
     } catch { alert('Network error'); }
     finally { setLoading(false); }
@@ -400,8 +399,11 @@ export default function Login() {
           </div>
 
           <div className="relative z-10 p-7">
-
-            {/* ── Tab switcher — single source of mode control ── */}
+            {user ? (
+              <ProfileDashboard />
+            ) : (
+              <>
+                {/* ── Tab switcher — single source of mode control ── */}
             <div className="flex rounded-xl mb-7 p-1 gap-0.5" style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.06)' }}>
               {(['guest', 'login', 'register'] as const).map((m) => {
                 const label = { guest: 'Guest', login: 'Sign In', register: 'Register' }[m];
@@ -555,6 +557,8 @@ export default function Login() {
                   </p>
                 </form>
               </div>
+            )}
+              </>
             )}
 
           </div>
