@@ -91,7 +91,7 @@ export default function Login() {
   );
 
   return (
-    <div className="min-h-[100dvh] md:h-[100dvh] w-full bg-[#050505] text-white flex flex-col md:flex-row relative overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans pl-16 md:pl-20">
+    <div className="min-h-screen relative flex flex-col md:flex-row bg-[#050505] text-white overflow-hidden font-sans pl-16 md:pl-20">
       <SidebarMenu onLearnToPlay={() => setIsRulesOpen(true)} />
 
       <style>{`
@@ -209,7 +209,7 @@ export default function Login() {
       </svg>
 
       {/* top bar — logo and user menu */}
-      <div className="absolute top-0 left-0 w-full p-6 md:px-12 flex justify-between items-center z-20 pointer-events-none">
+      <div className="absolute top-0 left-[64px] md:left-[80px] w-[calc(100%-64px)] md:w-[calc(100%-80px)] p-6 md:px-12 flex justify-between items-center z-20 pointer-events-none">
         <div className="flex items-center drop-shadow-[0_0_10px_rgba(52,211,153,0.4)] group cursor-pointer relative pointer-events-auto">
           <svg viewBox="0 0 100 100" className="w-9 h-9 -mr-[2px] -mt-1 z-20 text-green-400 animate-camouflage group-hover:-translate-y-1 transition-transform duration-300" fill="currentColor" style={{ filter: 'brightness(1.1)' }}>
             <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />

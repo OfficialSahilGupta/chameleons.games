@@ -106,7 +106,7 @@ export default function Lobby() {
   });
 
   return (
-    <div className="h-[100dvh] bg-gradient-to-br from-slate-900 to-slate-950 text-white relative overflow-hidden font-sans flex flex-col pl-16 md:pl-20">
+    <div className="flex w-full h-[100dvh] bg-[#050505] text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
       <SidebarMenu onLearnToPlay={() => setIsRulesOpen(true)} />
       <style>{`
         @keyframes camouflage {
