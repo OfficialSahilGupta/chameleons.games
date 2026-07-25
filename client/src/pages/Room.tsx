@@ -172,7 +172,7 @@ export default function Room() {
             {room.name}
           </div>
           <div className="text-xs text-slate-400 dark:text-gray-500 font-bold tracking-widest mt-1">
-            CODE: <span className="text-green-400 font-mono bg-green-900/20 px-2 py-0.5 rounded border border-green-500/20 ml-2">{room.code}</span>
+            CODE: <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/20 px-2 py-0.5 rounded border border-green-300 dark:border-green-500/20 ml-2 shadow-sm">{room.code}</span>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-4">
@@ -300,7 +300,7 @@ export default function Room() {
                           Room Configuration
                         </h3>
                         {isHost && (
-                          <button onClick={() => setIsSettingsModalOpen(true)} className="text-[10px] text-green-400 hover:text-green-300 font-bold tracking-widest uppercase transition-colors bg-green-900/20 px-3 py-1 rounded-full border border-green-500/20 hover:border-green-500/50">EDIT SETTINGS</button>
+                          <button onClick={() => setIsSettingsModalOpen(true)} className="text-[10px] text-green-700 dark:text-green-400 hover:text-green-800 dark:hover:text-green-300 font-bold tracking-widest uppercase transition-colors bg-green-100 dark:bg-green-900/20 px-3 py-1 rounded-full border border-green-300 dark:border-green-500/20 hover:border-green-400 dark:hover:border-green-500/50 shadow-sm">EDIT SETTINGS</button>
                         )}
                       </div>
 
@@ -330,7 +330,7 @@ export default function Room() {
                         <button 
                           onClick={handleStartGame}
                           disabled={!canStart}
-                          className="w-full bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 disabled:from-slate-800 disabled:to-slate-800 disabled:text-gray-600 disabled:border-transparent text-black font-black py-4 px-6 rounded-xl transition-all shadow-[0_0_30px_rgba(34,197,94,0.3)] disabled:shadow-none hover:shadow-[0_0_40px_rgba(74,222,128,0.5)] hover:scale-[1.02] active:scale-[0.98] disabled:scale-100 flex items-center justify-center gap-2 border border-green-400"
+                          className="w-full bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 disabled:from-slate-200 disabled:to-slate-200 dark:disabled:from-slate-800 dark:disabled:to-slate-800 disabled:text-slate-400 dark:disabled:text-gray-600 disabled:border-slate-300 dark:disabled:border-transparent text-white dark:text-black font-black py-4 px-6 rounded-xl transition-all shadow-[0_4px_20px_rgba(34,197,94,0.4)] dark:shadow-[0_0_30px_rgba(34,197,94,0.3)] disabled:shadow-none hover:shadow-[0_6px_25px_rgba(74,222,128,0.5)] dark:hover:shadow-[0_0_40px_rgba(74,222,128,0.5)] hover:scale-[1.02] active:scale-[0.98] disabled:scale-100 flex items-center justify-center gap-2 border border-green-600 dark:border-green-400"
                         >
                           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           START MATCH
