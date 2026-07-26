@@ -4,9 +4,10 @@ import SidebarMenu from './SidebarMenu';
 interface PageLayoutProps {
   children: ReactNode;
   title?: string;
+  fullWidth?: boolean;
 }
 
-export default function PageLayout({ children, title }: PageLayoutProps) {
+export default function PageLayout({ children, title, fullWidth = false }: PageLayoutProps) {
   return (
     <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
       <SidebarMenu />
@@ -47,7 +48,7 @@ export default function PageLayout({ children, title }: PageLayoutProps) {
       )}
 
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-4 md:px-12 py-8">
-        <div className="max-w-4xl mx-auto fade-up">
+        <div className={`mx-auto fade-up ${fullWidth ? 'w-full max-w-7xl' : 'max-w-4xl'}`}>
           {children}
         </div>
       </div>
