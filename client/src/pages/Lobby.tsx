@@ -84,6 +84,14 @@ export default function Lobby() {
 
   const joinRoom = (code: string) => {
     if (!code) return;
+    
+    // Check if the room exists
+    const roomExists = rooms.some(r => r.code === code);
+    if (!roomExists) {
+      setErrorMsg(`Room with code "${code.toUpperCase()}" does not exist or is no longer active.`);
+      return;
+    }
+    
     navigate(`/room/${code}`);
   };
 
@@ -91,6 +99,7 @@ export default function Lobby() {
   const activeCategories = Array.from(new Set(rooms.flatMap(r => r.settings.enabledCategories)));
 
   const filteredRooms = rooms.filter(room => {
+    if (room.settings.isPrivate) return false;
     if (filterJoinable && (room.status !== 'lobby' || room.players.length >= room.settings.maxPlayers)) return false;
     if (filterCategory && !room.settings.enabledCategories.includes(filterCategory)) return false;
     return true;

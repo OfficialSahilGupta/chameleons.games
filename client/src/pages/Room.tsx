@@ -327,10 +327,11 @@ export default function Room() {
                           <img 
                             src={p.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
                             alt="avatar" 
-                            className="w-12 h-12 rounded-full bg-white dark:bg-black/40 border border-slate-200 dark:border-white/10"
+                            className={`w-12 h-12 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-slate-300 dark:border-slate-700 grayscale opacity-70'}`}
                           />
+                          <div className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-slate-100 dark:border-slate-800 ${p.isConnected ? 'bg-green-500' : 'bg-slate-400'} z-10`}></div>
                           {isPlayerHost && (
-                            <div className="absolute -top-2 -right-2 bg-yellow-500 rounded-full p-1 shadow-[0_0_10px_rgba(234,179,8,0.5)]">
+                            <div className="absolute -top-2 -right-2 bg-yellow-500 rounded-full p-1 shadow-[0_0_10px_rgba(234,179,8,0.5)] z-20">
                               <svg className="w-3 h-3 text-black" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7.4-6.3-4.8-6.3 4.8 2.3-7.4-6-4.6h7.6z"/></svg>
                             </div>
                           )}
@@ -338,8 +339,8 @@ export default function Room() {
                         
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-slate-900 dark:text-white truncate">{p.userId.username}</span>
-                            {playerUserIdStr === String(currentUserId) && <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest">(You)</span>}
+                            <span className={`font-bold truncate ${p.isConnected ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-gray-500'}`}>{p.userId.username}</span>
+                            {playerUserIdStr === String(currentUserId) && <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest shrink-0">(You)</span>}
                           </div>
                           
                           {!isSelected && (
@@ -355,20 +356,22 @@ export default function Room() {
                           )}
 
                           {isSelected && (
-                            <div className="flex items-center gap-2 mt-2">
-                              {isHost && !isPlayerHost && room.status === 'lobby' ? (
+                            <div className="flex flex-wrap items-center gap-2 mt-3">
+                              {isHost && String(currentUserId) !== playerUserIdStr && room.status === 'lobby' ? (
                                 <>
-                                  <button onClick={(e) => { e.stopPropagation(); handleKickPlayer(playerUserIdStr); }} className="text-[10px] bg-red-100 dark:bg-red-900/60 hover:bg-red-200 dark:hover:bg-red-600 text-red-700 dark:text-red-300 hover:text-red-900 dark:hover:text-white border border-red-300 dark:border-red-500/30 dark:hover:border-red-500 px-3 py-1.5 rounded-lg transition-all shadow-sm dark:shadow-[0_0_10px_rgba(239,68,68,0.2)] dark:hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] hover:scale-105 uppercase font-black tracking-widest flex items-center gap-1">
-                                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+                                  <button onClick={(e) => { e.stopPropagation(); handleKickPlayer(playerUserIdStr); }} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-black tracking-widest uppercase transition-all bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-300 dark:border-red-500/20 hover:bg-red-200 dark:hover:bg-red-500/30 shadow-sm hover:scale-105">
+                                    <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
                                     KICK
                                   </button>
-                                  <button onClick={(e) => { e.stopPropagation(); handlePromoteHost(playerUserIdStr); }} className="text-[10px] bg-yellow-100 dark:bg-yellow-900/60 hover:bg-yellow-200 dark:hover:bg-yellow-500 text-yellow-700 dark:text-yellow-300 hover:text-yellow-900 dark:hover:text-black border border-yellow-300 dark:border-yellow-500/30 dark:hover:border-yellow-500 px-3 py-1.5 rounded-lg transition-all shadow-sm dark:shadow-[0_0_10px_rgba(234,179,8,0.2)] dark:hover:shadow-[0_0_15px_rgba(234,179,8,0.5)] hover:scale-105 uppercase font-black tracking-widest flex items-center gap-1">
-                                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
-                                    PROMOTE
-                                  </button>
+                                  {!isPlayerHost && (
+                                    <button onClick={(e) => { e.stopPropagation(); handlePromoteHost(playerUserIdStr); }} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-black tracking-widest uppercase transition-all bg-yellow-100 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-300 dark:border-yellow-500/20 hover:bg-yellow-200 dark:hover:bg-yellow-500/30 shadow-sm hover:scale-105">
+                                      <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                                      PROMOTE
+                                    </button>
+                                  )}
                                 </>
                               ) : (
-                                <span className="text-[9px] text-slate-400 dark:text-gray-500 tracking-widest uppercase">
+                                <span className="text-[9px] text-slate-400 dark:text-gray-500 tracking-widest uppercase w-full text-center py-1">
                                   {isPlayerHost ? 'Room Admin' : 'No Actions Available'}
                                 </span>
                               )}
