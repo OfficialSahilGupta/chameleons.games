@@ -1,0 +1,310 @@
+import PageLayout from '../components/PageLayout';
+
+const COFFEE_URL = 'https://buymeacoffee.com/chameleons';
+
+/* ─── SVG Icons ─────────────────────────────────────────────── */
+const IconCoffee = ({ className = 'w-5 h-5' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="currentColor" fillOpacity="0.2" />
+    <line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
+  </svg>
+);
+const IconHeart = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth={1.5}>
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+  </svg>
+);
+const IconShield = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="currentColor" fillOpacity="0.15" />
+    <polyline points="9 12 11 14 15 10" />
+  </svg>
+);
+const IconSparkles = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3v1m0 16v1M4.22 4.22l.71.71m12.73 12.73.71.71M3 12h1m16 0h1M4.22 19.78l.71-.71M18.36 5.64l.71-.71" />
+    <circle cx="12" cy="12" r="4" fill="currentColor" fillOpacity="0.15" />
+  </svg>
+);
+const IconRocket = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="currentColor" fillOpacity="0.2" />
+    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="currentColor" fillOpacity="0.2" />
+    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  </svg>
+);
+const IconStar = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth={1.2}>
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+);
+const IconMegaphone = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <path d="m3 11 18-5v12L3 14v-3z" fill="currentColor" fillOpacity="0.15" />
+    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+  </svg>
+);
+const IconBadge = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="8" r="6" fill="currentColor" fillOpacity="0.15" />
+    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+  </svg>
+);
+const IconServer = ({ className = 'w-4 h-4' }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor" fillOpacity="0.15" />
+    <rect x="2" y="14" width="20" height="8" rx="2" fill="currentColor" fillOpacity="0.15" />
+    <line x1="6" y1="6" x2="6.01" y2="6" strokeWidth={3} /><line x1="6" y1="18" x2="6.01" y2="18" strokeWidth={3} />
+  </svg>
+);
+const IconArrowRight = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+  </svg>
+);
+
+/* ─── Data ───────────────────────────────────────────────────── */
+type Perk = { icon: React.ReactNode; text: string };
+
+const TIERS: {
+  name: string; price: string; sub: string;
+  perks: Perk[]; accentFrom: string; accentTo: string;
+  borderIdle: string; borderHover: string; glowColor: string;
+  badge: string | null; featured: boolean;
+}[] = [
+  {
+    name: 'Espresso', price: '$1', sub: 'A quick sip of support',
+    perks: [
+      { icon: <IconHeart className="w-3.5 h-3.5 text-rose-400 shrink-0" />, text: 'Our eternal gratitude' },
+      { icon: <IconSparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />, text: 'Good vibes, guaranteed' },
+    ],
+    accentFrom: 'from-amber-500/10', accentTo: 'to-orange-500/5',
+    borderIdle: 'border-amber-500/20', borderHover: 'hover:border-amber-400/60',
+    glowColor: 'hover:shadow-[0_0_35px_rgba(251,191,36,0.15)]',
+    badge: null, featured: false,
+  },
+  {
+    name: 'Latte', price: '$5', sub: 'Fuel a whole feature sprint',
+    perks: [
+      { icon: <IconRocket className="w-3.5 h-3.5 text-orange-400 shrink-0" />, text: 'Funds a feature sprint' },
+      { icon: <IconShield className="w-3.5 h-3.5 text-green-400 shrink-0" />, text: 'Squashes real bugs' },
+      { icon: <IconHeart className="w-3.5 h-3.5 text-rose-400 shrink-0" />, text: 'Name in our hearts' },
+    ],
+    accentFrom: 'from-amber-400/20', accentTo: 'to-orange-500/10',
+    borderIdle: 'border-amber-400/40', borderHover: 'hover:border-amber-300/80',
+    glowColor: 'hover:shadow-[0_0_40px_rgba(251,191,36,0.25)]',
+    badge: 'Most Popular', featured: true,
+  },
+  {
+    name: 'Cold Brew', price: '$10', sub: 'Go all-in on Chameleons',
+    perks: [
+      { icon: <IconServer className="w-3.5 h-3.5 text-sky-400 shrink-0" />, text: 'Server upgrade fund' },
+      { icon: <IconStar className="w-3.5 h-3.5 text-yellow-400 shrink-0" />, text: 'Feature request priority' },
+      { icon: <IconMegaphone className="w-3.5 h-3.5 text-purple-400 shrink-0" />, text: 'Changelog shoutout' },
+      { icon: <IconBadge className="w-3.5 h-3.5 text-amber-400 shrink-0" />, text: 'VIP supporter badge' },
+    ],
+    accentFrom: 'from-yellow-500/10', accentTo: 'to-amber-600/5',
+    borderIdle: 'border-yellow-500/20', borderHover: 'hover:border-yellow-400/60',
+    glowColor: 'hover:shadow-[0_0_35px_rgba(251,191,36,0.15)]',
+    badge: null, featured: false,
+  },
+];
+
+const FUNDS = [
+  { icon: <IconServer className="w-4 h-4 text-sky-400" />, color: 'text-sky-400', title: 'Server Costs', desc: 'Online 24/7' },
+  { icon: <IconShield className="w-4 h-4 text-green-400" />, color: 'text-green-400', title: 'Security', desc: 'Patches & updates' },
+  { icon: <IconSparkles className="w-4 h-4 text-purple-400" />, color: 'text-purple-400', title: 'New Features', desc: 'New game modes' },
+  { icon: <IconCoffee className="w-4 h-4 text-amber-400" />, color: 'text-amber-400', title: 'Developer Fuel', desc: 'Late-night code' },
+];
+
+/* ─── Page ───────────────────────────────────────────────────── */
+export default function Support() {
+  return (
+    <PageLayout title="Support Us" fullWidth>
+      <style>{`
+        @keyframes steam {
+          0%   { transform: translateY(0px) scale(1); opacity: 0.7; }
+          100% { transform: translateY(-18px) scale(0.6); opacity: 0; }
+        }
+        .steam-1 { animation: steam 2s ease-in-out infinite; }
+        .steam-2 { animation: steam 2s ease-in-out 0.35s infinite; }
+        .steam-3 { animation: steam 2s ease-in-out 0.7s infinite; }
+
+        @keyframes float-cup {
+          0%, 100% { transform: translateY(0px); }
+          50%       { transform: translateY(-5px); }
+        }
+        .float-cup { animation: float-cup 3.5s ease-in-out infinite; }
+
+        @keyframes shine-sweep {
+          0%   { background-position: -200% center; }
+          100% { background-position: 200% center; }
+        }
+        .shine-cta {
+          background: linear-gradient(90deg, #FFDD00, #FFA500, #FFDD00);
+          background-size: 200% auto;
+          animation: shine-sweep 2.8s linear infinite;
+        }
+
+        @keyframes glow-pulse {
+          0%, 100% { box-shadow: 0 0 20px rgba(251,191,36,0.3); }
+          50%       { box-shadow: 0 0 40px rgba(251,191,36,0.55); }
+        }
+        .featured-glow { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+        .tier-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .tier-card:hover { transform: translateY(-4px) scale(1.015); }
+      `}</style>
+
+      {/* ── Outer shell — 3 flex zones filling viewport height ── */}
+      <div className="flex flex-col gap-5 h-full">
+
+        {/* ════════════════════════════════════════════
+            ZONE 1 — HERO STRIP
+        ════════════════════════════════════════════ */}
+        <div className="flex-none flex items-center justify-between gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-6 py-4">
+
+          {/* Left: animated cup */}
+          <div className="relative float-cup shrink-0">
+            {/* steam wisps */}
+            <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex gap-1.5 pointer-events-none">
+              <span className="steam-1 block w-0.5 h-4 rounded-full bg-gradient-to-t from-amber-300/70 to-transparent" />
+              <span className="steam-2 block w-0.5 h-5 rounded-full bg-gradient-to-t from-amber-300/70 to-transparent" />
+              <span className="steam-3 block w-0.5 h-4 rounded-full bg-gradient-to-t from-amber-300/70 to-transparent" />
+            </div>
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/25 to-orange-600/15 border border-amber-500/30 flex items-center justify-center shadow-[0_0_25px_rgba(251,191,36,0.2)]">
+              <IconCoffee className="w-7 h-7 text-amber-400" />
+            </div>
+          </div>
+
+          {/* Center: headline */}
+          <div className="flex-1 min-w-0">
+            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+              Keep Chameleons{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
+                Free &amp; Alive
+              </span>
+            </h1>
+            <p className="text-sm text-slate-500 dark:text-gray-400 mt-0.5 font-medium">
+              No ads · No fees · 100% community-supported
+            </p>
+          </div>
+
+          {/* Right: CTA button */}
+          <a
+            href={COFFEE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shine-cta shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-base text-slate-900 hover:scale-105 transition-transform duration-200"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="currentColor" fillOpacity="0.25" />
+              <line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
+            </svg>
+            Buy Me a Coffee
+          </a>
+        </div>
+
+        {/* ════════════════════════════════════════════
+            ZONE 2 — TIER CARDS  (main visual focus)
+        ════════════════════════════════════════════ */}
+        <div className="flex flex-1 min-h-0 gap-5">
+          {TIERS.map(({ name, price, sub, perks, accentFrom, accentTo, borderIdle, borderHover, glowColor, badge, featured }) => (
+            <a
+              key={name}
+              href={COFFEE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`
+                tier-card group relative flex flex-col flex-1 rounded-2xl border
+                bg-gradient-to-b ${accentFrom} ${accentTo}
+                ${borderIdle} ${borderHover} ${glowColor}
+                ${featured ? 'featured-glow' : ''}
+                backdrop-blur-sm p-6 no-underline overflow-hidden
+              `}
+            >
+              {/* "Most Popular" badge */}
+              {badge && (
+                <div className="absolute top-0 left-0 right-0 flex justify-center">
+                  <span className="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 text-xs font-black px-4 py-1 rounded-b-xl uppercase tracking-widest shadow-lg">
+                    {badge}
+                  </span>
+                </div>
+              )}
+
+              {/* Decorative glow orb behind price */}
+              <div className={`absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-3xl pointer-events-none ${featured ? 'bg-amber-400/20' : 'bg-amber-400/8'}`} />
+
+              {/* Top: tier name + subtitle */}
+              <div className={`flex flex-col gap-1 ${badge ? 'mt-5' : ''}`}>
+                <span className="text-sm font-black uppercase tracking-widest text-amber-500/80">{name}</span>
+                <span className="text-sm text-slate-500 dark:text-gray-400 font-medium leading-tight">{sub}</span>
+              </div>
+
+              {/* Center: BIG price — visual anchor */}
+              <div className="flex-1 flex flex-col items-center justify-center py-4 relative">
+                <span className={`font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b ${featured ? 'from-amber-300 to-orange-500' : 'from-amber-400 to-orange-600'} leading-none`}
+                  style={{ fontSize: 'clamp(4rem, 7vw, 5.5rem)' }}>
+                  {price}
+                </span>
+                <span className="text-sm text-slate-400 dark:text-gray-500 mt-1 font-medium">per coffee</span>
+              </div>
+
+              {/* Perks list */}
+              <ul className="flex flex-col gap-2.5 mb-5">
+                {perks.map(({ icon, text }) => (
+                  <li key={text} className="flex items-center gap-2.5">
+                    <span className="w-6 h-6 rounded-lg bg-white/10 dark:bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                      {icon}
+                    </span>
+                    <span className="text-sm text-slate-600 dark:text-gray-300 font-medium">{text}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* CTA row */}
+              <div className={`flex items-center justify-between rounded-xl px-4 py-2.5 border transition-all duration-200 ${featured ? 'bg-amber-400/20 border-amber-400/30 group-hover:bg-amber-400/30' : 'bg-white/5 border-white/10 group-hover:bg-white/10'}`}>
+                <span className={`text-sm font-black uppercase tracking-wider ${featured ? 'text-amber-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-amber-400'} transition-colors`}>
+                  Support
+                </span>
+                <span className={`transition-all duration-200 group-hover:translate-x-1 ${featured ? 'text-amber-400' : 'text-slate-400 dark:text-gray-500 group-hover:text-amber-400'}`}>
+                  <IconArrowRight />
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {/* ════════════════════════════════════════════
+            ZONE 3 — BOTTOM STRIP
+        ════════════════════════════════════════════ */}
+        <div className="flex-none flex items-center gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-5 py-3 divide-x divide-slate-200 dark:divide-white/10">
+
+          {/* "Where it goes" items */}
+          {FUNDS.map(({ icon, title, desc }) => (
+            <div key={title} className="flex items-center gap-3 flex-1 px-4 first:pl-0 last:pr-0">
+              <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+                {icon}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-slate-800 dark:text-white leading-none">{title}</p>
+                <p className="text-xs text-slate-400 dark:text-gray-500 mt-0.5 whitespace-nowrap">{desc}</p>
+              </div>
+            </div>
+          ))}
+
+          {/* Thank-you note */}
+          <div className="flex items-center gap-2.5 pl-4 shrink-0">
+            <IconHeart className="w-4 h-4 text-rose-400 shrink-0" />
+            <p className="text-xs text-slate-400 dark:text-gray-500 leading-snug max-w-[180px]">
+              Thanks for playing — with or without a coffee.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </PageLayout>
+  );
+}
