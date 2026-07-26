@@ -3,6 +3,7 @@ import { Socket } from 'socket.io-client';
 
 interface ChatMessage {
   _id: string;
+  roomCode?: string;
   userId: string;
   username: string;
   text: string;
@@ -25,11 +26,12 @@ interface ChatPanelProps {
   disabled?: boolean;
   players?: string[]; // Array of player usernames
   currentUsername?: string;
+  currentUserId?: string;
 }
 
 const COMMON_EMOJIS = ['👍', '😂', '🔥', '👀', '💯'];
 
-export default function ChatPanel({ socket, code, disabled = false, players = [], currentUsername = '' }: ChatPanelProps) {
+export default function ChatPanel({ socket, code, disabled = false, players = [], currentUsername = '', currentUserId = '' }: ChatPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
@@ -41,37 +43,52 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!socket) return;
+    if (!socket || !code) return;
 
-    socket.on('chat:history', (history: ChatMessage[]) => {
-      setMessages(history);
-      scrollToBottom();
+    // Clear old messages immediately when room changes
+    setMessages([]);
+    setReplyTo(null);
+
+    // Fetch history for the current room
+    socket.emit('chat:history', { code }, (response: any) => {
+      if (response && response.success) {
+        setMessages(response.history);
+        scrollToBottom();
+      }
     });
 
-    socket.on('chat:message', (msg: ChatMessage) => {
+    const handleMessage = (msg: ChatMessage) => {
+      // Only accept messages for the room we're currently in
+      if (msg.roomCode && msg.roomCode !== code) return;
       setMessages(prev => [...prev, msg]);
       scrollToBottom();
-    });
+    };
 
-    socket.on('chat:reactionUpdated', (data: { _id: string; messageId: string; reactions: any[] }) => {
-      setMessages(prev => prev.map(m => 
-        (m._id === data._id || m._id === data.messageId) 
-          ? { ...m, reactions: data.reactions } 
+    const handleReactionUpdated = (data: { _id: string; messageId: string; reactions: any[]; roomCode?: string }) => {
+      if (data.roomCode && data.roomCode !== code) return;
+      setMessages(prev => prev.map(m =>
+        (m._id === data._id || m._id === data.messageId)
+          ? { ...m, reactions: data.reactions }
           : m
       ));
-    });
+    };
+
+    socket.on('chat:message', handleMessage);
+    socket.on('chat:reactionUpdated', handleReactionUpdated);
 
     return () => {
-      socket.off('chat:history');
-      socket.off('chat:message');
-      socket.off('chat:reactionUpdated');
+      socket.off('chat:message', handleMessage);
+      socket.off('chat:reactionUpdated', handleReactionUpdated);
     };
-  }, [socket]);
+  }, [socket, code]);
 
   const scrollToBottom = () => {
     if (scrollRef.current) {
       setTimeout(() => {
-        scrollRef.current!.scrollTop = scrollRef.current!.scrollHeight;
+        scrollRef.current!.scrollTo({
+          top: scrollRef.current!.scrollHeight,
+          behavior: 'smooth'
+        });
       }, 50);
     }
   };
@@ -148,7 +165,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
         const isPlayer = players.some(p => p.toLowerCase() === name);
         
         if (isMe) {
-          return <span key={i} className="text-yellow-400 font-black bg-yellow-900/40 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(250,204,21,0.2)]">{part}</span>;
+          return <span key={i} className="text-emerald-400 font-black bg-emerald-900/40 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(52,211,153,0.2)]">{part}</span>;
         } else if (isPlayer) {
           return <span key={i} className="text-blue-400 font-black bg-blue-900/40 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(96,165,250,0.2)]">{part}</span>;
         }
@@ -182,7 +199,9 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
           <div className="text-slate-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase text-center mt-10 opacity-50">No comms established.</div>
         ) : (
           chatMessages.map(msg => {
-            const isMe = msg.username === currentUsername;
+            const isMe = (currentUserId && msg.userId) 
+              ? String(msg.userId) === String(currentUserId) 
+              : msg.username === currentUsername;
             const isReactOpen = activeReactId === msg._id;
             return (
               <div key={msg._id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>

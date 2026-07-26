@@ -181,6 +181,9 @@ io.on('connection', (socket) => {
       if (isHost) {
         await roomService.leaveRoom(code, targetUserId);
         
+        // Notify game engine that the player left
+        engine.handleDisconnect(code, targetUserId);
+        
         // Add to banned players so they cannot rejoin
         if (!room.bannedPlayers) room.bannedPlayers = [];
         room.bannedPlayers.push(targetUserId);
@@ -200,6 +203,10 @@ io.on('connection', (socket) => {
       await roomService.leaveRoom(code, socket.user.id);
       socket.leave(`room:${code}`);
       socketRooms.delete(socket.id);
+      
+      // Notify game engine that the player left
+      engine.handleDisconnect(code, socket.user.id);
+      
       emitRoomState(code);
       broadcastRooms();
       await chatService.addSystemMessage(code, `${socket.user.username} left the room`);
@@ -357,6 +364,10 @@ setInterval(async () => {
           // Empty for > 2 mins, now we can safely destroy it
           room.status = 'finished';
           await room.save();
+          
+          // Delete chat messages for this vanished room
+          const ChatMessage = require('./models/ChatMessage');
+          await ChatMessage.deleteMany({ roomId: room._id });
           
           // Also cleanup game engine if it was active
           const engine = require('./services/GameEngine');

@@ -65,6 +65,7 @@ class ChatService {
     if (this.io) {
       this.io.to(`room:${roomCode}`).emit('chat:message', {
         _id: msg._id,
+        roomCode,
         userId,
         username,
         text: cleanText,
@@ -112,6 +113,7 @@ class ChatService {
       this.io.to(`room:${roomCode}`).emit('chat:reactionUpdated', {
         _id: msg._id,
         messageId: msg._id,
+        roomCode,
         reactions: msg.reactions
       });
     }

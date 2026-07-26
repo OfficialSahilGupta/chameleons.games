@@ -438,9 +438,9 @@ export default function Room() {
               <ChatPanel 
                 socket={socket} 
                 code={code as string} 
-                disabled={gamePhase === 'clue_writing'}
                 players={room.players.map((p: any) => p.userId.username)}
                 currentUsername={user?.username}
+                currentUserId={currentUserId}
               />
             </div>
           </div>
@@ -461,9 +461,9 @@ export default function Room() {
             <ChatPanel 
               socket={socket} 
               code={code as string} 
-              disabled={gamePhase === 'clue_writing'}
               players={room.players.map((p: any) => p.userId.username)}
               currentUsername={user?.username}
+              currentUserId={currentUserId}
             />
           </div>
         </div>
