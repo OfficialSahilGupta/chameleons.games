@@ -32,7 +32,7 @@ export default function ChangeLog() {
           <div className="relative pl-8 border-l-2 border-slate-300 dark:border-gray-700">
             <div className="absolute -left-[11px] top-1 w-5 h-5 bg-gray-600 rounded-full border-4 border-slate-900" />
             <h3 className="text-2xl md:text-3xl font-black text-slate-500 dark:text-gray-400 mb-2 tracking-wide">v1.1 - Multiplayer Core</h3>
-            <span className="text-sm font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest block mb-6">July 10, 2026</span>
+            <span className="text-sm font-bold text-slate-400 dark:text-gray-500 uppercase tracking-widest block mb-6">July 24, 2026</span>
             <ul className="space-y-4 text-slate-400 dark:text-gray-500 text-lg">
               <li className="flex items-start gap-3">
                 <span className="text-gray-600 mt-1">✦</span> 
