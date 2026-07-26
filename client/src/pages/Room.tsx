@@ -6,6 +6,7 @@ import GameUI from '../components/GameUI';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import ChatPanel from '../components/ChatPanel';
 import UserMenu from '../components/UserMenu';
+import SidebarMenu from '../components/SidebarMenu';
 
 export default function Room() {
   const { code } = useParams();
@@ -200,7 +201,8 @@ export default function Room() {
   const canStart = room.players.length >= room.settings.minPlayers && allReady;
 
   return (
-    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-950 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col">
+    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-950 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col pl-16 md:pl-20">
+      <SidebarMenu />
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -269,7 +271,7 @@ export default function Room() {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-slate-200 dark:border-white/5 pb-6 gap-4 shrink-0">
                   <h2 className="text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-lg ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
                   {isHost ? (
-                    <div className="flex flex-col items-end gap-1.5">
+                    <div className="flex flex-col items-center gap-1.5">
                       <button
                         onClick={handleStartGame}
                         disabled={!canStart}
@@ -408,7 +410,7 @@ export default function Room() {
                         </div>
                         <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Mode</span>
-                          <span className="text-yellow-400 font-mono font-bold capitalize truncate">{room.settings.turnMode || 'Simultaneous'}</span>
+                          <span className="text-yellow-400 font-mono font-bold text-sm leading-tight">{room.settings.turnMode === 'simultaneous' ? 'Simul.' : room.settings.turnMode === 'sequential' ? 'Sequential' : (room.settings.turnMode || 'Simul.')}</span>
                         </div>
                       </div>
                     </div>

@@ -131,16 +131,16 @@ export default function Lobby() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-black/20 backdrop-blur-md">
-        <div className="flex items-center group cursor-pointer relative" onClick={() => navigate('/')}>
-          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600">
-            CHAMELEON LOBBY
+      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-black/20 backdrop-blur-md">
+        <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
+          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+            Chameleons
           </div>
+          <div className="text-xs text-slate-400 dark:text-gray-500 font-bold tracking-widest mt-1">LOBBY</div>
         </div>
-
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {user?.isAdmin && (
-            <button onClick={() => navigate('/admin')} className="text-xs font-bold uppercase tracking-widest text-purple-400 hover:text-purple-300 transition-colors">
+            <button onClick={() => navigate('/admin')} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-purple-400 hover:text-purple-300 transition-colors mx-2">
               Admin
             </button>
           )}
@@ -304,15 +304,24 @@ export default function Lobby() {
               </div>
             </div>
 
-            {/* Initiate Operation */}
-            <div className="glass-panel rounded-2xl p-6">
-              <h3 className="text-[10px] text-slate-400 dark:text-gray-500 font-bold tracking-widest uppercase mb-4">Host a Game</h3>
+            {/* Host a Game */}
+            <div className="relative rounded-2xl p-6 overflow-hidden border border-green-500/30 bg-gradient-to-br from-green-500/10 via-emerald-500/5 to-transparent shadow-[0_0_30px_rgba(34,197,94,0.15)]">
+              {/* Top glow line */}
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-400 to-transparent opacity-70" />
+              <div className="flex items-center gap-2 mb-4">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                </span>
+                <h3 className="text-[10px] text-green-400 font-black tracking-widest uppercase">Host a Game</h3>
+              </div>
+              <p className="text-xs text-slate-500 dark:text-gray-400 mb-5 leading-relaxed">Create your own room, set the rules, and invite friends to play.</p>
               <button 
                 onClick={() => setIsCreateModalOpen(true)}
-                className="w-full bg-green-500 hover:bg-green-400 text-black font-black py-4 px-4 rounded-xl transition-all shadow-[0_0_20px_rgba(34,197,94,0.3)] hover:shadow-[0_0_30px_rgba(74,222,128,0.5)] hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+                className="w-full bg-green-500 hover:bg-green-400 text-black font-black py-4 px-4 rounded-xl transition-all shadow-[0_0_25px_rgba(34,197,94,0.4)] hover:shadow-[0_0_40px_rgba(74,222,128,0.6)] hover:scale-[1.03] active:scale-[0.98] flex items-center justify-center gap-3 text-sm tracking-widest uppercase"
               >
-                <span>CREATE ROOM</span>
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4"/></svg>
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4"/></svg>
+                <span>Create Room</span>
               </button>
             </div>
 

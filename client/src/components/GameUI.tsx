@@ -405,7 +405,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       {gameState.phase === 'voting' && (
         <div className="flex flex-col gap-6 text-center shrink-0">
           <h3 className="text-3xl font-bold text-red-500 mb-2">Vote!</h3>
-          <p className="text-slate-500 dark:text-gray-400 mb-6">Who is the Chameleon?</p>
+          <p className="text-slate-500 dark:text-gray-400 mb-6">Who is the Chameleon? <span className="text-xs text-slate-400 dark:text-gray-500">— The chameleon is caught only by majority vote.</span></p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {gameState.players.map((p: any) => {
               if (p.id === user.id) return null; // Don't vote for self
@@ -453,7 +453,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
 
       {gameState.phase === 'chameleon_guess' && (
         <div className="text-center py-6 md:py-12 flex flex-col gap-6 shrink-0">
-          <h3 className="text-3xl md:text-4xl font-bold text-red-500">The Chameleon was caught!</h3>
+          <h3 className="text-3xl md:text-4xl font-bold text-red-500">The Chameleon was caught by vote!</h3>
           <p className="text-slate-700 dark:text-gray-300 text-base md:text-lg">But wait... they have one chance to guess the secret word and steal the points.</p>
           
           <div className="bg-slate-50 dark:bg-gray-900 p-6 md:p-8 rounded-xl border border-slate-300 dark:border-gray-700 inline-block mx-auto w-full md:min-w-[300px]">
@@ -508,7 +508,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               <div className="flex flex-col gap-3">
                 <div className="text-red-500 text-2xl md:text-3xl font-bold">The Chameleon Escaped!</div>
                 <div className="text-slate-500 dark:text-gray-400 text-base border-t border-slate-300 dark:border-gray-700 pt-3">
-                  An innocent villager was eliminated.
+                  The vote eliminated an innocent villager — the Chameleon remains hidden.
                 </div>
               </div>
             )}

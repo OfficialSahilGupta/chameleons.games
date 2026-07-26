@@ -231,7 +231,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   <select 
                     value={turnMode}
                     onChange={e => setTurnMode(e.target.value)}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-xs tracking-widest uppercase appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
+                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
                   >
                     <option value="simultaneous" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Simultaneous (Fast)</option>
                     <option value="sequential" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Sequential (Turn by Turn)</option>
