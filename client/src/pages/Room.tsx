@@ -16,7 +16,7 @@ export default function Room() {
   const [room, setRoom] = useState<any>(null);
   const [error, setError] = useState('');
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
-  const [gamePhase, setGamePhase] = useState<string>('lobby');
+  const [, setGamePhase] = useState<string>('lobby');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [popupPos, setPopupPos] = useState<{ top: number; left: number } | null>(null);
   const [notifications, setNotifications] = useState<{id: string, text: string}[]>([]);
