@@ -163,6 +163,17 @@ class RoomService {
     return room;
   }
 
+  async setConnected(code, userId, connected) {
+    const room = await this.getRoomByCode(code);
+    if (!room) return;
+    const player = room.players.find(p => p.userId._id.toString() === userId.toString());
+    if (player) {
+      player.isConnected = connected;
+      if (connected) room.emptySince = null; // reset grace period if someone reconnected
+      await room.save();
+    }
+  }
+
   async toggleReady(code, userId, isReady) {
     const room = await this.getRoomByCode(code);
     if (!room) throw new Error('Room not found');

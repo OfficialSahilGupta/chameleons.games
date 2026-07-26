@@ -105,7 +105,11 @@ io.on('connection', (socket) => {
       const room = await roomService.joinRoom(code, socket.user.id, password);
       socket.join(`room:${room.code}`);
       socketRooms.set(socket.id, room.code);
-      emitRoomState(code); // Fix: Notify everyone in the room that someone joined
+
+      // Mark player as connected
+      await roomService.setConnected(code, socket.user.id, true);
+
+      emitRoomState(code); // Notify everyone in the room
       broadcastRooms();
       await chatService.addSystemMessage(code, `${socket.user.username} joined the room`);
       if (callback) callback({ success: true, roomCode: room.code });
@@ -130,6 +134,11 @@ io.on('connection', (socket) => {
       const room = await roomService.getRoomByCode(code);
       socket.join(`room:${code}`);
       socketRooms.set(socket.id, code);
+
+      // Mark player as online/connected
+      await roomService.setConnected(code, socket.user.id, true);
+      emitRoomState(code);
+
       if (callback) callback({ success: true, room });
 
       // Send current game state if in progress
@@ -335,12 +344,16 @@ io.on('connection', (socket) => {
     socketRooms.delete(socket.id);
   }
 
-  socket.on('disconnect', () => {
+  socket.on('disconnect', async () => {
     console.log(`Socket disconnected: ${socket.id}`);
     const code = socketRooms.get(socket.id);
     if (code && socket.user) {
       engine.handleDisconnect(code, socket.user.id);
       socketRooms.delete(socket.id);
+
+      // Mark player as disconnected/offline so red dot shows for others
+      await roomService.setConnected(code, socket.user.id, false);
+      emitRoomState(code);
     }
   });
 });

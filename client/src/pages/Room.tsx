@@ -345,9 +345,9 @@ export default function Room() {
                           <img 
                             src={p.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
                             alt="avatar" 
-                            className={`w-12 h-12 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-slate-300 dark:border-slate-700 grayscale opacity-70'}`}
+                            className={`w-12 h-12 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-red-500/40 grayscale opacity-60'}`}
                           />
-                          <div className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-slate-100 dark:border-slate-800 ${p.isConnected ? 'bg-green-500' : 'bg-slate-400'} z-10`}></div>
+                          <div className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-slate-100 dark:border-slate-800 ${p.isConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'} z-10`}></div>
                           {isPlayerHost && (
                             <div className="absolute -top-2 -right-2 bg-yellow-500 rounded-full p-1 shadow-[0_0_10px_rgba(234,179,8,0.5)] z-20">
                               <svg className="w-3 h-3 text-black" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7.4-6.3-4.8-6.3 4.8 2.3-7.4-6-4.6h7.6z"/></svg>
@@ -357,7 +357,7 @@ export default function Room() {
                         
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className={`font-bold truncate ${p.isConnected ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-gray-500'}`}>{p.userId.username}</span>
+                            <span className={`font-bold truncate ${p.isConnected ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500 line-through'}`}>{p.userId.username}</span>
                             {playerUserIdStr === String(currentUserId) && <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest shrink-0">(You)</span>}
                           </div>
                           <div className="text-xs mt-1 font-bold tracking-widest uppercase">
