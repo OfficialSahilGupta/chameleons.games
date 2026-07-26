@@ -208,7 +208,7 @@ export default function Room() {
   const canStart = room.players.length >= room.settings.minPlayers && allReady;
 
   return (
-    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-900 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col pl-16 md:pl-20">
+    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-900 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col pb-16 md:pb-0 md:pl-20">
       <SidebarMenu />
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }

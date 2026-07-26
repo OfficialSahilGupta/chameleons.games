@@ -21,14 +21,16 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         />
       )}
 
-      {/* Sidebar Container */}
+      {/* Sidebar / Bottom Bar Container */}
       <div 
-        className={`fixed left-0 top-0 h-full bg-white dark:bg-black/40 backdrop-blur-xl border-r border-slate-200 dark:border-white/10 z-50 transition-all duration-300 flex flex-col items-center py-8 ${
-          isOpen ? 'w-64' : 'w-16 md:w-20'
+        className={`fixed z-50 transition-all duration-300 bg-white dark:bg-black/40 backdrop-blur-xl border-slate-200 dark:border-white/10 flex 
+          bottom-0 left-0 w-full h-16 flex-row border-t items-center px-2 overflow-x-auto no-scrollbar
+          md:bottom-auto md:top-0 md:h-full md:flex-col md:items-center md:py-8 md:border-t-0 md:border-r md:overflow-visible ${
+          isOpen ? 'md:w-64' : 'md:w-16 md:w-20'
         }`}
       >
-        {/* Top Header (Menu / Close) */}
-        <div className="h-24 flex items-center justify-center shrink-0">
+        {/* Top Header (Menu / Close) - Hidden on Mobile */}
+        <div className="hidden md:flex h-24 items-center justify-center shrink-0">
           <button 
             onClick={() => setIsOpen(!isOpen)}
             className="text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:scale-110 transition-all p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 shadow-[0_0_15px_rgba(255,255,255,0)] hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]"
@@ -51,10 +53,10 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex-1 flex flex-col gap-1 py-4 px-2">
+        <nav className="flex flex-row md:flex-1 md:flex-col gap-1 md:py-4 px-2 items-center">
           
           {/* Home — house with chimney + inner window */}
-          <button onClick={() => navigate('/')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'justify-start' : 'justify-center'} group ${path === '/' ? 'bg-green-500/10' : 'hover:bg-green-500/5'}`}>
+          <button onClick={() => navigate('/')} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/' ? 'bg-green-500/10' : 'hover:bg-green-500/5'} shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-transform group-hover:scale-110 ${path === '/' ? 'text-green-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-green-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Roof fill */}
@@ -77,7 +79,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* Learn to play — open book with center spine + page lines */}
-          <button onClick={() => navigate('/rules')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'justify-start' : 'justify-center'} group ${path === '/rules' ? 'bg-blue-500/10' : 'hover:bg-blue-500/5'}`}>
+          <button onClick={() => navigate('/rules')} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/rules' ? 'bg-blue-500/10' : 'hover:bg-blue-500/5'} shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-all group-hover:scale-110 ${path === '/rules' ? 'text-blue-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-blue-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Left page fill */}
@@ -102,7 +104,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* Leaderboards — podium with 1st 2nd 3rd steps + star */}
-          <button onClick={() => navigate('/leaderboards')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'justify-start' : 'justify-center'} group ${path === '/leaderboards' ? 'bg-yellow-500/10' : 'hover:bg-yellow-500/5'}`}>
+          <button onClick={() => navigate('/leaderboards')} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/leaderboards' ? 'bg-yellow-500/10' : 'hover:bg-yellow-500/5'} shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-all group-hover:scale-110 ${path === '/leaderboards' ? 'text-yellow-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-yellow-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* 2nd place block */}
@@ -122,7 +124,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* Change log — scroll / document with clock overlay */}
-          <button onClick={() => navigate('/changelog')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'justify-start' : 'justify-center'} group ${path === '/changelog' ? 'bg-purple-500/10' : 'hover:bg-purple-500/5'}`}>
+          <button onClick={() => navigate('/changelog')} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/changelog' ? 'bg-purple-500/10' : 'hover:bg-purple-500/5'} shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-all group-hover:scale-110 ${path === '/changelog' ? 'text-purple-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-purple-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Page body */}
@@ -149,7 +151,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* About — person silhouette inside shield (trust/identity) */}
-          <button onClick={() => navigate('/about')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'justify-start' : 'justify-center'} group ${path === '/about' ? 'bg-teal-500/10' : 'hover:bg-teal-500/5'}`}>
+          <button onClick={() => navigate('/about')} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/about' ? 'bg-teal-500/10' : 'hover:bg-teal-500/5'} shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-all group-hover:scale-110 ${path === '/about' ? 'text-teal-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-teal-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Shield fill */}
@@ -166,7 +168,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* Support us — coffee cup with heart steam */}
-          <button onClick={() => navigate('/support')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'justify-start' : 'justify-center'} group ${path === '/support' ? 'bg-amber-500/10' : 'hover:bg-amber-500/10'}`}>
+          <button onClick={() => navigate('/support')} className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/support' ? 'bg-amber-500/10' : 'hover:bg-amber-500/10'} shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className={`w-6 h-6 transition-all group-hover:scale-110 ${path === '/support' ? 'text-amber-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-amber-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Cup body fill */}
@@ -186,9 +188,9 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         </nav>
 
         {/* Bottom Section */}
-        <div className="pb-6 px-2 flex flex-col gap-1">
+        <div className="flex flex-row md:flex-col gap-1 md:pb-6 px-2 items-center">
           {/* Online — signal / wifi bars */}
-          <button className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-green-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button className={`flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-green-500/10 transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group shrink-0`}>
             <div className="relative shrink-0 flex flex-col items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-slate-500 dark:text-gray-400 group-hover:text-green-400 group-hover:scale-110 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Outer arc */}
@@ -213,7 +215,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
           </button>
 
           {/* Preferences — sliders (horizontal bars with knobs) */}
-          <button onClick={() => navigate('/preferences')} className={`w-full flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-200/50 dark:hover:bg-gray-500/10 transition-all ${isOpen ? 'justify-start' : 'justify-center'} group`}>
+          <button onClick={() => navigate('/preferences')} className={`flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-200/50 dark:hover:bg-gray-500/10 transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6 text-slate-500 dark:text-gray-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Track lines */}

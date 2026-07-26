@@ -91,7 +91,7 @@ export default function Login() {
   );
 
   return (
-    <div className="min-h-screen relative flex flex-col md:flex-row bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-hidden font-sans pl-16 md:pl-20">
+    <div className="min-h-screen relative flex flex-col md:flex-row bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-hidden font-sans pb-16 md:pb-0 md:pl-20">
       <SidebarMenu />
 
       <style>{`

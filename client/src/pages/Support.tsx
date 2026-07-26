@@ -157,13 +157,13 @@ export default function Support() {
         .tier-card:hover { transform: translateY(-4px) scale(1.015); }
       `}</style>
 
-      {/* ── Outer shell — 3 flex zones filling viewport height ── */}
-      <div className="flex flex-col gap-5 h-full">
+      {/* ── Outer shell — 3 flex zones (stack and scroll on mobile, fill viewport on desktop) ── */}
+      <div className="flex flex-col gap-5 md:h-full">
 
         {/* ════════════════════════════════════════════
             ZONE 1 — HERO STRIP
         ════════════════════════════════════════════ */}
-        <div className="flex-none flex items-center justify-between gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-6 py-4">
+        <div className="flex-none flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-6 py-5 md:py-4">
 
           {/* Left: animated cup */}
           <div className="relative float-cup shrink-0">
@@ -179,7 +179,7 @@ export default function Support() {
           </div>
 
           {/* Center: headline */}
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 text-center md:text-left">
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
               Keep Chameleons{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
@@ -210,7 +210,7 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 2 — TIER CARDS  (main visual focus)
         ════════════════════════════════════════════ */}
-        <div className="flex flex-1 min-h-0 gap-5">
+        <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-5">
           {TIERS.map(({ name, price, sub, perks, accentFrom, accentTo, borderIdle, borderHover, glowColor, badge, featured }) => (
             <a
               key={name}
@@ -280,12 +280,13 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 3 — BOTTOM STRIP
         ════════════════════════════════════════════ */}
-        <div className="flex-none flex items-center gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-5 py-3 divide-x divide-slate-200 dark:divide-white/10">
+        <div className="flex-none flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-5 md:px-5 md:py-3 md:divide-x divide-slate-200 dark:divide-white/10">
 
-          {/* "Where it goes" items */}
-          {FUNDS.map(({ icon, title, desc }) => (
-            <div key={title} className="flex items-center gap-3 flex-1 px-4 first:pl-0 last:pr-0">
-              <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+          <div className="grid grid-cols-2 md:flex md:flex-row gap-4 md:gap-0 flex-1">
+            {/* "Where it goes" items */}
+            {FUNDS.map(({ icon, title, desc }) => (
+              <div key={title} className="flex items-center gap-3 md:flex-1 md:px-4 md:first:pl-0 md:last:pr-0">
+                <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
                 {icon}
               </div>
               <div className="min-w-0">
@@ -293,10 +294,11 @@ export default function Support() {
                 <p className="text-xs text-slate-400 dark:text-gray-500 mt-0.5 whitespace-nowrap">{desc}</p>
               </div>
             </div>
-          ))}
+            ))}
+          </div>
 
           {/* Thank-you note */}
-          <div className="flex items-center gap-2.5 pl-4 shrink-0">
+          <div className="flex items-center justify-center md:justify-start gap-2.5 md:pl-4 shrink-0 pt-4 md:pt-0 border-t border-slate-200 dark:border-white/10 md:border-t-0">
             <IconHeart className="w-4 h-4 text-rose-400 shrink-0" />
             <p className="text-xs text-slate-400 dark:text-gray-500 leading-snug max-w-[180px]">
               Thanks for playing — with or without a coffee.
