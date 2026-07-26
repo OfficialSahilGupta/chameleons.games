@@ -37,7 +37,7 @@ export default function UserMenu() {
       <div className="relative z-50" ref={dropdownRef}>
         <button 
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          className="flex items-center gap-3 bg-white/80 dark:bg-black/40 hover:bg-slate-200 dark:bg-black/60 border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:border-white/20 transition-all rounded-full pl-1.5 pr-3 py-1.5 shadow-[0_0_15px_rgba(0,0,0,0.5)]"
+          className="flex items-center gap-3 bg-white/80 dark:bg-black/40 hover:bg-slate-200 dark:hover:bg-black/60 border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/20 transition-all rounded-full pl-1.5 pr-3 py-1.5 shadow-[0_0_15px_rgba(0,0,0,0.5)]"
         >
           <div className="w-8 h-8 rounded-full border border-green-500/30 overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
             {displayAvatar ? (

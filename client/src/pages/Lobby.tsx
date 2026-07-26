@@ -83,15 +83,8 @@ export default function Lobby() {
   };
 
   const joinRoom = (code: string) => {
-    if (!socket) return;
-    setErrorMsg('');
-    socket.emit('rooms:join', { code }, (response: any) => {
-      if (response.success) {
-        navigate(`/room/${response.roomCode}`);
-      } else {
-        setErrorMsg(response.message);
-      }
-    });
+    if (!code) return;
+    navigate(`/room/${code}`);
   };
 
   // Extract unique categories from active rooms for the filter
@@ -184,7 +177,7 @@ export default function Lobby() {
                     <div className={`w-10 h-5 rounded-full relative transition-colors duration-300 box-content ${filterJoinable ? 'bg-green-500/20 border border-green-500' : 'bg-slate-200 dark:bg-black/30 border border-slate-200 dark:border-white/10'}`}>
                       <div className={`absolute top-[1px] w-4 h-4 rounded-full transition-all duration-300 ${filterJoinable ? 'left-[21px] bg-green-400 shadow-[0_0_10px_rgba(74,222,128,1)]' : 'left-[1px] bg-gray-500'}`} />
                     </div>
-                    <span className="text-xs font-bold tracking-widest uppercase text-slate-500 dark:text-gray-400 group-hover:text-slate-800 dark:text-gray-200 transition">Joinable</span>
+                    <span className="text-xs font-bold tracking-widest uppercase text-slate-500 dark:text-gray-400 group-hover:text-slate-800 dark:group-hover:text-gray-200 transition">Joinable</span>
                   </label>
 
                   {/* Custom Glass Dropdown */}
@@ -327,7 +320,7 @@ export default function Lobby() {
                     value={joinCode}
                     onChange={e => setJoinCode(e.target.value.toLowerCase())}
                     maxLength={25}
-                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
+                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
                   />
                   <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
                 </div>

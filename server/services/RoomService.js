@@ -74,7 +74,7 @@ class RoomService {
     return room.save();
   }
 
-  async joinRoom(code, userId) {
+  async joinRoom(code, userId, password = '') {
     const room = await this.getRoomByCode(code);
     if (!room) throw new Error('Room not found');
     
@@ -90,6 +90,13 @@ class RoomService {
       existingPlayer.isConnected = true;
       room.emptySince = null; // Clear grace period if rejoining
       return room.save();
+    }
+
+    // New player trying to join
+    if (room.settings.isPrivate) {
+      if (!password || room.settings.password !== password) {
+        throw new Error('Invalid or missing password for this private room.');
+      }
     }
 
     if (room.players.length >= room.settings.maxPlayers) {

@@ -120,7 +120,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   onChange={e => setName(e.target.value)}
                   required
                   maxLength={30}
-                  className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-4 focus:outline-none focus:border-green-500 focus:bg-slate-100 dark:bg-slate-800/60 text-slate-900 dark:text-white font-mono text-lg transition-all peer"
+                  className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-4 focus:outline-none focus:border-green-500 focus:bg-slate-100 dark:focus:bg-slate-800/60 text-slate-900 dark:text-white font-mono text-lg transition-all peer"
                   placeholder="e.g. ALPHA SITE"
                 />
                 <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
@@ -152,7 +152,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                     min="1" max="10" 
                     value={roundCount}
                     onChange={e => setRoundCount(parseInt(e.target.value))}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-100 dark:bg-slate-800/60 text-slate-900 dark:text-white font-mono text-center text-lg transition-all peer"
+                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-100 dark:focus:bg-slate-800/60 text-slate-900 dark:text-white font-mono text-center text-lg transition-all peer"
                   />
                   <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
                 </div>
@@ -165,7 +165,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   <select 
                     value={timerSeconds}
                     onChange={e => setTimerSeconds(parseInt(e.target.value))}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-100 dark:bg-slate-800/60 transition-colors"
+                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
                   >
                     <option value="15" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">15s</option>
                     <option value="30" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">30s</option>
@@ -186,7 +186,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   <select 
                     value={turnMode}
                     onChange={e => setTurnMode(e.target.value)}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-xs tracking-widest uppercase appearance-none hover:bg-slate-100 dark:bg-slate-800/60 transition-colors"
+                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-xs tracking-widest uppercase appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
                   >
                     <option value="simultaneous" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Simultaneous (Fast)</option>
                     <option value="sequential" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Sequential (Turn by Turn)</option>

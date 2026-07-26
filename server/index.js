@@ -100,9 +100,9 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('rooms:join', async ({ code }, callback) => {
+  socket.on('rooms:join', async ({ code, password }, callback) => {
     try {
-      const room = await roomService.joinRoom(code, socket.user.id);
+      const room = await roomService.joinRoom(code, socket.user.id, password);
       socket.join(`room:${room.code}`);
       socketRooms.set(socket.id, room.code);
       emitRoomState(code); // Fix: Notify everyone in the room that someone joined

@@ -19,6 +19,9 @@ export default function Room() {
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<{id: string, text: string}[]>([]);
   const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
+  const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
+  const [joinPassword, setJoinPassword] = useState('');
+  const [passwordError, setPasswordError] = useState('');
 
   useEffect(() => {
     if (!token || !user) {
@@ -35,6 +38,23 @@ export default function Room() {
     newSocket.emit('room:get', { code }, (response: any) => {
       if (response.success) {
         setRoom(response.room);
+        
+        // Auto-join logic if not in room
+        const currentId = (user as any)?._id || user?.id;
+        const playerExists = response.room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentId));
+        
+        if (!playerExists) {
+          if (response.room.settings.isPrivate) {
+            setShowPasswordPrompt(true);
+          } else {
+            // Auto join public room
+            newSocket.emit('rooms:join', { code: response.room.code }, (joinRes: any) => {
+              if (!joinRes.success) {
+                setError(joinRes.message);
+              }
+            });
+          }
+        }
       } else {
         setError(response.message);
       }
@@ -85,6 +105,49 @@ export default function Room() {
 
   if (!room) {
     return <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white flex items-center justify-center">Loading...</div>;
+  }
+
+  if (showPasswordPrompt) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-gray-900 flex items-center justify-center text-slate-900 dark:text-white p-4">
+        <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-200 dark:border-white/5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-50" />
+          <h2 className="text-2xl font-black tracking-wider mb-2">PRIVATE ROOM</h2>
+          <p className="text-slate-500 dark:text-gray-400 text-sm mb-6">Enter the password to join <span className="font-bold text-slate-700 dark:text-gray-300">{room.name}</span></p>
+          
+          {passwordError && (
+            <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 text-red-500 rounded-lg text-sm font-bold tracking-wide">
+              {passwordError}
+            </div>
+          )}
+
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            setPasswordError('');
+            socket?.emit('rooms:join', { code, password: joinPassword }, (res: any) => {
+              if (res.success) {
+                setShowPasswordPrompt(false);
+              } else {
+                setPasswordError(res.message);
+              }
+            });
+          }} className="flex flex-col gap-4">
+            <input 
+              type="text" 
+              value={joinPassword}
+              onChange={e => setJoinPassword(e.target.value)}
+              placeholder="PASSWORD"
+              className="w-full bg-slate-100 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-600 rounded-xl p-4 focus:outline-none focus:border-green-500 font-mono tracking-widest uppercase transition-colors"
+              autoFocus
+            />
+            <div className="flex gap-3 mt-2">
+              <button type="button" onClick={() => navigate('/lobby')} className="flex-1 px-4 py-3 rounded-xl font-bold tracking-widest uppercase text-xs border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Cancel</button>
+              <button type="submit" disabled={!joinPassword} className="flex-1 px-4 py-3 rounded-xl font-bold tracking-widest uppercase text-xs bg-green-500 hover:bg-green-400 text-black transition-colors disabled:opacity-50">Join Room</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
   }
 
   const currentUserId = (user as any)?._id || user?.id;
