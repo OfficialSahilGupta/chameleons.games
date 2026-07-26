@@ -91,7 +91,7 @@ export default function Login() {
   );
 
   return (
-    <div className="min-h-screen relative flex flex-col md:flex-row bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-hidden font-sans pb-16 md:pb-0 md:pl-20">
+    <div className="min-h-screen relative flex flex-col md:flex-row bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans pb-16 md:pb-0 md:pl-20">
       <SidebarMenu />
 
       <style>{`
@@ -209,7 +209,7 @@ export default function Login() {
       </svg>
 
       {/* top bar — logo and user menu */}
-      <div className="absolute top-0 left-[64px] md:left-[80px] w-[calc(100%-64px)] md:w-[calc(100%-80px)] p-6 md:px-12 flex justify-between items-center z-20 pointer-events-none">
+      <div className="absolute top-0 left-0 md:left-[80px] w-full md:w-[calc(100%-80px)] p-6 md:px-12 flex justify-between items-center z-20 pointer-events-none">
         <div className="flex items-center drop-shadow-[0_0_10px_rgba(52,211,153,0.4)] group cursor-pointer relative pointer-events-auto">
           <svg viewBox="0 0 100 100" className="w-9 h-9 -mr-[2px] -mt-1 z-20 text-green-400 animate-camouflage group-hover:-translate-y-1 transition-transform duration-300" fill="currentColor" style={{ filter: 'brightness(1.1)' }}>
             <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75" fill="none" stroke="currentColor" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
@@ -237,7 +237,7 @@ export default function Login() {
       </div>
 
       {/* ═══════════════════════════ LEFT HERO ═══════════════════════════ */}
-      <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-20 md:pt-0 z-10 min-h-0">
+      <div className="flex-1 flex flex-col md:justify-center px-6 md:px-12 lg:px-20 pt-32 pb-8 md:pb-0 md:pt-0 z-10 min-h-0 md:min-h-[100dvh]">
         <div className="max-w-2xl">
           <div className="inline-block px-4 py-2 mb-6 border border-green-500/30 bg-green-500/10 text-green-400 rounded-full text-xs md:text-sm font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.15)]">
             A Psychological Game of Deception
@@ -252,7 +252,11 @@ export default function Login() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4">
             <button
-              onClick={() => { switchMode('guest'); setTimeout(() => document.getElementById('main-username')?.focus(), 50); }}
+              onClick={() => { 
+                switchMode('guest'); 
+                document.getElementById('auth-section')?.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => document.getElementById('main-username')?.focus(), 400); 
+              }}
               className="px-8 py-4 bg-green-500 hover:bg-green-400 text-slate-950 font-bold rounded-xl shadow-[0_0_30px_rgba(22,163,74,0.3)] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
             >
               Play Now
@@ -280,7 +284,7 @@ export default function Login() {
         Chameleon reacts: head slides up, tail slides down.
       */}
         {/* ═══ TOP CHAMELEON — peeks down at the card ═══ */}
-      <div className="w-full md:w-[440px] lg:w-[480px] min-h-[100dvh] md:h-[100dvh] flex flex-col z-10 px-4 md:px-8 py-12 md:py-0">
+      <div id="auth-section" className="w-full md:w-[440px] lg:w-[480px] min-h-0 md:min-h-[100dvh] flex flex-col z-10 px-4 md:px-8 py-12 md:py-0">
         <div className="flex-1 flex items-end justify-center overflow-hidden min-h-0 pb-3 pointer-events-none shrink">
           <div
             className={mode === 'register' ? 'ch-hide-up' : 'ch-show-up'}

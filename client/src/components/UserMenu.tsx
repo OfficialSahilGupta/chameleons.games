@@ -59,7 +59,9 @@ export default function UserMenu() {
         {isDropdownOpen && (
           <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden fade-up">
             <div className="p-3 border-b border-slate-200 dark:border-white/5 sm:hidden">
-              <p className="text-xs text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1">Signed in as</p>
+              <p className="text-xs text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1">
+                {user.isGuest ? 'Playing as' : 'Signed in as'}
+              </p>
               <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{user.username}</p>
             </div>
             {!user.isGuest && (
