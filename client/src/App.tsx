@@ -43,7 +43,7 @@ function App() {
           />
           <Route 
             path="/lobby" 
-            element={token ? <Lobby /> : <Navigate to="/" replace />} 
+            element={token ? <Lobby /> : <Login />} 
           />
           <Route 
             path="/admin" 
@@ -51,7 +51,7 @@ function App() {
           />
           <Route 
             path="/room/:code" 
-            element={token ? <Room /> : <Navigate to="/" replace />} 
+            element={token ? <Room /> : <Login />} 
           />
           <Route path="/about" element={<About />} />
           <Route path="/changelog" element={<ChangeLog />} />

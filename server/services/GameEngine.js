@@ -207,7 +207,7 @@ class GameEngine {
 
     game.phase = 'discussion';
     chatService.addSystemMessage(roomCode, 'Discussion phase started.');
-    const duration = 60 * 1000; // 1 min discussion placeholder
+    const duration = (game.settings.discussionSeconds || 60) * 1000;
     const endsAt = Date.now() + duration;
 
     // Attach full clues to state for discussion
@@ -235,7 +235,7 @@ class GameEngine {
 
     game.phase = 'voting';
     chatService.addSystemMessage(roomCode, 'Voting phase started.');
-    const duration = 30 * 1000;
+    const duration = (game.settings.votingSeconds || 30) * 1000;
     const endsAt = Date.now() + duration;
 
     this.broadcastState(roomCode, game, { endsAt });

@@ -9,7 +9,7 @@ interface PageLayoutProps {
 
 export default function PageLayout({ children, title, fullWidth = false }: PageLayoutProps) {
   return (
-    <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
+    <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
       <SidebarMenu />
       
       {/* Background styling for all pages */}

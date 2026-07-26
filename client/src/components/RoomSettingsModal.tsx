@@ -15,6 +15,8 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
   const [maxPlayers, setMaxPlayers] = useState(8);
   const [roundCount, setRoundCount] = useState(3);
   const [timerSeconds, setTimerSeconds] = useState(30);
+  const [discussionSeconds, setDiscussionSeconds] = useState(60);
+  const [votingSeconds, setVotingSeconds] = useState(30);
   const [turnMode, setTurnMode] = useState('simultaneous');
   const [enabledCategories, setEnabledCategories] = useState<string[]>([]);
   const [isPrivate, setIsPrivate] = useState(false);
@@ -46,6 +48,8 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
         setMaxPlayers(initialSettings.settings.maxPlayers || 8);
         setRoundCount(initialSettings.settings.roundCount || 3);
         setTimerSeconds(initialSettings.settings.timerSeconds || 30);
+        setDiscussionSeconds(initialSettings.settings.discussionSeconds || 60);
+        setVotingSeconds(initialSettings.settings.votingSeconds || 30);
         setTurnMode(initialSettings.settings.turnMode || 'simultaneous');
         setEnabledCategories(initialSettings.settings.enabledCategories || []);
         setIsPrivate(initialSettings.settings.isPrivate || false);
@@ -73,6 +77,8 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
       maxPlayers,
       roundCount,
       timerSeconds,
+      discussionSeconds,
+      votingSeconds,
       turnMode,
       enabledCategories,
       isPrivate,
@@ -160,7 +166,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
 
               {/* Timer */}
               <div>
-                <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Turn Timer</label>
+                <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Clue Writing Timer</label>
                 <div className="relative group">
                   <select 
                     value={timerSeconds}
@@ -172,7 +178,46 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                     <option value="45" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">45s</option>
                     <option value="60" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">60s</option>
                   </select>
-                  <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
+                  <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Discussion Timer */}
+              <div>
+                <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Discussion Timer</label>
+                <div className="relative group">
+                  <select 
+                    value={discussionSeconds}
+                    onChange={e => setDiscussionSeconds(parseInt(e.target.value))}
+                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
+                  >
+                    <option value="30" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">30s</option>
+                    <option value="60" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">60s</option>
+                    <option value="90" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">90s</option>
+                    <option value="120" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">120s</option>
+                  </select>
+                  <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Voting Timer */}
+              <div>
+                <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Voting Timer</label>
+                <div className="relative group">
+                  <select 
+                    value={votingSeconds}
+                    onChange={e => setVotingSeconds(parseInt(e.target.value))}
+                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
+                  >
+                    <option value="15" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">15s</option>
+                    <option value="30" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">30s</option>
+                    <option value="45" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">45s</option>
+                    <option value="60" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">60s</option>
+                  </select>
                   <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>

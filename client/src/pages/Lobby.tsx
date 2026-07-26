@@ -97,7 +97,7 @@ export default function Lobby() {
   });
 
   return (
-    <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-[#050505] text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
+    <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white overflow-hidden relative font-sans pl-16 md:pl-20 flex-col">
       <SidebarMenu />
       <style>{`
         @keyframes camouflage {
@@ -225,7 +225,7 @@ export default function Lobby() {
                   </div>
                 ) : (
                   filteredRooms.map(room => (
-                    <div key={room._id} className="group relative bg-slate-200/50 dark:bg-black/20 rounded-xl p-5 border border-slate-200 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden">
+                    <div key={room._id} className={`group relative rounded-xl p-5 border transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden ${room.status === 'lobby' ? 'bg-slate-200/50 dark:bg-black/20 border-slate-200 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5' : 'bg-red-500/10 dark:bg-red-500/10 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:bg-red-500/20 dark:hover:bg-red-500/20 hover:shadow-[0_0_25px_rgba(239,68,68,0.4)]'}`}>
                       {/* Top status bar */}
                       <div className="flex justify-between items-start mb-2 relative z-10">
                         <div className="flex items-center gap-2">
@@ -236,9 +236,19 @@ export default function Lobby() {
                           )}
                           <h3 className="font-bold text-lg text-slate-900 dark:text-white truncate max-w-[150px]">{room.name}</h3>
                         </div>
-                        <span className={`text-[10px] px-2 py-1 rounded font-bold tracking-widest uppercase ${room.status === 'lobby' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
-                          {room.status === 'lobby' ? 'WAITING' : 'PLAYING'}
-                        </span>
+                        {room.status === 'lobby' ? (
+                          <span className="text-[10px] px-2 py-1 rounded font-bold tracking-widest uppercase bg-green-500/10 text-green-400 border border-green-500/20">
+                            WAITING
+                          </span>
+                        ) : (
+                          <span className="flex items-center gap-1.5 text-[10px] px-2 py-1 rounded font-bold tracking-widest uppercase bg-red-500/10 text-red-400 border border-red-500/30 shadow-[0_0_10px_rgba(239,68,68,0.2)]">
+                            <span className="relative flex h-2 w-2">
+                              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                            </span>
+                            LIVE
+                          </span>
+                        )}
                       </div>
                       
                       <div className="text-xs text-slate-400 dark:text-gray-500 mb-4 z-10">
@@ -261,7 +271,7 @@ export default function Lobby() {
                       </div>
 
                       {/* Card background styling element */}
-                      <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-green-500/5 rounded-full blur-xl group-hover:bg-green-500/10 transition-colors pointer-events-none" />
+                      <div className={`absolute -bottom-8 -right-8 w-24 h-24 rounded-full blur-xl transition-colors pointer-events-none ${room.status === 'lobby' ? 'bg-green-500/5 group-hover:bg-green-500/10' : 'bg-red-500/15 group-hover:bg-red-500/30'}`} />
                     </div>
                   ))
                 )}
@@ -308,7 +318,7 @@ export default function Lobby() {
 
             {/* Infiltrate Room */}
             <div className="glass-panel rounded-2xl p-6">
-              <h3 className="text-[10px] text-slate-400 dark:text-gray-500 font-bold tracking-widest uppercase mb-4">Join Private Room</h3>
+              <h3 className="text-xs text-slate-600 dark:text-gray-300 font-bold tracking-widest uppercase mb-4">Join Private Room</h3>
               <form 
                 onSubmit={(e) => { e.preventDefault(); joinRoom(joinCode); }}
                 className="flex flex-col gap-3"
@@ -320,7 +330,7 @@ export default function Lobby() {
                     value={joinCode}
                     onChange={e => setJoinCode(e.target.value.toLowerCase())}
                     maxLength={25}
-                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-black/60 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-gray-700 placeholder:text-xs placeholder:tracking-widest"
+                    className="w-full p-4 rounded-xl bg-white/80 dark:bg-slate-800/60 border border-slate-200 dark:border-white/20 focus:outline-none focus:border-green-500 focus:bg-slate-100 dark:focus:bg-slate-800/80 text-center font-mono text-lg tracking-[0.1em] sm:tracking-[0.2em] text-slate-900 dark:text-white transition-colors lowercase placeholder:text-slate-400 dark:placeholder:text-slate-400 placeholder:text-xs placeholder:tracking-widest"
                   />
                   <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
                 </div>
