@@ -4,9 +4,12 @@ import UserProfileModal from './UserProfileModal';
 import { useNavigate } from 'react-router-dom';
 
 export default function UserMenu() {
-  const { user, logout } = useAuthStore();
+  const { user, token, setAuth, logout } = useAuthStore();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isEditNameOpen, setIsEditNameOpen] = useState(false);
+  const [newName, setNewName] = useState('');
+  const [isSavingName, setIsSavingName] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -30,6 +33,31 @@ export default function UserMenu() {
   const handleLogout = () => {
     logout();
     navigate('/');
+  };
+
+  const handleEditName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newName.trim()) return;
+    setIsSavingName(true);
+    try {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/username', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ newUsername: newName }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setAuth(data.token, data.user);
+        setIsEditNameOpen(false);
+        setNewName('');
+      } else {
+        alert(data.message || 'Failed to update name');
+      }
+    } catch {
+      alert('Network error');
+    } finally {
+      setIsSavingName(false);
+    }
   };
 
   return (
@@ -67,12 +95,23 @@ export default function UserMenu() {
             {!user.isGuest && (
               <button 
                 onClick={() => { setIsDropdownOpen(false); setIsProfileModalOpen(true); }}
-                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
                 Profile & Stats
+              </button>
+            )}
+            {user.isGuest && (
+              <button 
+                onClick={() => { setIsDropdownOpen(false); setNewName(user.username); setIsEditNameOpen(true); }}
+                className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+                Change Name
               </button>
             )}
             {!user.isGuest ? (
@@ -99,6 +138,55 @@ export default function UserMenu() {
           </div>
         )}
       </div>
+
+      {isEditNameOpen && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 fade-up">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden p-6 relative">
+            <button 
+              onClick={() => setIsEditNameOpen(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">Change Name</h2>
+            <p className="text-sm text-slate-500 dark:text-gray-400 mb-6">Choose a new alias for your current session.</p>
+            
+            <form onSubmit={handleEditName} className="flex flex-col gap-4">
+              <input 
+                type="text" 
+                value={newName} 
+                onChange={e => setNewName(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
+                maxLength={15}
+                required
+                placeholder="New Alias"
+                className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-black/40 border border-slate-300 dark:border-white/10 text-slate-900 dark:text-white focus:outline-none focus:border-green-500/50 focus:ring-2 focus:ring-green-500/20 transition-all"
+              />
+              <div className="flex gap-3 mt-2">
+                <button 
+                  type="button" 
+                  onClick={() => setIsEditNameOpen(false)}
+                  className="flex-1 py-3 font-bold text-slate-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-white/5 rounded-xl transition-colors"
+                >
+                  Cancel
+                </button>
+                <button 
+                  type="submit" 
+                  disabled={isSavingName || !newName.trim()}
+                  className="flex-1 py-3 font-bold text-slate-950 bg-green-500 hover:bg-green-400 disabled:opacity-50 rounded-xl transition-colors shadow-[0_0_15px_rgba(34,197,94,0.3)] flex items-center justify-center gap-2"
+                >
+                  {isSavingName ? (
+                    <svg className="w-4 h-4 spin shrink-0" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="31" strokeDashoffset="10"/>
+                    </svg>
+                  ) : 'Save'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       <UserProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
     </>

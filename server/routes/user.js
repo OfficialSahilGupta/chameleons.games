@@ -65,4 +65,43 @@ router.get('/profile', authMiddleware, async (req, res) => {
   }
 });
 
+// Change Username
+router.put('/username', authMiddleware, async (req, res) => {
+  try {
+    const { newUsername } = req.body;
+    if (!newUsername || !/^[a-zA-Z0-9]+$/.test(newUsername) || newUsername.length > 15) {
+      return res.status(400).json({ message: 'Invalid username' });
+    }
+    
+    // Check if taken (only enforce uniqueness for registered users)
+    if (!req.user.isGuest) {
+      const existingUser = await User.findOne({ username: newUsername, isGuest: { $ne: true } });
+      if (existingUser && existingUser._id.toString() !== req.user.id) {
+        return res.status(400).json({ message: 'Username is already taken' });
+      }
+    }
+
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+
+    user.username = newUsername;
+    if (user.isGuest) {
+      user.avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${newUsername}`;
+    }
+    await user.save();
+
+    const jwt = require('jsonwebtoken');
+    const token = jwt.sign(
+      { id: user._id, username: user.username, isGuest: user.isGuest },
+      process.env.JWT_SECRET,
+      { expiresIn: '24h' }
+    );
+
+    res.json({ message: 'Username updated', token, user });
+  } catch (error) {
+    console.error('Username update error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
