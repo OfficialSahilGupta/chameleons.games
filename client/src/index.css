@@ -28,7 +28,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white;
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-white;
 }
 
 #root {

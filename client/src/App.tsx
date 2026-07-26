@@ -15,7 +15,7 @@ const Rules = lazy(() => import('./pages/Rules'));
 
 // Loading fallback component
 const PageLoader = () => (
-  <div className="min-h-screen bg-slate-100 dark:bg-slate-950 flex items-center justify-center">
+  <div className="min-h-screen bg-slate-100 dark:bg-slate-900 flex items-center justify-center">
     <div className="w-8 h-8 border-4 border-green-500 border-t-transparent rounded-full animate-spin"></div>
   </div>
 );

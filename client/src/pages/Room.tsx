@@ -152,7 +152,12 @@ export default function Room() {
   }
 
   const currentUserId = (user as any)?._id || user?.id;
-  const isHost = String(room.hostId._id || room.hostId) === String(currentUserId);
+  
+  // Check if current user is host or co-host
+  const isHost = room?.hostId && (
+    String(room.hostId._id || room.hostId) === String(currentUserId) || 
+    (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(currentUserId)))
+  );
   const myPlayer = room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId));
   const isReady = myPlayer?.isReady;
   
@@ -162,7 +167,6 @@ export default function Room() {
 
   const handleUpdateSettings = (newSettings: any) => {
     if (!isHost) return;
-    // Optimistic UI update could go here, but we'll wait for server broadcast
     socket?.emit('room:updateSettings', { code, settings: newSettings });
     setIsSettingsModalOpen(false);
   };
@@ -180,11 +184,11 @@ export default function Room() {
     setSelectedPlayerId(null);
   };
 
-  const handleTransferHost = (targetUserId: string) => {
-    if (!isHost) return;
-    socket?.emit('room:transferHost', { code, targetUserId }, (res: any) => {
-      if (!res.success) {
-        alert(res.message);
+  const handlePromoteHost = (targetUserId: string) => {
+    if (!socket) return;
+    socket.emit('room:promoteHost', { code, targetUserId }, (response: any) => {
+      if (!response.success) {
+        alert(response.message);
       } else {
         setSelectedPlayerId(null);
       }
@@ -201,7 +205,7 @@ export default function Room() {
   const canStart = room.players.length >= room.settings.minPlayers && allReady;
 
   return (
-    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-950 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col pl-16 md:pl-20">
+    <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-900 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col pl-16 md:pl-20">
       <SidebarMenu />
       <style>{`
         .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -231,7 +235,7 @@ export default function Room() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-white/5 bg-slate-200/50 dark:bg-black/20 backdrop-blur-md">
+      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md">
         <div className="flex flex-col">
           <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
             {room.name}
@@ -251,8 +255,14 @@ export default function Room() {
           <span className={`hidden sm:inline-block text-[10px] px-3 py-1.5 rounded-full font-bold tracking-widest uppercase shadow-sm ${room.status === 'lobby' ? 'bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 border border-green-300 dark:border-green-500/20' : 'bg-yellow-100 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border border-yellow-300 dark:border-yellow-500/20'}`}>
             {room.status === 'lobby' ? 'WAITING IN LOBBY' : 'IN GAME'}
           </span>
-          <button onClick={handleLeaveRoom} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-gray-500 hover:text-red-400 transition-colors mx-2 sm:mx-4">
-            Leave
+          <button 
+            onClick={handleLeaveRoom} 
+            className="text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-300 dark:border-red-500/20 hover:bg-red-200 dark:hover:bg-red-500/20 transition-colors px-3 py-1.5 rounded-full shadow-sm mx-2 sm:mx-4 flex items-center gap-1.5"
+          >
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span className="hidden sm:inline">Leave</span>
           </button>
           <UserMenu />
         </div>
@@ -268,7 +278,7 @@ export default function Room() {
               <GameUI socket={socket} code={code as string} user={user} room={room} />
             ) : (
               <div className="glass-panel rounded-2xl p-4 md:p-8 flex flex-col h-full lg:min-h-0 min-h-[400px]">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-slate-200 dark:border-white/5 pb-6 gap-4 shrink-0">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-slate-200 dark:border-slate-700 pb-6 gap-4 shrink-0">
                   <h2 className="text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-lg ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
                   {isHost ? (
                     <div className="flex flex-col items-center gap-1.5">
@@ -301,7 +311,7 @@ export default function Room() {
                 <div className="flex-1 lg:overflow-y-auto no-scrollbar lg:min-h-0 min-h-[200px]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                   {room.players.map((p: any) => {
-                    const isPlayerHost = String(p.userId._id || p.userId) === String(room.hostId._id || room.hostId);
+                    const isPlayerHost = String(p.userId._id || p.userId) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(p.userId._id || p.userId)));
                     const isSelected = String(selectedPlayerId) === String(p.userId._id || p.userId);
                     const playerUserIdStr = String(p.userId._id || p.userId);
                     
@@ -348,13 +358,13 @@ export default function Room() {
                             <div className="flex items-center gap-2 mt-2">
                               {isHost && !isPlayerHost && room.status === 'lobby' ? (
                                 <>
-                                  <button onClick={(e) => { e.stopPropagation(); handleKickPlayer(playerUserIdStr); }} className="text-[10px] bg-red-900/60 hover:bg-red-600 text-red-300 hover:text-slate-900 dark:text-white border border-red-500/30 hover:border-red-500 px-3 py-1.5 rounded-lg transition-all shadow-[0_0_10px_rgba(239,68,68,0.2)] hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] hover:scale-105 uppercase font-black tracking-widest flex items-center gap-1">
+                                  <button onClick={(e) => { e.stopPropagation(); handleKickPlayer(playerUserIdStr); }} className="text-[10px] bg-red-100 dark:bg-red-900/60 hover:bg-red-200 dark:hover:bg-red-600 text-red-700 dark:text-red-300 hover:text-red-900 dark:hover:text-white border border-red-300 dark:border-red-500/30 dark:hover:border-red-500 px-3 py-1.5 rounded-lg transition-all shadow-sm dark:shadow-[0_0_10px_rgba(239,68,68,0.2)] dark:hover:shadow-[0_0_15px_rgba(239,68,68,0.5)] hover:scale-105 uppercase font-black tracking-widest flex items-center gap-1">
                                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                                     KICK
                                   </button>
-                                  <button onClick={(e) => { e.stopPropagation(); handleTransferHost(playerUserIdStr); }} className="text-[10px] bg-yellow-900/60 hover:bg-yellow-500 text-yellow-300 hover:text-black border border-yellow-500/30 hover:border-yellow-500 px-3 py-1.5 rounded-lg transition-all shadow-[0_0_10px_rgba(234,179,8,0.2)] hover:shadow-[0_0_15px_rgba(234,179,8,0.5)] hover:scale-105 uppercase font-black tracking-widest flex items-center gap-1">
+                                  <button onClick={(e) => { e.stopPropagation(); handlePromoteHost(playerUserIdStr); }} className="text-[10px] bg-yellow-100 dark:bg-yellow-900/60 hover:bg-yellow-200 dark:hover:bg-yellow-500 text-yellow-700 dark:text-yellow-300 hover:text-yellow-900 dark:hover:text-black border border-yellow-300 dark:border-yellow-500/30 dark:hover:border-yellow-500 px-3 py-1.5 rounded-lg transition-all shadow-sm dark:shadow-[0_0_10px_rgba(234,179,8,0.2)] dark:hover:shadow-[0_0_15px_rgba(234,179,8,0.5)] hover:scale-105 uppercase font-black tracking-widest flex items-center gap-1">
                                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
-                                    MAKE HOST
+                                    PROMOTE
                                   </button>
                                 </>
                               ) : (
@@ -372,8 +382,8 @@ export default function Room() {
                 </div>
 
                 {/* ROOM RULES & START GAME FOOTER */}
-                <div className="mt-6 pt-6 border-t border-slate-200 dark:border-white/5 shrink-0">
-                  <div className="bg-slate-100 dark:bg-slate-950/60 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-white/5 shadow-inner flex flex-col xl:flex-row justify-between items-center gap-8">
+                <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 shrink-0">
+                  <div className="bg-slate-100 dark:bg-slate-900/80 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-inner flex flex-col xl:flex-row justify-between items-center gap-8">
                     
                     {/* Stats Grid */}
                     <div className="flex-1 w-full">
@@ -388,27 +398,27 @@ export default function Room() {
                       </div>
 
                       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
-                        <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Capacity</span>
                           <span className="text-slate-900 dark:text-white font-mono font-bold">{room.settings.maxPlayers} <span className="text-[10px] text-slate-400 dark:text-gray-500 font-sans tracking-widest uppercase">Max</span></span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Rounds</span>
                           <span className="text-slate-900 dark:text-white font-mono font-bold">{room.settings.roundCount} <span className="text-[10px] text-slate-400 dark:text-gray-500 font-sans tracking-widest uppercase">Total</span></span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Clue Timer</span>
                           <span className="text-emerald-400 font-mono font-bold">{room.settings.timerSeconds}s</span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Discussion</span>
                           <span className="text-blue-400 font-mono font-bold">{room.settings.discussionSeconds || 60}s</span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Voting</span>
                           <span className="text-red-400 font-mono font-bold">{room.settings.votingSeconds || 30}s</span>
                         </div>
-                        <div className="bg-white dark:bg-slate-900/80 rounded-xl p-3 border border-slate-200 dark:border-white/5 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Mode</span>
                           <span className="text-yellow-400 font-mono font-bold text-sm leading-tight">{room.settings.turnMode === 'simultaneous' ? 'Simul.' : room.settings.turnMode === 'sequential' ? 'Sequential' : (room.settings.turnMode || 'Simul.')}</span>
                         </div>
@@ -440,11 +450,11 @@ export default function Room() {
       {/* Mobile Chat Drawer */}
       <div className={`lg:hidden fixed inset-0 z-50 transition-transform duration-300 ease-out ${isMobileChatOpen ? 'translate-y-0' : 'translate-y-full'}`}>
         <div 
-          className={`absolute inset-0 bg-slate-200 dark:bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
-          onClick={() => setIsMobileChatOpen(false)} 
+          className={`absolute inset-0 bg-slate-200 dark:bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
+          onClick={() => setIsMobileChatOpen(true)} 
         />
         <div className="absolute inset-x-0 bottom-0 h-[85dvh] bg-white dark:bg-slate-900 border-t border-slate-700 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
-          <div className="flex justify-center p-4 shrink-0 bg-slate-100 dark:bg-slate-800/80 cursor-pointer border-b border-slate-200 dark:border-white/5" onClick={() => setIsMobileChatOpen(false)}>
+          <div className="flex justify-center p-4 shrink-0 bg-slate-100 dark:bg-slate-800/80 cursor-pointer border-b border-slate-200 dark:border-slate-700" onClick={() => setIsMobileChatOpen(false)}>
             <div className="w-12 h-1.5 bg-slate-600 rounded-full"></div>
           </div>
           <div className="flex-1 min-h-0 bg-white dark:bg-slate-900">

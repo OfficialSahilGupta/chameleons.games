@@ -160,8 +160,8 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
     : [];
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-slate-900/60 rounded-2xl overflow-hidden backdrop-blur-xl border border-slate-200 dark:border-white/5 relative">
-      <div className="bg-slate-100 dark:bg-slate-950/80 p-3 md:p-4 border-b border-slate-200 dark:border-white/10 shrink-0 flex items-center justify-between shadow-md z-20">
+    <div className="flex flex-col h-full bg-white dark:bg-slate-900/60 rounded-2xl overflow-hidden backdrop-blur-xl border border-slate-200 dark:border-slate-700 relative">
+      <div className="bg-slate-100 dark:bg-slate-900/80 p-3 md:p-4 border-b border-slate-200 dark:border-slate-700 shrink-0 flex items-center justify-between shadow-md z-20">
         <h3 className="font-black text-slate-700 dark:text-gray-300 text-sm tracking-widest uppercase flex items-center gap-2">
           <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
           Room Comms
@@ -199,7 +199,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                   <div className="relative group/bubble flex items-center z-10">
                     
                     {isMe && (
-                      <div className="absolute right-full mr-2 md:mr-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
+                      <div className="absolute right-full mr-2 md:mr-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
                         {COMMON_EMOJIS.map(emoji => (
                           <button key={emoji} onClick={() => handleReact(msg._id, emoji)} className="hover:scale-150 transition-transform text-base">{emoji}</button>
                         ))}
@@ -209,7 +209,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                     <div className={`px-5 py-3 text-[15px] rounded-2xl shadow-xl border backdrop-blur-md flex flex-col gap-2 ${
                       isMe 
                         ? 'bg-emerald-900/30 text-emerald-50 border-emerald-500/30 rounded-tr-sm shadow-[0_4px_20px_rgba(16,185,129,0.15)]' 
-                        : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-gray-100 border-slate-200 dark:border-white/10 rounded-tl-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
+                        : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-gray-100 border-slate-200 dark:border-slate-700 rounded-tl-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]'
                     }`}>
                       {msg.replyTo && (
                         <div className={`rounded mb-1 p-2.5 text-xs border-l-2 border-emerald-500/50 ${isMe ? 'bg-slate-200/50 dark:bg-black/20 text-emerald-100/70' : 'bg-slate-200 dark:bg-black/30 text-slate-500 dark:text-gray-400'}`}>
@@ -223,7 +223,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                     </div>
 
                     {!isMe && (
-                      <div className="absolute left-full ml-2 md:ml-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
+                      <div className="absolute left-full ml-2 md:ml-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
                         {COMMON_EMOJIS.map(emoji => (
                           <button key={emoji} onClick={() => handleReact(msg._id, emoji)} className="hover:scale-150 transition-transform text-base">{emoji}</button>
                         ))}
@@ -237,7 +237,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                         <button 
                           key={r.emoji} 
                           onClick={() => handleReact(msg._id, r.emoji)}
-                          className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-white/10 rounded-full px-2.5 py-1 text-xs flex items-center gap-1.5 transition-colors shadow-md"
+                          className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-full px-2.5 py-1 text-xs flex items-center gap-1.5 transition-colors shadow-md"
                         >
                           <span>{r.emoji}</span>
                           <span className="text-slate-700 dark:text-gray-300 font-bold">{r.userIds.length}</span>
@@ -252,7 +252,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
         )}
       </div>
 
-      <div className="bg-slate-100 dark:bg-slate-950/80 border-t border-slate-200 dark:border-white/10 shrink-0 flex flex-col p-2 md:p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.3)] z-30 relative">
+      <div className="bg-slate-100 dark:bg-slate-900/80 border-t border-slate-200 dark:border-slate-700 shrink-0 flex flex-col p-2 md:p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.3)] z-30 relative">
         {mentionSearch !== null && mentionCandidates.length > 0 && (
           <div className="absolute bottom-full left-0 w-full p-1 md:p-2 z-50">
             <div className="bg-slate-100 dark:bg-slate-800 border border-emerald-500/30 rounded-xl shadow-[0_-5px_30px_rgba(0,0,0,0.5)] overflow-hidden">
@@ -263,7 +263,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                 <button
                   key={player}
                   onClick={() => handleMentionSelect(player)}
-                  className="w-full text-left px-4 py-3 hover:bg-emerald-500/20 text-slate-900 dark:text-white font-bold transition-colors border-t border-slate-200 dark:border-white/5 flex items-center gap-2"
+                  className="w-full text-left px-4 py-3 hover:bg-emerald-500/20 text-slate-900 dark:text-white font-bold transition-colors border-t border-slate-200 dark:border-slate-700 flex items-center gap-2"
                 >
                   <span className="text-emerald-400">@</span>{player}
                 </button>

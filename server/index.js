@@ -177,7 +177,8 @@ io.on('connection', (socket) => {
   socket.on('room:kickPlayer', async ({ code, targetUserId }) => {
     try {
       const room = await roomService.getRoomByCode(code);
-      if (room && room.hostId._id.toString() === socket.user.id) {
+      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id.toString() === socket.user.id)));
+      if (isHost) {
         await roomService.leaveRoom(code, targetUserId);
         
         // Add to banned players so they cannot rejoin
@@ -208,29 +209,21 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('room:transferHost', async ({ code, targetUserId }, callback) => {
+  socket.on('room:promoteHost', async ({ code, targetUserId }, callback) => {
     try {
       const room = await roomService.getRoomByCode(code);
-      if (room && room.hostId._id.toString() === socket.user.id) {
+      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id.toString() === socket.user.id)));
+      if (isHost) {
         if (room.status !== 'lobby') {
-          if (callback) callback({ success: false, message: 'Cannot transfer host while game is active.' });
+          if (callback) callback({ success: false, message: 'Cannot promote host while game is active.' });
           return;
         }
         
-        // Check if target is already hosting another room
-        const RoomModel = require('./models/Room');
-        const existingRoom = await RoomModel.findOne({ 
-          hostId: targetUserId, 
-          status: { $ne: 'finished' } 
-        });
-        
-        if (existingRoom) {
-          if (callback) callback({ success: false, message: 'That player is already hosting another active room.' });
-          return;
+        if (!room.coHosts) room.coHosts = [];
+        if (!room.coHosts.some(id => id.toString() === targetUserId)) {
+          room.coHosts.push(targetUserId);
+          await room.save();
         }
-
-        room.hostId = targetUserId;
-        await room.save();
         
         emitRoomState(code);
         broadcastRooms();

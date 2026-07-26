@@ -150,7 +150,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   // Handle Game Over differently, as it's the end of the session
   if (gameState.phase === 'game_over') {
     return (
-      <div className="w-full h-full glass-panel rounded-2xl p-4 md:p-8 border border-slate-200 dark:border-white/5 shadow-2xl flex flex-col justify-center items-center gap-4 overflow-hidden">
+      <div className="w-full h-full glass-panel rounded-2xl p-4 md:p-8 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col justify-center items-center gap-4 overflow-hidden">
         <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-green-400 shrink-0">Game Over!</h2>
         
         <div className="bg-slate-50 dark:bg-gray-900 rounded-xl p-4 md:p-6 max-w-2xl w-full shadow-inner border border-slate-300 dark:border-gray-700 flex flex-col shrink-0">
@@ -196,7 +196,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   }
 
   return (
-    <div className="w-full h-full glass-panel rounded-2xl p-3 md:p-5 border border-slate-200 dark:border-white/5 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
+    <div className="w-full h-full glass-panel rounded-2xl p-3 md:p-5 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
       <div className="flex flex-row flex-wrap justify-between items-center mb-3 pb-3 border-b border-slate-300 dark:border-gray-700 gap-2 shrink-0">
         <h2 className="text-2xl font-bold text-green-400">Round {gameState.currentRoundNumber}</h2>
         <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">

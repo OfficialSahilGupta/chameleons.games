@@ -17,6 +17,7 @@ class RoomService {
   async getAllRooms() {
     return Room.find({ status: { $in: ['lobby', 'in_progress', 'voting'] } })
       .populate('hostId', 'username avatarUrl')
+      .populate('coHosts', 'username avatarUrl')
       .populate('players.userId', 'username avatarUrl')
       .sort({ createdAt: -1 });
   }
@@ -24,6 +25,7 @@ class RoomService {
   async getRoomByCode(code) {
     return Room.findOne({ code })
       .populate('hostId', 'username avatarUrl')
+      .populate('coHosts', 'username avatarUrl')
       .populate('players.userId', 'username avatarUrl');
   }
 
@@ -114,10 +116,11 @@ class RoomService {
     return room.save();
   }
 
-  async updateRoomSettings(code, hostId, newSettings) {
+  async updateRoomSettings(code, userId, newSettings) {
     const room = await this.getRoomByCode(code);
     if (!room) throw new Error('Room not found');
-    if (room.hostId._id.toString() !== hostId.toString()) throw new Error('Only the host can update settings');
+    const isHost = room.hostId._id.toString() === userId.toString() || (room.coHosts && room.coHosts.some(id => id._id ? id._id.toString() === userId.toString() : id.toString() === userId.toString()));
+    if (!isHost) throw new Error('Only the host can update settings');
 
     if (newSettings.name) {
       room.name = newSettings.name;
@@ -141,8 +144,17 @@ class RoomService {
       // Room empty, start the 2-minute grace period
       room.emptySince = new Date();
     } else if (room.hostId._id.toString() === userId.toString()) {
-      // Host migration
-      room.hostId = room.players[0].userId;
+      // Host migration: prefer a coHost if available
+      if (room.coHosts && room.coHosts.length > 0) {
+        room.hostId = room.coHosts[0];
+        room.coHosts = room.coHosts.slice(1);
+      } else {
+        room.hostId = room.players[0].userId;
+      }
+    }
+
+    if (room.coHosts) {
+      room.coHosts = room.coHosts.filter(id => id._id ? id._id.toString() !== userId.toString() : id.toString() !== userId.toString());
     }
 
     if (initialLength !== room.players.length) {
@@ -163,10 +175,11 @@ class RoomService {
     throw new Error('Player not in room');
   }
 
-  async startGame(code, hostId) {
+  async startGame(code, userId) {
     const room = await this.getRoomByCode(code);
     if (!room) throw new Error('Room not found');
-    if (room.hostId._id.toString() !== hostId.toString()) throw new Error('Only the host can start the game');
+    const isHost = room.hostId._id.toString() === userId.toString() || (room.coHosts && room.coHosts.some(id => id._id ? id._id.toString() === userId.toString() : id.toString() === userId.toString()));
+    if (!isHost) throw new Error('Only the host can start the game');
 
     if (room.players.length < room.settings.minPlayers) {
       throw new Error(`Need at least ${room.settings.minPlayers} players`);
@@ -182,10 +195,11 @@ class RoomService {
     return room.save();
   }
 
-  async resetRoom(code, hostId) {
+  async resetRoom(code, userId) {
     const room = await this.getRoomByCode(code);
     if (!room) throw new Error('Room not found');
-    if (room.hostId._id.toString() !== hostId.toString()) throw new Error('Only the host can reset the room');
+    const isHost = room.hostId._id.toString() === userId.toString() || (room.coHosts && room.coHosts.some(id => id._id ? id._id.toString() === userId.toString() : id.toString() === userId.toString()));
+    if (!isHost) throw new Error('Only the host can reset the room');
 
     room.status = 'lobby';
     room.currentRound = 0;

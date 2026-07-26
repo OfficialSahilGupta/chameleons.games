@@ -4,6 +4,7 @@ const RoomSchema = new mongoose.Schema({
   code: { type: String, required: true, unique: true },
   name: { type: String, required: true },
   hostId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  coHosts: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
   settings: {
     maxPlayers: { type: Number, default: 20 },
     minPlayers: { type: Number, default: 2 },
