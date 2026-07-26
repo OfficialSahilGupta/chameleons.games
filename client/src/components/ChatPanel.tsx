@@ -33,6 +33,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
+  const [activeReactId, setActiveReactId] = useState<string | null>(null);
   
   // Mention search state
   const [mentionSearch, setMentionSearch] = useState<string | null>(null);
@@ -52,8 +53,12 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
       scrollToBottom();
     });
 
-    socket.on('chat:reactionUpdated', (updatedMsg: ChatMessage) => {
-      setMessages(prev => prev.map(m => m._id === updatedMsg._id ? updatedMsg : m));
+    socket.on('chat:reactionUpdated', (data: { _id: string; messageId: string; reactions: any[] }) => {
+      setMessages(prev => prev.map(m => 
+        (m._id === data._id || m._id === data.messageId) 
+          ? { ...m, reactions: data.reactions } 
+          : m
+      ));
     });
 
     return () => {
@@ -106,7 +111,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
 
     const payload: any = { code, text: inputText.trim() };
     if (replyTo) {
-      payload.replyToId = replyTo._id;
+      payload.replyTo = replyTo._id;  // server destructures { code, text, replyTo }
     }
 
     socket.emit('chat:send', payload);
@@ -170,42 +175,33 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
       
       <div 
         ref={scrollRef}
-        className="flex-1 overflow-y-auto overflow-x-hidden p-5 space-y-8 no-scrollbar relative z-10"
+        className="flex-1 overflow-y-auto overflow-x-hidden p-5 space-y-6 no-scrollbar relative z-10"
+        onClick={() => setActiveReactId(null)}
       >
         {chatMessages.length === 0 ? (
           <div className="text-slate-400 dark:text-gray-500 text-xs font-bold tracking-widest uppercase text-center mt-10 opacity-50">No comms established.</div>
         ) : (
           chatMessages.map(msg => {
             const isMe = msg.username === currentUsername;
+            const isReactOpen = activeReactId === msg._id;
             return (
-              <div key={msg._id} className={`flex flex-col group ${isMe ? 'items-end' : 'items-start'}`}>
-                <div className="flex items-center gap-3 mb-1">
+              <div key={msg._id} className={`flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                {/* Username + Reply button */}
+                <div className={`flex items-center gap-2 mb-1 ${isMe ? 'flex-row-reverse' : 'flex-row'}`}>
                   <span className={`text-[11px] font-black tracking-widest uppercase ${isMe ? 'text-emerald-400' : 'text-blue-400'}`}>
                     {msg.username}
                   </span>
-                  
-                  <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2">
-                    <button 
-                      onClick={() => handleReplyClick(msg)}
-                      className="text-[10px] text-slate-400 dark:text-gray-500 hover:text-slate-900 dark:text-white uppercase font-bold tracking-widest bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded transition-colors"
-                    >
-                      Reply
-                    </button>
-                  </div>
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); handleReplyClick(msg); }}
+                    className="text-[10px] text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 uppercase font-bold tracking-widest bg-slate-100 dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 px-2 py-0.5 rounded border border-transparent hover:border-emerald-500/30 transition-all"
+                  >
+                    ↩ Reply
+                  </button>
                 </div>
 
-                <div className={`relative max-w-[85%] flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
-                  
-                  <div className="relative group/bubble flex items-center z-10">
-                    
-                    {isMe && (
-                      <div className="absolute right-full mr-2 md:mr-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
-                        {COMMON_EMOJIS.map(emoji => (
-                          <button key={emoji} onClick={() => handleReact(msg._id, emoji)} className="hover:scale-150 transition-transform text-base">{emoji}</button>
-                        ))}
-                      </div>
-                    )}
-
+                <div className={`max-w-[85%] flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
+                  {/* Message bubble + react toggle */}
+                  <div className={`flex items-end gap-2 ${isMe ? 'flex-row-reverse' : 'flex-row'}`}>
                     <div className={`px-5 py-3 text-[15px] rounded-2xl shadow-xl border backdrop-blur-md flex flex-col gap-2 ${
                       isMe 
                         ? 'bg-emerald-900/30 text-emerald-50 border-emerald-500/30 rounded-tr-sm shadow-[0_4px_20px_rgba(16,185,129,0.15)]' 
@@ -222,21 +218,43 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                       </span>
                     </div>
 
-                    {!isMe && (
-                      <div className="absolute left-full ml-2 md:ml-3 opacity-0 group-hover/bubble:opacity-100 transition-all duration-200 flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-full px-2 md:px-3 py-1.5 shadow-2xl z-50 whitespace-nowrap">
-                        {COMMON_EMOJIS.map(emoji => (
-                          <button key={emoji} onClick={() => handleReact(msg._id, emoji)} className="hover:scale-150 transition-transform text-base">{emoji}</button>
-                        ))}
-                      </div>
-                    )}
+                    {/* React toggle button */}
+                    <button
+                      onClick={(e) => { e.stopPropagation(); setActiveReactId(isReactOpen ? null : msg._id); }}
+                      className={`shrink-0 w-7 h-7 flex items-center justify-center rounded-full border transition-all text-sm ${
+                        isReactOpen
+                          ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-400'
+                          : 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-emerald-400 hover:border-emerald-500/40'
+                      }`}
+                      title="React"
+                    >
+                      😊
+                    </button>
                   </div>
 
+                  {/* Emoji picker — inline, not absolute, so no clipping */}
+                  {isReactOpen && (
+                    <div 
+                      className={`flex items-center gap-1.5 mt-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full px-3 py-1.5 shadow-xl ${isMe ? 'self-end' : 'self-start'}`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      {COMMON_EMOJIS.map(emoji => (
+                        <button 
+                          key={emoji} 
+                          onClick={() => { handleReact(msg._id, emoji); setActiveReactId(null); }} 
+                          className="hover:scale-150 active:scale-125 transition-transform text-base"
+                        >{emoji}</button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Existing reactions */}
                   {msg.reactions && msg.reactions.length > 0 && (
-                    <div className={`flex flex-wrap gap-1.5 mt-2 z-20 ${isMe ? 'justify-end' : 'justify-start'}`}>
+                    <div className={`flex flex-wrap gap-1.5 mt-2 ${isMe ? 'justify-end' : 'justify-start'}`}>
                       {msg.reactions.map(r => (
                         <button 
                           key={r.emoji} 
-                          onClick={() => handleReact(msg._id, r.emoji)}
+                          onClick={(e) => { e.stopPropagation(); handleReact(msg._id, r.emoji); }}
                           className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-full px-2.5 py-1 text-xs flex items-center gap-1.5 transition-colors shadow-md"
                         >
                           <span>{r.emoji}</span>

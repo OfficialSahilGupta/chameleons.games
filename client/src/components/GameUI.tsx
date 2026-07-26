@@ -306,9 +306,30 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               )}
             </div>
 
-            {/* Right side: Clue Input + Live Feed */}
+            {/* Right side: Live Feed (top) + Clue Input (bottom) */}
             <div className="lg:col-span-1 flex flex-col gap-3 md:gap-4 min-h-0">
-              {/* Clue Box */}
+              {/* Live Feed — now on top */}
+              <div className="bg-slate-50 dark:bg-gray-900 p-3 md:p-4 rounded-xl border border-slate-300 dark:border-gray-700 shadow-inner flex flex-col flex-1 min-h-[120px]">
+                <h4 className="font-bold mb-2 text-slate-500 dark:text-gray-400 shrink-0 text-sm">Live Feed</h4>
+                {!myRoleData?.isChameleon ? (
+                  <div className="space-y-2 flex-1 overflow-y-auto pr-1">
+                    {clueFeed.length === 0 && <div className="text-xs text-slate-400 dark:text-gray-500 italic">No clues yet...</div>}
+                    {clueFeed.map((c, i) => (
+                      <div key={i} className="bg-slate-100 dark:bg-gray-800 p-2 rounded-lg border border-slate-300 dark:border-gray-700 flex flex-col slide-in-bottom">
+                        <span className="font-bold text-blue-400 text-[10px] mb-0.5 uppercase">{c.username}</span> 
+                        <span className="italic text-xs md:text-sm">"{c.text}"</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full text-gray-600 italic gap-1 bg-slate-100 dark:bg-gray-800/50 rounded-lg p-2">
+                    <span className="text-2xl">🙈</span>
+                    <span className="text-xs text-center">Chameleons cannot see the live feed.</span>
+                  </div>
+                )}
+              </div>
+
+              {/* Clue Box — now at bottom */}
               <div className="bg-slate-200 dark:bg-gray-700 p-3 md:p-4 rounded-xl shadow-lg border border-slate-300 dark:border-gray-600 shrink-0">
                 <h4 className="font-bold mb-2 text-sm md:text-base">Clue Box</h4>
                 {hasSubmittedClue ? (
@@ -346,27 +367,6 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                     ) : (
                       <p className="text-[11px] text-slate-400 dark:text-gray-500 italic animate-pulse leading-tight">Waiting for a villager...</p>
                     )}
-                  </div>
-                )}
-              </div>
-
-              {/* Live Feed */}
-              <div className="bg-slate-50 dark:bg-gray-900 p-3 md:p-4 rounded-xl border border-slate-300 dark:border-gray-700 shadow-inner flex flex-col flex-1 min-h-[120px]">
-                <h4 className="font-bold mb-2 text-slate-500 dark:text-gray-400 shrink-0 text-sm">Live Feed</h4>
-                {!myRoleData?.isChameleon ? (
-                  <div className="space-y-2 flex-1 overflow-y-auto pr-1">
-                    {clueFeed.length === 0 && <div className="text-xs text-slate-400 dark:text-gray-500 italic">No clues yet...</div>}
-                    {clueFeed.map((c, i) => (
-                      <div key={i} className="bg-slate-100 dark:bg-gray-800 p-2 rounded-lg border border-slate-300 dark:border-gray-700 flex flex-col slide-in-bottom">
-                        <span className="font-bold text-blue-400 text-[10px] mb-0.5 uppercase">{c.username}</span> 
-                        <span className="italic text-xs md:text-sm">"{c.text}"</span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-center justify-center h-full text-gray-600 italic gap-1 bg-slate-100 dark:bg-gray-800/50 rounded-lg p-2">
-                    <span className="text-2xl">🙈</span>
-                    <span className="text-xs text-center">Chameleons cannot see the live feed.</span>
                   </div>
                 )}
               </div>

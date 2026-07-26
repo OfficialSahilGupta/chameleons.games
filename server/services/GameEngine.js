@@ -261,8 +261,9 @@ class GameEngine {
       this.io.to(`room:${roomCode}`).emit('vote:submitted', { userId: voterId });
     }
 
-    const expectedVotes = game.players.filter(p => p.isOnline !== false).length;
-    if (game.votes.length >= expectedVotes) {
+    const onlinePlayers = game.players.filter(p => p.isOnline !== false);
+    const expectedVotes = onlinePlayers.length;
+    if (expectedVotes > 0 && game.votes.length >= expectedVotes) {
       clearTimeout(game.timerTimeout);
       this.endVoting(roomCode);
     }

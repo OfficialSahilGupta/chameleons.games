@@ -185,7 +185,7 @@ class RoomService {
       throw new Error(`Need at least ${room.settings.minPlayers} players`);
     }
 
-    const allReady = room.players.every(p => p.isReady || p.userId._id.toString() === hostId.toString());
+    const allReady = room.players.every(p => p.isReady || p.userId._id.toString() === room.hostId._id.toString());
     if (!allReady) {
       throw new Error('All players must be ready');
     }

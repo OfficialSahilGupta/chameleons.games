@@ -18,6 +18,7 @@ export default function Room() {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [gamePhase, setGamePhase] = useState<string>('lobby');
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
+  const [popupPos, setPopupPos] = useState<{ top: number; left: number } | null>(null);
   const [notifications, setNotifications] = useState<{id: string, text: string}[]>([]);
   const [isMobileChatOpen, setIsMobileChatOpen] = useState(false);
   const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
@@ -182,6 +183,7 @@ export default function Room() {
     if (!isHost) return;
     socket?.emit('room:kickPlayer', { code, targetUserId });
     setSelectedPlayerId(null);
+    setPopupPos(null);
   };
 
   const handlePromoteHost = (targetUserId: string) => {
@@ -191,6 +193,7 @@ export default function Room() {
         alert(response.message);
       } else {
         setSelectedPlayerId(null);
+        setPopupPos(null);
       }
     });
   };
@@ -314,14 +317,29 @@ export default function Room() {
                     const isPlayerHost = String(p.userId._id || p.userId) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(p.userId._id || p.userId)));
                     const isSelected = String(selectedPlayerId) === String(p.userId._id || p.userId);
                     const playerUserIdStr = String(p.userId._id || p.userId);
+                    const canShowActions = isHost && String(currentUserId) !== playerUserIdStr && room.status === 'lobby';
                     
                     return (
                       <div 
                         key={playerUserIdStr} 
-                        className={`relative flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer group ${
+                        className={`relative flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer ${
                           isSelected ? 'bg-slate-100 dark:bg-slate-800/80 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-700/50 hover:border-green-500/50 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                         }`}
-                        onClick={() => setSelectedPlayerId(isSelected ? null : playerUserIdStr)}
+                        onClick={(e) => {
+                          if (canShowActions) {
+                            if (isSelected) {
+                              setSelectedPlayerId(null);
+                              setPopupPos(null);
+                            } else {
+                              const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                              setSelectedPlayerId(playerUserIdStr);
+                              setPopupPos({
+                                top: rect.bottom + window.scrollY + 8,
+                                left: Math.min(rect.left + window.scrollX, window.innerWidth - 220)
+                              });
+                            }
+                          }
+                        }}
                       >
                         <div className="relative">
                           <img 
@@ -342,39 +360,18 @@ export default function Room() {
                             <span className={`font-bold truncate ${p.isConnected ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-gray-500'}`}>{p.userId.username}</span>
                             {playerUserIdStr === String(currentUserId) && <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest shrink-0">(You)</span>}
                           </div>
-                          
-                          {!isSelected && (
-                            <div className="text-xs mt-1 font-bold tracking-widest uppercase">
-                              {isPlayerHost ? (
-                                <span className="text-yellow-400">Host</span>
-                              ) : (
-                                <span className={p.isReady ? 'text-green-400' : 'text-slate-400 dark:text-gray-500'}>
-                                  {p.isReady ? 'Ready' : 'Waiting'}
-                                </span>
-                              )}
-                            </div>
-                          )}
-
-                          {isSelected && (
-                            <div className="flex flex-wrap items-center gap-2 mt-3">
-                              {isHost && String(currentUserId) !== playerUserIdStr && room.status === 'lobby' ? (
-                                <>
-                                  <button onClick={(e) => { e.stopPropagation(); handleKickPlayer(playerUserIdStr); }} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-black tracking-widest uppercase transition-all bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-300 dark:border-red-500/20 hover:bg-red-200 dark:hover:bg-red-500/30 shadow-sm hover:scale-105">
-                                    <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
-                                    KICK
-                                  </button>
-                                  {!isPlayerHost && (
-                                    <button onClick={(e) => { e.stopPropagation(); handlePromoteHost(playerUserIdStr); }} className="flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] sm:text-xs font-black tracking-widest uppercase transition-all bg-yellow-100 dark:bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-300 dark:border-yellow-500/20 hover:bg-yellow-200 dark:hover:bg-yellow-500/30 shadow-sm hover:scale-105">
-                                      <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
-                                      PROMOTE
-                                    </button>
-                                  )}
-                                </>
-                              ) : (
-                                <span className="text-[9px] text-slate-400 dark:text-gray-500 tracking-widest uppercase w-full text-center py-1">
-                                  {isPlayerHost ? 'Room Admin' : 'No Actions Available'}
-                                </span>
-                              )}
+                          <div className="text-xs mt-1 font-bold tracking-widest uppercase">
+                            {isPlayerHost ? (
+                              <span className="text-yellow-400">Host</span>
+                            ) : (
+                              <span className={p.isReady ? 'text-green-400' : 'text-slate-400 dark:text-gray-500'}>
+                                {p.isReady ? 'Ready' : 'Waiting'}
+                              </span>
+                            )}
+                          </div>
+                          {canShowActions && (
+                            <div className="text-[9px] text-slate-400 dark:text-slate-500 mt-1 tracking-widest uppercase">
+                              {isSelected ? 'Click again to close ▲' : 'Click for options ▼'}
                             </div>
                           )}
                         </div>
@@ -481,6 +478,58 @@ export default function Room() {
           isCreateMode={false}
         />
       )}
+
+      {/* Floating popup for kick/promote — rendered outside card grid to avoid overflow clipping */}
+      {selectedPlayerId && popupPos && (() => {
+        const targetPlayer = room.players.find((p: any) => String(p.userId._id || p.userId) === selectedPlayerId);
+        if (!targetPlayer) return null;
+        const playerUserIdStr = selectedPlayerId;
+        const isPlayerHost = String(targetPlayer.userId._id || targetPlayer.userId) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(targetPlayer.userId._id || targetPlayer.userId)));
+        const canAct = isHost && String(currentUserId) !== playerUserIdStr && room.status === 'lobby';
+        if (!canAct) return null;
+        return (
+          <>
+            {/* Backdrop */}
+            <div
+              className="fixed inset-0 z-[200]"
+              onClick={() => { setSelectedPlayerId(null); setPopupPos(null); }}
+            />
+            {/* Popup */}
+            <div
+              className="fixed z-[201] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] p-4 min-w-[200px]"
+              style={{ top: popupPos.top, left: popupPos.left }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="text-[10px] font-black tracking-widest uppercase text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
+                <img
+                  src={targetPlayer.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${targetPlayer.userId.username}`}
+                  alt="avatar"
+                  className="w-6 h-6 rounded-full"
+                />
+                {targetPlayer.userId.username}
+              </div>
+              <div className="flex flex-col gap-2">
+                <button
+                  onClick={() => handleKickPlayer(playerUserIdStr)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black tracking-widest uppercase bg-gradient-to-r from-red-600 to-rose-600 text-white border border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)] hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:scale-105 transition-all"
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                  Kick Player
+                </button>
+                {!isPlayerHost && (
+                  <button
+                    onClick={() => handlePromoteHost(playerUserIdStr)}
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black tracking-widest uppercase bg-gradient-to-r from-amber-500 to-yellow-400 text-black border border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-105 transition-all"
+                  >
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                    Make Co-host
+                  </button>
+                )}
+              </div>
+            </div>
+          </>
+        );
+      })()}
     </div>
   );
 }

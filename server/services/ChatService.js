@@ -28,11 +28,27 @@ class ChatService {
       .lean();
   }
 
-  async addMessage(roomCode, userId, username, text, type = 'chat', replyTo = null) {
+  async addMessage(roomCode, userId, username, text, type = 'chat', replyToId = null) {
     const room = await Room.findOne({ code: roomCode });
     if (!room) throw new Error('Room not found');
 
     const cleanText = this.filterProfanity(text);
+
+    // Resolve replyTo: accepts either an id string or already-formed object
+    let replyTo = null;
+    if (replyToId) {
+      const refId = typeof replyToId === 'object' ? replyToId.messageId || replyToId._id : replyToId;
+      if (refId) {
+        const refMsg = await ChatMessage.findById(refId).lean();
+        if (refMsg) {
+          replyTo = {
+            messageId: String(refMsg._id),
+            username: refMsg.username,
+            text: refMsg.text
+          };
+        }
+      }
+    }
 
     const msg = new ChatMessage({
       roomId: room._id,
@@ -54,7 +70,8 @@ class ChatService {
         text: cleanText,
         type,
         replyTo,
-        createdAt: msg.createdAt
+        reactions: [],
+        timestamp: msg.createdAt
       });
     }
 
@@ -93,6 +110,7 @@ class ChatService {
 
     if (this.io) {
       this.io.to(`room:${roomCode}`).emit('chat:reactionUpdated', {
+        _id: msg._id,
         messageId: msg._id,
         reactions: msg.reactions
       });
