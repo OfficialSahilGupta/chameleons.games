@@ -414,8 +414,14 @@ export default function Room() {
                           />
                           <div className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-slate-100 dark:border-slate-800 ${p.isConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'} z-10`}></div>
                           {isPlayerHost && (
-                            <div className="absolute -top-2 -right-2 bg-yellow-500 rounded-full p-1 shadow-[0_0_10px_rgba(234,179,8,0.5)] z-20">
-                              <svg className="w-3 h-3 text-black" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7.4-6.3-4.8-6.3 4.8 2.3-7.4-6-4.6h7.6z"/></svg>
+                            <div className="absolute -top-[11px] left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                              <svg width="22" height="18" viewBox="0 0 24 24" fill="#FBBF24" stroke="#92400e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M3 19c0 2 18 2 18 0L19 7l-4 5-3-9-3 9-4-5 2 12z" />
+                                <circle cx="12" cy="3" r="1.5" fill="#FEF08A" stroke="none" />
+                                <circle cx="5" cy="7" r="1.5" fill="#FEF08A" stroke="none" />
+                                <circle cx="19" cy="7" r="1.5" fill="#FEF08A" stroke="none" />
+                                <path d="M4 21.5 q 8 2 16 0" stroke="#92400e" strokeWidth="2" fill="none" />
+                              </svg>
                             </div>
                           )}
                         </div>
