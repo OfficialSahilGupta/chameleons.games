@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuthStore } from '../store/authStore';
 import UserProfileModal from './UserProfileModal';
 import { useNavigate } from 'react-router-dom';
@@ -141,9 +142,9 @@ export default function UserMenu() {
         )}
       </div>
 
-      {isEditNameOpen && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 fade-up">
-          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden p-6 relative">
+      {isEditNameOpen && createPortal(
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 fade-in">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden p-6 relative fade-up">
             <button 
               onClick={() => setIsEditNameOpen(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
@@ -196,7 +197,7 @@ export default function UserMenu() {
             </form>
           </div>
         </div>
-      )}
+      , document.body)}
 
       <UserProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
     </>
