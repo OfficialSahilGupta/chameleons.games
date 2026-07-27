@@ -8,7 +8,7 @@ const RoomSchema = new mongoose.Schema({
   settings: {
     maxPlayers: { type: Number, default: 20 },
     minPlayers: { type: Number, default: 2 },
-    roundCount: { type: Number, default: 3 },
+    roundCount: { type: Number, default: 5, enum: [5, 10, 15, 20] },
     timerSeconds: { type: Number, default: 30 },
     discussionSeconds: { type: Number, default: 60 },
     votingSeconds: { type: Number, default: 30 },

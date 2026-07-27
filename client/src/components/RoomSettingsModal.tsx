@@ -13,7 +13,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
   
   const [name, setName] = useState('');
   const [maxPlayers, setMaxPlayers] = useState(8);
-  const [roundCount, setRoundCount] = useState(3);
+  const [roundCount, setRoundCount] = useState(5);
   const [timerSeconds, setTimerSeconds] = useState(30);
   const [discussionSeconds, setDiscussionSeconds] = useState(60);
   const [votingSeconds, setVotingSeconds] = useState(30);
@@ -46,7 +46,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
       if (initialSettings.name) setName(initialSettings.name);
       if (initialSettings.settings) {
         setMaxPlayers(initialSettings.settings.maxPlayers || 8);
-        setRoundCount(initialSettings.settings.roundCount || 3);
+        setRoundCount(initialSettings.settings.roundCount || 5);
         setTimerSeconds(initialSettings.settings.timerSeconds || 30);
         setDiscussionSeconds(initialSettings.settings.discussionSeconds || 60);
         setVotingSeconds(initialSettings.settings.votingSeconds || 30);
@@ -152,17 +152,24 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
               {/* Rounds */}
               <div>
                 <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Number of Rounds</label>
-                <div className="relative">
-                  <input 
-                    type="number" 
-                    min="1" max="10" 
-                    value={roundCount}
-                    onChange={e => setRoundCount(parseInt(e.target.value))}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-100 dark:focus:bg-slate-800/60 text-slate-900 dark:text-white font-mono text-center text-lg transition-all peer"
-                  />
-                  <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
+                <div className="grid grid-cols-4 gap-2">
+                  {[5, 10, 15, 20].map(n => (
+                    <button
+                      key={n}
+                      type="button"
+                      onClick={() => setRoundCount(n)}
+                      className={`py-3 rounded-xl font-black text-lg font-mono transition-all border ${
+                        roundCount === n
+                          ? 'bg-green-500/20 border-green-500 text-green-400 shadow-[0_0_12px_rgba(34,197,94,0.3)]'
+                          : 'bg-slate-100 dark:bg-slate-800/40 border-slate-600/30 text-slate-700 dark:text-gray-300 hover:border-green-500/50 hover:bg-slate-200 dark:hover:bg-slate-800/60'
+                      }`}
+                    >
+                      {n}
+                    </button>
+                  ))}
                 </div>
               </div>
+
 
               {/* Timer */}
               <div>

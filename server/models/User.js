@@ -1,5 +1,11 @@
 const mongoose = require('mongoose');
 
+const roundTypeSchema = {
+  score: { type: Number, default: 0 },
+  wins: { type: Number, default: 0 },
+  gamesPlayed: { type: Number, default: 0 }
+};
+
 const UserSchema = new mongoose.Schema({
   username: { type: String, required: true },
   email: { type: String }, // Optional
@@ -12,6 +18,26 @@ const UserSchema = new mongoose.Schema({
     gamesWon: { type: Number, default: 0 },
     timesCaughtAsChameleon: { type: Number, default: 0 },
     timesVotedCorrectly: { type: Number, default: 0 }
+  },
+  // Leaderboard data (only updated for signed-in, non-guest users)
+  leaderboard: {
+    totalScore: { type: Number, default: 0 },
+    // Per-role scores
+    asChameleon: {
+      score: { type: Number, default: 0 },
+      wins: { type: Number, default: 0 },
+      gamesPlayed: { type: Number, default: 0 }
+    },
+    asVillager: {
+      score: { type: Number, default: 0 },
+      wins: { type: Number, default: 0 },
+      gamesPlayed: { type: Number, default: 0 }
+    },
+    // Per round-type breakdowns
+    rounds5: roundTypeSchema,
+    rounds10: roundTypeSchema,
+    rounds15: roundTypeSchema,
+    rounds20: roundTypeSchema
   },
   createdAt: { type: Date, default: Date.now }
 });

@@ -104,4 +104,32 @@ router.put('/username', authMiddleware, async (req, res) => {
   }
 });
 
+// Get Leaderboard
+// Query params: ?role=chameleon|villager  &rounds=5|10|15|20
+router.get('/leaderboard', async (req, res) => {
+  try {
+    const { role, rounds } = req.query;
+
+    let sortField = 'leaderboard.totalScore';
+    if (role === 'chameleon') sortField = 'leaderboard.asChameleon.score';
+    else if (role === 'villager') sortField = 'leaderboard.asVillager.score';
+    else if (rounds === '5') sortField = 'leaderboard.rounds5.score';
+    else if (rounds === '10') sortField = 'leaderboard.rounds10.score';
+    else if (rounds === '15') sortField = 'leaderboard.rounds15.score';
+    else if (rounds === '20') sortField = 'leaderboard.rounds20.score';
+
+    const users = await User.find({ isGuest: { $ne: true } })
+      .select('username avatarUrl leaderboard')
+      .sort({ [sortField]: -1 })
+      .limit(50)
+      .lean();
+
+    res.json(users);
+  } catch (error) {
+    console.error('Leaderboard fetch error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
+

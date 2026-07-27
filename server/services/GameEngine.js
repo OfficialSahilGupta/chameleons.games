@@ -333,26 +333,26 @@ class GameEngine {
 
     const isChameleonEliminated = eliminatedId === game.chameleonId;
     
-    // Scoring logic
+    // Scoring logic:
+    //   Chameleon escapes (innocent eliminated)      → +100 for chameleon
+    //   Chameleon caught but guesses word correctly  → +100 for chameleon (still escapes penalty)
+    //   Villagers catch chameleon (failed guess)     → +50 for every villager
     if (isChameleonEliminated) {
       if (chameleonGuessedCorrectly) {
-        // Chameleon caught, but guessed word -> +3 points
+        // Chameleon caught, but saved themselves by guessing the word → chameleon gets points
         game.players.forEach(p => {
-          if (p.id === game.chameleonId) p.score += 3;
+          if (p.id === game.chameleonId) p.score += 100;
         });
       } else {
-        // Chameleon caught, failed guess -> +1 for villagers who voted for chameleon
-        game.votes.forEach(v => {
-          if (v.votedForId === game.chameleonId && v.voterId !== game.chameleonId) {
-            const villager = game.players.find(p => p.id === v.voterId);
-            if (villager) villager.score += 1;
-          }
+        // Villagers successfully caught the chameleon and it failed the guess → villagers win
+        game.players.forEach(p => {
+          if (p.id !== game.chameleonId) p.score += 50;
         });
       }
     } else {
-      // Innocent eliminated -> Chameleon survived -> +2 points
+      // Innocent eliminated → Chameleon survived → chameleon wins
       game.players.forEach(p => {
-        if (p.id === game.chameleonId) p.score += 2;
+        if (p.id === game.chameleonId) p.score += 100;
       });
     }
 
@@ -390,10 +390,67 @@ class GameEngine {
     game.phase = 'game_over';
     this.broadcastState(roomCode, game);
 
-    // Keep it in ACTIVE_GAMES so the frontend can still view the score?
-    // We should delete it when room is reset to lobby.
-    // For now, let's keep it until Play Again is clicked (which restarts game engine).
-    // Actually, `initializeGame` will overwrite it anyway.
+    // Persist leaderboard scores for signed-in (non-guest) users only
+    await this.saveLeaderboardScores(game);
+  }
+
+  async saveLeaderboardScores(game) {
+    const User = require('../models/User');
+    const roundCount = game.settings.roundCount;
+
+    // Map roundCount to the leaderboard field key
+    const roundKey = {
+      5: 'rounds5',
+      10: 'rounds10',
+      15: 'rounds15',
+      20: 'rounds20'
+    }[roundCount] || null;
+
+    for (const player of game.players) {
+      try {
+        const user = await User.findById(player.id);
+        if (!user || user.isGuest) continue; // Skip guests — no persistent leaderboard for them
+
+        const isChameleon = player.id === game.chameleonId;
+        const playerScore = player.score || 0;
+
+        // Determine win condition
+        // Chameleon wins if they scored 100 in this game; villager wins if they scored 50
+        const won = playerScore > 0;
+
+        // Ensure leaderboard sub-document exists
+        if (!user.leaderboard) user.leaderboard = {};
+
+        // Total score
+        user.leaderboard.totalScore = (user.leaderboard.totalScore || 0) + playerScore;
+
+        // Role-based stats
+        if (isChameleon) {
+          if (!user.leaderboard.asChameleon) user.leaderboard.asChameleon = { score: 0, wins: 0, gamesPlayed: 0 };
+          user.leaderboard.asChameleon.score += playerScore;
+          user.leaderboard.asChameleon.gamesPlayed += 1;
+          if (won) user.leaderboard.asChameleon.wins += 1;
+        } else {
+          if (!user.leaderboard.asVillager) user.leaderboard.asVillager = { score: 0, wins: 0, gamesPlayed: 0 };
+          user.leaderboard.asVillager.score += playerScore;
+          user.leaderboard.asVillager.gamesPlayed += 1;
+          if (won) user.leaderboard.asVillager.wins += 1;
+        }
+
+        // Round-type stats
+        if (roundKey) {
+          if (!user.leaderboard[roundKey]) user.leaderboard[roundKey] = { score: 0, wins: 0, gamesPlayed: 0 };
+          user.leaderboard[roundKey].score += playerScore;
+          user.leaderboard[roundKey].gamesPlayed += 1;
+          if (won) user.leaderboard[roundKey].wins += 1;
+        }
+
+        user.markModified('leaderboard');
+        await user.save();
+      } catch (err) {
+        console.error(`[Leaderboard] Failed to save score for player ${player.id}:`, err.message);
+      }
+    }
   }
 
   broadcastState(roomCode, game, extraPayload = {}) {
