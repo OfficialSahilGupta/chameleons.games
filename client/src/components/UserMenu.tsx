@@ -10,6 +10,7 @@ export default function UserMenu() {
   const [isEditNameOpen, setIsEditNameOpen] = useState(false);
   const [newName, setNewName] = useState('');
   const [isSavingName, setIsSavingName] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
@@ -39,6 +40,7 @@ export default function UserMenu() {
     e.preventDefault();
     if (!newName.trim()) return;
     setIsSavingName(true);
+    setError(null);
     try {
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/username', {
         method: 'PUT',
@@ -51,10 +53,10 @@ export default function UserMenu() {
         setIsEditNameOpen(false);
         setNewName('');
       } else {
-        alert(data.message || 'Failed to update name');
+        setError(data.message || 'Failed to update name');
       }
     } catch {
-      alert('Network error');
+      setError('Network error');
     } finally {
       setIsSavingName(false);
     }
@@ -105,7 +107,7 @@ export default function UserMenu() {
             )}
             {user.isGuest && (
               <button 
-                onClick={() => { setIsDropdownOpen(false); setNewName(user.username); setIsEditNameOpen(true); }}
+                onClick={() => { setIsDropdownOpen(false); setNewName(user.username); setError(null); setIsEditNameOpen(true); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -154,6 +156,14 @@ export default function UserMenu() {
             <p className="text-sm text-slate-500 dark:text-gray-400 mb-6">Choose a new alias for your current session.</p>
             
             <form onSubmit={handleEditName} className="flex flex-col gap-4">
+              {error && (
+                <div className="flex items-start gap-2 p-3 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400">
+                  <svg className="w-4 h-4 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <div className="text-xs font-bold">{error}</div>
+                </div>
+              )}
               <input 
                 type="text" 
                 value={newName} 

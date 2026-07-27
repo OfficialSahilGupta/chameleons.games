@@ -25,6 +25,14 @@ export default function Room() {
   const [joinPassword, setJoinPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
+  const showToast = (text: string) => {
+    const id = Math.random().toString(36).substring(7);
+    setNotifications(prev => [...prev, { id, text }]);
+    setTimeout(() => {
+      setNotifications(prev => prev.filter(n => n.id !== id));
+    }, 5000);
+  };
+
   useEffect(() => {
     if (!token || !user) {
       navigate('/');
@@ -81,11 +89,7 @@ export default function Room() {
     });
 
     newSocket.on('room:notification', ({ text }) => {
-      const id = Math.random().toString(36).substring(7);
-      setNotifications(prev => [...prev, { id, text }]);
-      setTimeout(() => {
-        setNotifications(prev => prev.filter(n => n.id !== id));
-      }, 5000);
+      showToast(text);
     });
 
     return () => {
@@ -175,7 +179,7 @@ export default function Room() {
   const handleStartGame = () => {
     if (!isHost) return;
     socket?.emit('room:startGame', { code }, (res: any) => {
-      if (!res.success) alert(res.message);
+      if (!res.success) showToast(res.message);
     });
   };
 
@@ -190,7 +194,7 @@ export default function Room() {
     if (!socket) return;
     socket.emit('room:promoteHost', { code, targetUserId }, (response: any) => {
       if (!response.success) {
-        alert(response.message);
+        showToast(response.message);
       } else {
         setSelectedPlayerId(null);
         setPopupPos(null);

@@ -124,37 +124,21 @@ export default function Support() {
     <PageLayout title="Support Us" fullWidth>
       <style>{`
         @keyframes steam {
-          0%   { transform: translateY(0px) scale(1); opacity: 0.7; }
-          100% { transform: translateY(-18px) scale(0.6); opacity: 0; }
+          0%   { transform: translateY(0px) scale(1); opacity: 0.4; }
+          100% { transform: translateY(-12px) scale(0.8); opacity: 0; }
         }
-        .steam-1 { animation: steam 2s ease-in-out infinite; }
-        .steam-2 { animation: steam 2s ease-in-out 0.35s infinite; }
-        .steam-3 { animation: steam 2s ease-in-out 0.7s infinite; }
+        .steam-1 { animation: steam 3.5s ease-in-out infinite; }
+        .steam-2 { animation: steam 3.5s ease-in-out 0.8s infinite; }
+        .steam-3 { animation: steam 3.5s ease-in-out 1.6s infinite; }
 
         @keyframes float-cup {
           0%, 100% { transform: translateY(0px); }
-          50%       { transform: translateY(-5px); }
+          50%       { transform: translateY(-3px); }
         }
-        .float-cup { animation: float-cup 3.5s ease-in-out infinite; }
+        .float-cup { animation: float-cup 5s ease-in-out infinite; }
 
-        @keyframes shine-sweep {
-          0%   { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
-        .shine-cta {
-          background: linear-gradient(90deg, #FFDD00, #FFA500, #FFDD00);
-          background-size: 200% auto;
-          animation: shine-sweep 2.8s linear infinite;
-        }
-
-        @keyframes glow-pulse {
-          0%, 100% { box-shadow: 0 0 20px rgba(251,191,36,0.3); }
-          50%       { box-shadow: 0 0 40px rgba(251,191,36,0.55); }
-        }
-        .featured-glow { animation: glow-pulse 2.5s ease-in-out infinite; }
-
-        .tier-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .tier-card:hover { transform: translateY(-4px) scale(1.015); }
+        .tier-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
+        .tier-card:hover { transform: translateY(-4px) scale(1.01); }
       `}</style>
 
       {/* ── Outer shell — 3 flex zones (stack and scroll on mobile, fill viewport on desktop) ── */}
@@ -196,7 +180,7 @@ export default function Support() {
             href={COFFEE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="shine-cta shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-base text-slate-900 hover:scale-105 transition-transform duration-200"
+            className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-base text-amber-600 dark:text-amber-400 bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 transition-all duration-300"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
@@ -220,15 +204,15 @@ export default function Support() {
               className={`
                 tier-card group relative flex flex-col flex-1 rounded-2xl border
                 bg-gradient-to-b ${accentFrom} ${accentTo}
-                ${borderIdle} ${borderHover} ${glowColor}
-                ${featured ? 'featured-glow' : ''}
+                ${borderIdle} ${borderHover}
+                ${featured ? 'shadow-xl shadow-amber-500/5 dark:shadow-amber-900/20' : glowColor}
                 backdrop-blur-sm p-6 no-underline overflow-hidden
               `}
             >
               {/* "Most Popular" badge */}
               {badge && (
                 <div className="absolute top-0 left-0 right-0 flex justify-center">
-                  <span className="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 text-xs font-black px-4 py-1 rounded-b-xl uppercase tracking-widest shadow-lg">
+                  <span className="bg-amber-400/20 backdrop-blur-md border border-amber-400/30 text-amber-600 dark:text-amber-400 text-[10px] font-black px-4 py-1 rounded-b-xl uppercase tracking-widest">
                     {badge}
                   </span>
                 </div>

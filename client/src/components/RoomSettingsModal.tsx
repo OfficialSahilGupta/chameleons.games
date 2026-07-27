@@ -22,6 +22,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
   const [isPrivate, setIsPrivate] = useState(false);
   const [password, setPassword] = useState('');
   const [allowSpectators, setAllowSpectators] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/categories')
@@ -63,12 +64,13 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
 
   const handleToggleCategory = (catName: string) => {
     setEnabledCategories([catName]);
+    setError(null);
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     if (enabledCategories.length === 0) {
-      alert("Please select at least one category.");
+      setError("Please select at least one category.");
       return;
     }
     
@@ -113,8 +115,15 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
         </div>
 
         <div className="p-6 overflow-y-auto flex-1 custom-scrollbar">
+          {error && (
+            <div className="mb-6 flex items-start gap-2 p-3 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400">
+              <svg className="w-5 h-5 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <div className="text-sm font-bold">{error}</div>
+            </div>
+          )}
           <form id="room-settings-form" onSubmit={handleSave} className="flex flex-col gap-8">
-
             
             {/* Room Name */}
             <div>

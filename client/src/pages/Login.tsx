@@ -10,6 +10,7 @@ export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { setAuth, user } = useAuthStore();
   const navigate = useNavigate();
 
@@ -17,6 +18,7 @@ export default function Login() {
     e.preventDefault();
     if (!username) return;
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -24,8 +26,8 @@ export default function Login() {
       });
       const data = await res.json();
       if (res.ok) { setAuth(data.token, data.user); }
-      else alert(data.message || 'Login failed');
-    } catch { alert('Network error'); }
+      else setError(data.message || 'Login failed');
+    } catch { setError('Network error'); }
     finally { setLoading(false); }
   };
 
@@ -33,6 +35,7 @@ export default function Login() {
     e.preventDefault();
     if (!username || !password) return;
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/register', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -40,8 +43,8 @@ export default function Login() {
       });
       const data = await res.json();
       if (res.ok) { setAuth(data.token, data.user); }
-      else alert(data.message || 'Registration failed');
-    } catch { alert('Network error'); }
+      else setError(data.message || 'Registration failed');
+    } catch { setError('Network error'); }
     finally { setLoading(false); }
   };
 
@@ -49,6 +52,7 @@ export default function Login() {
     e.preventDefault();
     if (!username || !password) return;
     setLoading(true);
+    setError(null);
     try {
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/login', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -56,13 +60,13 @@ export default function Login() {
       });
       const data = await res.json();
       if (res.ok) { setAuth(data.token, data.user); }
-      else alert(data.message || 'Login failed');
-    } catch { alert('Network error'); }
+      else setError(data.message || 'Login failed');
+    } catch { setError('Network error'); }
     finally { setLoading(false); }
   };
 
   const switchMode = (m: 'guest' | 'login' | 'register') => {
-    setMode(m); setUsername(''); setPassword('');
+    setMode(m); setUsername(''); setPassword(''); setError(null);
   };
 
   const inputCls = 'w-full pl-4 pr-4 py-3.5 rounded-lg text-slate-900 dark:text-white text-sm transition-all duration-200 focus:outline-none';
@@ -432,6 +436,17 @@ export default function Login() {
                 );
               })}
             </div>
+            
+            {error && (
+              <div className="mb-6 flex items-start gap-3 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 backdrop-blur-md text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.15)] fade-up">
+                <svg className="w-5 h-5 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <div className="text-sm font-bold tracking-wide">
+                  {error}
+                </div>
+              </div>
+            )}
 
             {/* ── GUEST ── */}
             {mode === 'guest' && (
