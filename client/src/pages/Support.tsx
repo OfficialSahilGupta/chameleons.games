@@ -77,45 +77,45 @@ const TIERS: {
     name: 'Espresso', price: '$1', sub: 'A quick sip of support',
     perks: [
       { icon: <IconHeart className="w-3.5 h-3.5 text-rose-400 shrink-0" />, text: 'Our eternal gratitude' },
-      { icon: <IconSparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />, text: 'Good vibes, guaranteed' },
+      { icon: <IconSparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />, text: 'Good vibes, guaranteed' },
     ],
-    accentFrom: 'from-amber-500/10', accentTo: 'to-orange-500/5',
-    borderIdle: 'border-amber-500/20', borderHover: 'hover:border-amber-400/60',
-    glowColor: 'hover:shadow-[0_0_35px_rgba(251,191,36,0.15)]',
+    accentFrom: 'from-green-500/10', accentTo: 'to-emerald-500/5',
+    borderIdle: 'border-green-500/20', borderHover: 'hover:border-green-400/60',
+    glowColor: 'hover:shadow-[0_0_35px_rgba(52,211,153,0.15)]',
     badge: null, featured: false,
   },
   {
     name: 'Latte', price: '$5', sub: 'Fuel a whole feature sprint',
     perks: [
-      { icon: <IconRocket className="w-3.5 h-3.5 text-orange-400 shrink-0" />, text: 'Funds a feature sprint' },
-      { icon: <IconShield className="w-3.5 h-3.5 text-green-400 shrink-0" />, text: 'Squashes real bugs' },
+      { icon: <IconRocket className="w-3.5 h-3.5 text-green-400 shrink-0" />, text: 'Funds a feature sprint' },
+      { icon: <IconShield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />, text: 'Squashes real bugs' },
       { icon: <IconHeart className="w-3.5 h-3.5 text-rose-400 shrink-0" />, text: 'Name in our hearts' },
     ],
-    accentFrom: 'from-amber-400/20', accentTo: 'to-orange-500/10',
-    borderIdle: 'border-amber-400/40', borderHover: 'hover:border-amber-300/80',
-    glowColor: 'hover:shadow-[0_0_40px_rgba(251,191,36,0.25)]',
+    accentFrom: 'from-green-400/20', accentTo: 'to-emerald-500/10',
+    borderIdle: 'border-green-400/40', borderHover: 'hover:border-green-300/80',
+    glowColor: 'hover:shadow-[0_0_40px_rgba(52,211,153,0.25)]',
     badge: 'Most Popular', featured: true,
   },
   {
     name: 'Cold Brew', price: '$10', sub: 'Go all-in on Chameleons',
     perks: [
       { icon: <IconServer className="w-3.5 h-3.5 text-sky-400 shrink-0" />, text: 'Server upgrade fund' },
-      { icon: <IconStar className="w-3.5 h-3.5 text-yellow-400 shrink-0" />, text: 'Feature request priority' },
+      { icon: <IconStar className="w-3.5 h-3.5 text-teal-400 shrink-0" />, text: 'Feature request priority' },
       { icon: <IconMegaphone className="w-3.5 h-3.5 text-purple-400 shrink-0" />, text: 'Changelog shoutout' },
-      { icon: <IconBadge className="w-3.5 h-3.5 text-amber-400 shrink-0" />, text: 'VIP supporter badge' },
+      { icon: <IconBadge className="w-3.5 h-3.5 text-emerald-400 shrink-0" />, text: 'VIP supporter badge' },
     ],
-    accentFrom: 'from-yellow-500/10', accentTo: 'to-amber-600/5',
-    borderIdle: 'border-yellow-500/20', borderHover: 'hover:border-yellow-400/60',
-    glowColor: 'hover:shadow-[0_0_35px_rgba(251,191,36,0.15)]',
+    accentFrom: 'from-emerald-500/10', accentTo: 'to-teal-600/5',
+    borderIdle: 'border-emerald-500/20', borderHover: 'hover:border-emerald-400/60',
+    glowColor: 'hover:shadow-[0_0_35px_rgba(16,185,129,0.15)]',
     badge: null, featured: false,
   },
 ];
 
 const FUNDS = [
   { icon: <IconServer className="w-4 h-4 text-sky-400" />, color: 'text-sky-400', title: 'Server Costs', desc: 'Online 24/7' },
-  { icon: <IconShield className="w-4 h-4 text-green-400" />, color: 'text-green-400', title: 'Security', desc: 'Patches & updates' },
+  { icon: <IconShield className="w-4 h-4 text-emerald-400" />, color: 'text-emerald-400', title: 'Security', desc: 'Patches & updates' },
   { icon: <IconSparkles className="w-4 h-4 text-purple-400" />, color: 'text-purple-400', title: 'New Features', desc: 'New game modes' },
-  { icon: <IconCoffee className="w-4 h-4 text-amber-400" />, color: 'text-amber-400', title: 'Developer Fuel', desc: 'Late-night code' },
+  { icon: <IconCoffee className="w-4 h-4 text-green-400" />, color: 'text-green-400', title: 'Developer Fuel', desc: 'Late-night code' },
 ];
 
 /* ─── Page ───────────────────────────────────────────────────── */
@@ -142,14 +142,15 @@ export default function Support() {
           100% { background-position: 200% center; }
         }
         .shine-cta {
-          background: linear-gradient(90deg, #FFDD00, #FFA500, #FFDD00);
+          background: linear-gradient(90deg, #4ade80, #059669, #4ade80);
           background-size: 200% auto;
           animation: shine-sweep 2.8s linear infinite;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.2);
         }
 
         @keyframes glow-pulse {
-          0%, 100% { box-shadow: 0 0 20px rgba(251,191,36,0.3); }
-          50%       { box-shadow: 0 0 40px rgba(251,191,36,0.55); }
+          0%, 100% { box-shadow: 0 0 20px rgba(52,211,153,0.3); }
+          50%       { box-shadow: 0 0 40px rgba(52,211,153,0.55); }
         }
         .featured-glow { animation: glow-pulse 2.5s ease-in-out infinite; }
 
@@ -169,12 +170,12 @@ export default function Support() {
           <div className="relative float-cup shrink-0">
             {/* steam wisps */}
             <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex gap-1.5 pointer-events-none">
-              <span className="steam-1 block w-0.5 h-4 rounded-full bg-gradient-to-t from-amber-300/70 to-transparent" />
-              <span className="steam-2 block w-0.5 h-5 rounded-full bg-gradient-to-t from-amber-300/70 to-transparent" />
-              <span className="steam-3 block w-0.5 h-4 rounded-full bg-gradient-to-t from-amber-300/70 to-transparent" />
+              <span className="steam-1 block w-0.5 h-4 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
+              <span className="steam-2 block w-0.5 h-5 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
+              <span className="steam-3 block w-0.5 h-4 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/25 to-orange-600/15 border border-amber-500/30 flex items-center justify-center shadow-[0_0_25px_rgba(251,191,36,0.2)]">
-              <IconCoffee className="w-7 h-7 text-amber-400" />
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/25 to-emerald-600/15 border border-green-500/30 flex items-center justify-center shadow-[0_0_25px_rgba(52,211,153,0.2)]">
+              <IconCoffee className="w-7 h-7 text-green-400" />
             </div>
           </div>
 
@@ -182,7 +183,7 @@ export default function Support() {
           <div className="flex-1 min-w-0 text-center md:text-left">
             <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
               Keep Chameleons{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500">
                 Free &amp; Alive
               </span>
             </h1>
@@ -228,24 +229,24 @@ export default function Support() {
               {/* "Most Popular" badge */}
               {badge && (
                 <div className="absolute top-0 left-0 right-0 flex justify-center">
-                  <span className="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-900 text-xs font-black px-4 py-1 rounded-b-xl uppercase tracking-widest shadow-lg">
+                  <span className="bg-gradient-to-r from-green-400 to-emerald-500 text-slate-900 text-xs font-black px-4 py-1 rounded-b-xl uppercase tracking-widest shadow-lg">
                     {badge}
                   </span>
                 </div>
               )}
 
               {/* Decorative glow orb behind price */}
-              <div className={`absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-3xl pointer-events-none ${featured ? 'bg-amber-400/20' : 'bg-amber-400/8'}`} />
+              <div className={`absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full blur-3xl pointer-events-none ${featured ? 'bg-green-400/20' : 'bg-green-400/8'}`} />
 
               {/* Top: tier name + subtitle */}
               <div className={`flex flex-col gap-1 ${badge ? 'mt-5' : ''}`}>
-                <span className="text-sm font-black uppercase tracking-widest text-amber-500/80">{name}</span>
+                <span className="text-sm font-black uppercase tracking-widest text-green-500/80">{name}</span>
                 <span className="text-sm text-slate-500 dark:text-gray-400 font-medium leading-tight">{sub}</span>
               </div>
 
               {/* Center: BIG price — visual anchor */}
               <div className="flex-1 flex flex-col items-center justify-center py-4 relative">
-                <span className={`font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b ${featured ? 'from-amber-300 to-orange-500' : 'from-amber-400 to-orange-600'} leading-none`}
+                <span className={`font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b ${featured ? 'from-green-300 to-emerald-500' : 'from-green-400 to-emerald-600'} leading-none`}
                   style={{ fontSize: 'clamp(4rem, 7vw, 5.5rem)' }}>
                   {price}
                 </span>
@@ -265,11 +266,11 @@ export default function Support() {
               </ul>
 
               {/* CTA row */}
-              <div className={`flex items-center justify-between rounded-xl px-4 py-2.5 border transition-all duration-200 ${featured ? 'bg-amber-400/20 border-amber-400/30 group-hover:bg-amber-400/30' : 'bg-white/5 border-white/10 group-hover:bg-white/10'}`}>
-                <span className={`text-sm font-black uppercase tracking-wider ${featured ? 'text-amber-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-amber-400'} transition-colors`}>
+              <div className={`flex items-center justify-between rounded-xl px-4 py-2.5 border transition-all duration-200 ${featured ? 'bg-green-400/20 border-green-400/30 group-hover:bg-green-400/30' : 'bg-white/5 border-white/10 group-hover:bg-white/10'}`}>
+                <span className={`text-sm font-black uppercase tracking-wider ${featured ? 'text-green-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-green-400'} transition-colors`}>
                   Support
                 </span>
-                <span className={`transition-all duration-200 group-hover:translate-x-1 ${featured ? 'text-amber-400' : 'text-slate-400 dark:text-gray-500 group-hover:text-amber-400'}`}>
+                <span className={`transition-all duration-200 group-hover:translate-x-1 ${featured ? 'text-green-400' : 'text-slate-400 dark:text-gray-500 group-hover:text-green-400'}`}>
                   <IconArrowRight />
                 </span>
               </div>
