@@ -256,6 +256,8 @@ io.on('connection', (socket) => {
   socket.on('room:playAgain', async ({ code }, callback) => {
     try {
       await roomService.resetRoom(code, socket.user.id);
+      engine.resetGame(code);
+      
       emitRoomState(code);
       broadcastRooms();
       if (callback) callback({ success: true });

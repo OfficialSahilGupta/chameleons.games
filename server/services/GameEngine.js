@@ -14,7 +14,6 @@ class GameEngine {
     const room = await Room.findOne({ code: roomCode }).populate('players.userId');
     if (!room) throw new Error('Room not found');
 
-    // Check if game already running
     if (ACTIVE_GAMES.has(roomCode)) return;
 
     // Initialize scores if not present
@@ -45,6 +44,17 @@ class GameEngine {
     ACTIVE_GAMES.set(roomCode, gameState);
     await chatService.addSystemMessage(roomCode, `Round ${gameState.currentRoundNumber} started!`);
     await this.startRound(roomCode);
+  }
+
+  resetGame(roomCode) {
+    const game = ACTIVE_GAMES.get(roomCode);
+    if (game && game.timerTimeout) {
+      clearTimeout(game.timerTimeout);
+    }
+    ACTIVE_GAMES.delete(roomCode);
+    if (this.io) {
+      this.io.to(`room:${roomCode}`).emit('game:state', null);
+    }
   }
 
   async startRound(roomCode) {
@@ -499,6 +509,27 @@ class GameEngine {
     if (player) {
       player.isOnline = false;
       this.broadcastState(roomCode, game);
+      this.checkPhaseCompletion(roomCode);
+    }
+  }
+
+  checkPhaseCompletion(roomCode) {
+    const game = ACTIVE_GAMES.get(roomCode);
+    if (!game) return;
+    const onlinePlayers = game.players.filter(p => p.isOnline !== false);
+    
+    if (game.phase === 'clue_writing') {
+      const expectedClues = onlinePlayers.length;
+      if (game.clues.length >= expectedClues) {
+        clearTimeout(game.timerTimeout);
+        this.endClueWriting(roomCode);
+      }
+    } else if (game.phase === 'voting') {
+      const expectedVotes = onlinePlayers.length;
+      if (game.votes.length >= expectedVotes) {
+        clearTimeout(game.timerTimeout);
+        this.endVoting(roomCode);
+      }
     }
   }
 }
