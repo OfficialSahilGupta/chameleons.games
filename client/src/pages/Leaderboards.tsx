@@ -213,11 +213,11 @@ export default function Leaderboards() {
       </header>
 
       {/* ── MAIN ─────────────────────────────────────────────── */}
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-4 md:px-12 py-8">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 items-start">
+      <div className="flex-1 min-h-0 overflow-hidden z-10 px-4 md:px-12 py-8">
+        <div className="max-w-7xl mx-auto h-full flex flex-col lg:flex-row gap-8 items-start">
 
           {/* ── LEFT: Leaderboard list ──────────────────────── */}
-          <div className="flex-1 w-full flex flex-col gap-4 min-w-0">
+          <div className="flex-1 w-full h-full flex flex-col gap-4 min-w-0 pb-4">
 
             {/* Section header */}
             <div className="flex items-center justify-between mb-2">
@@ -248,7 +248,8 @@ export default function Leaderboards() {
             </div>
 
             {/* Board */}
-            {loading ? (
+            <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pr-2">
+              {loading ? (
               <div className="space-y-2.5">
                 {[...Array(8)].map((_, i) => <SkeletonRow key={i} delay={i * 60} />)}
               </div>
@@ -340,10 +341,20 @@ export default function Leaderboards() {
                 })}
               </div>
             )}
+            </div>
+
+            {/* Guest notice */}
+            <div className="shrink-0 flex items-start gap-3 p-4 mt-2 w-full bg-slate-100 dark:bg-slate-800/20 border border-slate-200 dark:border-white/5 rounded-xl">
+              <IconInfo className="w-4 h-4 text-slate-400 dark:text-gray-500 shrink-0 mt-0.5" />
+              <p className="text-xs text-slate-500 dark:text-gray-500 leading-relaxed text-left">
+                <span className="font-bold text-slate-700 dark:text-gray-300">Signed-in players only.</span>{' '}
+                Guest scores exist only for that session and are not saved to this leaderboard.
+              </p>
+            </div>
           </div>
 
           {/* ── RIGHT SIDEBAR ───────────────────────────────── */}
-          <div className="w-full lg:w-80 flex flex-col gap-5 shrink-0">
+          <div className="w-full lg:w-80 h-full flex flex-col gap-5 shrink-0 overflow-y-auto no-scrollbar pb-4">
 
             {/* Filter Card */}
             <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
@@ -442,14 +453,6 @@ export default function Leaderboards() {
               </div>
             </div>
 
-            {/* Guest notice */}
-            <div className="flex items-start gap-3 p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/20 border border-slate-200 dark:border-white/5">
-              <IconInfo className="w-4 h-4 text-slate-400 dark:text-gray-500 shrink-0 mt-0.5" />
-              <p className="text-xs text-slate-500 dark:text-gray-500 leading-relaxed">
-                <span className="font-bold text-slate-700 dark:text-gray-300">Signed-in players only.</span>{' '}
-                Guest scores exist only for that session and are not saved to this leaderboard.
-              </p>
-            </div>
           </div>
 
         </div>

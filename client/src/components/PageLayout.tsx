@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useNavigate } from 'react-router-dom';
 import SidebarMenu from './SidebarMenu';
 
 interface PageLayoutProps {
@@ -8,6 +9,7 @@ interface PageLayoutProps {
 }
 
 export default function PageLayout({ children, title, fullWidth = false }: PageLayoutProps) {
+  const navigate = useNavigate();
   return (
     <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-hidden relative font-sans pb-16 md:pb-0 md:pl-20 flex-col">
       <SidebarMenu />
@@ -40,16 +42,25 @@ export default function PageLayout({ children, title, fullWidth = false }: PageL
       <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-teal-900/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
 
       {title && (
-        <header className="flex-none p-6 md:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
-          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-600 uppercase">
-            {title}
+        <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
+          <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
+            <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-600 uppercase">
+              CHAMELEONS
+            </div>
+            <div className="text-xs text-slate-400 dark:text-gray-400 font-bold tracking-widest mt-1">
+              <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/40 px-2 py-0.5 rounded border border-green-300 dark:border-green-500/30 shadow-sm">
+                {title.toUpperCase()}
+              </span>
+            </div>
           </div>
         </header>
       )}
 
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-4 md:px-12 py-8">
-        <div className={`mx-auto fade-up ${fullWidth ? 'w-full max-w-7xl' : 'max-w-4xl'}`}>
-          {children}
+      <div className="flex-1 min-h-0 overflow-hidden z-10 px-4 md:px-12 py-8">
+        <div className={`h-full flex flex-col fade-up ${fullWidth ? 'w-full' : 'mx-auto max-w-4xl'}`}>
+          <div className="flex-1 w-full h-full overflow-y-auto no-scrollbar pb-4 pr-2">
+            {children}
+          </div>
         </div>
       </div>
     </div>

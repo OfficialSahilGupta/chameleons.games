@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import PageLayout from '../components/PageLayout';
 
@@ -89,10 +90,38 @@ const icons: Record<string, ReactNode> = {
 
 const versions = [
   {
-    version: 'v2.1 — The Comms Update',
-    date: 'July 26, 2026',
+    version: 'v2.2 — Rankings Refined',
+    date: 'July 27, 2026',
     active: true,
     color: 'green',
+    items: [
+      {
+        icon: 'design',
+        title: 'Dashboard Layout',
+        desc: "The leaderboard now features a premium, full-screen layout that fits perfectly on one page without any awkward scrolling.",
+      },
+      {
+        icon: 'profile',
+        title: 'Guest Sessions',
+        desc: "Guest scores are now strictly temporary and only exist for the duration of your current play session.",
+      },
+      {
+        icon: 'leaderboard',
+        title: 'Verified Rankings',
+        desc: "The permanent global rankings are now exclusively reserved for signed-in players, keeping the competition fierce and fair.",
+      },
+      {
+        icon: 'mobile',
+        title: 'Responsive Fit',
+        desc: "Whether you're on a massive monitor or a laptop, the rankings intuitively adapt to maximize your screen space.",
+      },
+    ],
+  },
+  {
+    version: 'v2.1 — The Comms Update',
+    date: 'July 26, 2026',
+    active: false,
+    color: 'gray',
     items: [
       {
         icon: 'whatsapp',
@@ -175,40 +204,86 @@ const versions = [
 ];
 
 export default function ChangeLog() {
+  const [activeVersion, setActiveVersion] = useState(0);
+
+  const selected = versions[activeVersion];
+
   return (
-    <PageLayout title="What's New">
-      <div className="w-full space-y-14 pb-16 pt-4">
-        {versions.map((v, vi) => (
-          <div key={vi} className={`relative pl-8 border-l-2 ${v.active ? 'border-green-500' : 'border-slate-200 dark:border-gray-800'}`}>
-            {/* Timeline dot */}
-            <div className={`absolute -left-[11px] top-1 w-5 h-5 rounded-full border-4 border-white dark:border-slate-900 ${v.active ? 'bg-green-500 shadow-[0_0_12px_rgba(34,197,94,0.5)]' : 'bg-slate-400 dark:bg-gray-600'}`} />
+    <PageLayout title="What's New" fullWidth>
+      <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 h-full w-full pt-4">
+        
+        {/* ── LEFT: Version History Sidebar ── */}
+        <div className="w-full lg:w-80 shrink-0 flex flex-col gap-3">
+          <div className="text-xs font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500 mb-2 pl-2">
+            Update History
+          </div>
+          <div className="flex-1 overflow-y-auto no-scrollbar flex flex-col gap-3 pb-8">
+            {versions.map((v, vi) => {
+              const isActive = vi === activeVersion;
+              return (
+                <button
+                  key={vi}
+                  onClick={() => setActiveVersion(vi)}
+                  className={`relative flex flex-col items-start p-4 rounded-2xl border transition-all duration-300 text-left ${
+                    isActive 
+                      ? 'bg-green-500/10 dark:bg-green-500/10 border-green-500/30 dark:border-green-400/30 shadow-[0_0_20px_rgba(34,197,94,0.1)]' 
+                      : 'bg-white/40 dark:bg-slate-800/20 border-slate-200/50 dark:border-white/5 hover:bg-white/60 dark:hover:bg-slate-800/40 hover:border-slate-300 dark:hover:border-white/10'
+                  }`}
+                >
+                  {isActive && (
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-green-500 rounded-r-full shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
+                  )}
+                  <h4 className={`font-black text-lg tracking-wide transition-colors ${
+                    isActive ? 'text-green-600 dark:text-green-400' : 'text-slate-700 dark:text-gray-300'
+                  }`}>
+                    {v.version.split(' — ')[0]}
+                  </h4>
+                  <div className={`text-xs font-bold uppercase tracking-widest mt-1 ${
+                    isActive ? 'text-green-700/70 dark:text-green-300/70' : 'text-slate-400 dark:text-gray-500'
+                  }`}>
+                    {v.date}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-            <h3 className={`text-2xl md:text-3xl font-black mb-1 tracking-wide ${v.active ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-gray-500'}`}>
-              {v.version}
-            </h3>
-            <span className={`text-sm font-bold uppercase tracking-widest block mb-8 ${v.active ? 'text-green-400' : 'text-slate-400 dark:text-gray-600'}`}>
-              {v.date}
-            </span>
+        {/* ── RIGHT: Selected Version Details ── */}
+        <div className="flex-1 min-w-0 h-full flex flex-col">
+          <div className="mb-8">
+            <h2 className="text-3xl md:text-4xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-400 dark:from-green-400 dark:to-emerald-300 mb-2">
+              {selected.version}
+            </h2>
+            <p className="text-sm font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-gray-400">
+              Released {selected.date}
+            </p>
+          </div>
 
-            <ul className="space-y-6">
-              {v.items.map((item, ii) => (
-                <li key={ii} className="flex items-start gap-4">
-                  <span className={`shrink-0 mt-0.5 ${v.active ? 'text-green-500' : 'text-slate-400 dark:text-gray-600'}`}>
+          <div className="flex-1 overflow-y-auto no-scrollbar pb-16">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 fade-up" key={activeVersion}>
+              {selected.items.map((item, ii) => (
+                <div key={ii} className="group flex flex-col sm:flex-row items-start gap-5 p-6 rounded-3xl border border-slate-200/60 dark:border-white/5 bg-white/40 dark:bg-slate-800/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/5 hover:border-green-500/30">
+                  
+                  <div className="shrink-0 w-14 h-14 flex items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-500/20">
                     {icons[item.icon]}
-                  </span>
-                  <div>
-                    <p className={`font-black text-base tracking-wide ${v.active ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-gray-500'}`}>
+                  </div>
+                  
+                  <div className="flex-1 min-w-0 pt-1">
+                    <h4 className="font-black text-lg tracking-wide mb-2 text-slate-900 dark:text-white transition-colors duration-300 group-hover:text-green-600 dark:group-hover:text-green-400">
                       {item.title}
-                    </p>
-                    <p className={`text-sm font-light leading-relaxed mt-1 ${v.active ? 'text-slate-600 dark:text-gray-400' : 'text-slate-400 dark:text-gray-600'}`}>
+                    </h4>
+                    <p className="text-sm leading-relaxed text-slate-600 dark:text-gray-400 font-medium">
                       {item.desc}
                     </p>
                   </div>
-                </li>
+
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
-        ))}
+        </div>
+
       </div>
     </PageLayout>
   );

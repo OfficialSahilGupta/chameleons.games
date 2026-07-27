@@ -8,23 +8,25 @@
 
   <rect width="64" height="64" rx="14" fill="#1D1428"/>
 
-  <!-- simplified curled chameleon: thick tail coil + body + head, no fine detail -->
-  <path d="
-    M 46 34
-    C 46 41 40 46 33 46
-    C 27 46 22 42 21 36
-    C 20 30 24 25 30 24
-    C 35 23 40 25 42 29
-    C 44 32 43 36 40 37
-    C 38 38 36 36 37 34
-    C 37 32 39 32 39 32
-    "
-    fill="none" stroke="url(#chamGradFav)" stroke-width="9" stroke-linecap="round"/>
+  <g transform="translate(-7.875, -11.5) scale(1.45)">
+    <!-- simplified curled chameleon: thick tail coil + body + head, no fine detail -->
+    <path d="
+      M 46 34
+      C 46 41 40 46 33 46
+      C 27 46 22 42 21 36
+      C 20 30 24 25 30 24
+      C 35 23 40 25 42 29
+      C 44 32 43 36 40 37
+      C 38 38 36 36 37 34
+      C 37 32 39 32 39 32
+      "
+      fill="none" stroke="url(#chamGradFav)" stroke-width="6.2" stroke-linecap="round"/>
 
-  <!-- head -->
-  <circle cx="22" cy="27" r="13" fill="url(#chamGradFav)"/>
+    <!-- head -->
+    <circle cx="22" cy="27" r="13" fill="url(#chamGradFav)"/>
 
-  <!-- eye: the single detail that must survive at tiny sizes -->
-  <circle cx="18" cy="24" r="6.4" fill="#1D1428"/>
-  <circle cx="18" cy="24" r="4.6" fill="#C1F11D"/>
+    <!-- eye: the single detail that must survive at tiny sizes -->
+    <circle cx="18" cy="24" r="6.4" fill="#1D1428"/>
+    <circle cx="18" cy="24" r="4.6" fill="#C1F11D"/>
+  </g>
 </svg>
