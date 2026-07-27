@@ -183,113 +183,123 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
               {/* Timer */}
               <div>
                 <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Clue Writing Timer</label>
-                <div className="relative group">
-                  <select 
-                    value={timerSeconds}
-                    onChange={e => setTimerSeconds(parseInt(e.target.value))}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
-                  >
-                    <option value="15" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">15s</option>
-                    <option value="30" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">30s</option>
-                    <option value="45" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">45s</option>
-                    <option value="60" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">60s</option>
-                  </select>
-                  <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                <div className="flex bg-slate-100 dark:bg-slate-800/40 p-1.5 rounded-xl border border-slate-600/30 gap-1">
+                  {[15, 30, 45, 60].map(val => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setTimerSeconds(val)}
+                      className={`flex-1 py-2 text-sm font-bold rounded-lg transition-all ${
+                        timerSeconds === val 
+                          ? 'bg-green-500 text-slate-900 shadow-[0_0_10px_rgba(34,197,94,0.3)]' 
+                          : 'text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700/50'
+                      }`}
+                    >
+                      {val}s
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Discussion Timer */}
               <div>
                 <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Discussion Timer</label>
-                <div className="relative group">
-                  <select 
-                    value={discussionSeconds}
-                    onChange={e => setDiscussionSeconds(parseInt(e.target.value))}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
-                  >
-                    <option value="30" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">30s</option>
-                    <option value="60" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">60s</option>
-                    <option value="90" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">90s</option>
-                    <option value="120" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">120s</option>
-                  </select>
-                  <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                <div className="flex bg-slate-100 dark:bg-slate-800/40 p-1.5 rounded-xl border border-slate-600/30 gap-1">
+                  {[120, 180, 240, 300].map(val => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setDiscussionSeconds(val)}
+                      className={`flex-1 py-2 text-sm font-bold rounded-lg transition-all ${
+                        discussionSeconds === val 
+                          ? 'bg-green-500 text-slate-900 shadow-[0_0_10px_rgba(34,197,94,0.3)]' 
+                          : 'text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700/50'
+                      }`}
+                    >
+                      {val}s
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Voting Timer */}
               <div>
                 <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Voting Timer</label>
-                <div className="relative group">
-                  <select 
-                    value={votingSeconds}
-                    onChange={e => setVotingSeconds(parseInt(e.target.value))}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
-                  >
-                    <option value="15" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">15s</option>
-                    <option value="30" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">30s</option>
-                    <option value="45" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">45s</option>
-                    <option value="60" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">60s</option>
-                  </select>
-                  <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                <div className="flex bg-slate-100 dark:bg-slate-800/40 p-1.5 rounded-xl border border-slate-600/30 gap-1">
+                  {[15, 30, 45, 60].map(val => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setVotingSeconds(val)}
+                      className={`flex-1 py-2 text-sm font-bold rounded-lg transition-all ${
+                        votingSeconds === val 
+                          ? 'bg-green-500 text-slate-900 shadow-[0_0_10px_rgba(34,197,94,0.3)]' 
+                          : 'text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700/50'
+                      }`}
+                    >
+                      {val}s
+                    </button>
+                  ))}
                 </div>
               </div>
 
               {/* Turn Mode */}
               <div>
                 <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Turn Mode</label>
-                <div className="relative group">
-                  <select 
-                    value={turnMode}
-                    onChange={e => setTurnMode(e.target.value)}
-                    className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-xl p-3 focus:outline-none focus:border-green-500 focus:bg-slate-200 dark:focus:bg-slate-800/60 cursor-pointer text-slate-900 dark:text-white font-mono text-center text-lg appearance-none hover:bg-slate-200 dark:hover:bg-slate-800/60 transition-colors"
-                  >
-                    <option value="simultaneous" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Simultaneous (Fast)</option>
-                    <option value="sequential" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">Sequential (Turn by Turn)</option>
-                  </select>
-                  <div className="absolute inset-0 rounded-xl pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_15px_rgba(34,197,94,0.1)] transition-all" />
-                  <svg className="absolute right-4 top-5 w-5 h-5 text-slate-400 dark:text-gray-500 pointer-events-none group-hover:text-green-400 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
+                <div className="flex bg-slate-100 dark:bg-slate-800/40 p-1.5 rounded-xl border border-slate-600/30 gap-1">
+                  {[
+                    { id: 'simultaneous', label: 'Simultaneous' },
+                    { id: 'sequential', label: 'Turn by Turn' }
+                  ].map(mode => (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      onClick={() => setTurnMode(mode.id)}
+                      className={`flex-1 py-2 text-sm font-bold rounded-lg transition-all ${
+                        turnMode === mode.id 
+                          ? 'bg-green-500 text-slate-900 shadow-[0_0_10px_rgba(34,197,94,0.3)]' 
+                          : 'text-slate-500 hover:text-slate-900 dark:text-gray-400 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700/50'
+                      }`}
+                    >
+                      {mode.label}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
 
             {/* Privacy Checkboxes */}
-            <div className="flex flex-col sm:flex-row gap-6 bg-slate-100 dark:bg-slate-800/20 p-5 rounded-xl border border-slate-200 dark:border-white/5">
-              <div className="flex flex-col gap-4 flex-1">
-                <label className="relative flex items-center gap-4 cursor-pointer group">
-                  <input 
-                    type="checkbox"
-                    checked={isPrivate}
-                    onChange={e => setIsPrivate(e.target.checked)}
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
-                  />
-                  <div className={`w-6 h-6 rounded flex items-center justify-center transition-all ${isPrivate ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-100 dark:bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
-                    {isPrivate && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
-                  </div>
-                  <span className="text-slate-900 dark:text-white font-bold tracking-wider group-hover:text-green-100 transition-colors">Private Room</span>
-                </label>
-                {isPrivate && (
-                  <div className="relative mt-2 ml-10">
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex-1 flex flex-col bg-slate-100 dark:bg-slate-800/20 p-5 rounded-xl border border-slate-200 dark:border-white/5">
+                <div className="flex flex-col gap-4">
+                  <label className="relative flex items-center gap-4 cursor-pointer group">
                     <input 
-                      type="text" 
-                      value={password}
-                      onChange={e => setPassword(e.target.value)}
-                      placeholder="SET PASSWORD..."
-                      className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-lg p-3 focus:outline-none focus:border-green-500 text-slate-900 dark:text-white font-mono text-sm tracking-widest uppercase transition-all peer"
+                      type="checkbox"
+                      checked={isPrivate}
+                      onChange={e => setIsPrivate(e.target.checked)}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
                     />
-                    <div className="absolute inset-0 rounded-lg pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_10px_rgba(34,197,94,0.1)] transition-all" />
-                  </div>
-                )}
+                    <div className={`w-6 h-6 shrink-0 rounded flex items-center justify-center transition-all ${isPrivate ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-100 dark:bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
+                      {isPrivate && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
+                    </div>
+                    <span className="text-slate-900 dark:text-white font-bold tracking-wider group-hover:text-green-100 transition-colors">Private Room</span>
+                  </label>
+                  {isPrivate && (
+                    <div className="relative mt-auto">
+                      <input 
+                        type="text" 
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                        placeholder="PASSWORD..."
+                        className="w-full bg-slate-100 dark:bg-slate-800/40 border border-slate-600/30 rounded-lg p-3 focus:outline-none focus:border-green-500 text-slate-900 dark:text-white font-mono text-sm tracking-widest uppercase transition-all peer"
+                      />
+                      <div className="absolute inset-0 rounded-lg pointer-events-none border border-green-500/0 peer-focus:border-green-500/50 peer-focus:shadow-[inset_0_0_10px_rgba(34,197,94,0.1)] transition-all" />
+                    </div>
+                  )}
+                </div>
               </div>
               
-              <div className="flex-1">
+              <div className="flex-1 flex flex-col bg-slate-100 dark:bg-slate-800/20 p-5 rounded-xl border border-slate-200 dark:border-white/5">
                 <label className="relative flex items-center gap-4 cursor-pointer group">
                   <input 
                     type="checkbox"
@@ -297,7 +307,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                     onChange={e => setAllowSpectators(e.target.checked)}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10 m-0"
                   />
-                  <div className={`w-6 h-6 rounded flex items-center justify-center transition-all ${allowSpectators ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-100 dark:bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
+                  <div className={`w-6 h-6 shrink-0 rounded flex items-center justify-center transition-all ${allowSpectators ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-100 dark:bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
                     {allowSpectators && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
                   </div>
                   <span className="text-slate-900 dark:text-white font-bold tracking-wider group-hover:text-green-100 transition-colors">Allow Spectators</span>
