@@ -61,7 +61,11 @@ export default function About() {
               
               <div className="flex flex-col">
                 <h4 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-wider mb-1 flex items-center gap-2">
-                  Sahil <span className="text-lg">🇳🇵🇮🇳</span>
+                  Sahil
+                  <span className="flex items-center text-[22px]">
+                    <span>🇳🇵</span>
+                    <span className="-ml-1.5">🇮🇳</span>
+                  </span>
                 </h4>
                 <p className="text-sm md:text-base font-medium text-slate-600 dark:text-gray-400 mb-4">
                   Design and Development
@@ -83,7 +87,12 @@ export default function About() {
 
             <div className="flex flex-col">
               <h4 className="text-2xl font-black text-slate-900 dark:text-white uppercase tracking-wider mb-1 flex items-center gap-2">
-                Alisha <span className="text-lg">🇳🇵🇺🇸</span>
+                Alisha
+                <span className="flex items-center text-[22px]">
+                  <span>🇳🇵</span>
+                  <span className="-ml-1.5">🇮🇳</span>
+                  <span>🇺🇸</span>
+                </span>
               </h4>
               <p className="text-sm md:text-base font-medium text-slate-600 dark:text-gray-400 mb-4">
                 Database &amp; Design Polish
@@ -123,7 +132,7 @@ export default function About() {
 
         {/* Footer Area */}
         <div className="w-full max-w-2xl mx-auto text-center pt-6 mt-8 border-t border-slate-200 dark:border-white/5 flex flex-col gap-3">
-          <p className="text-xs font-medium text-gray-600 tracking-widest">VERSION 2.0.0</p>
+          <p className="text-xs font-medium text-gray-600 tracking-widest">VERSION 2.2.0</p>
         </div>
       </div>
     </PageLayout>
