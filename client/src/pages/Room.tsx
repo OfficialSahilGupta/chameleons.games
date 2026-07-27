@@ -10,8 +10,11 @@ import SidebarMenu from '../components/SidebarMenu';
 
 export default function Room() {
   const { code } = useParams();
-  const { user, token } = useAuthStore();
+  const { user, token, setAuth } = useAuthStore();
   const navigate = useNavigate();
+  const [guestName, setGuestName] = useState('');
+  const [guestLoading, setGuestLoading] = useState(false);
+  const [guestError, setGuestError] = useState('');
   const [socket, setSocket] = useState<Socket | null>(null);
   const [room, setRoom] = useState<any>(null);
   const [error, setError] = useState('');
@@ -33,9 +36,27 @@ export default function Room() {
     }, 5000);
   };
 
+  const handleGuestLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!guestName) return;
+    setGuestLoading(true);
+    setGuestError('');
+    try {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: guestName }),
+      });
+      const data = await res.json();
+      if (res.ok) { 
+        setAuth(data.token, data.user); 
+      }
+      else setGuestError(data.message || 'Login failed');
+    } catch { setGuestError('Network error'); }
+    finally { setGuestLoading(false); }
+  };
+
   useEffect(() => {
     if (!token || !user) {
-      navigate('/');
       return;
     }
 
@@ -96,6 +117,46 @@ export default function Room() {
       newSocket.disconnect();
     };
   }, [code, token, user, navigate]);
+
+  if (!token || !user) {
+    return (
+      <div className="min-h-[100dvh] bg-slate-50 dark:bg-gray-900 flex items-center justify-center text-slate-900 dark:text-white p-4">
+        <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-xl w-full max-w-md border border-slate-200 dark:border-white/5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-50" />
+          <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mb-2">Join the Game</h2>
+          <p className="text-slate-500 dark:text-gray-400 mb-6 text-sm">Enter an alias to jump straight into the room. You can create a permanent account later.</p>
+          
+          {guestError && (
+            <div className="mb-4 flex items-start gap-3 p-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400">
+              <svg className="w-5 h-5 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <div className="text-sm font-bold tracking-wide">{guestError}</div>
+            </div>
+          )}
+
+          <form onSubmit={handleGuestLogin} className="flex flex-col gap-4">
+            <input 
+              type="text" 
+              value={guestName}
+              onChange={e => setGuestName(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
+              placeholder="YOUR ALIAS"
+              className="w-full bg-slate-100 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-600 rounded-xl p-4 focus:outline-none focus:border-green-500 font-mono tracking-widest uppercase transition-colors"
+              maxLength={15}
+              autoFocus
+              required
+            />
+            <div className="flex gap-3 mt-2">
+              <button type="button" onClick={() => navigate('/')} className="flex-1 px-4 py-3 rounded-xl font-bold tracking-widest uppercase text-xs border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Go to Home</button>
+              <button type="submit" disabled={!guestName || guestLoading} className="flex-1 px-4 py-3 rounded-xl font-bold tracking-widest uppercase text-xs bg-green-500 hover:bg-green-400 text-black transition-colors disabled:opacity-50">
+                {guestLoading ? 'Joining...' : 'Join Game'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   if (error) {
     return (

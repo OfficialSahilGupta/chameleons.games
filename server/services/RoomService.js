@@ -22,6 +22,19 @@ class RoomService {
       .sort({ createdAt: -1 });
   }
 
+  async leaveAllOtherRooms(userId, ignoreCode = null) {
+    const activeRooms = await Room.find({
+      status: { $ne: 'finished' },
+      'players.userId': userId
+    });
+    
+    for (const room of activeRooms) {
+      if (room.code !== ignoreCode) {
+        await this.leaveRoom(room.code, userId);
+      }
+    }
+  }
+
   async getRoomByCode(code) {
     return Room.findOne({ code })
       .populate('hostId', 'username avatarUrl')
@@ -30,10 +43,8 @@ class RoomService {
   }
 
   async createRoom(hostId, roomData) {
-    const existingRoom = await Room.findOne({ hostId, status: { $ne: 'finished' } });
-    if (existingRoom) {
-      throw new Error('You are already hosting an active room. Leave or wait for it to finish before creating another.');
-    }
+    // Automatically leave any other active rooms before creating a new one
+    await this.leaveAllOtherRooms(hostId);
 
     let code;
     let isUnique = false;
@@ -77,6 +88,9 @@ class RoomService {
   }
 
   async joinRoom(code, userId, password = '') {
+    // Automatically leave any other active rooms before joining this one
+    await this.leaveAllOtherRooms(userId, code);
+
     const room = await this.getRoomByCode(code);
     if (!room) throw new Error('Room not found');
     
@@ -127,8 +141,11 @@ class RoomService {
       delete newSettings.name;
     }
     
-    // Merge nested settings
-    Object.assign(room.settings, newSettings);
+    // Explicitly update settings to trigger mongoose change tracking
+    for (const key in newSettings) {
+      room.settings[key] = newSettings[key];
+    }
+    room.markModified('settings');
     
     return room.save();
   }
@@ -141,8 +158,8 @@ class RoomService {
     room.players = room.players.filter(p => p.userId._id.toString() !== userId.toString());
 
     if (room.players.length === 0) {
-      // Room empty, start the 2-minute grace period
-      room.emptySince = new Date();
+      // Room explicitly abandoned by all players, destroy it immediately
+      room.status = 'finished';
     } else if (room.hostId._id.toString() === userId.toString()) {
       // Host migration: prefer a coHost if available
       if (room.coHosts && room.coHosts.length > 0) {

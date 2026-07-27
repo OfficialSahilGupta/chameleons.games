@@ -52,7 +52,7 @@ function App() {
           />
           <Route 
             path="/room/:code" 
-            element={token ? <Room /> : <Login />} 
+            element={<Room />} 
           />
           <Route path="/about" element={<About />} />
           <Route path="/changelog" element={<ChangeLog />} />
