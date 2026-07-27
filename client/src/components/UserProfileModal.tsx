@@ -28,7 +28,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
           updateUser(data);
         }
       })
-      .catch(console.error);
+      .catch(() => showError('Failed to load profile.'));
     }
   }, [isOpen, token, updateUser]);
 

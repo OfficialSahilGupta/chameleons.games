@@ -9,6 +9,12 @@ export default function Admin() {
   const [newCategoryName, setNewCategoryName] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
   const [newWordsInput, setNewWordsInput] = useState('');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const showError = (msg: string) => {
+    setErrorMsg(msg);
+    setTimeout(() => setErrorMsg(null), 3500);
+  };
 
   useEffect(() => {
     if (!token || !user?.isAdmin) {
@@ -26,7 +32,7 @@ export default function Admin() {
       const data = await res.json();
       setCategories(data);
     } catch (err) {
-      console.error(err);
+      showError('Operation failed.');
     }
   };
 
@@ -42,7 +48,7 @@ export default function Admin() {
       setNewCategoryName('');
       fetchCategories();
     } catch (err) {
-      console.error(err);
+      showError('Operation failed.');
     }
   };
 
@@ -55,7 +61,7 @@ export default function Admin() {
       });
       fetchCategories();
     } catch (err) {
-      console.error(err);
+      showError('Operation failed.');
     }
   };
 
@@ -75,7 +81,7 @@ export default function Admin() {
       const updated = categories.find(c => c._id === selectedCategory._id);
       if (updated) setSelectedCategory(updated);
     } catch (err) {
-      console.error(err);
+      showError('Operation failed.');
     }
   };
 
@@ -88,7 +94,7 @@ export default function Admin() {
       });
       fetchCategories();
     } catch (err) {
-      console.error(err);
+      showError('Operation failed.');
     }
   };
 
@@ -96,6 +102,17 @@ export default function Admin() {
     <div className="min-h-screen bg-slate-50 dark:bg-gray-900 text-slate-900 dark:text-white p-8">
       <div className="max-w-6xl mx-auto">
         <h1 className="text-3xl font-bold text-green-400 mb-8">Admin Dashboard - Word Bank</h1>
+
+        {errorMsg && (
+          <div className="mb-6 flex items-start gap-3 p-3.5 rounded-xl border border-red-500/30 bg-red-500/10 backdrop-blur-md text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.15)] animate-[fade-up_0.3s_ease_forwards]">
+            <svg className="w-5 h-5 shrink-0 mt-0.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div className="text-sm font-bold tracking-wide">
+              {errorMsg}
+            </div>
+          </div>
+        )}
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Categories List */}

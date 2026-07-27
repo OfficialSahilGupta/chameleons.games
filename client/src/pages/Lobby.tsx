@@ -39,7 +39,7 @@ export default function Lobby() {
     setSocket(newSocket);
 
     newSocket.on('connect_error', (err) => {
-      console.error('Socket connect error:', err);
+      setErrorMsg('Failed to connect to the game server. Retrying...');
       if (err.message.includes('Authentication error')) {
         logout();
         navigate('/');

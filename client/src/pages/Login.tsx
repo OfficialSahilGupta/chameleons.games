@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import SidebarMenu from '../components/SidebarMenu';
@@ -13,6 +13,59 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const { setAuth, user } = useAuthStore();
   const navigate = useNavigate();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let currentX = 0;
+    let currentY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let animationFrameId: number;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      targetX = (e.clientX / window.innerWidth) * 2 - 1;
+      targetY = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+
+    const handleDeviceOrientation = (e: DeviceOrientationEvent) => {
+      if (e.gamma !== null && e.beta !== null) {
+        // gamma is left/right (-90 to 90), beta is front/back (-180 to 180)
+        let g = Math.max(-45, Math.min(45, e.gamma));
+        let b = Math.max(-45, Math.min(45, e.beta - 45)); // assume holding phone at 45deg
+        targetX = g / 45;
+        targetY = b / 45;
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('deviceorientation', handleDeviceOrientation);
+
+    const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
+
+    const animate = () => {
+      currentX = lerp(currentX, targetX, 0.08);
+      currentY = lerp(currentY, targetY, 0.08);
+      if (containerRef.current) {
+        containerRef.current.style.setProperty('--mx', currentX.toFixed(3));
+        containerRef.current.style.setProperty('--my', currentY.toFixed(3));
+      }
+      animationFrameId = requestAnimationFrame(animate);
+    };
+    animate();
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('deviceorientation', handleDeviceOrientation);
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, []);
+
+  // Determine reactive camouflage hue
+  let chHue = 0;
+  if (error) chHue = -120; // Red
+  else if (mode === 'login') chHue = 50; // Cyan/Blue
+  else if (mode === 'register') chHue = 270; // Magenta/Purple
+  else chHue = 0; // Guest (Green)
 
   const handleGuestLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,10 +148,18 @@ export default function Login() {
   );
 
   return (
-    <div className="min-h-screen relative flex flex-col md:flex-row bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans pb-16 md:pb-0 md:pl-20">
+    <div 
+      ref={containerRef}
+      className="min-h-[100dvh] md:h-[100dvh] relative flex flex-col md:flex-row bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-y-auto overflow-x-hidden md:overflow-hidden font-sans pb-16 md:pb-0 md:pl-20"
+      style={{ '--ch-hue': `${chHue}deg` } as React.CSSProperties}
+    >
       <SidebarMenu />
 
       <style>{`
+        .reactive-camouflage {
+          filter: hue-rotate(var(--ch-hue));
+          transition: filter 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
         @keyframes camouflage {
           0%   { filter: hue-rotate(0deg)   brightness(1);   }
           25%  { filter: hue-rotate(90deg)  brightness(1.2); }
@@ -108,10 +169,10 @@ export default function Login() {
         }
         .animate-camouflage { animation: camouflage 20s infinite linear; }
         @keyframes fade-up {
-          from { opacity: 0; transform: translateY(8px); }
-          to   { opacity: 1; transform: translateY(0); }
+          from { opacity: 0; transform: translateY(8px) translateZ(0); }
+          to   { opacity: 1; transform: translateY(0) translateZ(0); }
         }
-        .fade-up { animation: fade-up 0.25s ease forwards; }
+        .fade-up { animation: fade-up 0.3s ease forwards; }
         @keyframes glow-g {
           0%,100% { box-shadow: 0 0 16px rgba(34,197,94,0.25); }
           50%     { box-shadow: 0 0 30px rgba(34,197,94,0.5);  }
@@ -120,35 +181,39 @@ export default function Login() {
         @keyframes spin { to { transform: rotate(360deg); } }
         .spin { animation: spin 0.75s linear infinite; }
 
-        /* ── Chameleon idle animations ── */
-        @keyframes ch-sway {
-          0%,100% { transform: translateX(0px) rotate(0deg); }
-          30%     { transform: translateX(-5px) rotate(-1.2deg); }
-          70%     { transform: translateX(5px) rotate(1.2deg); }
+        /* ── Parallax Layers ── */
+        .parallax-bg {
+          transform: translate(calc(var(--mx) * -30px), calc(var(--my) * -30px));
+          will-change: transform;
         }
-        .ch-sway { animation: ch-sway 6s ease-in-out infinite; }
+        .parallax-mid {
+          transform: translate(calc(var(--mx) * -15px), calc(var(--my) * -15px));
+          will-change: transform;
+        }
+        .parallax-card {
+          transform: perspective(1000px) rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -5deg)) translateZ(10px);
+          will-change: transform;
+          transition: transform 0.1s ease-out;
+        }
+        .parallax-fg {
+          transform: translate(calc(var(--mx) * 15px), calc(var(--my) * 15px));
+          will-change: transform;
+        }
+        .parallax-fg-front {
+          transform: translate(calc(var(--mx) * 30px), calc(var(--my) * 30px));
+          will-change: transform;
+        }
+        .parallax-eye {
+          transform: translate(calc(var(--mx) * 4px), calc(var(--my) * 4px));
+          will-change: transform;
+        }
 
+        /* ── Chameleon idle animations ── */
         @keyframes ch-breathe {
           0%,100% { transform: scaleY(1); }
-          50%     { transform: scaleY(0.96); }
+          50%     { transform: scaleY(0.97); }
         }
         .ch-breathe { animation: ch-breathe 4s ease-in-out infinite; transform-origin: top center; }
-
-        @keyframes eye-l {
-          0%,100% { transform: translate(0px, 0px); }
-          25%     { transform: translate(-3px, 2px); }
-          50%     { transform: translate(1px, -2px); }
-          75%     { transform: translate(3px, 1px); }
-        }
-        .eye-l { animation: eye-l 7s ease-in-out infinite; }
-
-        @keyframes eye-r {
-          0%,100% { transform: translate(0px, 0px); }
-          25%     { transform: translate(3px, -1px); }
-          50%     { transform: translate(-2px, 2px); }
-          75%     { transform: translate(-3px, -2px); }
-        }
-        .eye-r { animation: eye-r 8.5s ease-in-out infinite; }
 
         @keyframes tongue-flick {
           0%,78%,100% { transform: scaleY(0); opacity: 0; }
@@ -197,11 +262,11 @@ export default function Login() {
       `}</style>
 
       {/* ambient blobs */}
-      <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] bg-green-900/20 rounded-full blur-[150px] mix-blend-screen animate-[pulse_10s_ease-in-out_infinite] animate-camouflage pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[30%] w-[60vw] h-[60vw] bg-red-900/10 rounded-full blur-[120px] mix-blend-screen pointer-events-none" />
+      <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] bg-green-900/20 rounded-full blur-[150px] mix-blend-screen animate-[pulse_10s_ease-in-out_infinite] animate-camouflage parallax-bg pointer-events-none" />
+      <div className="absolute bottom-[-20%] right-[30%] w-[60vw] h-[60vw] bg-red-900/10 rounded-full blur-[120px] mix-blend-screen parallax-bg pointer-events-none" />
 
       {/* watermark chameleon */}
-      <svg className="absolute w-[800px] h-[800px] text-green-500/5 -left-32 top-10 -z-10 rotate-[-10deg] pointer-events-none animate-camouflage" viewBox="-30 -10 140 140" fill="currentColor">
+      <svg className="absolute w-[800px] h-[800px] text-green-500/5 -left-32 top-10 -z-10 rotate-[-10deg] pointer-events-none animate-camouflage parallax-mid" viewBox="-30 -10 140 140" fill="currentColor">
         <path d="M 30,70 A 25,25 0 1,0 80,70 A 20,20 0 1,1 40,70 A 15,15 0 1,0 70,70 A 10,10 0 1,1 50,70" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
         <path d="M 30,70 C 10,80 0,60 10,40 C 20,10 50,15 50,45 C 50,60 40,70 30,70 Z" />
         <path d="M 22,18 C 25,-5 45,0 45,20 Z" />
@@ -241,7 +306,7 @@ export default function Login() {
       </div>
 
       {/* ═══════════════════════════ LEFT HERO ═══════════════════════════ */}
-      <div className="flex-1 flex flex-col md:justify-center px-6 md:px-12 lg:px-20 pt-32 pb-8 md:pb-0 md:pt-0 z-10 min-h-0 md:min-h-[100dvh]">
+      <div className="flex-1 flex flex-col md:justify-center px-6 md:px-12 lg:px-20 pt-32 pb-8 md:pb-0 md:pt-0 z-10 min-h-0 md:h-full">
         <div className="max-w-2xl">
           <div className="inline-block px-4 py-2 mb-6 border border-green-500/30 bg-green-500/10 text-green-400 rounded-full text-xs md:text-sm font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.15)]">
             A Psychological Game of Deception
@@ -288,14 +353,13 @@ export default function Login() {
         Chameleon reacts: head slides up, tail slides down.
       */}
         {/* ═══ TOP CHAMELEON — peeks down at the card ═══ */}
-      <div id="auth-section" className="w-full md:w-[440px] lg:w-[480px] min-h-0 md:min-h-[100dvh] flex flex-col z-10 px-4 md:px-8 py-12 md:py-0">
-        <div className="flex-1 flex items-end justify-center overflow-hidden min-h-0 pb-3 pointer-events-none shrink">
+      <div id="auth-section" className="w-full md:w-[440px] lg:w-[480px] min-h-0 md:h-full flex flex-col z-10 px-4 md:px-8 py-12 md:py-0">
+        <div className="flex-1 flex items-end justify-center overflow-hidden min-h-0 pb-3 pointer-events-none shrink parallax-fg">
           <div
             className={mode === 'register' ? 'ch-hide-up' : 'ch-show-up'}
             style={{ willChange: 'transform, opacity' }}
           >
-            {/* ch-sway wraps the whole body for gentle swaying */}
-            <div className="ch-sway">
+            <div className="reactive-camouflage">
               <svg
                 className="w-[120px] sm:w-[150px] md:w-[180px] h-auto"
                 viewBox="0 0 200 220"
@@ -329,7 +393,7 @@ export default function Login() {
                 <ellipse cx="112" cy="152" rx="2.5" ry="2" fill="#052e16" opacity="0.7"/>
 
                 {/* ── LEFT EYE TURRET ── */}
-                <g className="eye-l">
+                <g>
                   {/* Orbital bump */}
                   <ellipse cx="74" cy="128" rx="17" ry="19" fill="#14532d"/>
                   {/* Outer ring */}
@@ -339,23 +403,26 @@ export default function Login() {
                   {/* Scale rings on eyeball */}
                   <ellipse cx="74" cy="128" rx="9" ry="11" fill="none" stroke="#22c55e" strokeWidth="0.8" opacity="0.5"/>
                   <ellipse cx="74" cy="128" rx="5.5" ry="7" fill="none" stroke="#4ade80" strokeWidth="0.6" opacity="0.4"/>
-                  {/* Pupil — vertical slit */}
-                  <ellipse cx="74" cy="128" rx="3" ry="9" fill="#020a02"/>
-                  {/* Catchlight */}
-                  <ellipse cx="77" cy="123" rx="2.5" ry="3.5" fill="white" opacity="0.35"/>
+                  {/* Pupil — vertical slit with tracking */}
+                  <g className="parallax-eye">
+                    <ellipse cx="74" cy="128" rx="3" ry="9" fill="#020a02"/>
+                    <ellipse cx="77" cy="123" rx="2.5" ry="3.5" fill="white" opacity="0.35"/>
+                  </g>
                   {/* Eyelid ring */}
                   <ellipse cx="74" cy="128" rx="17" ry="19" fill="none" stroke="#16a34a" strokeWidth="1.2" opacity="0.5"/>
                 </g>
 
                 {/* ── RIGHT EYE TURRET ── */}
-                <g className="eye-r">
+                <g>
                   <ellipse cx="126" cy="128" rx="17" ry="19" fill="#14532d"/>
                   <ellipse cx="126" cy="128" rx="13" ry="15" fill="#166534"/>
                   <ellipse cx="126" cy="128" rx="9" ry="11" fill="#15803d"/>
                   <ellipse cx="126" cy="128" rx="9" ry="11" fill="none" stroke="#22c55e" strokeWidth="0.8" opacity="0.5"/>
                   <ellipse cx="126" cy="128" rx="5.5" ry="7" fill="none" stroke="#4ade80" strokeWidth="0.6" opacity="0.4"/>
-                  <ellipse cx="126" cy="128" rx="3" ry="9" fill="#020a02"/>
-                  <ellipse cx="123" cy="123" rx="2.5" ry="3.5" fill="white" opacity="0.35"/>
+                  <g className="parallax-eye">
+                    <ellipse cx="126" cy="128" rx="3" ry="9" fill="#020a02"/>
+                    <ellipse cx="123" cy="123" rx="2.5" ry="3.5" fill="white" opacity="0.35"/>
+                  </g>
                   <ellipse cx="126" cy="128" rx="17" ry="19" fill="none" stroke="#16a34a" strokeWidth="1.2" opacity="0.5"/>
                 </g>
 
@@ -376,7 +443,7 @@ export default function Login() {
         </div>
 
         {/* ═══ AUTH CARD ═══ */}
-        <div className="w-full relative rounded-2xl overflow-y-auto overflow-x-hidden min-h-0 shrink-0 max-h-[85vh] no-scrollbar"
+        <div className="w-full relative rounded-2xl overflow-y-auto overflow-x-hidden min-h-0 shrink-0 max-h-[85vh] no-scrollbar parallax-card"
           style={{
             background: 'rgba(255,255,255,0.025)',
             border: '1px solid rgba(255,255,255,0.08)',
@@ -589,9 +656,9 @@ export default function Login() {
         </div>{/* /card */}
 
         {/* ═══ BOTTOM CHAMELEON — tail coils up from below ═══ */}
-        <div className="flex-1 flex items-start justify-center overflow-hidden min-h-0 pt-3 pointer-events-none shrink">
+        <div className="flex-1 flex items-start justify-center overflow-hidden min-h-0 pt-3 pointer-events-none shrink parallax-fg-front">
           <div
-            className={mode === 'register' ? 'ch-hide-down' : 'ch-show-down'}
+            className={`reactive-camouflage ${mode === 'register' ? 'ch-hide-down' : 'ch-show-down'}`}
             style={{ willChange: 'transform, opacity' }}
           >
             <svg

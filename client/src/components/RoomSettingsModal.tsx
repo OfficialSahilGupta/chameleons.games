@@ -39,7 +39,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
           setEnabledCategories([sortedData[0].name]);
         }
       })
-      .catch(err => console.error(err));
+      .catch(() => setError('Failed to load categories.'));
   }, []);
 
   useEffect(() => {

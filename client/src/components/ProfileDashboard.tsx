@@ -25,7 +25,7 @@ export default function ProfileDashboard() {
           updateUser(data);
         }
       })
-      .catch(console.error);
+      .catch(() => showError('Failed to fetch profile.'));
     }
   }, [token, updateUser]);
 
