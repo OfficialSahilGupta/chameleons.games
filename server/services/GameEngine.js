@@ -217,7 +217,7 @@ class GameEngine {
 
     game.phase = 'discussion';
     chatService.addSystemMessage(roomCode, 'Discussion phase started.');
-    const duration = (game.settings.discussionSeconds || 60) * 1000;
+    const duration = (game.settings.discussionSeconds || 180) * 1000;
     const endsAt = Date.now() + duration;
 
     // Attach full clues to state for discussion

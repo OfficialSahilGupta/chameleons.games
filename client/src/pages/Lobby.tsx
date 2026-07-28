@@ -142,7 +142,7 @@ export default function Lobby() {
       {/* HEADER */}
       <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md">
         <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
-          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+          <div className="font-black text-xl sm:text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
             CHAMELEONS
           </div>
           <div className="text-xs text-slate-400 dark:text-gray-400 font-bold tracking-widest mt-1">
@@ -160,7 +160,7 @@ export default function Lobby() {
       </header>
 
       {/* MAIN CONTENT AREA (Scrollable internally) */}
-      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-4 md:px-12 py-8">
+      <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-3 sm:px-6 md:px-12 py-4 md:py-8">
         <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-8 items-start">
 
           <div className="flex-1 w-full flex flex-col gap-6">
@@ -172,8 +172,8 @@ export default function Lobby() {
               </div>
             )}
 
-            <div className="glass-panel rounded-2xl p-6 md:p-8 flex-1 min-h-[60vh] relative border dark:border-slate-700">
-              <div className="sticky top-0 z-30 -mx-6 -mt-6 p-6 md:-mx-8 md:-mt-8 md:p-8 bg-white dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-700 rounded-t-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+            <div className="glass-panel rounded-2xl p-4 md:p-8 flex-1 min-h-[60vh] relative border dark:border-slate-700">
+              <div className="sticky top-0 z-30 -mx-4 -mt-4 p-4 md:-mx-8 md:-mt-8 md:p-8 bg-white dark:bg-slate-900/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-700 rounded-t-2xl flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 md:mb-8 gap-4">
                 <h2 className="text-2xl font-bold tracking-wider">ACTIVE ROOMS <span className="text-green-500 text-lg ml-2">({filteredRooms.length})</span></h2>
                 
                 <div className="flex flex-wrap gap-4 items-center">
@@ -229,14 +229,14 @@ export default function Lobby() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
                 {filteredRooms.length === 0 ? (
                   <div className="col-span-full text-center py-16 text-slate-400 dark:text-gray-500 font-light tracking-wide border border-dashed border-slate-200 dark:border-white/5 rounded-xl bg-slate-200 dark:bg-black/10">
                     {rooms.length === 0 ? "NO ROOMS AVAILABLE. BE THE FIRST TO CREATE ONE." : "NO ROOMS MATCH YOUR FILTERS."}
                   </div>
                 ) : (
                   filteredRooms.map(room => (
-                    <div key={room._id} className={`group relative rounded-xl p-5 border transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden ${room.status === 'lobby' ? 'bg-slate-200/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-green-500/50 hover:bg-green-500/10' : 'bg-red-500/10 dark:bg-red-500/10 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:bg-red-500/20 dark:hover:bg-red-500/20 hover:shadow-[0_0_25px_rgba(239,68,68,0.4)]'}`}>
+                    <div key={room._id} className={`group relative rounded-xl p-4 md:p-5 border transition-all duration-300 flex flex-col justify-between h-40 overflow-hidden ${room.status === 'lobby' ? 'bg-slate-200/50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-green-500/50 hover:bg-green-500/10' : 'bg-red-500/10 dark:bg-red-500/10 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:bg-red-500/20 dark:hover:bg-red-500/20 hover:shadow-[0_0_25px_rgba(239,68,68,0.4)]'}`}>
                       {/* Top status bar */}
                       <div className="flex justify-between items-start mb-2 relative z-10">
                         <div className="flex items-center gap-2">

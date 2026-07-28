@@ -224,7 +224,7 @@ export default function ChangeLog() {
                 <button
                   key={vi}
                   onClick={() => setActiveVersion(vi)}
-                  className={`relative flex flex-col items-start p-4 rounded-2xl border transition-all duration-300 text-left ${
+                  className={`relative flex flex-col items-start p-3 sm:p-4 rounded-2xl border transition-all duration-300 text-left ${
                     isActive 
                       ? 'bg-green-500/10 dark:bg-green-500/10 border-green-500/30 dark:border-green-400/30 shadow-[0_0_20px_rgba(34,197,94,0.1)]' 
                       : 'bg-white/40 dark:bg-slate-800/20 border-slate-200/50 dark:border-white/5 hover:bg-white/60 dark:hover:bg-slate-800/40 hover:border-slate-300 dark:hover:border-white/10'
@@ -251,8 +251,8 @@ export default function ChangeLog() {
 
         {/* ── RIGHT: Selected Version Details ── */}
         <div className="flex-1 min-w-0 h-full flex flex-col">
-          <div className="mb-8">
-            <h2 className="text-3xl md:text-4xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-400 dark:from-green-400 dark:to-emerald-300 mb-2">
+          <div className="mb-4 sm:mb-8">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-400 dark:from-green-400 dark:to-emerald-300 mb-2">
               {selected.version}
             </h2>
             <p className="text-sm font-bold uppercase tracking-[0.15em] text-slate-500 dark:text-gray-400">
@@ -263,9 +263,9 @@ export default function ChangeLog() {
           <div className="flex-1 overflow-y-auto no-scrollbar pb-16">
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 fade-up" key={activeVersion}>
               {selected.items.map((item, ii) => (
-                <div key={ii} className="group flex flex-col sm:flex-row items-start gap-5 p-6 rounded-3xl border border-slate-200/60 dark:border-white/5 bg-white/40 dark:bg-slate-800/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/5 hover:border-green-500/30">
+                <div key={ii} className="group flex flex-col sm:flex-row items-start gap-4 sm:gap-5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/60 dark:border-white/5 bg-white/40 dark:bg-slate-800/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/5 hover:border-green-500/30">
                   
-                  <div className="shrink-0 w-14 h-14 flex items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-500/20">
+                  <div className="shrink-0 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center rounded-xl sm:rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-500/20">
                     {icons[item.icon]}
                   </div>
                   

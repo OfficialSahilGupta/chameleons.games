@@ -201,7 +201,7 @@ export default function Leaderboards() {
       {/* ── HEADER ───────────────────────────────────────────── */}
       <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md">
         <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
-          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+          <div className="font-black text-xl sm:text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
             CHAMELEONS
           </div>
           <div className="text-xs text-slate-400 dark:text-gray-400 font-bold tracking-widest mt-1">
@@ -213,7 +213,7 @@ export default function Leaderboards() {
       </header>
 
       {/* ── MAIN ─────────────────────────────────────────────── */}
-      <div className="flex-1 min-h-0 overflow-hidden z-10 px-4 md:px-12 py-8">
+      <div className="flex-1 min-h-0 overflow-hidden z-10 px-3 sm:px-6 md:px-12 py-4 md:py-8">
         <div className="max-w-7xl mx-auto h-full flex flex-col lg:flex-row gap-8 items-start">
 
           {/* ── LEFT: Leaderboard list ──────────────────────── */}
@@ -276,7 +276,7 @@ export default function Leaderboards() {
                   return (
                     <div
                       key={entry._id}
-                      className={`relative flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all duration-300 hover:scale-[1.005] fade-row ${cardCls}`}
+                      className={`relative flex items-center gap-3 sm:gap-4 px-3 sm:px-5 py-3 sm:py-4 rounded-2xl border transition-all duration-300 hover:scale-[1.005] fade-row ${cardCls}`}
                       style={{ animationDelay: `${i * 35}ms` }}
                     >
                       {/* #1 top accent */}
@@ -344,7 +344,7 @@ export default function Leaderboards() {
             </div>
 
             {/* Guest notice */}
-            <div className="shrink-0 flex items-start gap-3 p-4 mt-2 w-full bg-slate-100 dark:bg-slate-800/20 border border-slate-200 dark:border-white/5 rounded-xl">
+            <div className="shrink-0 flex items-start gap-2 sm:gap-3 p-3 sm:p-4 mt-2 w-full bg-slate-100 dark:bg-slate-800/20 border border-slate-200 dark:border-white/5 rounded-xl">
               <IconInfo className="w-4 h-4 text-slate-400 dark:text-gray-500 shrink-0 mt-0.5" />
               <p className="text-xs text-slate-500 dark:text-gray-500 leading-relaxed text-left">
                 <span className="font-bold text-slate-700 dark:text-gray-300">Signed-in players only.</span>{' '}
@@ -359,7 +359,7 @@ export default function Leaderboards() {
             {/* Filter Card */}
             <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
-              <div className="p-5 space-y-5">
+              <div className="p-4 sm:p-5 space-y-5">
 
                 {/* Role filter */}
                 <div className="space-y-2">
@@ -429,7 +429,7 @@ export default function Leaderboards() {
             {/* Point System Card */}
             <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/40 to-transparent" />
-              <div className="p-5 space-y-4">
+              <div className="p-4 sm:p-5 space-y-4">
                 <div className="flex items-center gap-2">
                   <IconTrophy className="w-4 h-4 text-green-400" />
                   <span className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-500 dark:text-gray-400">Point System</span>

@@ -15,7 +15,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
   const [maxPlayers, setMaxPlayers] = useState(8);
   const [roundCount, setRoundCount] = useState(5);
   const [timerSeconds, setTimerSeconds] = useState(30);
-  const [discussionSeconds, setDiscussionSeconds] = useState(60);
+  const [discussionSeconds, setDiscussionSeconds] = useState(180);
   const [votingSeconds, setVotingSeconds] = useState(30);
   const [turnMode, setTurnMode] = useState('simultaneous');
   const [enabledCategories, setEnabledCategories] = useState<string[]>([]);
@@ -49,7 +49,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
         setMaxPlayers(initialSettings.settings.maxPlayers || 8);
         setRoundCount(initialSettings.settings.roundCount || 5);
         setTimerSeconds(initialSettings.settings.timerSeconds || 30);
-        setDiscussionSeconds(initialSettings.settings.discussionSeconds || 60);
+        setDiscussionSeconds(initialSettings.settings.discussionSeconds || 180);
         setVotingSeconds(initialSettings.settings.votingSeconds || 30);
         setTurnMode(initialSettings.settings.turnMode || 'simultaneous');
         setEnabledCategories(initialSettings.settings.enabledCategories || []);
@@ -269,10 +269,10 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
             </div>
 
             {/* Privacy Checkboxes */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <div className="flex-1 flex flex-col bg-slate-100 dark:bg-slate-800/20 p-5 rounded-xl border border-slate-200 dark:border-white/5">
-                <div className="flex flex-col gap-4">
-                  <label className="relative flex items-center gap-4 cursor-pointer group">
+            <div className="grid grid-cols-2 gap-2 sm:gap-4">
+              <div className="flex flex-col bg-slate-100 dark:bg-slate-800/20 p-3 sm:p-5 rounded-xl border border-slate-200 dark:border-white/5 relative">
+                <div className="flex flex-col gap-3 sm:gap-4 h-full">
+                  <label className="relative flex items-center gap-2 sm:gap-4 cursor-pointer group">
                     <input 
                       type="checkbox"
                       checked={isPrivate}
@@ -282,10 +282,10 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                     <div className={`w-6 h-6 shrink-0 rounded flex items-center justify-center transition-all ${isPrivate ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-100 dark:bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
                       {isPrivate && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
                     </div>
-                    <span className="text-slate-900 dark:text-white font-bold tracking-wider group-hover:text-green-100 transition-colors">Private Room</span>
+                    <span className="text-slate-900 dark:text-white text-xs sm:text-base font-bold tracking-wider group-hover:text-green-100 transition-colors leading-tight">Private Room</span>
                   </label>
                   {isPrivate && (
-                    <div className="relative mt-auto">
+                    <div className="relative mt-2 sm:mt-auto">
                       <input 
                         type="text" 
                         value={password}
@@ -299,8 +299,8 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                 </div>
               </div>
               
-              <div className="flex-1 flex flex-col bg-slate-100 dark:bg-slate-800/20 p-5 rounded-xl border border-slate-200 dark:border-white/5">
-                <label className="relative flex items-center gap-4 cursor-pointer group">
+              <div className="flex flex-col bg-slate-100 dark:bg-slate-800/20 p-3 sm:p-5 rounded-xl border border-slate-200 dark:border-white/5">
+                <label className="relative flex items-center gap-2 sm:gap-4 cursor-pointer group">
                   <input 
                     type="checkbox"
                     checked={allowSpectators}
@@ -310,15 +310,14 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
                   <div className={`w-6 h-6 shrink-0 rounded flex items-center justify-center transition-all ${allowSpectators ? 'bg-green-500 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]' : 'bg-slate-100 dark:bg-slate-800/60 border border-slate-600/50 group-hover:border-green-500/50'}`}>
                     {allowSpectators && <svg className="w-4 h-4 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>}
                   </div>
-                  <span className="text-slate-900 dark:text-white font-bold tracking-wider group-hover:text-green-100 transition-colors">Allow Spectators</span>
+                  <span className="text-slate-900 dark:text-white text-xs sm:text-base font-bold tracking-wider group-hover:text-green-100 transition-colors leading-tight">Allow Spectators</span>
                 </label>
               </div>
             </div>
 
-            {/* Categories */}
             <div>
               <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-3">Categories</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="flex flex-wrap gap-2 sm:gap-3">
                 {categories.length === 0 && <div className="text-slate-400 dark:text-gray-500 italic text-sm">Loading categories...</div>}
                 {categories.map(cat => {
                   const isSelected = enabledCategories.includes(cat.name);

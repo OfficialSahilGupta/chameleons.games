@@ -4,10 +4,10 @@ export default function About() {
   return (
     <PageLayout title="About Chameleons" fullWidth>
       <div className="w-full flex flex-col">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 w-full">
           {/* Left Column: About Chameleons */}
           <div className="flex flex-col text-left">
-            <div className="space-y-4 text-base md:text-lg text-slate-700 dark:text-gray-300 font-light leading-relaxed mb-12">
+            <div className="space-y-4 text-sm sm:text-base md:text-lg text-slate-700 dark:text-gray-300 font-light leading-relaxed mb-12">
               <p>
                 Chameleons is a fast-paced game of deception.
               </p>
@@ -22,10 +22,10 @@ export default function About() {
               </p>
             </div>
 
-            <h3 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white uppercase tracking-wider mb-6">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white uppercase tracking-wider mb-6">
               Special Thanks To
             </h3>
-            <ul className="list-none space-y-3 text-base md:text-lg text-slate-700 dark:text-gray-300 font-light">
+            <ul className="list-none space-y-3 text-sm sm:text-base md:text-lg text-slate-700 dark:text-gray-300 font-light">
               <li className="flex items-start gap-2">
                 <span className="text-slate-400 mt-1">▪</span>
                 <span><strong className="font-bold text-slate-900 dark:text-white">Sumit</strong> — for helping me test the game!</span>
@@ -46,7 +46,7 @@ export default function About() {
           </div>
 
           {/* Right Column: About the Creator & Support */}
-          <div className="flex flex-col gap-12 lg:pl-8">
+          <div className="flex flex-col gap-8 lg:gap-12 lg:pl-8">
             <div className="flex flex-row gap-6 items-center lg:items-start">
               {/* Picture Placeholder (Square with rounded corners) */}
               <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-green-500/10 flex-shrink-0 flex items-center justify-center border border-green-500/30 overflow-hidden relative shadow-lg">

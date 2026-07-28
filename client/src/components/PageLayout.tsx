@@ -44,7 +44,7 @@ export default function PageLayout({ children, title, fullWidth = false }: PageL
       {title && (
         <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md">
           <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
-            <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-600 uppercase">
+            <div className="font-black text-xl sm:text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-600 uppercase">
               CHAMELEONS
             </div>
             <div className="text-xs text-slate-400 dark:text-gray-400 font-bold tracking-widest mt-1">
@@ -56,7 +56,7 @@ export default function PageLayout({ children, title, fullWidth = false }: PageL
         </header>
       )}
 
-      <div className="flex-1 min-h-0 overflow-hidden z-10 px-4 md:px-12 py-8">
+      <div className="flex-1 min-h-0 overflow-hidden z-10 px-4 md:px-8 py-4 md:py-8">
         <div className={`h-full flex flex-col fade-up ${fullWidth ? 'w-full' : 'mx-auto max-w-4xl'}`}>
           <div className="flex-1 w-full h-full overflow-y-auto no-scrollbar pb-4 pr-2">
             {children}

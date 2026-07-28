@@ -164,7 +164,7 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 1 — HERO STRIP
         ════════════════════════════════════════════ */}
-        <div className="flex-none flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-6 py-5 md:py-4">
+        <div className="flex-none flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-4 sm:px-6 py-4 md:py-4">
 
           {/* Left: animated cup */}
           <div className="relative float-cup shrink-0">
@@ -211,7 +211,7 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 2 — TIER CARDS  (main visual focus)
         ════════════════════════════════════════════ */}
-        <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-5">
+        <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-3 sm:gap-5">
           {TIERS.map(({ name, price, sub, perks, accentFrom, accentTo, borderIdle, borderHover, glowColor, badge, featured }) => (
             <a
               key={name}
@@ -223,7 +223,7 @@ export default function Support() {
                 bg-gradient-to-b ${accentFrom} ${accentTo}
                 ${borderIdle} ${borderHover} ${glowColor}
                 ${featured ? 'featured-glow' : ''}
-                backdrop-blur-sm p-6 no-underline overflow-hidden
+                backdrop-blur-sm p-5 sm:p-6 no-underline overflow-hidden
               `}
             >
               {/* "Most Popular" badge */}
@@ -281,7 +281,7 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 3 — BOTTOM STRIP
         ════════════════════════════════════════════ */}
-        <div className="flex-none flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-5 md:px-5 md:py-3 md:divide-x divide-slate-200 dark:divide-white/10">
+        <div className="flex-none flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-4 sm:p-5 md:px-5 md:py-3 md:divide-x divide-slate-200 dark:divide-white/10">
 
           <div className="grid grid-cols-2 md:flex md:flex-row gap-4 md:gap-0 flex-1">
             {/* "Where it goes" items */}

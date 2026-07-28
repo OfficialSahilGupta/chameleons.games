@@ -337,16 +337,16 @@ export default function Room() {
       </header>
 
       {/* MAIN LAYOUT */}
-      <div className="flex-1 lg:overflow-hidden p-3 md:p-6 lg:p-8 z-10 flex flex-col">
-        <div className="max-w-7xl mx-auto w-full h-full flex flex-col lg:grid lg:grid-cols-10 lg:grid-rows-1 gap-3 lg:gap-8 lg:min-h-0">
+      <div className="flex-1 lg:overflow-hidden p-2 sm:p-4 md:p-6 lg:p-8 z-10 flex flex-col">
+        <div className="max-w-7xl mx-auto w-full h-full flex flex-col lg:grid lg:grid-cols-10 lg:grid-rows-1 gap-2 sm:gap-3 lg:gap-8 lg:min-h-0">
           
           {/* Main Content Area */}
           <div className="lg:col-span-7 flex flex-col flex-1 lg:h-full lg:min-h-0 relative">
             {room.status !== 'lobby' ? (
               <GameUI socket={socket} code={code as string} user={user} room={room} />
             ) : (
-              <div className="glass-panel rounded-2xl p-4 md:p-8 flex flex-col h-full lg:min-h-0 min-h-[400px]">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 border-b border-slate-200 dark:border-slate-700 pb-6 gap-4 shrink-0">
+              <div className="glass-panel rounded-2xl p-3 sm:p-4 md:p-8 flex flex-col h-full lg:min-h-0 min-h-[400px]">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 sm:pb-6 gap-4 shrink-0">
                   <h2 className="text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-lg ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
                   {isHost ? (
                     <div className="flex flex-col items-center gap-1.5">
@@ -387,7 +387,7 @@ export default function Room() {
                     return (
                       <div 
                         key={playerUserIdStr} 
-                        className={`relative flex items-center gap-4 p-4 rounded-xl border transition-all cursor-pointer ${
+                        className={`relative flex items-center gap-4 p-3 sm:p-4 rounded-xl border transition-all cursor-pointer ${
                           isSelected ? 'bg-slate-100 dark:bg-slate-800/80 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-700/50 hover:border-green-500/50 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                         }`}
                         onClick={(e) => {
@@ -410,7 +410,7 @@ export default function Room() {
                           <img 
                             src={p.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
                             alt="avatar" 
-                            className={`w-12 h-12 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-red-500/40 grayscale opacity-60'}`}
+                            className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-red-500/40 grayscale opacity-60'}`}
                           />
                           <div className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-slate-100 dark:border-slate-800 ${p.isConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'} z-10`}></div>
                           {isPlayerHost && (
@@ -454,7 +454,7 @@ export default function Room() {
 
                 {/* ROOM RULES & START GAME FOOTER */}
                 <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 shrink-0">
-                  <div className="bg-slate-100 dark:bg-slate-900/80 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-inner flex flex-col xl:flex-row justify-between items-center gap-8">
+                  <div className="bg-slate-100 dark:bg-slate-900/80 rounded-2xl p-4 md:p-6 border border-slate-200 dark:border-slate-700 shadow-inner flex flex-col xl:flex-row justify-between items-center gap-8">
                     
                     {/* Stats Grid */}
                     <div className="flex-1 w-full">
@@ -468,28 +468,28 @@ export default function Room() {
                         )}
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
-                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-2 sm:p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Capacity</span>
                           <span className="text-slate-900 dark:text-white font-mono font-bold">{room.settings.maxPlayers} <span className="text-[10px] text-slate-400 dark:text-gray-500 font-sans tracking-widest uppercase">Max</span></span>
                         </div>
-                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-2 sm:p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Rounds</span>
                           <span className="text-slate-900 dark:text-white font-mono font-bold">{room.settings.roundCount} <span className="text-[10px] text-slate-400 dark:text-gray-500 font-sans tracking-widest uppercase">Total</span></span>
                         </div>
-                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-2 sm:p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Clue Timer</span>
                           <span className="text-emerald-400 font-mono font-bold">{room.settings.timerSeconds}s</span>
                         </div>
-                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-2 sm:p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Discussion</span>
-                          <span className="text-blue-400 font-mono font-bold">{room.settings.discussionSeconds || 60}s</span>
+                          <span className="text-blue-400 font-mono font-bold">{room.settings.discussionSeconds || 180}s</span>
                         </div>
-                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-2 sm:p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Voting</span>
                           <span className="text-red-400 font-mono font-bold">{room.settings.votingSeconds || 30}s</span>
                         </div>
-                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
+                        <div className="bg-white dark:bg-slate-800/80 rounded-xl p-2 sm:p-3 border border-slate-200 dark:border-slate-700 flex flex-col gap-1">
                           <span className="text-[9px] text-slate-400 dark:text-gray-500 font-black tracking-widest uppercase">Mode</span>
                           <span className="text-yellow-400 font-mono font-bold text-sm leading-tight">{room.settings.turnMode === 'simultaneous' ? 'Simul.' : room.settings.turnMode === 'sequential' ? 'Sequential' : (room.settings.turnMode || 'Simul.')}</span>
                         </div>

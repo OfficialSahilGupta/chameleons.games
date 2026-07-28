@@ -29,7 +29,7 @@ export default function Rules() {
               <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gray-300 flex items-center justify-center shrink-0 font-black border border-slate-200 dark:border-white/10 text-lg shadow-inner">1</div>
               <div>
                 <strong className="text-xl text-slate-900 dark:text-white block mb-1 font-bold">The Secret Word</strong>
-                <p className="text-slate-500 dark:text-gray-400 text-base md:text-lg leading-relaxed">
+                <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed">
                   Everyone receives the same secret word. Except for one person... <strong className="text-green-400 font-bold">The Chameleon!</strong> They have no idea what the word is.
                 </p>
               </div>
@@ -39,7 +39,7 @@ export default function Rules() {
               <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gray-300 flex items-center justify-center shrink-0 font-black border border-slate-200 dark:border-white/10 text-lg shadow-inner">2</div>
               <div>
                 <strong className="text-xl text-slate-900 dark:text-white block mb-1 font-bold">Give a Clue</strong>
-                <p className="text-slate-500 dark:text-gray-400 text-base md:text-lg leading-relaxed">
+                <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed">
                   Take turns saying just <strong className="text-slate-900 dark:text-white">one single word</strong> related to the secret word. This proves you know it!
                 </p>
               </div>
@@ -49,7 +49,7 @@ export default function Rules() {
               <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gray-300 flex items-center justify-center shrink-0 font-black border border-slate-200 dark:border-white/10 text-lg shadow-inner">3</div>
               <div>
                 <strong className="text-xl text-slate-900 dark:text-white block mb-1 font-bold">Blend In</strong>
-                <p className="text-slate-500 dark:text-gray-400 text-base md:text-lg leading-relaxed">
+                <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed">
                   If you are the Chameleon, listen closely to what everyone else is saying and try to blend in without getting caught.
                 </p>
               </div>
@@ -59,7 +59,7 @@ export default function Rules() {
               <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-gray-300 flex items-center justify-center shrink-0 font-black border border-slate-200 dark:border-white/10 text-lg shadow-inner">4</div>
               <div>
                 <strong className="text-xl text-slate-900 dark:text-white block mb-1 font-bold">Vote 'em Out!</strong>
-                <p className="text-slate-500 dark:text-gray-400 text-base md:text-lg leading-relaxed">
+                <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed">
                   Vote on who you think is lying. If the Chameleon gets caught, they get one final chance to guess the secret word and steal the win!
                 </p>
               </div>
