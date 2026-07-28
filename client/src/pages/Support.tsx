@@ -155,7 +155,10 @@ export default function Support() {
         .featured-glow { animation: glow-pulse 2.5s ease-in-out infinite; }
 
         .tier-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-        .tier-card:hover { transform: translateY(-4px) scale(1.015); }
+        .tier-card:hover { transform: translateY(-2px); }
+        @media (min-width: 768px) {
+          .tier-card:hover { transform: translateY(-4px) scale(1.015); }
+        }
       `}</style>
 
       {/* ── Outer shell — 3 flex zones (stack and scroll on mobile, fill viewport on desktop) ── */}
@@ -196,8 +199,7 @@ export default function Support() {
           <a
             href={COFFEE_URL}
             target="_blank"
-            rel="noopener noreferrer"
-            className="shine-cta shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-base text-slate-900 hover:scale-105 transition-transform duration-200"
+            className="shine-cta shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-base text-slate-900 md:hover:scale-105 hover:-translate-y-0.5 transition-transform duration-200"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 8h1a4 4 0 1 1 0 8h-1" />

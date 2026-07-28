@@ -213,11 +213,11 @@ export default function Leaderboards() {
       </header>
 
       {/* ── MAIN ─────────────────────────────────────────────── */}
-      <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden z-10 px-3 sm:px-6 md:px-12 py-4 md:py-8 no-scrollbar">
-        <div className="max-w-7xl mx-auto h-auto lg:h-full flex flex-col-reverse lg:flex-row gap-6 sm:gap-8 items-start">
+      <div className="flex-1 min-h-0 overflow-hidden z-10 px-2 sm:px-6 md:px-12 py-2 sm:py-4 md:py-8">
+        <div className="max-w-7xl mx-auto h-full flex flex-col-reverse lg:flex-row gap-3 sm:gap-6 lg:gap-8 items-start">
 
           {/* ── LEFT: Leaderboard list ──────────────────────── */}
-          <div className="flex-1 w-full h-auto lg:h-full flex flex-col gap-4 min-w-0 pb-4">
+          <div className="flex-1 w-full h-full flex flex-col gap-2 lg:gap-4 min-w-0 pb-2">
 
             {/* Section header */}
             <div className="flex items-center justify-between mb-2">
@@ -248,7 +248,7 @@ export default function Leaderboards() {
             </div>
 
             {/* Board */}
-            <div className="flex-1 lg:min-h-0 overflow-visible lg:overflow-y-auto no-scrollbar lg:pr-2">
+            <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pr-1 lg:pr-2">
               {loading ? (
               <div className="space-y-2.5">
                 {[...Array(8)].map((_, i) => <SkeletonRow key={i} delay={i * 60} />)}
@@ -359,12 +359,12 @@ export default function Leaderboards() {
           </div>
 
           {/* ── RIGHT SIDEBAR ───────────────────────────────── */}
-          <div className="w-full lg:w-80 h-auto lg:h-full flex flex-col gap-5 shrink-0 overflow-visible lg:overflow-y-auto no-scrollbar lg:pb-4">
+          <div className="w-full lg:w-80 h-auto lg:h-full flex flex-col gap-2 lg:gap-5 shrink-0 overflow-visible lg:overflow-y-auto no-scrollbar lg:pb-4">
 
             {/* Filter Card */}
-            <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden shrink-0">
+            <div className="relative rounded-xl lg:rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden shrink-0">
               <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
-              <div className="p-4 sm:p-5 space-y-4 sm:space-y-5">
+              <div className="p-2 sm:p-4 lg:p-5 flex flex-col gap-2 lg:gap-5">
 
                 {/* Role filter */}
                 <div className="space-y-2">
@@ -372,18 +372,18 @@ export default function Leaderboards() {
                     <IconShield className="w-3 h-3 text-slate-400 dark:text-gray-500" />
                     <span className="text-[9px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500">Role</span>
                   </div>
-                  <div className="flex flex-row lg:flex-col gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
+                  <div className="flex flex-row lg:flex-col gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
                     {([
-                      { id: 'all' as RoleFilter, label: 'All Players', icon: <IconTrophy className="w-4 h-4 shrink-0" /> },
-                      { id: 'chameleon' as RoleFilter, label: 'Chameleon', icon: <IconChameleon className="w-4 h-4 shrink-0" /> },
-                      { id: 'villager' as RoleFilter, label: 'Villager', icon: <IconVillager className="w-4 h-4 shrink-0" /> },
+                      { id: 'all' as RoleFilter, label: 'All Players', icon: <IconTrophy className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
+                      { id: 'chameleon' as RoleFilter, label: 'Chameleon', icon: <IconChameleon className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
+                      { id: 'villager' as RoleFilter, label: 'Villager', icon: <IconVillager className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
                     ]).map(({ id, label, icon }) => {
                       const active = role === id && rounds === null;
                       return (
                         <button
                           key={id}
                           onClick={() => { setRole(id); setRounds(null); }}
-                          className={`w-36 lg:w-full shrink-0 snap-start flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-3 lg:px-4 py-2 lg:py-2.5 rounded-xl text-[10px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 ${
+                          className={`w-auto shrink-0 snap-start flex items-center justify-center lg:justify-start gap-1.5 lg:gap-3 px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 ${
                             active
                               ? 'bg-green-500 text-black shadow-[0_0_20px_rgba(34,197,94,0.3)]'
                               : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
@@ -402,10 +402,10 @@ export default function Leaderboards() {
                     <IconGamepad className="w-3 h-3 text-slate-400 dark:text-gray-500" />
                     <span className="text-[9px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500">Round Type</span>
                   </div>
-                  <div className="flex flex-row lg:grid lg:grid-cols-2 gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
+                  <div className="flex flex-row lg:grid lg:grid-cols-2 gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
                     <button
                       onClick={() => setRounds(null)}
-                      className={`shrink-0 snap-start w-36 lg:w-auto px-3 py-2 lg:py-2.5 rounded-xl text-[10px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 lg:col-span-2 flex items-center justify-center ${
+                      className={`shrink-0 snap-start w-auto px-3 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 lg:col-span-2 flex items-center justify-center ${
                         rounds === null
                           ? 'bg-green-500 text-black shadow-[0_0_20px_rgba(34,197,94,0.3)]'
                           : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
@@ -417,7 +417,7 @@ export default function Leaderboards() {
                       <button
                         key={n}
                         onClick={() => setRounds(n)}
-                        className={`shrink-0 snap-start w-24 lg:w-auto px-3 py-2 lg:py-2.5 rounded-xl text-[10px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-center ${
+                        className={`shrink-0 snap-start w-auto px-3 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-center ${
                           rounds === n
                             ? 'bg-green-500 text-black shadow-[0_0_15px_rgba(34,197,94,0.3)]'
                             : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
@@ -432,7 +432,7 @@ export default function Leaderboards() {
             </div>
 
             {/* Point System Card */}
-            <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
+            <div className="hidden lg:block relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/40 to-transparent" />
               <div className="p-4 sm:p-5 space-y-4">
                 <div className="flex items-center gap-2">
