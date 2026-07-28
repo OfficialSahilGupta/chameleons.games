@@ -362,9 +362,13 @@ function StatCard({ children, index, scrollYProgress }: { children: React.ReactN
 }
 
 function FameCard({ children, index, scrollYProgress }: { children: React.ReactNode, index: number, scrollYProgress: any }) {
-  const rotateY = useTransform(scrollYProgress, [0, 0.8], [60, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
-  const scale = useTransform(scrollYProgress, [0, 0.6], [0.8, 1]);
+  // Add stagger effect based on index to make them pop sequentially
+  const start = index * 0.1;
+  const end = start + 0.6;
+  
+  const rotateY = useTransform(scrollYProgress, [start, end], [60, 0]);
+  const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
+  const scale = useTransform(scrollYProgress, [start, end], [0.8, 1]);
   return (
     <motion.div style={{ rotateY, opacity, scale, transformPerspective: 1200, transformOrigin: 'left center' }}
       className="p-8 rounded-3xl glass-card hover:-translate-y-2 transition-all duration-300 border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.08)] flex flex-col justify-between">
@@ -459,7 +463,7 @@ export default function Landing() {
   const { scrollYProgress: howScrollRaw } = useScroll({ target: howRef, offset: ["start end", "end end"] });
   const { scrollYProgress: rolesScrollRaw } = useScroll({ target: rolesRef, offset: ["start end", "end end"] });
   const { scrollYProgress: statsScrollRaw } = useScroll({ target: statsRef, offset: ["start end", "end end"] });
-  const { scrollYProgress: fameScrollRaw } = useScroll({ target: fameRef, offset: ["start end", "end start"] });
+  const { scrollYProgress: fameScrollRaw } = useScroll({ target: fameRef, offset: ["start end", "end end"] });
   const { scrollYProgress: footerScrollRaw } = useScroll({ target: footerRef, offset: ["start end", "end end"] });
 
   // Apply a smooth spring physics wrapper so it doesn't stutter when scrolling abruptly
@@ -534,11 +538,23 @@ export default function Landing() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button onClick={() => navigate('/login')}
-              className="relative px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm rounded-full transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_8px_25px_rgba(255,255,255,0.25)] flex items-center gap-2 border border-slate-700 dark:border-transparent group/btn">
-              Register / Login
-              <svg className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
+            <motion.button onClick={() => navigate('/login')}
+              whileHover={{ scale: 1.05, rotateX: 12, rotateY: -12, z: 20 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative px-7 py-3 bg-white text-slate-900 font-black text-sm rounded-full transition-shadow duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.4),0_0_40px_rgba(34,197,94,0.4)] flex items-center gap-3 overflow-hidden group/btn border border-white/80"
+              style={{ transformStyle: 'preserve-3d', perspective: 1000 }}>
+              
+              {/* Sweeping glare effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-100 to-transparent opacity-80 -skew-x-12 -translate-x-[150%] group-hover/btn:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0" />
+              
+              {/* Inner glowing pulse */}
+              <div className="absolute inset-0 bg-green-400/10 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 z-0" />
+
+              <span className="relative z-10 flex items-center gap-2 drop-shadow-sm" style={{ transform: 'translateZ(20px)' }}>
+                Register / Login
+                <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </span>
+            </motion.button>
           </div>
         </div>
       </nav>
