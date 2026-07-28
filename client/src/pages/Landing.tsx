@@ -345,7 +345,7 @@ export default function Landing() {
       </nav>
 
       {/* §1 HERO */}
-      <section className="relative min-h-[100dvh] flex items-start pt-24 lg:pt-28 overflow-hidden">
+      <section className="relative min-h-[100dvh] flex items-start pt-32 lg:pt-40 overflow-hidden">
         {/* Animated grid floor */}
         <div className="absolute bottom-0 left-0 right-0 h-[45vh] pointer-events-none overflow-hidden">
           <div className="absolute inset-0 animate-[grid-move_8s_linear_infinite]"
