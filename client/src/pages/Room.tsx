@@ -27,6 +27,18 @@ export default function Room() {
   const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
   const [joinPassword, setJoinPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [hasUnreadMessages, setHasUnreadMessages] = useState(false);
+
+  useEffect(() => {
+    if (!socket) return;
+    const handleNewMsg = (msg: any) => {
+      if (!isMobileChatOpen && (!msg.roomCode || msg.roomCode === code)) {
+        setHasUnreadMessages(true);
+      }
+    };
+    socket.on('chat:message', handleNewMsg);
+    return () => { socket.off('chat:message', handleNewMsg); };
+  }, [socket, isMobileChatOpen, code]);
 
   const showToast = (text: string) => {
     const id = Math.random().toString(36).substring(7);
@@ -304,19 +316,25 @@ export default function Room() {
 
       {/* HEADER */}
       <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md">
-        <div className="flex flex-col">
-          <div className="font-black text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+        <div className="flex flex-col min-w-0 shrink pr-2 sm:pr-4">
+          <div className="font-black text-lg sm:text-2xl tracking-[0.1em] sm:tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase truncate">
             {room.name}
           </div>
-          <div className="text-xs text-slate-400 dark:text-gray-500 font-bold tracking-widest mt-1">
-            CODE: <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/20 px-2 py-0.5 rounded border border-green-300 dark:border-green-500/20 ml-2 shadow-sm">{room.code}</span>
+          <div className="text-[10px] sm:text-xs text-slate-400 dark:text-gray-500 font-bold tracking-widest mt-1 truncate">
+            CODE: <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/20 px-1.5 sm:px-2 py-0.5 rounded border border-green-300 dark:border-green-500/20 ml-1 sm:ml-2 shadow-sm whitespace-nowrap">{room.code}</span>
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-4">
           <button 
-            className="lg:hidden flex items-center gap-1.5 bg-blue-100 dark:bg-blue-600/20 hover:bg-blue-200 dark:hover:bg-blue-600/40 text-blue-700 dark:text-blue-400 border border-blue-300 dark:border-blue-500/30 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-colors shadow-sm"
-            onClick={() => setIsMobileChatOpen(true)}
+            className="relative lg:hidden flex items-center gap-1.5 bg-blue-100 dark:bg-blue-600/20 hover:bg-blue-200 dark:hover:bg-blue-600/40 text-blue-700 dark:text-blue-400 border border-blue-300 dark:border-blue-500/30 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-colors shadow-sm"
+            onClick={() => { setIsMobileChatOpen(true); setHasUnreadMessages(false); }}
           >
+            {hasUnreadMessages && (
+              <span className="absolute -top-1 -right-1 flex h-3 w-3">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+              </span>
+            )}
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
             Chat
           </button>
@@ -346,20 +364,20 @@ export default function Room() {
               <GameUI socket={socket} code={code as string} user={user} room={room} />
             ) : (
               <div className="glass-panel rounded-2xl p-3 sm:p-4 md:p-8 flex flex-col h-full lg:min-h-0 min-h-[400px]">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 sm:pb-6 gap-4 shrink-0">
-                  <h2 className="text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-lg ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
+                <div className="flex flex-row justify-between items-center mb-4 sm:mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 sm:pb-6 gap-2 shrink-0">
+                  <h2 className="text-lg sm:text-2xl font-bold tracking-wider">PLAYERS <span className="text-green-500 text-sm sm:text-lg ml-1 sm:ml-2">({room.players.length}/{room.settings.maxPlayers})</span></h2>
                   {isHost ? (
-                    <div className="flex flex-col items-center gap-1.5">
+                    <div className="flex flex-col items-center gap-1 sm:gap-1.5">
                       <button
                         onClick={handleStartGame}
                         disabled={!canStart}
-                        className={`px-8 py-3 rounded-xl font-black text-xs tracking-widest uppercase transition-all ${canStart ? 'bg-green-500/20 text-green-400 border border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.2)] hover:scale-105 hover:bg-green-500/30' : 'bg-slate-200/50 dark:bg-slate-800/50 text-slate-400 dark:text-gray-600 border border-slate-300 dark:border-white/10 cursor-not-allowed'}`}
+                        className={`px-4 sm:px-8 py-2 sm:py-3 rounded-xl font-black text-[10px] sm:text-xs tracking-widest uppercase transition-all ${canStart ? 'bg-green-500/20 text-green-400 border border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.2)] hover:scale-105 hover:bg-green-500/30' : 'bg-slate-200/50 dark:bg-slate-800/50 text-slate-400 dark:text-gray-600 border border-slate-300 dark:border-white/10 cursor-not-allowed'}`}
                       >
                         START MATCH
                       </button>
                       {!canStart && (
-                        <span className="text-[10px] font-bold tracking-widest uppercase text-yellow-500/80 flex items-center gap-1">
-                          <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                        <span className="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-yellow-500/80 flex items-center gap-1">
+                          <svg className="hidden sm:block w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                           {room.players.length < room.settings.minPlayers
                             ? `Need ${room.settings.minPlayers - room.players.length} more`
                             : 'Waiting for players'}
@@ -369,7 +387,7 @@ export default function Room() {
                   ) : room.status === 'lobby' && (
                     <button
                       onClick={handleToggleReady}
-                      className={`px-8 py-3 rounded-xl font-black text-xs tracking-widest uppercase transition-all hover:scale-105 ${isReady ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500 shadow-[0_0_20px_rgba(234,179,8,0.2)]' : 'bg-green-500/20 text-green-400 border border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.2)]'}`}
+                      className={`px-4 sm:px-8 py-2 sm:py-3 rounded-xl font-black text-[10px] sm:text-xs tracking-widest uppercase transition-all hover:scale-105 ${isReady ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500 shadow-[0_0_20px_rgba(234,179,8,0.2)]' : 'bg-green-500/20 text-green-400 border border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.2)]'}`}
                     >
                       {isReady ? 'UNREADY' : 'READY UP'}
                     </button>
@@ -377,7 +395,7 @@ export default function Room() {
                 </div>
 
                 <div className="flex-1 lg:overflow-y-auto no-scrollbar lg:min-h-0 min-h-[200px]">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4">
                   {room.players.map((p: any) => {
                     const isPlayerHost = String(p.userId._id || p.userId) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(p.userId._id || p.userId)));
                     const isSelected = String(selectedPlayerId) === String(p.userId._id || p.userId);
@@ -387,7 +405,7 @@ export default function Room() {
                     return (
                       <div 
                         key={playerUserIdStr} 
-                        className={`relative flex items-center gap-4 p-3 sm:p-4 rounded-xl border transition-all cursor-pointer ${
+                        className={`relative flex items-center gap-2 sm:gap-4 p-2 sm:p-4 rounded-xl border transition-all cursor-pointer ${
                           isSelected ? 'bg-slate-100 dark:bg-slate-800/80 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.2)]' : 'bg-slate-100 dark:bg-slate-800/30 border-slate-700/50 hover:border-green-500/50 hover:bg-slate-100 dark:hover:bg-slate-800/50'
                         }`}
                         onClick={(e) => {
@@ -398,9 +416,11 @@ export default function Room() {
                             } else {
                               const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                               setSelectedPlayerId(playerUserIdStr);
+                              const isMobile = window.innerWidth < 640;
+                              const popupWidth = isMobile ? 180 : 220;
                               setPopupPos({
-                                top: rect.bottom + window.scrollY + 8,
-                                left: Math.min(rect.left + window.scrollX, window.innerWidth - 220)
+                                top: rect.bottom + window.scrollY + 4,
+                                left: Math.min(rect.left + window.scrollX, window.innerWidth - popupWidth - 10)
                               });
                             }
                           }
@@ -410,7 +430,7 @@ export default function Room() {
                           <img 
                             src={p.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
                             alt="avatar" 
-                            className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-red-500/40 grayscale opacity-60'}`}
+                            className={`w-8 h-8 sm:w-12 sm:h-12 shrink-0 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-red-500/40 grayscale opacity-60'}`}
                           />
                           <div className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-slate-100 dark:border-slate-800 ${p.isConnected ? 'bg-green-500 animate-pulse' : 'bg-red-500'} z-10`}></div>
                           {isPlayerHost && (
@@ -427,11 +447,11 @@ export default function Room() {
                         </div>
                         
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className={`font-bold truncate ${p.isConnected ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500 line-through'}`}>{p.userId.username}</span>
-                            {playerUserIdStr === String(currentUserId) && <span className="text-[10px] text-green-400 font-bold uppercase tracking-widest shrink-0">(You)</span>}
+                          <div className="flex items-center gap-1 sm:gap-2">
+                            <span className={`font-bold text-[11px] sm:text-base truncate ${p.isConnected ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-500 line-through'}`}>{p.userId.username}</span>
+                            {playerUserIdStr === String(currentUserId) && <span className="text-[8px] sm:text-[10px] text-green-400 font-bold uppercase tracking-widest shrink-0">(You)</span>}
                           </div>
-                          <div className="text-xs mt-1 font-bold tracking-widest uppercase">
+                          <div className="text-[9px] sm:text-xs mt-0.5 sm:mt-1 font-bold tracking-widest uppercase">
                             {isPlayerHost ? (
                               <span className="text-yellow-400">Host</span>
                             ) : (
@@ -441,8 +461,8 @@ export default function Room() {
                             )}
                           </div>
                           {canShowActions && (
-                            <div className="text-[9px] text-slate-400 dark:text-slate-500 mt-1 tracking-widest uppercase">
-                              {isSelected ? 'Click again to close ▲' : 'Click for options ▼'}
+                            <div className="text-[8px] sm:text-[9px] text-slate-400 dark:text-slate-500 mt-1 tracking-widest uppercase truncate">
+                              {isSelected ? 'Click to close ▲' : 'Options ▼'}
                             </div>
                           )}
                         </div>
@@ -525,8 +545,12 @@ export default function Room() {
           onClick={() => setIsMobileChatOpen(true)} 
         />
         <div className="absolute inset-x-0 bottom-0 h-[85dvh] bg-white dark:bg-slate-900 border-t border-slate-700 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
-          <div className="flex justify-center p-4 shrink-0 bg-slate-100 dark:bg-slate-800/80 cursor-pointer border-b border-slate-200 dark:border-slate-700" onClick={() => setIsMobileChatOpen(false)}>
-            <div className="w-12 h-1.5 bg-slate-600 rounded-full"></div>
+          <div className="flex justify-between items-center px-4 py-3 shrink-0 bg-slate-100 dark:bg-slate-800/80 cursor-pointer border-b border-slate-200 dark:border-slate-700" onClick={() => setIsMobileChatOpen(false)}>
+            <div className="text-sm font-black text-slate-700 dark:text-gray-300 uppercase tracking-widest">Room Comms</div>
+            <div className="w-12 h-1.5 bg-slate-300 dark:bg-slate-600 rounded-full absolute left-1/2 -translate-x-1/2"></div>
+            <button className="p-1 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-gray-400 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors" aria-label="Close chat">
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
           </div>
           <div className="flex-1 min-h-0 bg-white dark:bg-slate-900">
             <ChatPanel 
@@ -567,33 +591,33 @@ export default function Room() {
             />
             {/* Popup */}
             <div
-              className="fixed z-[201] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] p-4 min-w-[200px]"
+              className="fixed z-[201] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] p-3 sm:p-4 w-[180px] sm:w-[200px]"
               style={{ top: popupPos.top, left: popupPos.left }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="text-[10px] font-black tracking-widest uppercase text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
+              <div className="text-[9px] sm:text-[10px] font-black tracking-widest uppercase text-slate-400 dark:text-slate-500 mb-2 sm:mb-3 flex items-center gap-2">
                 <img
                   src={targetPlayer.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${targetPlayer.userId.username}`}
                   alt="avatar"
-                  className="w-6 h-6 rounded-full"
+                  className="w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0"
                 />
-                {targetPlayer.userId.username}
+                <span className="truncate">{targetPlayer.userId.username}</span>
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-row sm:flex-col gap-1.5 sm:gap-2">
                 <button
                   onClick={() => handleKickPlayer(playerUserIdStr)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black tracking-widest uppercase bg-gradient-to-r from-red-600 to-rose-600 text-white border border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)] hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:scale-105 transition-all"
+                  className="flex-1 w-full flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[9px] sm:text-sm font-black tracking-wider sm:tracking-widest uppercase bg-gradient-to-r from-red-600 to-rose-600 text-white border border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)] hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:scale-105 transition-all"
                 >
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
-                  Kick Player
+                  <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                  Kick
                 </button>
                 {!isPlayerHost && (
                   <button
                     onClick={() => handlePromoteHost(playerUserIdStr)}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-black tracking-widest uppercase bg-gradient-to-r from-amber-500 to-yellow-400 text-black border border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-105 transition-all"
+                    className="flex-1 w-full flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[9px] sm:text-sm font-black tracking-wider sm:tracking-widest uppercase bg-gradient-to-r from-amber-500 to-yellow-400 text-black border border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-105 transition-all"
                   >
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
-                    Make Co-host
+                    <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                    Co-host
                   </button>
                 )}
               </div>
