@@ -41,9 +41,8 @@ function App() {
         <Routes>
           <Route 
             path="/" 
-            element={token ? <Navigate to="/lobby" replace /> : <Landing />} 
+            element={<Landing />} 
           />
-          <Route path="/home" element={<Landing />} />
           <Route path="/login" element={<Login />} />
           <Route 
             path="/lobby" 

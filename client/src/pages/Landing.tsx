@@ -307,31 +307,38 @@ export default function Landing() {
         .sonar::after { animation-delay:1.25s; }
         .glass-card { background:rgba(255,255,255,0.7); border:1px solid rgba(0,0,0,0.06); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
         .dark .glass-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); }
-        .glass-nav-bg { background:rgba(248,250,252,0.9); border-bottom:1px solid rgba(0,0,0,0.06); backdrop-filter:blur(20px); }
-        .dark .glass-nav-bg { background:rgba(15,23,42,0.9); border-bottom:1px solid rgba(255,255,255,0.06); }
+        .glass-nav-bg { background:rgba(255,255,255,0.75); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
+        .dark .glass-nav-bg { background:rgba(15,23,42,0.75); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); }
         .no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
       `}</style>
 
       {/* NAV */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${navScrolled ? 'glass-nav-bg shadow-sm' : ''}`}>
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-            <svg viewBox="0 0 100 100" className="w-8 h-8 text-green-500 group-hover:-translate-y-0.5 transition-transform duration-300 animate-[ch-breathe_4s_ease-in-out_infinite]" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
-              <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
-            </svg>
-            <span className="font-display text-2xl tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500 dark:from-green-400 dark:to-emerald-300">CHAMELEONS</span>
+      <nav className={`fixed left-0 right-0 z-50 transition-all duration-500 flex justify-center ${navScrolled ? 'top-3 sm:top-6' : 'top-0 sm:top-6'}`}>
+        <div className={`flex items-center justify-between transition-all duration-500 ease-out overflow-hidden ${navScrolled ? 'w-[95%] max-w-5xl glass-nav-bg rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] px-4 sm:px-6 py-2.5 sm:py-3 h-[60px] sm:h-[70px] border border-slate-200/80 dark:border-white/10' : 'w-full max-w-[90rem] px-6 sm:px-12 py-4 h-[80px] sm:h-[90px]'}`}>
+          
+          <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <div className={`flex items-center justify-center transition-all duration-500 ${navScrolled ? 'w-9 h-9 sm:w-10 sm:h-10' : 'w-10 h-10 sm:w-12 sm:h-12'} bg-gradient-to-br from-green-500 to-emerald-600 rounded-full shadow-[0_0_15px_rgba(34,197,94,0.4)]`}>
+              <svg viewBox="0 0 100 100" className="w-[60%] h-[60%] text-white group-hover:-translate-y-0.5 transition-transform duration-300" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
+                <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <span className={`font-display tracking-widest transition-all duration-500 text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 ${navScrolled ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>CHAMELEONS</span>
           </div>
-          <div className="hidden md:flex items-center gap-8">
+
+          <div className="hidden md:flex items-center gap-1">
             {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about']].map(([label, path]) => (
-              <button key={label} onClick={() => navigate(path)} className="text-sm font-semibold text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">{label}</button>
+              <button key={label} onClick={() => navigate(path)} className="px-5 py-2.5 rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all duration-300">
+                {label}
+              </button>
             ))}
           </div>
+
           <div className="flex items-center gap-4">
-            <button onClick={() => navigate('/login')} className="text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-green-600 dark:hover:text-green-400 transition-colors hidden sm:block">Sign In</button>
-            <button onClick={() => setShowLoginModal(true)}
-              className="relative sonar px-5 py-2.5 bg-green-500 hover:bg-green-400 text-white font-bold text-sm rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-[0_0_20px_rgba(34,197,94,0.25)]">
-              Play Now ▶
+            <button onClick={() => navigate('/login')}
+              className="relative px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm rounded-full transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_8px_25px_rgba(0,0,0,0.15)] dark:hover:shadow-[0_8px_25px_rgba(255,255,255,0.25)] flex items-center gap-2 border border-slate-700 dark:border-transparent group/btn">
+              Register / Login
+              <svg className="w-4 h-4 group-hover/btn:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </div>
         </div>
@@ -356,12 +363,21 @@ export default function Landing() {
 
         <div className="max-w-[90rem] mx-auto px-6 pb-16 w-full grid grid-cols-1 xl:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-stretch z-10">
           {/* Left: Text & CTA */}
-          <div className="text-left flex flex-col justify-center h-full">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 border border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400 rounded-full text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.1)] self-start mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"/>
-              A Psychological Game of Deception
-            </motion.div>
+          <div className="text-left flex flex-col justify-center h-full w-full max-w-xl mx-auto xl:mx-0 xl:ml-auto xl:mr-10">
+            <div className="flex flex-wrap items-center gap-4 mb-6 self-start">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-2 border border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400 rounded-full text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.1)]">
+                A Psychological Game of Deception
+              </motion.div>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
+                className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                </span>
+                1,248 Online
+              </motion.div>
+            </div>
             
             <div className="overflow-hidden mb-5">
               <motion.h1 className="font-display flex flex-col" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ delay: 0.35, ...easeOut }}>
@@ -377,7 +393,7 @@ export default function Landing() {
               initial={{ opacity: 0, filter: 'blur(8px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ delay: 0.6, duration: 0.8 }}>
               One secret word. One imposter with no idea.{' '}
               <strong className="text-green-600 dark:text-green-400 font-bold">Blend in. Deceive. Survive.</strong>{' '}
-              Or unmask the liar before they steal the win.
+              Or unmask the liar before they steal the win. Experience the ultimate party game of deduction, trust, and beautiful betrayal.
             </motion.p>
 
             <motion.div className="flex flex-col sm:flex-row gap-4 mb-8 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
@@ -400,6 +416,23 @@ export default function Landing() {
               ].map(({icon, label}) => (
                 <div key={label} className="flex items-center gap-1.5 text-sm text-slate-400 dark:text-slate-500"><span>{icon}</span><span>{label}</span></div>
               ))}
+            </motion.div>
+
+            <motion.div className="mt-10 pt-8 border-t border-slate-200/50 dark:border-white/5 flex flex-col sm:flex-row items-start sm:items-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+              <div className="flex -space-x-3">
+                {['Aria', 'Blaze', 'Nova', 'Zara'].map((seed, i) => (
+                  <img key={seed} src={`https://api.dicebear.com/7.x/notionists/svg?seed=${seed}&backgroundColor=e2e8f0`} className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 shadow-sm" alt="player avatar" />
+                ))}
+                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-400 shadow-sm">
+                  +12k
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1 text-amber-400 mb-1">
+                  {[1,2,3,4,5].map(i => <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
+                </div>
+                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Highly rated by <strong className="text-slate-700 dark:text-slate-300">12,482+</strong> players</span>
+              </div>
             </motion.div>
           </div>
 
