@@ -146,7 +146,7 @@ function GameplayMockup() {
   }, [inView, scenario, key]);
 
   return (
-    <div ref={ref} className="w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl glass-card flex flex-row h-[200px] sm:h-[260px] md:h-[360px] lg:h-[440px]">
+    <div ref={ref} className="w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl glass-card flex flex-row h-[200px] sm:h-[320px] md:h-[460px] lg:h-[500px]">
        {/* Left Panel: Players & Room Info */}
        <div className="w-[38%] sm:w-[35%] lg:w-[30%] border-r border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/80 p-2 sm:p-6 flex flex-col overflow-hidden">
           <div className="flex justify-between items-center mb-6">
@@ -571,9 +571,9 @@ export default function Landing() {
         ))}
         <Particles />
 
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 pb-12 sm:pb-16 w-full grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 lg:gap-16 items-center z-10">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 pb-12 sm:pb-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-center z-10">
           {/* Left: Text & CTA */}
-          <div className="text-left flex flex-col justify-center h-full w-full max-w-xl mx-auto md:mx-0">
+          <div className="text-left flex flex-col justify-center h-full w-full max-w-xl mx-auto md:mx-0 lg:col-span-5">
             <div className="flex flex-wrap items-center gap-4 mb-6 self-start">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
                 className="inline-flex items-center gap-2 px-4 py-2 border border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400 rounded-full text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.1)]">
@@ -628,27 +628,51 @@ export default function Landing() {
               ))}
             </motion.div>
 
-            {/* Community strip — compact inline on mobile, full on sm+ */}
-            <motion.div className="mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-slate-200/50 dark:border-white/5 flex items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
-              {/* Discord + Reddit icon pills */}
-              <a href="#" title="Discord" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#5865F2] flex items-center justify-center text-white shadow hover:-translate-y-0.5 transition-transform shrink-0">
+            {/* Community strip — compact inline on mobile only */}
+            <motion.div className="mt-4 pt-4 border-t border-slate-200/50 dark:border-white/5 flex sm:hidden items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+              <a href="#" title="Discord" className="w-7 h-7 rounded-full bg-[#5865F2] flex items-center justify-center text-white shadow hover:-translate-y-0.5 transition-transform shrink-0">
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
               </a>
-              <a href="#" title="Reddit" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FF4500] flex items-center justify-center text-white shadow hover:-translate-y-0.5 transition-transform shrink-0">
+              <a href="#" title="Reddit" className="w-7 h-7 rounded-full bg-[#FF4500] flex items-center justify-center text-white shadow hover:-translate-y-0.5 transition-transform shrink-0">
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249z"/></svg>
               </a>
               <div className="flex flex-col min-w-0">
-                <span className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
                   <span className="relative flex h-1.5 w-1.5 shrink-0"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span></span>
                   Gaining Traction
                 </span>
-                <span className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">Join on <strong className="text-[#5865F2]">Discord</strong> &amp; <strong className="text-[#FF4500]">Reddit</strong></span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">Join on <strong className="text-[#5865F2]">Discord</strong> &amp; <strong className="text-[#FF4500]">Reddit</strong></span>
+              </div>
+            </motion.div>
+
+            {/* Desktop Community Strip */}
+            <motion.div className="hidden sm:flex mt-6 pt-6 border-t border-slate-200/50 dark:border-white/5 items-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+              <div className="flex -space-x-3">
+                {['Aria', 'Blaze', 'Nova'].map((seed, i) => (
+                  <img key={seed} src={`https://api.dicebear.com/7.x/notionists/svg?seed=${seed}&backgroundColor=e2e8f0`} className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 shadow-sm" alt="player avatar" />
+                ))}
+                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#5865F2] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Discord">
+                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                </div>
+                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#FF4500] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Reddit">
+                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+                </div>
+              </div>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="flex h-2 w-2 relative">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">Gaining Traction</span>
+                </div>
+                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Join our growing community on <strong className="text-[#5865F2] hover:underline cursor-pointer">Discord</strong> & <strong className="text-[#FF4500] hover:underline cursor-pointer">Reddit</strong></span>
               </div>
             </motion.div>
           </div>
 
           {/* Right: WATCH A ROUND */}
-          <motion.div className="w-full" 
+          <motion.div className="w-full lg:col-span-7" 
              initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, type: 'spring', stiffness: 50 }}>
             <div className="flex items-center gap-3 mb-6">
                <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase">▶ Watch A Round</p>
@@ -678,7 +702,7 @@ export default function Landing() {
             <path d="M0 4 H1200" stroke="rgba(34,197,94,0.15)" strokeWidth="1.5" strokeDasharray="8 6"/>
             {howInView && <path d="M0 4 H1200" stroke="rgba(34,197,94,0.45)" strokeWidth="2" strokeDasharray="1200" style={{ animation: 'line-draw 2s ease forwards' }}/>}
           </svg>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 perspective-[1200px]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
             {STEPS.map((step, i) => (
               <StepCard key={step.num} step={step} index={i} scrollYProgress={howScroll} />
             ))}
@@ -872,33 +896,6 @@ export default function Landing() {
       </FooterEnvelope>
       </div>
 
-      {/* 🧭 DISCOVER SCROLL INDICATOR */}
-      <motion.div 
-        className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-[100] hidden lg:flex items-center justify-center pointer-events-none"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-      >
-        <div className="relative flex items-center justify-center w-14 h-14 rounded-full bg-slate-900/50 backdrop-blur-xl border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
-          {/* Progress Ring */}
-          <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="4" />
-            <motion.circle 
-              cx="50" cy="50" r="46" 
-              fill="none" 
-              stroke="#22c55e" 
-              strokeWidth="4" 
-              strokeLinecap="round"
-              style={{ pathLength: smoothProgress }}
-            />
-          </svg>
-          
-          {/* Center Icon */}
-          <div className="w-6 h-6 text-green-400">
-             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
-          </div>
-        </div>
-      </motion.div>
 
       {/* LOGIN MODAL */}
       {showLoginModal && (
