@@ -1,7 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import PageLayout from '../components/PageLayout';
-
-const COFFEE_URL = 'https://buymeacoffee.com/chameleons';
 
 /* ─── SVG Icons ─────────────────────────────────────────────── */
 const IconCoffee = ({ className = 'w-5 h-5' }: { className?: string }) => (
@@ -122,6 +120,12 @@ const FUNDS = [
 /* ─── Page ───────────────────────────────────────────────────── */
 export default function Support() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [showComingSoon, setShowComingSoon] = useState(false);
+
+  const handleSupportClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setShowComingSoon(true);
+  };
 
   useEffect(() => {
     // Center the featured $5 card on mobile load
@@ -177,6 +181,17 @@ export default function Support() {
         @media (min-width: 768px) {
           .tier-card:hover { transform: translateY(-4px) scale(1.015); }
         }
+
+        @keyframes modal-pop {
+          0% { opacity: 0; transform: scale(0.95); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes fade-in {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+        .animate-modal-pop { animation: modal-pop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-in { animation: fade-in 0.2s ease-out forwards; }
       `}</style>
 
       {/* ── Outer shell — 3 flex zones ── */}
@@ -214,9 +229,8 @@ export default function Support() {
           </div>
 
           {/* Right: CTA button */}
-          <a
-            href={COFFEE_URL}
-            target="_blank"
+          <button
+            onClick={handleSupportClick}
             className="shine-cta shrink-0 inline-flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-xl font-black text-sm md:text-base text-slate-900 md:hover:scale-105 hover:-translate-y-0.5 transition-transform duration-200"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
@@ -225,21 +239,19 @@ export default function Support() {
               <line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
             </svg>
             Buy Me a Coffee
-          </a>
+          </button>
         </div>
 
         {/* ════════════════════════════════════════════
             ZONE 2 — TIER CARDS  (main visual focus)
         ════════════════════════════════════════════ */}
-        <div ref={scrollRef} className="flex flex-row overflow-x-auto snap-x snap-mandatory no-scrollbar md:overflow-visible flex-1 min-h-0 gap-3 sm:gap-5 pb-1">
+        <div ref={scrollRef} className="flex flex-row overflow-x-auto snap-x snap-mandatory no-scrollbar md:overflow-visible flex-1 min-h-0 gap-3 sm:gap-5 pb-1 scroll-smooth">
           {TIERS.map(({ name, price, sub, perks, accentFrom, accentTo, borderIdle, borderHover, glowColor, badge, featured }) => (
-            <a
+            <button
               key={name}
-              href={COFFEE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              onClick={handleSupportClick}
               className={`
-                shrink-0 snap-start w-[85%] sm:w-[60%] md:w-auto md:flex-1 tier-card group relative flex flex-col rounded-2xl border
+                text-left shrink-0 snap-start w-[85%] sm:w-[60%] md:w-auto md:flex-1 tier-card group relative flex flex-col rounded-2xl border
                 bg-gradient-to-b ${accentFrom} ${accentTo}
                 ${borderIdle} ${borderHover} ${glowColor}
                 ${featured ? 'featured-glow' : ''}
@@ -294,7 +306,7 @@ export default function Support() {
                   <IconArrowRight />
                 </span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
 
@@ -328,6 +340,56 @@ export default function Support() {
         </div>
 
       </div>
+
+      {/* ── Coming Soon Modal ── */}
+      {showComingSoon && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-md animate-fade-in" 
+            onClick={() => setShowComingSoon(false)} 
+          />
+          
+          {/* Modal Content */}
+          <div className="relative w-full max-w-sm rounded-3xl border border-slate-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/90 shadow-2xl p-6 sm:p-8 animate-modal-pop backdrop-blur-xl">
+            <button 
+              onClick={() => setShowComingSoon(false)}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5}>
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            
+            <div className="flex flex-col items-center text-center gap-5">
+              <div className="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-green-500/20 to-emerald-600/10 border border-green-500/30 flex items-center justify-center shadow-[0_0_30px_rgba(52,211,153,0.2)] text-green-500 shrink-0">
+                <div className="absolute -top-4 flex gap-1 pointer-events-none">
+                  <span className="steam-1 block w-0.5 h-3 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
+                  <span className="steam-2 block w-0.5 h-4 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
+                  <span className="steam-3 block w-0.5 h-3 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
+                </div>
+                <IconCoffee className="w-10 h-10" />
+              </div>
+              
+              <div className="space-y-1.5">
+                <h3 className="text-xl font-black tracking-tight text-slate-900 dark:text-white">
+                  Brewing Soon...
+                </h3>
+                <p className="text-sm font-medium text-slate-500 dark:text-gray-400 leading-relaxed px-2">
+                  We're currently setting up our payment integration. Hold onto that coffee for just a little bit longer!
+                </p>
+              </div>
+              
+              <button 
+                onClick={() => setShowComingSoon(false)}
+                className="mt-2 w-full py-3 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white font-black tracking-widest uppercase text-sm shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:shadow-[0_0_30px_rgba(52,211,153,0.4)] transition-all duration-200"
+              >
+                Got it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </PageLayout>
   );
 }

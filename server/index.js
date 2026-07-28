@@ -9,6 +9,7 @@ const authRoutes = require('./routes/auth');
 const adminRoutes = require('./routes/admin');
 const categoryRoutes = require('./routes/categories');
 const userRoutes = require('./routes/user');
+const feedbackRoutes = require('./routes/feedback');
 const socketAuthMiddleware = require('./middleware/socketAuth');
 
 dotenv.config({ path: '../.env' });
@@ -34,6 +35,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/user', userRoutes);
+app.use('/api/feedback', feedbackRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

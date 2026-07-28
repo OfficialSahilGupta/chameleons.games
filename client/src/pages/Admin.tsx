@@ -10,6 +10,9 @@ export default function Admin() {
   const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
   const [newWordsInput, setNewWordsInput] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  
+  const [activeTab, setActiveTab] = useState<'words' | 'feedback'>('words');
+  const [feedbacks, setFeedbacks] = useState<any[]>([]);
 
   const showError = (msg: string) => {
     setErrorMsg(msg);
@@ -35,6 +38,24 @@ export default function Admin() {
       showError('Operation failed.');
     }
   };
+
+  const fetchFeedbacks = async () => {
+    try {
+      const res = await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/feedback', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json();
+      setFeedbacks(data);
+    } catch (err) {
+      showError('Failed to fetch feedback.');
+    }
+  };
+
+  useEffect(() => {
+    if (activeTab === 'feedback') {
+      fetchFeedbacks();
+    }
+  }, [activeTab, token]);
 
   const createCategory = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,8 +135,24 @@ export default function Admin() {
           </div>
         )}
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Categories List */}
+        <div className="flex gap-6 mb-8 border-b border-slate-200 dark:border-gray-800">
+          <button 
+            onClick={() => setActiveTab('words')}
+            className={`text-lg font-bold pb-3 border-b-2 transition-colors ${activeTab === 'words' ? 'text-green-500 border-green-500' : 'text-slate-400 dark:text-gray-500 border-transparent hover:text-slate-600 dark:hover:text-gray-300'}`}
+          >
+            Word Bank
+          </button>
+          <button 
+            onClick={() => setActiveTab('feedback')}
+            className={`text-lg font-bold pb-3 border-b-2 transition-colors ${activeTab === 'feedback' ? 'text-green-500 border-green-500' : 'text-slate-400 dark:text-gray-500 border-transparent hover:text-slate-600 dark:hover:text-gray-300'}`}
+          >
+            Feedback
+          </button>
+        </div>
+
+        {activeTab === 'words' && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Categories List */}
           <div className="bg-slate-100 dark:bg-gray-800 rounded-xl p-6 shadow-xl col-span-1">
             <h2 className="text-xl font-semibold mb-4">Categories</h2>
             <form onSubmit={createCategory} className="flex gap-2 mb-4">
@@ -187,6 +224,49 @@ export default function Admin() {
             )}
           </div>
         </div>
+        )}
+
+        {activeTab === 'feedback' && (
+          <div className="bg-slate-100 dark:bg-gray-800 rounded-xl p-6 shadow-xl">
+            <h2 className="text-xl font-semibold mb-6">User Feedback</h2>
+            {feedbacks.length === 0 ? (
+              <div className="text-slate-400 dark:text-gray-500 text-center py-8">
+                No feedback received yet.
+              </div>
+            ) : (
+              <div className="flex flex-col gap-4">
+                {feedbacks.map(fb => (
+                  <div key={fb._id} className="p-4 rounded-lg bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-700 flex flex-col gap-2">
+                    <div className="flex justify-between items-start">
+                      <div className="flex items-center gap-3">
+                        <span className={`px-2 py-1 text-xs font-bold uppercase rounded ${
+                          fb.type === 'bug' ? 'bg-red-500/10 text-red-500' : 
+                          fb.type === 'feature' ? 'bg-blue-500/10 text-blue-500' : 
+                          'bg-slate-500/10 text-slate-500'
+                        }`}>
+                          {fb.type}
+                        </span>
+                        <div className="flex flex-col">
+                          <span className="font-semibold text-slate-700 dark:text-gray-300 leading-none">{fb.username}</span>
+                          {fb.email && <span className="text-xs text-slate-500 mt-0.5">{fb.email}</span>}
+                        </div>
+                        <span className="text-xs text-slate-400 dark:text-gray-500 self-start">{new Date(fb.createdAt).toLocaleString()}</span>
+                      </div>
+                      <span className={`px-2 py-1 text-xs font-bold uppercase rounded ${
+                        fb.status === 'new' ? 'bg-yellow-500/10 text-yellow-500' : 
+                        fb.status === 'reviewed' ? 'bg-purple-500/10 text-purple-500' : 
+                        'bg-green-500/10 text-green-500'
+                      }`}>
+                        {fb.status}
+                      </span>
+                    </div>
+                    <p className="text-slate-800 dark:text-gray-100 whitespace-pre-wrap mt-2">{fb.message}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
