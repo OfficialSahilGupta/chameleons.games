@@ -34,29 +34,82 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
 }
 
 /* ── Gameplay Mockup ── */
-const PLAYERS = [
-  { name: 'Aria', color: '#22c55e', seed: 'aria' },
-  { name: 'Blaze', color: '#8b5cf6', seed: 'blaze' },
-  { name: 'Nova', color: '#f59e0b', seed: 'nova' },
-  { name: 'Zara', color: '#ec4899', seed: 'zara' },
-  { name: 'Remy', color: '#60a5fa', seed: 'remy' },
-];
-
 const SCENARIOS = [
   { 
     word: "Butterfly", 
     icon: <svg viewBox="0 0 24 24" className="w-8 h-8 md:w-12 md:h-12 text-pink-500" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M8 5a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4M16 5a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4M8 13a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4M16 13a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4" /></svg>,
+    players: [
+      { name: 'Aria', color: '#22c55e', seed: 'aria' },
+      { name: 'Blaze', color: '#8b5cf6', seed: 'blaze' },
+      { name: 'Nova', color: '#f59e0b', seed: 'nova' },
+      { name: 'Zara', color: '#ec4899', seed: 'zara' },
+      { name: 'Remy', color: '#60a5fa', seed: 'remy' },
+    ],
     clues: ['Wings', 'Flutter', 'Garden', 'Beautiful?', 'Cocoon'], 
     chameleon: 3,
-    votes: [3, 3, 3, 0, 3] 
+    votes: [3, 3, 3, 0, 3],
+    chameleonWon: false
   },
   { 
     word: "Pizza", 
     icon: <svg viewBox="0 0 24 24" className="w-8 h-8 md:w-12 md:h-12 text-orange-500" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M12 21V12"/><path d="M3 12L12 3"/><path d="M21 12L12 3"/><circle cx="10" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="17" r="1" fill="currentColor"/><circle cx="13" cy="13" r="1" fill="currentColor"/></svg>,
+    players: [
+      { name: 'Jax', color: '#ef4444', seed: 'jax' },
+      { name: 'Luna', color: '#3b82f6', seed: 'luna' },
+      { name: 'Orion', color: '#10b981', seed: 'orion' },
+      { name: 'Sage', color: '#f59e0b', seed: 'sage' },
+      { name: 'Kael', color: '#8b5cf6', seed: 'kael' },
+    ],
     clues: ['Cheese', 'Crust', 'Delivery', 'Tasty?', 'Slice'], 
     chameleon: 3,
-    votes: [3, 3, 3, 0, 3] 
+    votes: [3, 3, 3, 0, 3],
+    chameleonWon: false
   },
+  { 
+    word: "Pyramid", 
+    icon: <svg viewBox="0 0 24 24" className="w-8 h-8 md:w-12 md:h-12 text-yellow-500" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 22h20L12 2z"/></svg>,
+    players: [
+      { name: 'Kip', color: '#3b82f6', seed: 'kip' },
+      { name: 'Ivy', color: '#ec4899', seed: 'ivy' },
+      { name: 'Sly', color: '#ef4444', seed: 'sly' },
+      { name: 'Ryu', color: '#10b981', seed: 'ryu' },
+      { name: 'Tia', color: '#f59e0b', seed: 'tia' },
+    ],
+    clues: ['Sand', 'Ancient', 'Pointy', 'Egypt', 'Tomb'], 
+    chameleon: 2,
+    votes: [1, 1, 0, 1, 1],
+    chameleonWon: true
+  },
+  { 
+    word: "Wizard", 
+    icon: <svg viewBox="0 0 24 24" className="w-8 h-8 md:w-12 md:h-12 text-purple-500" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2v20M8 5a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4M16 5a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4M8 13a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4M16 13a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4" /><polygon points="12 2 16 10 12 18 8 10 12 2" fill="currentColor" /></svg>,
+    players: [
+      { name: 'Leo', color: '#f59e0b', seed: 'leo' },
+      { name: 'Mia', color: '#ec4899', seed: 'mia' },
+      { name: 'Zane', color: '#10b981', seed: 'zane' },
+      { name: 'Cleo', color: '#8b5cf6', seed: 'cleo' },
+      { name: 'Thor', color: '#3b82f6', seed: 'thor' },
+    ],
+    clues: ['Magic', 'Wand', 'Spell?', 'Hat', 'Beard'], 
+    chameleon: 2,
+    votes: [2, 2, 0, 2, 2],
+    chameleonWon: false
+  },
+  { 
+    word: "Spaceship", 
+    icon: <svg viewBox="0 0 24 24" className="w-8 h-8 md:w-12 md:h-12 text-blue-500" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 3.82-13 1.5 1.5 0 0 1 2.18 2.18A22 22 0 0 1 12 15Z" /><path d="M12 15l-3-3" /><path d="m9 15 3 3a22 22 0 0 0 13-3.82 1.5 1.5 0 0 0-2.18-2.18A22 22 0 0 0 9 15Z" /></svg>,
+    players: [
+      { name: 'Finn', color: '#10b981', seed: 'finn' },
+      { name: 'Eve', color: '#ec4899', seed: 'eve' },
+      { name: 'Rex', color: '#ef4444', seed: 'rex' },
+      { name: 'Sam', color: '#3b82f6', seed: 'sam' },
+      { name: 'Zoe', color: '#f59e0b', seed: 'zoe' },
+    ],
+    clues: ['Fast?', 'Orbit', 'Aliens', 'Stars', 'Rocket'], 
+    chameleon: 0,
+    votes: [2, 0, 0, 0, 0],
+    chameleonWon: false
+  }
 ];
 
 function GameplayMockup() {
@@ -79,14 +132,14 @@ function GameplayMockup() {
     let active = true;
     const reset = () => {
       setPhase('joining'); setVisiblePlayers(0); setVisibleClues(0); setVotes([]); setRevealed(false);
-      PLAYERS.forEach((_, i) => { t = setTimeout(() => active && setVisiblePlayers(i + 1), 400 + i * 350); });
-      t = setTimeout(() => active && setPhase('word'), 400 + PLAYERS.length * 350 + 400);
-      t = setTimeout(() => active && setPhase('clues'), 400 + PLAYERS.length * 350 + 1800);
-      scenario.clues.forEach((_, i) => { t = setTimeout(() => active && setVisibleClues(i + 1), 400 + PLAYERS.length * 350 + 2200 + i * 900); });
-      t = setTimeout(() => active && setPhase('voting'), 400 + PLAYERS.length * 350 + 2200 + scenario.clues.length * 900 + 500);
-      scenario.votes.forEach((v, i) => { t = setTimeout(() => active && setVotes(prev => [...prev, v]), 400 + PLAYERS.length * 350 + 2200 + scenario.clues.length * 900 + 1000 + i * 400); });
-      t = setTimeout(() => { if(active) { setPhase('reveal'); setRevealed(true); } }, 400 + PLAYERS.length * 350 + 2200 + scenario.clues.length * 900 + 4000);
-      t = setTimeout(() => { if(active) { setScenarioIdx((prev) => (prev + 1) % SCENARIOS.length); setKey(k => k + 1); } }, 400 + PLAYERS.length * 350 + 2200 + scenario.clues.length * 900 + 8000);
+      scenario.players.forEach((_, i) => { t = setTimeout(() => active && setVisiblePlayers(i + 1), 400 + i * 350); });
+      t = setTimeout(() => active && setPhase('word'), 400 + scenario.players.length * 350 + 400);
+      t = setTimeout(() => active && setPhase('clues'), 400 + scenario.players.length * 350 + 1800);
+      scenario.clues.forEach((_, i) => { t = setTimeout(() => active && setVisibleClues(i + 1), 400 + scenario.players.length * 350 + 2200 + i * 900); });
+      t = setTimeout(() => active && setPhase('voting'), 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 500);
+      scenario.votes.forEach((v, i) => { t = setTimeout(() => active && setVotes(prev => [...prev, v]), 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 1000 + i * 400); });
+      t = setTimeout(() => { if(active) { setPhase('reveal'); setRevealed(true); } }, 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 4000);
+      t = setTimeout(() => { if(active) { setScenarioIdx((prev) => (prev + 1) % SCENARIOS.length); setKey(k => k + 1); } }, 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 8000);
     };
     reset();
     return () => { active = false; clearTimeout(t); };
@@ -103,14 +156,21 @@ function GameplayMockup() {
              </span>
           </div>
           <div className="space-y-3 flex-1">
-            {PLAYERS.slice(0, visiblePlayers).map((p, i) => (
+            {scenario.players.slice(0, visiblePlayers).map((p, i) => (
               <motion.div key={p.name} initial={{ scale: 0.9, opacity: 0, x: -20 }} animate={{ scale: 1, opacity: 1, x: 0 }} 
                 className={`flex items-center gap-3 p-2 rounded-xl border ${revealed && i === scenario.chameleon ? 'border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/10' : 'border-slate-200 dark:border-white/5 bg-white/50 dark:bg-white/5'}`}>
                 <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${p.seed}&size=32`} alt={p.name} className="w-8 h-8 rounded-full bg-slate-100" />
-                <div className="flex-1">
+                <div className="flex-1 relative">
                    <div className="text-sm font-bold" style={{ color: revealed && i === scenario.chameleon ? '#ef4444' : p.color }}>{p.name}</div>
                    {votes.filter(v => v === i).length > 0 && <div className="text-[10px] font-bold text-yellow-600 dark:text-yellow-400">{votes.filter(v => v === i).length} Votes</div>}
                 </div>
+                
+                {revealed && (
+                  <motion.div initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', bounce: 0.5 }} className="font-black text-sm text-green-500 tracking-tighter">
+                    {scenario.chameleonWon ? (i === scenario.chameleon ? '+200' : '') : (i !== scenario.chameleon ? '+150' : '')}
+                  </motion.div>
+                )}
+
                 {revealed && i === scenario.chameleon && (
                    <svg viewBox="0 0 24 24" className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                 )}
@@ -147,7 +207,7 @@ function GameplayMockup() {
                    {scenario.clues.slice(0, visibleClues).map((clue, i) => (
                       <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} 
                          className={`flex items-center gap-4 p-3 rounded-xl border ${i === scenario.chameleon ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/5' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-slate-800'}`}>
-                         <span className="font-bold text-sm w-16 truncate" style={{ color: i === scenario.chameleon ? '#ef4444' : PLAYERS[i].color }}>{PLAYERS[i].name}</span>
+                         <span className="font-bold text-sm w-16 truncate" style={{ color: i === scenario.chameleon ? '#ef4444' : scenario.players[i].color }}>{scenario.players[i].name}</span>
                          <div className="flex-1 h-px bg-slate-100 dark:bg-slate-700"></div>
                          <span className={`text-base md:text-lg font-bold text-slate-900 dark:text-white ${i === scenario.chameleon ? 'italic' : ''}`}>{clue}</span>
                       </motion.div>
@@ -157,8 +217,12 @@ function GameplayMockup() {
 
              {revealed && (
                 <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mt-4 text-center p-3 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 w-full max-w-lg">
-                   <p className="text-lg font-black text-slate-900 dark:text-white">{PLAYERS[scenario.chameleon].name} was the Chameleon!</p>
-                   <p className="text-xs text-purple-600 dark:text-purple-400 mt-1">The herd successfully rooted them out.</p>
+                   <p className="text-lg font-black text-slate-900 dark:text-white">{scenario.players[scenario.chameleon].name} was the Chameleon!</p>
+                   <p className="text-xs font-bold mt-1 text-purple-600 dark:text-purple-400">
+                     {scenario.chameleonWon 
+                       ? "They escaped and fooled the herd!" 
+                       : "The herd successfully rooted them out."}
+                   </p>
                 </motion.div>
              )}
           </div>
@@ -458,18 +522,25 @@ export default function Landing() {
 
             <motion.div className="mt-10 pt-8 border-t border-slate-200/50 dark:border-white/5 flex flex-col sm:flex-row items-start sm:items-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
               <div className="flex -space-x-3">
-                {['Aria', 'Blaze', 'Nova', 'Zara'].map((seed, i) => (
+                {['Aria', 'Blaze', 'Nova'].map((seed, i) => (
                   <img key={seed} src={`https://api.dicebear.com/7.x/notionists/svg?seed=${seed}&backgroundColor=e2e8f0`} className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 shadow-sm" alt="player avatar" />
                 ))}
-                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-500 dark:text-slate-400 shadow-sm">
-                  +12k
+                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#5865F2] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Discord">
+                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                </div>
+                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#FF4500] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Reddit">
+                   <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
                 </div>
               </div>
               <div className="flex flex-col">
-                <div className="flex items-center gap-1 text-amber-400 mb-1">
-                  {[1,2,3,4,5].map(i => <svg key={i} className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="flex h-2 w-2 relative">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">Gaining Traction</span>
                 </div>
-                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Highly rated by <strong className="text-slate-700 dark:text-slate-300">12,482+</strong> players</span>
+                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Join our growing community on <strong className="text-[#5865F2] hover:underline cursor-pointer">Discord</strong> & <strong className="text-[#FF4500] hover:underline cursor-pointer">Reddit</strong></span>
               </div>
             </motion.div>
           </div>
