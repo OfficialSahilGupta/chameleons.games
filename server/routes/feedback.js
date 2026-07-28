@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Feedback = require('../models/Feedback');
 const authMiddleware = require('../middleware/auth');
-const adminMiddleware = require('../middleware/admin');
+const adminMiddleware = require('../middleware/adminAuth');
 
 // Submit new feedback
 router.post('/', async (req, res) => {
