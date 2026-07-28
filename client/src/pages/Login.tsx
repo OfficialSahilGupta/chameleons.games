@@ -15,8 +15,17 @@ export default function Login() {
 
   // --- 3D Parallax Tilt Logic ---
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
+  
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: coarse)');
+    setIsMobile(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
   
   const smoothX = useSpring(mouseX, { stiffness: 150, damping: 20 });
   const smoothY = useSpring(mouseY, { stiffness: 150, damping: 20 });
@@ -28,7 +37,7 @@ export default function Login() {
   const glareY = useTransform(smoothY, [0, 1], ["-20%", "120%"]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
+    if (isMobile || !containerRef.current) return;
     const rect = containerRef.current.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width;
     const yPct = (e.clientY - rect.top) / rect.height;
@@ -112,7 +121,7 @@ export default function Login() {
         <span className="font-bold text-sm tracking-wider uppercase">Back</span>
       </button>
 
-      <div className="w-full max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-between p-6 lg:p-12 relative z-10 gap-12 lg:gap-20 min-h-screen">
+      <div className="w-full max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-between p-4 sm:p-6 lg:p-12 relative z-10 gap-8 lg:gap-20 min-h-[100dvh] pb-8" style={{ paddingBottom: 'max(2rem, env(safe-area-inset-bottom))' }}>
         
         {/* LEFT BRANDING COLUMN (Hidden on small screens) */}
         <div className="hidden lg:flex flex-col justify-center flex-1 h-full">
@@ -200,7 +209,7 @@ export default function Login() {
         initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 1, type: "spring", bounce: 0.4 }}
-        className="w-full max-w-[420px] relative z-10"
+        className="w-full max-w-[380px] sm:max-w-[420px] relative z-10"
       >
         {/* Deep Background Glass Layer */}
         <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-[0_50px_100px_rgba(0,0,0,0.8),0_0_40px_rgba(34,197,94,0.15)] overflow-hidden pointer-events-none" style={{ transform: "translateZ(-20px)" }}>
@@ -212,18 +221,18 @@ export default function Login() {
         </div>
 
         {/* Foreground Content Layer */}
-        <div className="p-8 sm:p-10" style={{ transformStyle: "preserve-3d" }}>
+        <div className="p-6 sm:p-8 lg:p-10" style={{ transformStyle: "preserve-3d" }}>
           
           {/* Floating Logo */}
-          <div className="flex flex-col items-center mb-10 pointer-events-none" style={{ transform: "translateZ(60px)" }}>
-            <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-3xl flex items-center justify-center mb-6 shadow-[0_20px_40px_rgba(34,197,94,0.4)] relative">
+          <div className="flex flex-col items-center mb-6 sm:mb-10 pointer-events-none" style={{ transform: "translateZ(60px)" }}>
+            <div className="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mb-4 sm:mb-6 shadow-[0_20px_40px_rgba(34,197,94,0.4)] relative">
               <div className="absolute inset-0 border-[3px] border-white/20 rounded-3xl mix-blend-overlay" />
               <svg viewBox="0 0 100 100" className="w-12 h-12 text-white" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
                 <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
               </svg>
             </div>
-            <h1 className="font-display text-4xl text-white tracking-widest drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]">CHAMELEONS</h1>
+            <h1 className="font-display text-3xl sm:text-4xl text-white tracking-widest drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]">CHAMELEONS</h1>
             <p className="text-green-400 font-bold text-xs tracking-[0.2em] uppercase mt-2 drop-shadow-md">Enter the shadows</p>
           </div>
 
@@ -326,7 +335,7 @@ export default function Login() {
         </div>
       </div>
       
-      <p className="absolute bottom-8 w-full text-center text-slate-600 text-xs font-bold tracking-widest z-0 pointer-events-none">
+      <p className="absolute bottom-4 w-full text-center text-slate-700/60 dark:text-slate-600 text-[10px] sm:text-xs font-bold tracking-widest z-0 pointer-events-none hidden sm:block">
         BY PLAYING, YOU ACCEPT THE <span className="text-slate-400">RULES OF DECEPTION</span>.
       </p>
     </div>

@@ -490,7 +490,7 @@ export default function Landing() {
   ];
 
   return (
-    <div ref={containerRef} className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white font-sans min-h-screen overflow-x-hidden">
+    <div ref={containerRef} className="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white font-sans min-h-screen overflow-x-hidden pb-[72px] lg:pb-0">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
         .font-display { font-family: 'Bebas Neue', sans-serif; }
@@ -560,7 +560,7 @@ export default function Landing() {
       </nav>
 
       {/* §1 HERO */}
-      <section className="relative min-h-[100dvh] flex items-start pt-32 lg:pt-40 overflow-hidden">
+      <section className="relative min-h-[100dvh] flex items-start pt-20 sm:pt-28 lg:pt-40 overflow-hidden">
         {/* Animated grid floor */}
         <div className="absolute bottom-0 left-0 right-0 h-[45vh] pointer-events-none overflow-hidden">
           <div className="absolute inset-0 animate-[grid-move_8s_linear_infinite]"
@@ -596,15 +596,15 @@ export default function Landing() {
             
             <div className="overflow-hidden mb-5">
               <motion.h1 className="font-display flex flex-col" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ delay: 0.35, ...easeOut }}>
-                <span className="block text-3xl sm:text-5xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">WHO IS THE</span>
-                <span className="block text-6xl sm:text-8xl lg:text-[5.5rem] xl:text-[6.5rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1"
+                <span className="block text-base sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">WHO IS THE</span>
+                <span className="block text-4xl sm:text-6xl lg:text-[5rem] xl:text-[6.5rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1"
                   style={{ filter: 'drop-shadow(0 0 20px rgba(34,197,94,0.15))' }}>
                   CHAMELEON?
                 </span>
               </motion.h1>
             </div>
             
-            <motion.p className="text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-8"
+            <motion.p className="text-sm sm:text-base lg:text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-8"
               initial={{ opacity: 0, filter: 'blur(8px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ delay: 0.6, duration: 0.8 }}>
               One secret word. One imposter with no idea.{' '}
               <strong className="text-green-600 dark:text-green-400 font-bold">Blend in. Deceive. Survive.</strong>{' '}
@@ -613,7 +613,7 @@ export default function Landing() {
 
             <motion.div className="flex flex-col sm:flex-row gap-4 mb-8 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
               <button onClick={() => setShowLoginModal(true)}
-                className="relative sonar group px-8 py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
+                className="relative sonar group px-6 sm:px-8 py-3.5 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-base sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 Play Now — Free
               </button>
@@ -683,7 +683,7 @@ export default function Landing() {
       <section id="how-it-works" ref={howRef} className="py-24 lg:py-32 px-6 max-w-7xl mx-auto">
         <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} animate={howInView ? { opacity: 1, y: 0 } : {}} transition={easeOut}>
           <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">The Rules</p>
-          <h2 className="font-display text-5xl sm:text-7xl text-slate-900 dark:text-white">HOW IT WORKS</h2>
+          <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-slate-900 dark:text-white">HOW IT WORKS</h2>
         </motion.div>
         <div className="relative">
           <svg className="absolute top-20 left-0 w-full h-2 hidden lg:block" viewBox="0 0 1200 8" preserveAspectRatio="none">
@@ -704,7 +704,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto relative z-10">
           <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} animate={rolesInView ? { opacity: 1, y: 0 } : {}} transition={easeOut}>
             <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Choose Your Side</p>
-            <h2 className="font-display text-5xl sm:text-7xl text-slate-900 dark:text-white drop-shadow-sm">TWO ROLES.<br/>ONE TRUTH.</h2>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-slate-900 dark:text-white drop-shadow-sm">TWO ROLES.<br/>ONE TRUTH.</h2>
           </motion.div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto perspective-[1200px]">
           <RoleMirrorWrapper direction={-1} scrollYProgress={rolesScroll}>
@@ -775,7 +775,7 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Wall of Fame</p>
-            <h2 className="font-display text-4xl sm:text-6xl text-slate-900 dark:text-white">PLAYERS LOVE IT</h2>
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-white">PLAYERS LOVE IT</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto perspective-[1200px]">
             {[
@@ -812,13 +812,13 @@ export default function Landing() {
               <div className="absolute inset-0 pointer-events-none opacity-[0.02]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='10' cy='10' rx='5' ry='7' fill='%2322c55e'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='7' fill='%2322c55e'/%3E%3C/svg%3E")`, backgroundSize: '80px 80px' }}/>
               <div className="max-w-3xl mx-auto text-center relative z-10">
                 <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={easeOut}>
-                <h2 className="font-display text-6xl sm:text-8xl text-slate-900 dark:text-white mb-6 drop-shadow-sm">
+                <h2 className="font-display text-4xl sm:text-6xl lg:text-8xl text-slate-900 dark:text-white mb-6 drop-shadow-sm">
                   READY TO<br/>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500 dark:from-green-400 dark:to-emerald-300">BLEND IN?</span>
                 </h2>
-                <p className="text-slate-500 dark:text-gray-400 text-lg mb-12 max-w-md mx-auto">No account needed. No download. No ads. Pick an alias and start playing in seconds.</p>
+                <p className="text-slate-500 dark:text-gray-400 text-sm sm:text-base lg:text-lg mb-10 sm:mb-12 max-w-md mx-auto">No account needed. No download. No ads. Pick an alias and start playing in seconds.</p>
                 <button onClick={async () => { setShowLoginModal(true); try { const c = (await import('canvas-confetti')).default; c({ particleCount: 120, spread: 80, colors: ['#22c55e', '#4ade80', '#86efac', '#ffffff'] }); } catch {} }}
-                  className="relative sonar inline-flex items-center gap-3 px-10 py-5 bg-green-500 hover:bg-green-400 text-white font-black text-xl rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-105 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                  className="relative sonar inline-flex items-center gap-3 px-7 sm:px-10 py-4 sm:py-5 bg-green-500 hover:bg-green-400 text-white font-black text-base sm:text-xl rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-105 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                   Start Playing — It's Free
                 </button>
@@ -886,7 +886,7 @@ export default function Landing() {
 
       {/* 🧭 DISCOVER SCROLL INDICATOR */}
       <motion.div 
-        className="fixed bottom-6 right-6 z-[100] flex items-center justify-center pointer-events-none"
+        className="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-[100] flex items-center justify-center pointer-events-none"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 2, duration: 1 }}
@@ -931,6 +931,37 @@ export default function Landing() {
           </motion.div>
         </div>
       )}
+
+      {/* ── MOBILE BOTTOM NAVBAR ── */}
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] glass-nav-bg border-t border-slate-200/80 dark:border-white/10 shadow-[0_-4px_30px_rgba(0,0,0,0.07)] dark:shadow-[0_-4px_30px_rgba(0,0,0,0.35)]" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+        <div className="flex items-center justify-around px-1 py-1.5">
+          {/* Home */}
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+            <span className="text-[9px] font-bold tracking-wide">Home</span>
+          </button>
+          {/* How */}
+          <button onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
+            <span className="text-[9px] font-bold tracking-wide">How</span>
+          </button>
+          {/* PLAY — Centre highlight tab */}
+          <button onClick={() => setShowLoginModal(true)} className="flex flex-col items-center gap-0.5 px-4 py-2 rounded-2xl bg-green-500 text-white shadow-[0_0_20px_rgba(34,197,94,0.5)] -mt-3 transition-all active:scale-90 border-2 border-white dark:border-slate-900">
+            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span className="text-[9px] font-black tracking-wider">PLAY</span>
+          </button>
+          {/* Scores */}
+          <button onClick={() => navigate('/leaderboards')} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+            <span className="text-[9px] font-bold tracking-wide">Scores</span>
+          </button>
+          {/* Login */}
+          <button onClick={() => navigate('/login')} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+            <span className="text-[9px] font-bold tracking-wide">Login</span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 }
