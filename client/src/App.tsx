@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect } from 'react';
 
 // Lazy load components for better performance (code splitting)
 const Login = lazy(() => import('./pages/Login'));
+const Landing = lazy(() => import('./pages/Landing'));
 const Lobby = lazy(() => import('./pages/Lobby'));
 const Admin = lazy(() => import('./pages/Admin'));
 const Room = lazy(() => import('./pages/Room'));
@@ -40,8 +41,10 @@ function App() {
         <Routes>
           <Route 
             path="/" 
-            element={<Login />} 
+            element={token ? <Navigate to="/lobby" replace /> : <Landing />} 
           />
+          <Route path="/home" element={<Landing />} />
+          <Route path="/login" element={<Login />} />
           <Route 
             path="/lobby" 
             element={token ? <Lobby /> : <Login />} 

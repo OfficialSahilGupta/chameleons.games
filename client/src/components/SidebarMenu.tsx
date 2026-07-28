@@ -56,9 +56,9 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         <nav className="flex flex-row md:flex-1 md:flex-col gap-0.5 sm:gap-1 md:py-4 px-1 md:px-2 items-center w-full md:w-auto justify-between md:justify-start">
           
           {/* Home — house with chimney + inner window */}
-          <button onClick={() => navigate('/')} className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/' ? 'bg-green-500/10' : 'hover:bg-green-500/5'} shrink-0`}>
+          <button onClick={() => navigate('/home')} className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/' || path === '/home' ? 'bg-green-500/10' : 'hover:bg-green-500/5'} shrink-0`}>
             <div className="relative shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" className={`w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 ${path === '/' ? 'text-green-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-green-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+              <svg xmlns="http://www.w3.org/2000/svg" className={`w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 ${path === '/' || path === '/home' ? 'text-green-500' : 'text-slate-500 dark:text-gray-400 group-hover:text-green-400'}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                 {/* Roof fill */}
                 <path d="M3 10.5L12 3l9 7.5" fill="currentColor" fillOpacity="0.15" stroke="none" />
                 {/* House body fill */}
@@ -75,7 +75,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
                 <rect x="14" y="3.5" width="2.5" height="4" rx="0.5" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth={1.4} />
               </svg>
             </div>
-            {isOpen && <span className={`font-bold tracking-wide text-sm whitespace-nowrap ${path === '/' ? 'text-green-500' : 'text-slate-700 dark:text-gray-300 group-hover:text-green-400'}`}>Home</span>}
+            {isOpen && <span className={`font-bold tracking-wide text-sm whitespace-nowrap ${path === '/' || path === '/home' ? 'text-green-500' : 'text-slate-700 dark:text-gray-300 group-hover:text-green-400'}`}>Home</span>}
           </button>
 
           {/* Learn to play — open book with center spine + page lines */}
