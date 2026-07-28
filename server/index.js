@@ -78,6 +78,34 @@ const broadcastRooms = async () => {
   io.emit('rooms:update', rooms);
 };
 
+const Round = require('./models/Round');
+
+const activeSessions = new Map();
+
+// Cleanup stale sessions every 10 seconds
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, time] of activeSessions.entries()) {
+    if (now - time > 20000) activeSessions.delete(id);
+  }
+}, 10000);
+
+app.post('/api/stats/ping', (req, res) => {
+  const sessionId = req.body?.sessionId || req.ip;
+  activeSessions.set(sessionId, Date.now());
+  res.json({ success: true });
+});
+
+app.get('/api/stats', async (req, res) => {
+  try {
+    const roundsCount = await Round.countDocuments();
+    // Guarantee at least 1 online user if they just pinged, or just rely on size
+    res.json({ online: activeSessions.size, gamesPlayed: roundsCount });
+  } catch (err) {
+    res.json({ online: activeSessions.size, gamesPlayed: 10000 });
+  }
+});
+
 const socketRooms = new Map();
 
 io.on('connection', (socket) => {

@@ -254,6 +254,43 @@ export default function Landing() {
   const [my, setMy] = useState(0);
   const [navScrolled, setNavScrolled] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
+  const [onlineCount, setOnlineCount] = useState<number>(0);
+  const [gamesPlayed, setGamesPlayed] = useState<number>(10000);
+
+  useEffect(() => {
+    // Generate a unique session ID for this browser tab
+    const sessionId = Math.random().toString(36).substring(2, 15);
+    
+    const fetchStats = async () => {
+      try {
+        const pingUrl = import.meta.env.PROD ? '/api/stats/ping' : `http://${window.location.hostname}:4001/api/stats/ping`;
+        const statsUrl = import.meta.env.PROD ? '/api/stats' : `http://${window.location.hostname}:4001/api/stats`;
+        
+        // Ping to register as an active visitor
+        await fetch(pingUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId })
+        });
+        
+        // Fetch real stats
+        const res = await fetch(statsUrl);
+        const data = await res.json();
+        if (typeof data.online === 'number') {
+          setOnlineCount(data.online);
+        }
+        if (typeof data.gamesPlayed === 'number' && data.gamesPlayed > 0) {
+          setGamesPlayed(data.gamesPlayed);
+        }
+      } catch (err) {
+        // Silent catch
+      }
+    };
+    
+    fetchStats();
+    const int = setInterval(fetchStats, 10000);
+    return () => clearInterval(int);
+  }, []);
 
   useEffect(() => {
     let curX = 0, curY = 0, tgtX = 0, tgtY = 0, raf: number;
@@ -302,6 +339,7 @@ export default function Landing() {
         @keyframes float-hex { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-16px) rotate(180deg)} }
         @keyframes aurora { 0%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.2) rotate(180deg)} 100%{transform:translate(-50%,-50%) scale(1) rotate(360deg)} }
         @keyframes line-draw { from{stroke-dashoffset:1200} to{stroke-dashoffset:0} }
+        @keyframes scroll-wheel { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(16px);opacity:0} }
         .sonar { position:relative; }
         .sonar::before,.sonar::after { content:''; position:absolute; inset:-3px; border-radius:inherit; border:1.5px solid rgba(34,197,94,0.4); animation:sonar-ring 2.5s ease-out infinite; pointer-events:none; }
         .sonar::after { animation-delay:1.25s; }
@@ -326,9 +364,9 @@ export default function Landing() {
             <span className={`font-display tracking-widest transition-all duration-500 text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 ${navScrolled ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>CHAMELEONS</span>
           </div>
 
-          <div className="hidden md:flex items-center gap-1">
-            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about']].map(([label, path]) => (
-              <button key={label} onClick={() => navigate(path)} className="px-5 py-2.5 rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all duration-300">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support', '/support'], ['Changelog', '/changelog']].map(([label, path]) => (
+              <button key={label} onClick={() => navigate(path)} className="px-3 xl:px-5 py-2.5 rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all duration-300">
                 {label}
               </button>
             ))}
@@ -375,7 +413,7 @@ export default function Landing() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
                 </span>
-                1,248 Online
+                {onlineCount} Online
               </motion.div>
             </div>
             
@@ -447,9 +485,13 @@ export default function Landing() {
             <GameplayMockup />
           </motion.div>
         </div>
-        <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
-          <span className="text-[10px] tracking-widest text-slate-400 dark:text-slate-600 uppercase">Scroll</span>
-          <div className="w-px h-8 bg-gradient-to-b from-green-500/40 to-transparent"/>
+        <motion.div className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 cursor-pointer group z-20" 
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 1 }} 
+          onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' })}>
+          <span className="text-[9px] font-bold tracking-[0.3em] text-slate-400 dark:text-slate-500 uppercase group-hover:text-green-500 transition-colors">Discover</span>
+          <div className="w-[26px] h-[40px] rounded-full border-2 border-slate-300 dark:border-slate-700/80 flex justify-center p-1 group-hover:border-green-500/50 transition-all shadow-[0_0_15px_rgba(0,0,0,0.05)] dark:shadow-[0_0_15px_rgba(255,255,255,0.02)] backdrop-blur-md">
+             <div className="w-1 h-1.5 rounded-full bg-green-500 animate-[scroll-wheel_1.5s_infinite]" />
+          </div>
         </motion.div>
       </section>
 
@@ -512,19 +554,47 @@ export default function Landing() {
       </section>
 
       {/* §5 STATS */}
-      <section ref={statsRef} className="relative py-24 px-6 border-y border-slate-200/50 dark:border-white/5 bg-slate-50/50 dark:bg-slate-900/50">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-12 text-center">
-          {[
-            { value: 10000, suffix: '+', label: 'Games Played', icon: <svg className="w-8 h-8 mb-4 text-green-500 mx-auto drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 11h.01"/><path d="M18 13h.01"/></svg> }, 
-            { value: 5, suffix: ' min', label: 'Avg Round Time', icon: <svg className="w-8 h-8 mb-4 text-green-500 mx-auto drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> }, 
-            { value: 100, suffix: '%', label: 'Free Forever', icon: <svg className="w-8 h-8 mb-4 text-green-500 mx-auto drop-shadow-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> }
-          ].map(({ value, suffix, label, icon }, i) => (
-            <motion.div key={label} initial={{ opacity: 0, y: 30 }} animate={statsInView ? { opacity: 1, y: 0 } : {}} transition={stagger(i)} className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mb-6 border border-green-500/20">{icon}</div>
-              <div className="font-display text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-br from-slate-800 to-slate-500 dark:from-white dark:to-slate-400 mb-2 drop-shadow-sm"><Counter to={value} suffix={suffix}/></div>
-              <p className="text-slate-500 dark:text-gray-400 font-bold text-sm tracking-widest uppercase">{label}</p>
-            </motion.div>
-          ))}
+      <section ref={statsRef} className="relative py-24 px-6 overflow-hidden">
+        {/* Deep immersive background for stats */}
+        <div className="absolute inset-0 bg-slate-900 overflow-hidden -z-10">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-green-900/20 via-slate-900 to-slate-900"></div>
+          {/* Subtle grid in the background */}
+          <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+        </div>
+        
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="font-display text-4xl sm:text-5xl text-white mb-4 tracking-wider">BY THE NUMBERS</h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent mx-auto rounded-full opacity-50"></div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {[
+              { value: gamesPlayed, suffix: '', label: 'Live Games Played', icon: <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 11h.01"/><path d="M18 13h.01"/></svg> }, 
+              { value: 5, suffix: 'm', label: 'Avg Round Time', icon: <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> }, 
+              { value: 100, suffix: '%', label: 'Free Forever', icon: <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> }
+            ].map(({ value, suffix, label, icon }, i) => (
+              <motion.div key={label} initial={{ opacity: 0, y: 40 }} animate={statsInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.15, ...easeOut }}
+                className="relative group p-8 sm:p-10 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-xl overflow-hidden hover:-translate-y-2 transition-all duration-300">
+                
+                {/* Glow effect on hover */}
+                <div className="absolute inset-0 bg-gradient-to-br from-green-500/0 via-green-500/0 to-green-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-600 opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 -z-10"></div>
+                
+                <div className="relative z-10 flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 group-hover:border-green-500/30 transition-all duration-500">
+                    {icon}
+                  </div>
+                  
+                  <div className="font-display text-5xl sm:text-6xl text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400 mb-2 drop-shadow-sm flex items-baseline justify-center gap-1">
+                    <Counter to={value} suffix={suffix} />
+                  </div>
+                  
+                  <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-xs sm:text-sm">{label}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
