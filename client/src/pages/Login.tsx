@@ -116,13 +116,30 @@ export default function Login() {
              style={{ backgroundImage: 'linear-gradient(rgba(34,197,94,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.1) 1px, transparent 1px)', backgroundSize: '60px 60px', transform: 'perspective(1000px) rotateX(75deg)', transformOrigin: 'top center' }}/>
       </div>
 
-      <button onClick={() => navigate('/')} className="absolute top-8 left-8 text-slate-400 hover:text-white flex items-center gap-2 transition-colors z-50 group">
+      {/* Back button — hidden on mobile (shown inside mobile strip instead) */}
+      <button onClick={() => navigate('/')} className="hidden lg:flex absolute top-8 left-8 text-slate-400 hover:text-white items-center gap-2 transition-colors z-50 group">
         <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
         <span className="font-bold text-sm tracking-wider uppercase">Back</span>
       </button>
 
-      <div className="w-full max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-between p-4 sm:p-6 lg:p-12 relative z-10 gap-8 lg:gap-20 min-h-[100dvh] pb-8" style={{ paddingBottom: 'max(2rem, env(safe-area-inset-bottom))' }}>
+      <div className="w-full max-w-[1400px] mx-auto flex flex-col lg:flex-row items-center justify-between p-4 sm:p-6 lg:p-12 relative z-10 gap-6 lg:gap-20 lg:min-h-[100dvh]" style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}>
         
+        {/* MOBILE HERO BRANDING STRIP — hidden on desktop (left column handles it) */}
+        <div className="lg:hidden w-full text-left shrink-0">
+          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, type: 'spring' }}>
+            {/* Mobile back button inline */}
+            <button onClick={() => navigate('/')} className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors mb-4 group">
+              <svg className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+              <span className="font-bold text-xs tracking-wider uppercase">Back</span>
+            </button>
+            <h2 className="font-display text-4xl sm:text-5xl text-white font-black leading-[0.9]">
+              TRUST<br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-300">NO ONE.</span>
+            </h2>
+            <p className="text-slate-400 text-xs sm:text-sm mt-1.5 font-medium">The ultimate game of deception &amp; social deduction</p>
+          </motion.div>
+        </div>
+
         {/* LEFT BRANDING COLUMN (Hidden on small screens) */}
         <div className="hidden lg:flex flex-col justify-center flex-1 h-full">
           <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, type: "spring", bounce: 0.4 }}>
@@ -201,7 +218,7 @@ export default function Login() {
         </div>
 
         {/* RIGHT LOGIN COLUMN */}
-        <div className="flex-1 flex justify-center lg:justify-end w-full">
+        <div className="w-full lg:flex-1 flex items-center justify-center lg:justify-end">
           {/* 3D PARALLAX CONTAINER */}
       <motion.div 
         ref={containerRef}
@@ -209,7 +226,7 @@ export default function Login() {
         initial={{ opacity: 0, scale: 0.8, y: 50, rotateX: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
         transition={{ duration: 1, type: "spring", bounce: 0.4 }}
-        className="w-full max-w-[380px] sm:max-w-[420px] relative z-10"
+        className="w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] relative z-10"
       >
         {/* Deep Background Glass Layer */}
         <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-[0_50px_100px_rgba(0,0,0,0.8),0_0_40px_rgba(34,197,94,0.15)] overflow-hidden pointer-events-none" style={{ transform: "translateZ(-20px)" }}>
@@ -221,11 +238,11 @@ export default function Login() {
         </div>
 
         {/* Foreground Content Layer */}
-        <div className="p-6 sm:p-8 lg:p-10" style={{ transformStyle: "preserve-3d" }}>
+        <div className="p-5 sm:p-8 lg:p-10" style={{ transformStyle: "preserve-3d" }}>
           
           {/* Floating Logo */}
-          <div className="flex flex-col items-center mb-6 sm:mb-10 pointer-events-none" style={{ transform: "translateZ(60px)" }}>
-            <div className="w-14 h-14 sm:w-20 sm:h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mb-4 sm:mb-6 shadow-[0_20px_40px_rgba(34,197,94,0.4)] relative">
+          <div className="flex flex-col items-center mb-4 sm:mb-10 pointer-events-none" style={{ transform: "translateZ(60px)" }}>
+            <div className="w-12 h-12 sm:w-20 sm:h-20 bg-gradient-to-br from-green-400 to-emerald-600 rounded-2xl sm:rounded-3xl flex items-center justify-center mb-2 sm:mb-6 shadow-[0_20px_40px_rgba(34,197,94,0.4)] relative">
               <div className="absolute inset-0 border-[3px] border-white/20 rounded-3xl mix-blend-overlay" />
               <svg viewBox="0 0 100 100" className="w-12 h-12 text-white" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
@@ -233,19 +250,19 @@ export default function Login() {
               </svg>
             </div>
             <h1 className="font-display text-3xl sm:text-4xl text-white tracking-widest drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)]">CHAMELEONS</h1>
-            <p className="text-green-400 font-bold text-xs tracking-[0.2em] uppercase mt-2 drop-shadow-md">Enter the shadows</p>
+            <p className="text-green-400 font-bold text-[10px] sm:text-xs tracking-[0.2em] uppercase mt-1 sm:mt-2 drop-shadow-md">Enter the shadows</p>
           </div>
 
           {/* Form Layer */}
           <div style={{ transform: "translateZ(30px)" }} className="relative z-20">
             {/* Mode Switcher */}
-            <div className="flex bg-slate-900/50 p-1 rounded-2xl mb-8 relative border border-slate-700/50 shadow-inner" style={{ transform: "translateZ(10px)" }}>
+            <div className="flex bg-slate-900/50 p-1 rounded-2xl mb-4 sm:mb-5 relative border border-slate-700/50 shadow-inner" style={{ transform: "translateZ(10px)" }}>
               {['login', 'register', 'guest'].map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => switchMode(m as any)}
-                  className={`flex-1 py-3 text-sm font-bold rounded-xl transition-colors relative z-10 ${mode === m ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
+                  className={`flex-1 py-2 sm:py-3 text-xs sm:text-sm font-bold rounded-xl transition-colors relative z-10 ${mode === m ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
                 >
                   {mode === m && (
                     <motion.div
@@ -259,7 +276,7 @@ export default function Login() {
               ))}
             </div>
 
-            <form onSubmit={handleAuth} className="space-y-5">
+            <form onSubmit={handleAuth} className="space-y-3 sm:space-y-5">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={mode}
@@ -268,7 +285,7 @@ export default function Login() {
                   exit={{ opacity: 0, rotateX: 20, y: -10 }}
                   transition={{ duration: 0.3 }}
                   style={{ transformStyle: "preserve-3d" }}
-                  className="space-y-5"
+                  className="space-y-3 sm:space-y-5"
                 >
                   <div style={{ transform: "translateZ(10px)" }}>
                     <input
@@ -278,7 +295,7 @@ export default function Login() {
                       required
                       maxLength={15}
                       placeholder="Alias / Username"
-                      className="w-full bg-slate-950/50 border border-slate-700/50 text-white font-bold rounded-2xl px-5 py-4 focus:outline-none focus:border-green-500 focus:bg-slate-900 focus:ring-4 focus:ring-green-500/20 transition-all placeholder:text-slate-600 shadow-inner"
+                      className="w-full bg-slate-950/50 border border-slate-700/50 text-white font-bold rounded-2xl px-4 py-3 sm:py-4 focus:outline-none focus:border-green-500 focus:bg-slate-900 focus:ring-4 focus:ring-green-500/20 transition-all placeholder:text-slate-600 shadow-inner text-sm sm:text-base"
                     />
                   </div>
                   
@@ -290,7 +307,7 @@ export default function Login() {
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         placeholder="••••••••"
-                        className="w-full bg-slate-950/50 border border-slate-700/50 text-white font-bold rounded-2xl px-5 py-4 focus:outline-none focus:border-green-500 focus:bg-slate-900 focus:ring-4 focus:ring-green-500/20 transition-all placeholder:text-slate-600 shadow-inner"
+                        className="w-full bg-slate-950/50 border border-slate-700/50 text-white font-bold rounded-2xl px-4 py-3 focus:outline-none focus:border-green-500 focus:bg-slate-900 focus:ring-4 focus:ring-green-500/20 transition-all placeholder:text-slate-600 shadow-inner text-sm sm:text-base"
                       />
                     </div>
                   )}
@@ -312,7 +329,7 @@ export default function Login() {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.95 }}
                 style={{ transform: "translateZ(40px)" }}
-                className="w-full py-4 mt-6 bg-green-500 hover:bg-green-400 text-white font-black text-lg uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-[0_10px_30px_rgba(34,197,94,0.4)] hover:shadow-[0_10px_40px_rgba(34,197,94,0.6)] disabled:opacity-50 disabled:grayscale flex items-center justify-center gap-3 group relative overflow-hidden"
+                className="w-full py-3 sm:py-4 mt-4 sm:mt-6 bg-green-500 hover:bg-green-400 text-white font-black text-base sm:text-lg uppercase tracking-widest rounded-2xl transition-all duration-300 shadow-[0_10px_30px_rgba(34,197,94,0.4)] hover:shadow-[0_10px_40px_rgba(34,197,94,0.6)] disabled:opacity-50 disabled:grayscale flex items-center justify-center gap-3 group relative overflow-hidden"
               >
                 {/* Button Glare */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-700 ease-in-out" />
