@@ -86,15 +86,18 @@ export default function Login() {
       onMouseMove={handleMouseMove} 
       onMouseLeave={handleMouseLeave}
     >
-      {/* Abstract Ambient Orbs */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      {/* Abstract Ambient Orbs & Background */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black">
+        {/* Dynamic Star Particles */}
+        <div className="absolute inset-0 opacity-[0.15] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] pointer-events-none" />
+        
         <motion.div 
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3], rotate: [0, 90, 0] }} 
+          animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15], rotate: [0, 90, 0] }} 
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-green-500/20 rounded-full blur-[120px]" 
+          className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-blue-600/20 rounded-full blur-[120px]" 
         />
         <motion.div 
-          animate={{ scale: [1, 1.5, 1], opacity: [0.2, 0.4, 0.2], rotate: [0, -90, 0] }} 
+          animate={{ scale: [1, 1.5, 1], opacity: [0.15, 0.3, 0.15], rotate: [0, -90, 0] }} 
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           className="absolute bottom-[-20%] right-[-10%] w-[70%] h-[70%] bg-emerald-600/20 rounded-full blur-[130px]" 
         />
@@ -128,19 +131,19 @@ export default function Login() {
               <motion.div 
                 animate={{ y: [-5, 5, -5], rotateY: [0, 5, 0] }} 
                 transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                className="flex-1 rounded-3xl border border-slate-700/50 p-6 flex flex-col justify-between shadow-2xl backdrop-blur-md relative overflow-hidden group hover:border-slate-500/50 transition-colors"
-                style={{ background: 'linear-gradient(145deg, rgba(30,41,59,0.7) 0%, rgba(15,23,42,0.9) 100%)' }}
+                className="flex-1 rounded-3xl border border-blue-500/40 p-6 flex flex-col justify-between shadow-[0_20px_50px_rgba(59,130,246,0.15)] backdrop-blur-md relative overflow-hidden group hover:border-blue-400/60 transition-colors"
+                style={{ background: 'linear-gradient(145deg, rgba(30,58,138,0.5) 0%, rgba(15,23,42,0.8) 100%)' }}
               >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-slate-500/10 rounded-full blur-[50px] pointer-events-none" />
-                <div className="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-600/50 flex items-center justify-center text-white shadow-inner mb-14 relative z-10">
-                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/20 rounded-full blur-[50px] pointer-events-none" />
+                <div className="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shadow-inner mb-14 relative z-10">
+                  <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
                 </div>
                 <div className="relative z-10">
-                  <div className="text-white font-black text-2xl tracking-wide mb-1">The Agent</div>
-                  <div className="text-slate-400 text-sm font-medium">Track down the imposter before they escape.</div>
+                  <div className="text-white font-black text-2xl tracking-wide mb-1 drop-shadow-md">The Agent</div>
+                  <div className="text-blue-400 text-sm font-bold">Track down the imposter before they escape.</div>
                 </div>
               </motion.div>
 
@@ -167,22 +170,25 @@ export default function Login() {
           </motion.div>
         </div>
 
-        {/* CENTER DIVIDER (Hidden on smaller screens, fills the vacant middle area) */}
-        <div className="hidden xl:flex flex-col items-center justify-center relative w-16 shrink-0 h-[60vh] opacity-60">
-          <div className="absolute top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-white/20 to-transparent" />
+        {/* CENTER DIVIDER - EPIC 'VS' GRAPHIC */}
+        <div className="hidden xl:flex flex-col items-center justify-center relative w-24 shrink-0 h-[60vh]">
+          <div className="absolute top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-white/10 to-transparent" />
           <motion.div 
-            animate={{ top: ['0%', '100%', '0%'], opacity: [0, 1, 0] }} 
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="w-[3px] h-32 bg-green-500 rounded-full shadow-[0_0_20px_#22c55e] z-10 absolute" 
-          />
+            animate={{ rotateY: 360 }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            className="w-20 h-20 rounded-full bg-slate-900 border border-slate-700/50 flex items-center justify-center shadow-[0_0_30px_rgba(255,255,255,0.05)] backdrop-blur-md relative z-20"
+            style={{ transformStyle: "preserve-3d" }}
+          >
+            <div className="absolute inset-0 rounded-full border border-white/5" style={{ transform: "translateZ(10px)" }} />
+            <span className="font-display font-black text-2xl text-transparent bg-clip-text bg-gradient-to-br from-slate-200 to-slate-500" style={{ transform: "translateZ(20px)" }}>VS</span>
+          </motion.div>
           
-          <div className="flex flex-col gap-12 my-auto z-20">
-            <div className="w-3 h-3 rounded-full border border-green-500/50 bg-green-500/30 shadow-[0_0_15px_#22c55e]" />
-            <div className="w-3 h-3 rounded-full border border-white/20 bg-slate-900" />
-            <div className="w-3 h-3 rounded-full border border-white/20 bg-slate-900" />
-            <div className="w-3 h-3 rounded-full border border-white/20 bg-slate-900" />
-            <div className="w-3 h-3 rounded-full border border-green-500/50 bg-green-500/30 shadow-[0_0_15px_#22c55e]" />
-          </div>
+          {/* Subtle connecting pulse */}
+          <motion.div 
+            animate={{ opacity: [0, 1, 0], scale: [0.8, 1.2, 0.8] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-white/5 rounded-full blur-xl z-10"
+          />
         </div>
 
         {/* RIGHT LOGIN COLUMN */}
@@ -223,24 +229,25 @@ export default function Login() {
 
           {/* Form Layer */}
           <div style={{ transform: "translateZ(30px)" }} className="relative z-20">
-            {/* Mode Selector */}
-            <div className="flex p-1.5 bg-slate-950/80 rounded-2xl mb-8 relative border border-white/5 shadow-inner backdrop-blur-md">
+            {/* Mode Switcher */}
+            <div className="flex bg-slate-900/50 p-1 rounded-2xl mb-8 relative border border-slate-700/50 shadow-inner" style={{ transform: "translateZ(10px)" }}>
               {['login', 'register', 'guest'].map((m) => (
                 <button
                   key={m}
+                  type="button"
                   onClick={() => switchMode(m as any)}
-                  className={`flex-1 py-3 text-xs sm:text-sm font-black uppercase tracking-wider rounded-xl transition-all duration-300 z-10 ${mode === m ? 'text-white' : 'text-slate-500 hover:text-white'}`}
+                  className={`flex-1 py-3 text-sm font-bold rounded-xl transition-colors relative z-10 ${mode === m ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
                 >
-                  {m}
+                  {mode === m && (
+                    <motion.div
+                      layoutId="loginTab"
+                      className="absolute inset-0 bg-green-500/20 border border-green-500/40 rounded-xl -z-10"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                  {m === 'login' ? 'Sign In' : m === 'register' ? 'Register' : 'Guest'}
                 </button>
               ))}
-              <motion.div 
-                layoutId="loginTab"
-                className="absolute top-1.5 bottom-1.5 w-[calc(33.33%-4px)] bg-slate-800/80 rounded-xl shadow-lg border border-white/10"
-                initial={false}
-                animate={{ x: mode === 'login' ? '4px' : mode === 'register' ? 'calc(100% + 6px)' : 'calc(200% + 8px)' }}
-                transition={{ type: "spring", stiffness: 500, damping: 35 }}
-              />
             </div>
 
             <form onSubmit={handleAuth} className="space-y-5">
