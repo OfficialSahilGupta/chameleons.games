@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import PageLayout from '../components/PageLayout';
 
 const COFFEE_URL = 'https://buymeacoffee.com/chameleons';
@@ -74,7 +75,7 @@ const TIERS: {
   badge: string | null; featured: boolean;
 }[] = [
   {
-    name: 'Espresso', price: '$1', sub: 'A quick sip of support',
+    name: 'Espresso', price: '$3', sub: 'A quick sip of support',
     perks: [
       { icon: <IconHeart className="w-3.5 h-3.5 text-rose-400 shrink-0" />, text: 'Our eternal gratitude' },
       { icon: <IconSparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />, text: 'Good vibes, guaranteed' },
@@ -120,6 +121,23 @@ const FUNDS = [
 
 /* ─── Page ───────────────────────────────────────────────────── */
 export default function Support() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Center the featured $5 card on mobile load
+    if (scrollRef.current && window.innerWidth < 768) {
+      const container = scrollRef.current;
+      const centerCard = container.children[1] as HTMLElement; // $5 is the second item
+      if (centerCard) {
+        // Small delay ensures layout is fully rendered before scrolling
+        setTimeout(() => {
+          const scrollPos = centerCard.offsetLeft - (container.offsetWidth / 2) + (centerCard.offsetWidth / 2);
+          container.scrollTo({ left: scrollPos, behavior: 'smooth' });
+        }, 100);
+      }
+    }
+  }, []);
+
   return (
     <PageLayout title="Support Us" fullWidth>
       <style>{`
@@ -161,13 +179,13 @@ export default function Support() {
         }
       `}</style>
 
-      {/* ── Outer shell — 3 flex zones (stack and scroll on mobile, fill viewport on desktop) ── */}
-      <div className="flex flex-col gap-5 md:h-full">
+      {/* ── Outer shell — 3 flex zones ── */}
+      <div className="flex flex-col gap-3 md:gap-5 h-full min-h-0 pb-2">
 
         {/* ════════════════════════════════════════════
             ZONE 1 — HERO STRIP
         ════════════════════════════════════════════ */}
-        <div className="flex-none flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-4 sm:px-6 py-4 md:py-4">
+        <div className="flex-none flex flex-col md:flex-row items-center justify-between gap-2.5 sm:gap-6 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm px-4 pt-8 pb-3 sm:px-6 md:py-4">
 
           {/* Left: animated cup */}
           <div className="relative float-cup shrink-0">
@@ -177,20 +195,20 @@ export default function Support() {
               <span className="steam-2 block w-0.5 h-5 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
               <span className="steam-3 block w-0.5 h-4 rounded-full bg-gradient-to-t from-green-400/70 to-transparent" />
             </div>
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/25 to-emerald-600/15 border border-green-500/30 flex items-center justify-center shadow-[0_0_25px_rgba(52,211,153,0.2)]">
-              <IconCoffee className="w-7 h-7 text-green-400" />
+            <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-gradient-to-br from-green-500/25 to-emerald-600/15 border border-green-500/30 flex items-center justify-center shadow-[0_0_25px_rgba(52,211,153,0.2)]">
+              <IconCoffee className="w-6 h-6 md:w-7 md:h-7 text-green-400" />
             </div>
           </div>
 
           {/* Center: headline */}
           <div className="flex-1 min-w-0 text-center md:text-left">
-            <h1 className="text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+            <h1 className="text-xl md:text-2xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
               Keep Chameleons{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-500">
                 Free &amp; Alive
               </span>
             </h1>
-            <p className="text-sm text-slate-500 dark:text-gray-400 mt-0.5 font-medium">
+            <p className="text-[10px] md:text-sm text-slate-500 dark:text-gray-400 mt-0.5 font-medium">
               No ads · No fees · 100% community-supported
             </p>
           </div>
@@ -199,9 +217,9 @@ export default function Support() {
           <a
             href={COFFEE_URL}
             target="_blank"
-            className="shine-cta shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-base text-slate-900 md:hover:scale-105 hover:-translate-y-0.5 transition-transform duration-200"
+            className="shine-cta shrink-0 inline-flex items-center gap-2 px-4 py-2 md:px-5 md:py-2.5 rounded-xl font-black text-sm md:text-base text-slate-900 md:hover:scale-105 hover:-translate-y-0.5 transition-transform duration-200"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 md:w-5 md:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
               <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
               <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="currentColor" fillOpacity="0.25" />
               <line x1="6" y1="2" x2="6" y2="4" /><line x1="10" y1="2" x2="10" y2="4" /><line x1="14" y1="2" x2="14" y2="4" />
@@ -213,7 +231,7 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 2 — TIER CARDS  (main visual focus)
         ════════════════════════════════════════════ */}
-        <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-3 sm:gap-5">
+        <div ref={scrollRef} className="flex flex-row overflow-x-auto snap-x snap-mandatory no-scrollbar md:overflow-visible flex-1 min-h-0 gap-3 sm:gap-5 pb-1">
           {TIERS.map(({ name, price, sub, perks, accentFrom, accentTo, borderIdle, borderHover, glowColor, badge, featured }) => (
             <a
               key={name}
@@ -221,11 +239,11 @@ export default function Support() {
               target="_blank"
               rel="noopener noreferrer"
               className={`
-                tier-card group relative flex flex-col flex-1 rounded-2xl border
+                shrink-0 snap-start w-[85%] sm:w-[60%] md:w-auto md:flex-1 tier-card group relative flex flex-col rounded-2xl border
                 bg-gradient-to-b ${accentFrom} ${accentTo}
                 ${borderIdle} ${borderHover} ${glowColor}
                 ${featured ? 'featured-glow' : ''}
-                backdrop-blur-sm p-5 sm:p-6 no-underline overflow-hidden
+                backdrop-blur-sm p-4 sm:p-5 md:p-6 no-underline overflow-hidden
               `}
             >
               {/* "Most Popular" badge */}
@@ -247,29 +265,29 @@ export default function Support() {
               </div>
 
               {/* Center: BIG price — visual anchor */}
-              <div className="flex-1 flex flex-col items-center justify-center py-4 relative">
+              <div className="flex-1 flex flex-col items-center justify-center py-1 md:py-4 relative">
                 <span className={`font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-b ${featured ? 'from-green-300 to-emerald-500' : 'from-green-400 to-emerald-600'} leading-none`}
-                  style={{ fontSize: 'clamp(4rem, 7vw, 5.5rem)' }}>
+                  style={{ fontSize: 'clamp(2.5rem, 6vw, 5.5rem)' }}>
                   {price}
                 </span>
-                <span className="text-sm text-slate-400 dark:text-gray-500 mt-1 font-medium">per coffee</span>
+                <span className="text-[9px] md:text-sm text-slate-400 dark:text-gray-500 mt-0.5 md:mt-1 font-medium">per coffee</span>
               </div>
 
               {/* Perks list */}
-              <ul className="flex flex-col gap-2.5 mb-5">
+              <ul className="flex flex-col gap-1.5 md:gap-2.5 mb-3 md:mb-5">
                 {perks.map(({ icon, text }) => (
-                  <li key={text} className="flex items-center gap-2.5">
-                    <span className="w-6 h-6 rounded-lg bg-white/10 dark:bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                  <li key={text} className="flex items-center gap-2 md:gap-2.5">
+                    <span className="w-5 h-5 md:w-6 md:h-6 rounded-md md:rounded-lg bg-white/10 dark:bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
                       {icon}
                     </span>
-                    <span className="text-sm text-slate-600 dark:text-gray-300 font-medium">{text}</span>
+                    <span className="text-[10px] md:text-sm text-slate-600 dark:text-gray-300 font-medium">{text}</span>
                   </li>
                 ))}
               </ul>
 
               {/* CTA row */}
-              <div className={`flex items-center justify-between rounded-xl px-4 py-2.5 border transition-all duration-200 ${featured ? 'bg-green-400/20 border-green-400/30 group-hover:bg-green-400/30' : 'bg-white/5 border-white/10 group-hover:bg-white/10'}`}>
-                <span className={`text-sm font-black uppercase tracking-wider ${featured ? 'text-green-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-green-400'} transition-colors`}>
+              <div className={`flex items-center justify-between rounded-xl px-3 py-2 md:px-4 md:py-2.5 border transition-all duration-200 ${featured ? 'bg-green-400/20 border-green-400/30 group-hover:bg-green-400/30' : 'bg-white/5 border-white/10 group-hover:bg-white/10'}`}>
+                <span className={`text-[10px] md:text-sm font-black uppercase tracking-wider ${featured ? 'text-green-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-green-400'} transition-colors`}>
                   Support
                 </span>
                 <span className={`transition-all duration-200 group-hover:translate-x-1 ${featured ? 'text-green-400' : 'text-slate-400 dark:text-gray-500 group-hover:text-green-400'}`}>
@@ -283,27 +301,27 @@ export default function Support() {
         {/* ════════════════════════════════════════════
             ZONE 3 — BOTTOM STRIP
         ════════════════════════════════════════════ */}
-        <div className="flex-none flex flex-col md:flex-row items-stretch md:items-center gap-4 md:gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-4 sm:p-5 md:px-5 md:py-3 md:divide-x divide-slate-200 dark:divide-white/10">
+        <div className="flex-none flex flex-col md:flex-row items-stretch md:items-center gap-3 md:gap-0 rounded-2xl border border-slate-200 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-sm p-3 sm:p-5 md:px-5 md:py-3 md:divide-x divide-slate-200 dark:divide-white/10">
 
-          <div className="grid grid-cols-2 md:flex md:flex-row gap-4 md:gap-0 flex-1">
+          <div className="flex flex-row overflow-x-auto snap-x no-scrollbar md:overflow-visible md:flex md:flex-row gap-3 md:gap-0 flex-1 pb-1 md:pb-0">
             {/* "Where it goes" items */}
             {FUNDS.map(({ icon, title, desc }) => (
-              <div key={title} className="flex items-center gap-3 md:flex-1 md:px-4 md:first:pl-0 md:last:pr-0">
-                <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
+              <div key={title} className="flex items-center gap-2.5 md:gap-3 shrink-0 snap-start md:flex-1 md:px-4 md:first:pl-0 md:last:pr-0">
+                <div className="w-6 h-6 md:w-8 md:h-8 rounded-lg md:rounded-xl bg-white/10 border border-white/10 flex items-center justify-center shrink-0">
                 {icon}
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-slate-800 dark:text-white leading-none">{title}</p>
-                <p className="text-xs text-slate-400 dark:text-gray-500 mt-0.5 whitespace-nowrap">{desc}</p>
+                <p className="text-[11px] md:text-sm font-bold text-slate-800 dark:text-white leading-none">{title}</p>
+                <p className="text-[9px] md:text-xs text-slate-400 dark:text-gray-500 mt-0.5 whitespace-nowrap">{desc}</p>
               </div>
             </div>
             ))}
           </div>
 
           {/* Thank-you note */}
-          <div className="flex items-center justify-center md:justify-start gap-2.5 md:pl-4 shrink-0 pt-4 md:pt-0 border-t border-slate-200 dark:border-white/10 md:border-t-0">
-            <IconHeart className="w-4 h-4 text-rose-400 shrink-0" />
-            <p className="text-xs text-slate-400 dark:text-gray-500 leading-snug max-w-[180px]">
+          <div className="flex items-center justify-center md:justify-start gap-2 md:gap-2.5 md:pl-4 shrink-0 pt-2 md:pt-0 border-t border-slate-200 dark:border-white/10 md:border-t-0">
+            <IconHeart className="w-3 h-3 md:w-4 md:h-4 text-rose-400 shrink-0" />
+            <p className="text-[10px] md:text-xs text-slate-400 dark:text-gray-500 leading-snug max-w-[180px]">
               Thanks for playing — with or without a coffee.
             </p>
           </div>
