@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, useInView, useMotionValue, animate, type Transition } from 'framer-motion';
+import { motion, useInView, useMotionValue, animate, useScroll, useTransform, useSpring, type Transition } from 'framer-motion';
 import { useAuthStore } from '../store/authStore';
 
 const easeOut: Transition = { type: 'spring', stiffness: 60, damping: 18 };
@@ -311,6 +311,78 @@ function LoginModalContent({ onSuccess }: { onSuccess: () => void }) {
 /* ════════════════════════════════════════════════════════════
    MAIN LANDING PAGE
 ════════════════════════════════════════════════════════════ */
+function StepCard({ step, index, scrollYProgress }: { step: any; index: number; scrollYProgress: any }) {
+  // Stretched out mapping to make the animation much slower and smoother
+  const start = index * 0.1;
+  const end = start + 0.6;
+  
+  // Dramatic 3D Flip from above
+  const y = useTransform(scrollYProgress, [start, end], [-300, 0]);
+  const rotateX = useTransform(scrollYProgress, [start, end], [-180, 0]);
+  const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
+  const scale = useTransform(scrollYProgress, [start, end], [0.5, 1]);
+  
+  return (
+    <motion.div style={{ y, rotateX, opacity, scale, transformPerspective: 1200, transformOrigin: 'center center' }}
+      className="relative group p-8 rounded-3xl glass-card hover:-translate-y-2 transition-all duration-300 border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)]">
+      <div className="absolute top-4 right-6 font-display text-7xl opacity-[0.03] select-none pointer-events-none transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:opacity-[0.06]" style={{ color: step.color }}>{step.num}</div>
+      <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm"
+        style={{ background: `${step.color}12`, color: step.color, border: `1px solid ${step.color}25` }}>{step.icon}</div>
+      <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: step.color }}>{step.num}</div>
+      <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">{step.title}</h3>
+      <p className="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">{step.desc}</p>
+      <div className="absolute bottom-0 left-4 right-4 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
+        style={{ background: `linear-gradient(90deg, transparent, ${step.color}50, transparent)` }}/>
+    </motion.div>
+  );
+}
+
+function RoleMirrorWrapper({ children, direction, scrollYProgress }: { children: React.ReactNode, direction: 1 | -1, scrollYProgress: any }) {
+  // Cinematic sliding dual doors from the sides, slowed down across the full scroll range
+  const x = useTransform(scrollYProgress, [0, 1], [direction * -1000, 0]);
+  const rotateY = useTransform(scrollYProgress, [0, 1], [direction * 90, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
+  
+  return (
+    <motion.div style={{ x, rotateY, opacity, transformPerspective: 1500, transformOrigin: direction === 1 ? 'right center' : 'left center' }}>
+      {children}
+    </motion.div>
+  );
+}
+function StatCard({ children, index, scrollYProgress }: { children: React.ReactNode, index: number, scrollYProgress: any }) {
+  const rotateX = useTransform(scrollYProgress, [0, 0.6], [60, 0]);
+  const y = useTransform(scrollYProgress, [0, 0.6], [100, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
+  return (
+    <motion.div style={{ rotateX, y, opacity, transformPerspective: 1200, transformOrigin: 'bottom center' }}
+      className="relative group p-8 sm:p-10 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-xl overflow-hidden hover:-translate-y-2 transition-all duration-300">
+      {children}
+    </motion.div>
+  );
+}
+
+function FameCard({ children, index, scrollYProgress }: { children: React.ReactNode, index: number, scrollYProgress: any }) {
+  const rotateY = useTransform(scrollYProgress, [0, 0.8], [60, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [0, 1]);
+  const scale = useTransform(scrollYProgress, [0, 0.6], [0.8, 1]);
+  return (
+    <motion.div style={{ rotateY, opacity, scale, transformPerspective: 1200, transformOrigin: 'left center' }}
+      className="p-8 rounded-3xl glass-card hover:-translate-y-2 transition-all duration-300 border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.08)] flex flex-col justify-between">
+      {children}
+    </motion.div>
+  );
+}
+
+function FooterEnvelope({ children, scrollYProgress }: { children: React.ReactNode, scrollYProgress: any }) {
+  const rotateX = useTransform(scrollYProgress, [0, 0.4], [-90, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.4], [0, 1]);
+  return (
+    <motion.div style={{ rotateX, opacity, transformPerspective: 1200, transformOrigin: 'bottom center' }}>
+      {children}
+    </motion.div>
+  );
+}
+
 export default function Landing() {
   const navigate = useNavigate();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -320,6 +392,13 @@ export default function Landing() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [onlineCount, setOnlineCount] = useState<number>(0);
   const [gamesPlayed, setGamesPlayed] = useState<number>(10000);
+
+  // Core Scroll Progress for 3D Animations
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  });
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     // Generate a unique session ID for this browser tab
@@ -370,9 +449,27 @@ export default function Landing() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const howRef = useRef(null);
-  const rolesRef = useRef(null);
-  const statsRef = useRef(null);
+  const howRef = useRef<HTMLDivElement>(null);
+  const rolesRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const fameRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  
+  // Section Scroll Tracking (Using 'end end' stretches the animation across the full section height)
+  const { scrollYProgress: howScrollRaw } = useScroll({ target: howRef, offset: ["start end", "end end"] });
+  const { scrollYProgress: rolesScrollRaw } = useScroll({ target: rolesRef, offset: ["start end", "end end"] });
+  const { scrollYProgress: statsScrollRaw } = useScroll({ target: statsRef, offset: ["start end", "end end"] });
+  const { scrollYProgress: fameScrollRaw } = useScroll({ target: fameRef, offset: ["start end", "end start"] });
+  const { scrollYProgress: footerScrollRaw } = useScroll({ target: footerRef, offset: ["start end", "end end"] });
+
+  // Apply a smooth spring physics wrapper so it doesn't stutter when scrolling abruptly
+  const springConfig = { stiffness: 100, damping: 30, restDelta: 0.001 };
+  const howScroll = useSpring(howScrollRaw, springConfig);
+  const rolesScroll = useSpring(rolesScrollRaw, springConfig);
+  const statsScroll = useSpring(statsScrollRaw, springConfig);
+  const fameScroll = useSpring(fameScrollRaw, springConfig);
+  const footerScroll = useSpring(footerScrollRaw, springConfig);
+
   const howInView = useInView(howRef, { once: true, margin: '-80px' });
   const rolesInView = useInView(rolesRef, { once: true, margin: '-80px' });
   const statsInView = useInView(statsRef, { once: true, margin: '-80px' });
@@ -577,19 +674,9 @@ export default function Landing() {
             <path d="M0 4 H1200" stroke="rgba(34,197,94,0.15)" strokeWidth="1.5" strokeDasharray="8 6"/>
             {howInView && <path d="M0 4 H1200" stroke="rgba(34,197,94,0.45)" strokeWidth="2" strokeDasharray="1200" style={{ animation: 'line-draw 2s ease forwards' }}/>}
           </svg>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 perspective-[1200px]">
             {STEPS.map((step, i) => (
-              <motion.div key={step.num} initial={{ opacity: 0, y: 40 }} animate={howInView ? { opacity: 1, y: 0 } : {}} transition={stagger(i)}
-                className="relative group p-8 rounded-3xl glass-card hover:-translate-y-2 transition-all duration-300 border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)]">
-                <div className="absolute top-4 right-6 font-display text-7xl opacity-[0.03] select-none pointer-events-none transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 group-hover:opacity-[0.06]" style={{ color: step.color }}>{step.num}</div>
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm"
-                  style={{ background: `${step.color}12`, color: step.color, border: `1px solid ${step.color}25` }}>{step.icon}</div>
-                <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: step.color }}>{step.num}</div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white mb-2">{step.title}</h3>
-                <p className="text-sm text-slate-500 dark:text-gray-400 leading-relaxed">{step.desc}</p>
-                <div className="absolute bottom-0 left-4 right-4 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full"
-                  style={{ background: `linear-gradient(90deg, transparent, ${step.color}50, transparent)` }}/>
-              </motion.div>
+              <StepCard key={step.num} step={step} index={i} scrollYProgress={howScroll} />
             ))}
           </div>
         </div>
@@ -603,23 +690,23 @@ export default function Landing() {
             <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Choose Your Side</p>
             <h2 className="font-display text-5xl sm:text-7xl text-slate-900 dark:text-white drop-shadow-sm">TWO ROLES.<br/>ONE TRUTH.</h2>
           </motion.div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, x: -40 }} animate={rolesInView ? { opacity: 1, x: 0 } : {}} transition={{ ...easeOut, delay: 0.1 }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto perspective-[1200px]">
+          <RoleMirrorWrapper direction={-1} scrollYProgress={rolesScroll}>
             <RoleCard title="THE HERD" 
               icon={<svg className="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} 
               tagline="Know the word. Root out the liar."
               desc="You share the secret word with everyone else. Give a clue that proves you know it — then catch the Chameleon before they escape."
               strategy={['Listen for vague or off-topic clues', 'Ask leading follow-up questions', 'Vote confidently — hesitation is suspicious']}
               color="#22c55e" border="border-green-500/20" glow="rgba(34,197,94,0.05)" badge={null}/>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, x: 40 }} animate={rolesInView ? { opacity: 1, x: 0 } : {}} transition={{ ...easeOut, delay: 0.2 }}>
+          </RoleMirrorWrapper>
+          <RoleMirrorWrapper direction={1} scrollYProgress={rolesScroll}>
             <RoleCard title="THE CHAMELEON" 
               icon={<svg className="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>} 
               tagline="You have no idea. Survive."
               desc="You don't know the secret word. Listen to others' clues, improvise convincingly, and pray they don't catch on."
               strategy={['Give broad, safe one-word clues', 'Mirror the energy of confident players', 'If caught, guess the word to steal the win']}
               color="#ec4899" border="border-rose-500/20" glow="rgba(236,72,153,0.05)" badge="Most fun role"/>
-          </motion.div>
+          </RoleMirrorWrapper>
         </div>
         </div>
       </section>
@@ -639,15 +726,13 @@ export default function Landing() {
             <div className="w-20 h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent mx-auto rounded-full opacity-50"></div>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 perspective-[1200px]">
             {[
               { value: gamesPlayed, suffix: '', label: 'Live Games Played', icon: <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4"/><path d="M8 10v4"/><path d="M15 11h.01"/><path d="M18 13h.01"/></svg> }, 
               { value: 5, suffix: 'm', label: 'Avg Round Time', icon: <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> }, 
               { value: 100, suffix: '%', label: 'Free Forever', icon: <svg className="w-8 h-8 text-green-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> }
             ].map(({ value, suffix, label, icon }, i) => (
-              <motion.div key={label} initial={{ opacity: 0, y: 40 }} animate={statsInView ? { opacity: 1, y: 0 } : {}} transition={{ delay: i * 0.15, ...easeOut }}
-                className="relative group p-8 sm:p-10 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-xl overflow-hidden hover:-translate-y-2 transition-all duration-300">
-                
+              <StatCard key={label} index={i} scrollYProgress={statsScroll}>
                 {/* Glow effect on hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-green-500/0 via-green-500/0 to-green-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-emerald-600 opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500 -z-10"></div>
@@ -663,20 +748,20 @@ export default function Landing() {
                   
                   <p className="text-slate-400 font-bold uppercase tracking-[0.2em] text-xs sm:text-sm">{label}</p>
                 </div>
-              </motion.div>
+              </StatCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* §6 TESTIMONIALS */}
-      <section className="py-32 px-6 overflow-hidden">
+      <section ref={fameRef} className="py-32 px-6 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Wall of Fame</p>
             <h2 className="font-display text-4xl sm:text-6xl text-slate-900 dark:text-white">PLAYERS LOVE IT</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto perspective-[1200px]">
             {[
               { name: 'Shritik', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shudarsan&backgroundColor=e2e8f0', quote: "My friends and I play every Friday. Someone always flips out when caught. 10/10." },
               { name: 'Alisha', avatar: 'https://api.dicebear.com/7.x/lorelei/svg?seed=alisha&backgroundColor=e2e8f0', quote: "I was the Chameleon and guessed the word at the last second. The room went insane!" },
@@ -685,8 +770,7 @@ export default function Landing() {
               { name: 'Shudarsan', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shritik&backgroundColor=e2e8f0', quote: "We played 12 rounds in one sitting. Lost count of how many times I was accused." },
               { name: 'Purnima', avatar: 'https://api.dicebear.com/7.x/lorelei/svg?seed=purnima&backgroundColor=e2e8f0', quote: "Simple rules, deep strategy. Perfect for any group size. My whole family loves it!" },
             ].map((t, i) => (
-              <motion.div key={t.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={stagger(i)}
-                className="p-8 rounded-3xl glass-card hover:-translate-y-2 transition-all duration-300 border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.08)] flex flex-col justify-between">
+              <FameCard key={t.name} index={i} scrollYProgress={fameScroll}>
                 <div>
                   <div className="flex gap-1 text-amber-400 mb-4">
                     {[1,2,3,4,5].map(star => <svg key={star} className="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>)}
@@ -697,50 +781,120 @@ export default function Landing() {
                   <img src={t.avatar} alt={t.name} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700"/>
                   <span className="text-sm font-bold text-slate-900 dark:text-white">{t.name}</span>
                 </div>
-              </motion.div>
+              </FameCard>
             ))}
           </div>
         </div>
       </section>
 
       {/* §7 FOOTER CTA */}
-      <section className="relative py-32 px-6 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] pointer-events-none" style={{ background: 'radial-gradient(ellipse, rgba(34,197,94,0.05) 0%, transparent 60%)', animation: 'aurora 15s linear infinite', transform: 'translate(-50%,-50%)' }}/>
-        <div className="absolute inset-0 pointer-events-none opacity-[0.02]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='10' cy='10' rx='5' ry='7' fill='%2322c55e'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='7' fill='%2322c55e'/%3E%3C/svg%3E")`, backgroundSize: '80px 80px' }}/>
-        <div className="max-w-3xl mx-auto text-center relative z-10">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={easeOut}>
-            <h2 className="font-display text-6xl sm:text-8xl text-slate-900 dark:text-white mb-6 drop-shadow-sm">
-              READY TO<br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500 dark:from-green-400 dark:to-emerald-300">BLEND IN?</span>
-            </h2>
-            <p className="text-slate-500 dark:text-gray-400 text-lg mb-12 max-w-md mx-auto">No account needed. No download. No ads. Pick an alias and start playing in seconds.</p>
-            <button onClick={async () => { setShowLoginModal(true); try { const c = (await import('canvas-confetti')).default; c({ particleCount: 120, spread: 80, colors: ['#22c55e', '#4ade80', '#86efac', '#ffffff'] }); } catch {} }}
-              className="relative sonar inline-flex items-center gap-3 px-10 py-5 bg-green-500 hover:bg-green-400 text-white font-black text-xl rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-105 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              Start Playing — It's Free
-            </button>
-          </motion.div>
-        </div>
-      </section>
+      <div ref={footerRef}>
+        <FooterEnvelope scrollYProgress={footerScroll}>
+          <div>
+            <section className="relative py-32 px-6 overflow-hidden">
+              <div className="absolute top-1/2 left-1/2 w-[600px] h-[600px] pointer-events-none" style={{ background: 'radial-gradient(ellipse, rgba(34,197,94,0.05) 0%, transparent 60%)', animation: 'aurora 15s linear infinite', transform: 'translate(-50%,-50%)' }}/>
+              <div className="absolute inset-0 pointer-events-none opacity-[0.02]" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='10' cy='10' rx='5' ry='7' fill='%2322c55e'/%3E%3Cellipse cx='30' cy='30' rx='5' ry='7' fill='%2322c55e'/%3E%3C/svg%3E")`, backgroundSize: '80px 80px' }}/>
+              <div className="max-w-3xl mx-auto text-center relative z-10">
+                <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-100px' }} transition={easeOut}>
+                <h2 className="font-display text-6xl sm:text-8xl text-slate-900 dark:text-white mb-6 drop-shadow-sm">
+                  READY TO<br/>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500 dark:from-green-400 dark:to-emerald-300">BLEND IN?</span>
+                </h2>
+                <p className="text-slate-500 dark:text-gray-400 text-lg mb-12 max-w-md mx-auto">No account needed. No download. No ads. Pick an alias and start playing in seconds.</p>
+                <button onClick={async () => { setShowLoginModal(true); try { const c = (await import('canvas-confetti')).default; c({ particleCount: 120, spread: 80, colors: ['#22c55e', '#4ade80', '#86efac', '#ffffff'] }); } catch {} }}
+                  className="relative sonar inline-flex items-center gap-3 px-10 py-5 bg-green-500 hover:bg-green-400 text-white font-black text-xl rounded-full transition-all duration-300 hover:-translate-y-1 hover:scale-105 shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  Start Playing — It's Free
+                </button>
+              </motion.div>
+            </div>
+          </section>
 
-      {/* FOOTER */}
-      <footer className="border-t border-slate-100 dark:border-white/5 py-10 px-6 bg-slate-50 dark:bg-slate-900">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-2">
-            <svg viewBox="0 0 100 100" className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
-              <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
-            </svg>
-            <span className="font-display text-lg tracking-widest text-slate-300 dark:text-slate-600">CHAMELEONS</span>
-          </div>
-          <div className="flex gap-6 flex-wrap justify-center">
-            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support', '/support'], ['Changelog', '/changelog']].map(([label, path]) => (
-              <button key={label} onClick={() => navigate(path)} className="text-xs text-slate-400 dark:text-slate-600 hover:text-green-600 dark:hover:text-green-400 transition-colors">{label}</button>
-            ))}
-          </div>
-          <p className="text-xs text-slate-300 dark:text-slate-700">© 2025 Chameleons • v2.2.0</p>
+          {/* FOOTER */}
+          <footer className="border-t border-slate-100 dark:border-white/5 py-16 px-6 bg-slate-50 dark:bg-slate-900">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-12">
+              
+              {/* Brand & Newsletter */}
+              <div className="md:col-span-5 lg:col-span-4">
+                <div className="flex items-center gap-2 mb-6">
+                  <svg viewBox="0 0 100 100" className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
+                    <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span className="font-display text-xl tracking-widest text-slate-900 dark:text-white">CHAMELEONS</span>
+                </div>
+                <p className="text-sm text-slate-500 dark:text-gray-400 mb-6 leading-relaxed">
+                  Join our newsletter for updates, new roles, and early access to upcoming games. Send us your feedback anytime!
+                </p>
+                <form className="flex gap-2 max-w-sm" onSubmit={(e) => { e.preventDefault(); alert('Subscribed to newsletter!'); }}>
+                  <input type="email" placeholder="Enter your email" className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-green-500 transition-colors shadow-sm" required />
+                  <button type="submit" className="bg-green-500 hover:bg-green-400 text-white px-5 py-2 rounded-full text-sm font-bold transition-colors shadow-sm">Subscribe</button>
+                </form>
+              </div>
+
+              {/* Navigation Links */}
+              <div className="md:col-span-3 md:col-start-7 lg:col-start-8">
+                <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-xs uppercase mb-6">Game</h4>
+                <div className="flex flex-col gap-4 items-start">
+                  {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Changelog', '/changelog']].map(([label, path]) => (
+                    <button key={label} onClick={() => navigate(path)} className="text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors text-left">{label}</button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Other Games */}
+              <div className="md:col-span-3 lg:col-span-2">
+                <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-xs uppercase mb-6">Our Other Games</h4>
+                <div className="flex flex-col gap-4">
+                  <a href="https://cluegrid.games" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-1 group">
+                    Cluegrid
+                    <svg className="w-3 h-3 opacity-40 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+            
+            {/* Bottom Bar */}
+            <div className="max-w-7xl mx-auto pt-8 border-t border-slate-200/60 dark:border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
+              <p className="text-xs text-slate-400 dark:text-slate-600">© 2025 Chameleons • v2.2.0</p>
+              <a href="mailto:feedback@chameleons.games" className="text-xs text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-2">
+                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Send Feedback
+              </a>
+            </div>
+          </footer>
         </div>
-      </footer>
+      </FooterEnvelope>
+      </div>
+
+      {/* 🧭 DISCOVER SCROLL INDICATOR */}
+      <motion.div 
+        className="fixed bottom-6 right-6 z-[100] flex items-center justify-center pointer-events-none"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 2, duration: 1 }}
+      >
+        <div className="relative flex items-center justify-center w-14 h-14 rounded-full bg-slate-900/50 backdrop-blur-xl border border-white/10 shadow-[0_0_20px_rgba(0,0,0,0.5)]">
+          {/* Progress Ring */}
+          <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="4" />
+            <motion.circle 
+              cx="50" cy="50" r="46" 
+              fill="none" 
+              stroke="#22c55e" 
+              strokeWidth="4" 
+              strokeLinecap="round"
+              style={{ pathLength: smoothProgress }}
+            />
+          </svg>
+          
+          {/* Center Icon */}
+          <div className="w-6 h-6 text-green-400">
+             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+          </div>
+        </div>
+      </motion.div>
 
       {/* LOGIN MODAL */}
       {showLoginModal && (
