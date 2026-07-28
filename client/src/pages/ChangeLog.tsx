@@ -213,25 +213,25 @@ export default function ChangeLog() {
       <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 h-full w-full pt-4">
         
         {/* ── LEFT: Version History Sidebar ── */}
-        <div className="w-full lg:w-80 shrink-0 flex flex-col gap-3">
-          <div className="text-xs font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500 mb-2 pl-2">
+        <div className="w-full lg:w-80 shrink-0 flex flex-col gap-2 sm:gap-3">
+          <div className="text-[10px] sm:text-xs font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500 mb-1 lg:mb-2 pl-2">
             Update History
           </div>
-          <div className="flex-1 overflow-y-auto no-scrollbar flex flex-col gap-3 pb-8">
+          <div className="flex flex-row lg:flex-col overflow-x-auto lg:overflow-y-auto lg:overflow-x-hidden no-scrollbar gap-3 pb-2 lg:pb-8 snap-x snap-mandatory">
             {versions.map((v, vi) => {
               const isActive = vi === activeVersion;
               return (
                 <button
                   key={vi}
                   onClick={() => setActiveVersion(vi)}
-                  className={`relative flex flex-col items-start p-3 sm:p-4 rounded-2xl border transition-all duration-300 text-left ${
+                  className={`relative shrink-0 snap-start w-[220px] sm:w-[260px] lg:w-full flex flex-col items-start p-3 sm:p-4 rounded-2xl border transition-all duration-300 text-left ${
                     isActive 
                       ? 'bg-green-500/10 dark:bg-green-500/10 border-green-500/30 dark:border-green-400/30 shadow-[0_0_20px_rgba(34,197,94,0.1)]' 
                       : 'bg-white/40 dark:bg-slate-800/20 border-slate-200/50 dark:border-white/5 hover:bg-white/60 dark:hover:bg-slate-800/40 hover:border-slate-300 dark:hover:border-white/10'
                   }`}
                 >
                   {isActive && (
-                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-green-500 rounded-r-full shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-1.5 lg:left-0 lg:top-1/2 lg:-translate-y-1/2 lg:-translate-x-0 lg:w-1.5 lg:h-8 bg-green-500 rounded-b-full lg:rounded-r-full shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
                   )}
                   <h4 className={`font-black text-lg tracking-wide transition-colors ${
                     isActive ? 'text-green-600 dark:text-green-400' : 'text-slate-700 dark:text-gray-300'
@@ -261,9 +261,9 @@ export default function ChangeLog() {
           </div>
 
           <div className="flex-1 overflow-y-auto no-scrollbar pb-16">
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 fade-up" key={activeVersion}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 fade-up" key={activeVersion}>
               {selected.items.map((item, ii) => (
-                <div key={ii} className="group flex flex-col sm:flex-row items-start gap-4 sm:gap-5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/60 dark:border-white/5 bg-white/40 dark:bg-slate-800/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/5 hover:border-green-500/30">
+                <div key={ii} className="group flex flex-col sm:flex-row items-start gap-3 sm:gap-5 p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-slate-200/60 dark:border-white/5 bg-white/40 dark:bg-slate-800/30 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-green-500/5 hover:border-green-500/30">
                   
                   <div className="shrink-0 w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center rounded-xl sm:rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-lg shadow-green-500/20">
                     {icons[item.icon]}
