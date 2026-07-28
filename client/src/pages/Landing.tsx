@@ -93,7 +93,7 @@ function GameplayMockup() {
   }, [inView, scenario, key]);
 
   return (
-    <div ref={ref} className="w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl glass-card flex flex-col md:flex-row h-auto md:h-[550px] xl:h-[600px]">
+    <div ref={ref} className="w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl glass-card flex flex-col md:flex-row h-auto md:h-[480px] xl:h-[520px]">
        {/* Left Panel: Players & Room Info */}
        <div className="w-full md:w-[35%] lg:w-[30%] border-b md:border-b-0 md:border-r border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/80 p-6 flex flex-col">
           <div className="flex justify-between items-center mb-6">
@@ -133,32 +133,32 @@ function GameplayMockup() {
           <div className="flex-1 flex flex-col items-center justify-center pt-8 md:pt-0">
              {phase === 'joining' && <div className="text-slate-400 dark:text-slate-500 animate-pulse text-sm md:text-base font-semibold">Waiting for players to join...</div>}
              {phase !== 'joining' && (
-                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mb-8 text-center flex flex-col items-center gap-2">
+                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mb-4 text-center flex flex-col items-center gap-2">
                    <p className="text-xs text-green-600 dark:text-green-400 font-bold uppercase tracking-widest">Secret Word</p>
-                   <div className="flex items-center gap-4">
+                   <div className="flex items-center gap-3">
                      {scenario.icon}
-                     <h3 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">{scenario.word}</h3>
+                     <h3 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-white">{scenario.word}</h3>
                    </div>
                 </motion.div>
              )}
              
              {phase !== 'joining' && phase !== 'word' && (
-                <div className="w-full max-w-lg space-y-3">
+                <div className="w-full max-w-lg space-y-2">
                    {scenario.clues.slice(0, visibleClues).map((clue, i) => (
                       <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} 
-                         className={`flex items-center gap-4 p-4 rounded-xl border ${i === scenario.chameleon ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/5' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-slate-800'}`}>
+                         className={`flex items-center gap-4 p-3 rounded-xl border ${i === scenario.chameleon ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/5' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-slate-800'}`}>
                          <span className="font-bold text-sm w-16 truncate" style={{ color: i === scenario.chameleon ? '#ef4444' : PLAYERS[i].color }}>{PLAYERS[i].name}</span>
                          <div className="flex-1 h-px bg-slate-100 dark:bg-slate-700"></div>
-                         <span className={`text-lg font-bold text-slate-900 dark:text-white ${i === scenario.chameleon ? 'italic' : ''}`}>{clue}</span>
+                         <span className={`text-base md:text-lg font-bold text-slate-900 dark:text-white ${i === scenario.chameleon ? 'italic' : ''}`}>{clue}</span>
                       </motion.div>
                    ))}
                 </div>
              )}
 
              {revealed && (
-                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mt-8 text-center p-4 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 w-full max-w-lg">
-                   <p className="text-xl font-black text-slate-900 dark:text-white">{PLAYERS[scenario.chameleon].name} was the Chameleon!</p>
-                   <p className="text-sm text-purple-600 dark:text-purple-400 mt-1">The herd successfully rooted them out.</p>
+                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mt-4 text-center p-3 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 w-full max-w-lg">
+                   <p className="text-lg font-black text-slate-900 dark:text-white">{PLAYERS[scenario.chameleon].name} was the Chameleon!</p>
+                   <p className="text-xs text-purple-600 dark:text-purple-400 mt-1">The herd successfully rooted them out.</p>
                 </motion.div>
              )}
           </div>
@@ -313,7 +313,7 @@ export default function Landing() {
       `}</style>
 
       {/* NAV */}
-      <nav className={`fixed left-0 right-0 z-50 transition-all duration-500 flex justify-center ${navScrolled ? 'top-3 sm:top-6' : 'top-0 sm:top-6'}`}>
+      <nav className={`fixed left-0 right-0 z-50 transition-all duration-500 flex justify-center ${navScrolled ? 'top-2 sm:top-3' : 'top-0 sm:top-2'}`}>
         <div className={`flex items-center justify-between transition-all duration-500 ease-out overflow-hidden ${navScrolled ? 'w-[95%] max-w-5xl glass-nav-bg rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] px-4 sm:px-6 py-2.5 sm:py-3 h-[60px] sm:h-[70px] border border-slate-200/80 dark:border-white/10' : 'w-full max-w-[90rem] px-6 sm:px-12 py-4 h-[80px] sm:h-[90px]'}`}>
           
           <div className="flex items-center gap-3 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
@@ -537,12 +537,12 @@ export default function Landing() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {[
-              { name: 'Alex M.', seed: 'alex', quote: "My friends and I play every Friday. Someone always flips out when caught. 10/10." },
-              { name: 'Priya K.', seed: 'priya', quote: "I was the Chameleon and guessed the word at the last second. The room went insane!" },
-              { name: 'Luca R.', seed: 'luca', quote: "Best free party game online. No downloads, no ads. Just pure chaos with friends." },
-              { name: 'Mia T.', seed: 'mia', quote: "Revealing the Chameleon feels like the best plot twist every single time." },
-              { name: 'Dev S.', seed: 'dev', quote: "We played 12 rounds in one sitting. Lost count of how many times I was accused." },
-              { name: 'Yuki H.', seed: 'yuki', quote: "Simple rules, deep strategy. Perfect for any group size. My whole family loves it!" },
+              { name: 'Shritik', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shudarsan&backgroundColor=e2e8f0', quote: "My friends and I play every Friday. Someone always flips out when caught. 10/10." },
+              { name: 'Alisha', avatar: 'https://api.dicebear.com/7.x/lorelei/svg?seed=alisha&backgroundColor=e2e8f0', quote: "I was the Chameleon and guessed the word at the last second. The room went insane!" },
+              { name: 'Bikash', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=bikash&backgroundColor=e2e8f0', quote: "Best free party game online. No downloads, no ads. Just pure chaos with friends." },
+              { name: 'Sumant', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=mia&backgroundColor=e2e8f0', quote: "Revealing the Chameleon feels like the best plot twist every single time." },
+              { name: 'Shudarsan', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shritik&backgroundColor=e2e8f0', quote: "We played 12 rounds in one sitting. Lost count of how many times I was accused." },
+              { name: 'Purnima', avatar: 'https://api.dicebear.com/7.x/lorelei/svg?seed=purnima&backgroundColor=e2e8f0', quote: "Simple rules, deep strategy. Perfect for any group size. My whole family loves it!" },
             ].map((t, i) => (
               <motion.div key={t.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={stagger(i)}
                 className="p-8 rounded-3xl glass-card hover:-translate-y-2 transition-all duration-300 border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.08)] flex flex-col justify-between">
@@ -553,7 +553,7 @@ export default function Landing() {
                   <p className="text-slate-700 dark:text-gray-300 text-base leading-relaxed mb-8 italic">"{t.quote}"</p>
                 </div>
                 <div className="flex items-center gap-3 pt-4 border-t border-slate-200/50 dark:border-white/10">
-                  <img src={`https://api.dicebear.com/7.x/notionists/svg?seed=${t.seed}&backgroundColor=e2e8f0`} alt={t.name} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700"/>
+                  <img src={t.avatar} alt={t.name} className="w-10 h-10 rounded-full border border-slate-200 dark:border-slate-700"/>
                   <span className="text-sm font-bold text-slate-900 dark:text-white">{t.name}</span>
                 </div>
               </motion.div>
