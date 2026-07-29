@@ -694,7 +694,7 @@ export default function Landing() {
           </div>
 
           {/* Right: WATCH A ROUND */}
-          <motion.div className="w-full min-h-[100dvh] lg:min-h-0 flex flex-col justify-center px-4 sm:px-6 lg:px-0 lg:col-span-7 pb-16 lg:pb-0" 
+          <motion.div className="w-full lg:min-h-0 flex flex-col justify-center px-4 sm:px-6 lg:px-0 lg:col-span-7 pb-16 lg:pb-0 mt-8 lg:mt-0" 
              initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, type: 'spring', stiffness: 50 }}>
             <div className="flex items-center gap-3 mb-6">
                <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase">▶ Watch A Round</p>
