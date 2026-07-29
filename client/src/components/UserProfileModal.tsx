@@ -105,7 +105,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
   }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 fade-up">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 fade-up">
       <div className="absolute inset-0 bg-slate-200 dark:bg-black/80 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-full max-w-md bg-white dark:bg-slate-900 border border-green-500/30 rounded-2xl shadow-[0_0_50px_rgba(34,197,94,0.15)] overflow-hidden flex flex-col">
         <div className="p-6 border-b border-slate-200 dark:border-white/10 flex justify-between items-center bg-slate-100 dark:bg-slate-950/50">
