@@ -353,7 +353,7 @@ function StatCard({ children, index, scrollYProgress }: { children: React.ReactN
   const opacity = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
   return (
     <motion.div style={{ rotateX, y, opacity, transformPerspective: 1200, transformOrigin: 'bottom center' }}
-      className="relative group p-4 sm:p-6 lg:p-10 rounded-3xl bg-white/[0.02] border border-white/10 backdrop-blur-xl overflow-hidden hover:-translate-y-2 transition-all duration-300">
+      className="relative group p-4 sm:p-6 lg:p-10 rounded-3xl bg-white/[0.02] border border-white/10 md:backdrop-blur-xl overflow-hidden hover:-translate-y-2 transition-all duration-300">
       {children}
     </motion.div>
   );
@@ -561,7 +561,7 @@ export default function Landing() {
 
       {/* Guest Sticky Banner */}
       {token && user?.isGuest && (
-        <div className="fixed top-[60px] sm:top-[70px] left-0 right-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-white/10 px-4 py-2 flex items-center justify-center gap-3">
+        <div className="fixed top-[60px] sm:top-[70px] left-0 right-0 z-40 bg-slate-900/95 md:bg-slate-900/90 md:backdrop-blur-md border-b border-white/10 px-4 py-2 flex items-center justify-center gap-3">
           <span className="text-xs font-bold text-slate-300">Playing as Guest. Your stats are temporary.</span>
           <button onClick={() => navigate('/login')} className="text-xs font-black text-green-400 hover:text-green-300 underline underline-offset-4">Secure Account</button>
         </div>
@@ -571,7 +571,7 @@ export default function Landing() {
       <section className="relative flex items-start lg:min-h-[100dvh] lg:pt-36 overflow-hidden">
         {/* Animated grid floor */}
         <div className="absolute bottom-0 left-0 right-0 h-[45vh] pointer-events-none overflow-hidden">
-          <div className="absolute inset-0 animate-[grid-move_8s_linear_infinite]"
+          <div className="absolute inset-0 md:animate-[grid-move_8s_linear_infinite]"
             style={{ backgroundImage: 'linear-gradient(rgba(34,197,94,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.07) 1px, transparent 1px)', backgroundSize: '60px 60px', transform: 'perspective(800px) rotateX(70deg)', transformOrigin: 'top center' }}/>
         </div>
         {/* Ambient blobs */}
@@ -593,7 +593,7 @@ export default function Landing() {
             <motion.div className={`lg:hidden flex justify-center w-full mb-4 ${token && user?.isGuest ? 'mt-10' : 'mt-2'}`} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 1 }}>
               <div className="relative group cursor-default">
                 <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full animate-pulse group-hover:bg-green-500/30 transition-colors duration-500"></div>
-                <div className="relative flex items-center gap-3 px-5 py-2.5 border border-slate-700/50 bg-slate-900/80 backdrop-blur-md rounded-full shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                <div className="relative flex items-center gap-3 px-5 py-2.5 border border-slate-700/50 bg-slate-900 md:bg-slate-900/80 md:backdrop-blur-md rounded-full shadow-[0_0_15px_rgba(0,0,0,0.5)]">
                   <svg className="w-4 h-4 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3" className="animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite] origin-center" /><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
                   <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">
                     Trust <span className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">Nobody</span>
@@ -743,7 +743,7 @@ export default function Landing() {
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.5, duration: 1 }} 
           onClick={() => window.scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' })}>
           <span className="text-[9px] font-bold tracking-[0.3em] text-slate-400 dark:text-slate-500 uppercase group-hover:text-green-500 transition-colors">Discover</span>
-          <div className="w-[26px] h-[40px] rounded-full border-2 border-slate-300 dark:border-slate-700/80 flex justify-center p-1 group-hover:border-green-500/50 transition-all shadow-[0_0_15px_rgba(0,0,0,0.05)] dark:shadow-[0_0_15px_rgba(255,255,255,0.02)] backdrop-blur-md">
+          <div className="w-[26px] h-[40px] rounded-full border-2 border-slate-300 dark:border-slate-700/80 flex justify-center p-1 group-hover:border-green-500/50 transition-all shadow-[0_0_15px_rgba(0,0,0,0.05)] dark:shadow-[0_0_15px_rgba(255,255,255,0.02)] bg-slate-900/95 md:bg-transparent md:backdrop-blur-md">
              <div className="w-1 h-1.5 rounded-full bg-green-500 animate-[scroll-wheel_1.5s_infinite]" />
           </div>
         </motion.div>
@@ -984,7 +984,7 @@ export default function Landing() {
       {/* LOGIN MODAL */}
       {showLoginModal && (
         <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-4">
-          <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onClick={() => setShowLoginModal(false)}/>
+          <div className="absolute inset-0 bg-slate-900/95 md:bg-slate-900/50 md:backdrop-blur-sm" onClick={() => setShowLoginModal(false)}/>
           <motion.div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl glass-card"
             initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 25 }}>
             <div className="h-[2px]" style={{ background: 'linear-gradient(90deg,transparent,rgba(34,197,94,0.8),transparent)' }}/>

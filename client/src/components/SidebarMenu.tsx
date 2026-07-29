@@ -27,8 +27,8 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
       {/* Sidebar / Bottom Bar Container */}
       <div 
         className={`hidden md:fixed md:flex z-50 transition-all duration-300 bg-white dark:bg-black/40 backdrop-blur-xl border-slate-200 dark:border-white/10
-          md:bottom-auto md:top-0 md:h-full md:flex-col md:items-center md:py-8 md:border-r md:overflow-visible ${
-          isOpen ? 'md:w-64' : 'md:w-20'
+          left-0 top-0 h-full flex-col items-center py-8 border-r overflow-visible ${
+          isOpen ? 'w-64' : 'w-20'
         }`}
         style={{ WebkitOverflowScrolling: 'touch', paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >

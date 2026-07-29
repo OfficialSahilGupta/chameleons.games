@@ -130,7 +130,7 @@ export default function Lobby() {
 
       {/* watermark chameleon eye */}
       <div className="absolute bottom-10 right-10 pointer-events-none" style={{ opacity: 0.04 }}>
-        <svg width="400" height="400" viewBox="0 0 200 220" fill="none" className="animate-camouflage">
+        <svg width="400" height="400" viewBox="0 0 200 220" fill="none" className="md:animate-camouflage">
           <ellipse cx="74" cy="128" rx="17" ry="19" fill="#14532d"/>
           <ellipse cx="74" cy="128" rx="13" ry="15" fill="#166534"/>
           <ellipse cx="74" cy="128" rx="9" ry="11" fill="#15803d"/>
@@ -140,7 +140,7 @@ export default function Lobby() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md">
+      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
         <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
           <div className="font-black text-xl sm:text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
             CHAMELEONS

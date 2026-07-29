@@ -12,7 +12,7 @@ export default function MobileNavbar() {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-[100] border-t border-slate-200/80 dark:border-white/10 shadow-[0_-4px_30px_rgba(0,0,0,0.07)] dark:shadow-[0_-4px_30px_rgba(0,0,0,0.35)] bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
+    <nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 left-0 right-0 z-[100] border-t border-slate-200/80 dark:border-white/10 shadow-[0_-4px_30px_rgba(0,0,0,0.07)] dark:shadow-[0_-4px_30px_rgba(0,0,0,0.35)] bg-slate-50 dark:bg-slate-900" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       <div className="flex items-center justify-around px-1 py-1.5">
         {/* Home */}
         <button

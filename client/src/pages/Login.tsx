@@ -133,7 +133,7 @@ export default function Login() {
             {/* Floating Assets Visual */}
             <div className="grid grid-cols-2 gap-2 sm:gap-4 w-full max-w-[480px] perspective-[1000px] mb-4 lg:mb-8 mx-auto lg:mx-0">
               {/* Agent Card */}
-              <motion.div animate={{ y: [-3, 3, -3] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="rounded-2xl border border-blue-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(59,130,246,0.1)] bg-slate-900/50 backdrop-blur-sm relative overflow-hidden group hover:border-blue-500/40 transition-colors min-h-[90px] sm:min-h-[140px]">
+              <motion.div animate={{ y: [-3, 3, -3] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="rounded-2xl border border-blue-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(59,130,246,0.1)] bg-slate-900/90 md:bg-slate-900/50 md:backdrop-blur-sm relative overflow-hidden group hover:border-blue-500/40 transition-colors min-h-[90px] sm:min-h-[140px]">
                 <div className="absolute top-0 right-0 w-16 h-16 sm:w-24 sm:h-24 bg-blue-500/10 rounded-full blur-[20px] sm:blur-[30px] pointer-events-none" />
                 <div className="w-6 h-6 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shadow-inner mb-2 sm:mb-4 relative z-10 mx-auto lg:mx-0">
                   <svg className="w-3 h-3 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -148,7 +148,7 @@ export default function Login() {
               </motion.div>
 
               {/* Chameleon Card */}
-              <motion.div animate={{ y: [3, -3, 3] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="rounded-2xl border border-green-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(34,197,94,0.1)] bg-slate-900/50 backdrop-blur-sm relative overflow-hidden group hover:border-green-500/40 transition-colors min-h-[90px] sm:min-h-[140px]">
+              <motion.div animate={{ y: [3, -3, 3] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="rounded-2xl border border-green-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(34,197,94,0.1)] bg-slate-900/90 md:bg-slate-900/50 md:backdrop-blur-sm relative overflow-hidden group hover:border-green-500/40 transition-colors min-h-[90px] sm:min-h-[140px]">
                 <div className="absolute top-0 right-0 w-16 h-16 sm:w-24 sm:h-24 bg-green-500/10 rounded-full blur-[20px] sm:blur-[30px] pointer-events-none" />
                 <div className="w-6 h-6 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-green-500/20 border border-green-500/40 flex items-center justify-center shadow-inner mb-2 sm:mb-4 relative z-10 mx-auto lg:mx-0">
                   <svg viewBox="0 0 100 100" className="w-3 h-3 sm:w-6 sm:h-6 text-green-400" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
@@ -218,7 +218,7 @@ export default function Login() {
       </div>
 
       {/* RIGHT COLUMN - Login Panel */}
-      <div className="w-full lg:w-[480px] xl:w-[540px] shrink-0 bg-slate-900/80 lg:bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-700/50 shadow-[0_-20px_40px_rgba(0,0,0,0.3)] lg:shadow-[-20px_0_40px_rgba(0,0,0,0.5)] relative z-20 flex flex-col items-center justify-start lg:justify-center p-6 pb-12 sm:p-12 min-h-[auto] lg:min-h-[100dvh] backdrop-blur-xl lg:backdrop-blur-none mt-4 lg:mt-0 rounded-t-3xl lg:rounded-none">
+      <div className="w-full lg:w-[480px] xl:w-[540px] shrink-0 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-700/50 shadow-[0_-20px_40px_rgba(0,0,0,0.3)] lg:shadow-[-20px_0_40px_rgba(0,0,0,0.5)] relative z-20 flex flex-col items-center justify-start lg:justify-center p-6 pb-12 sm:p-12 min-h-[auto] lg:min-h-[100dvh] lg:backdrop-blur-none mt-4 lg:mt-0 rounded-t-3xl lg:rounded-none">
         
         {/* Form Container */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, type: "spring", bounce: 0.4 }} className="w-full max-w-[380px] relative z-10">
@@ -277,7 +277,7 @@ export default function Login() {
 
             <AnimatePresence>
               {error && (
-                <motion.div initial={{ opacity: 0, scale: 0.9, y: 5 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9, y: 5 }} className="p-3 lg:p-4 bg-red-500/10 border border-red-500/30 rounded-xl lg:rounded-2xl text-red-400 text-xs lg:text-sm font-bold text-center flex items-center justify-center gap-2 backdrop-blur-md mt-4">
+                <motion.div initial={{ opacity: 0, scale: 0.9, y: 5 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9, y: 5 }} className="p-3 lg:p-4 bg-red-500/10 border border-red-500/30 rounded-xl lg:rounded-2xl text-red-400 text-xs lg:text-sm font-bold text-center flex items-center justify-center gap-2 md:backdrop-blur-md mt-4">
                   <svg className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                   {error}
                 </motion.div>
@@ -340,7 +340,7 @@ export default function Login() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950 md:bg-slate-950/80 md:backdrop-blur-sm"
           >
             <motion.div 
               initial={{ scale: 0.95, y: 20 }} 
@@ -409,7 +409,7 @@ export default function Login() {
             initial={{ opacity: 0 }} 
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950 md:bg-slate-950/80 md:backdrop-blur-sm"
           >
             <motion.div 
               initial={{ scale: 0.95, y: 20 }} 

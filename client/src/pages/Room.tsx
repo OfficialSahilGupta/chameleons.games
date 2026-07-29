@@ -315,7 +315,7 @@ export default function Room() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md">
+      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
         <div className="flex flex-col min-w-0 shrink pr-2 sm:pr-4">
           <div className="font-black text-lg sm:text-2xl tracking-[0.1em] sm:tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase truncate">
             {room.name}
@@ -541,7 +541,7 @@ export default function Room() {
       {/* Mobile Chat Drawer */}
       <div className={`lg:hidden fixed inset-0 z-[110] transition-transform duration-300 ease-out ${isMobileChatOpen ? 'translate-y-0' : 'translate-y-full'}`}>
         <div 
-          className={`absolute inset-0 bg-slate-200 dark:bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
+          className={`absolute inset-0 bg-slate-900/80 md:bg-slate-900/60 md:backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
           onClick={() => setIsMobileChatOpen(false)} 
         />
         <div className="absolute inset-x-0 bottom-0 h-[85dvh] bg-white dark:bg-slate-900 border-t border-slate-700 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
