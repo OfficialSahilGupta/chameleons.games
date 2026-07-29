@@ -8,6 +8,7 @@ export default function MobileNavbar() {
   const { token, user } = useAuthStore();
   const unreadCount = useUIStore((s) => s.unreadCount);
   const toggleMessages = useUIStore((s) => s.toggleMessages);
+  const isMessagesOpen = useUIStore((s) => s.isMessagesOpen);
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -63,7 +64,7 @@ export default function MobileNavbar() {
           <button
             aria-label={`Open chat${unreadCount > 0 ? `, ${unreadCount} unread messages` : ''}`}
             onClick={() => toggleMessages()}
-            className="relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all active:scale-90 text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400"
+            className={`relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all active:scale-90 ${isMessagesOpen ? 'text-green-600 dark:text-green-400' : 'text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400'}`}
           >
             <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
             <span className="text-[9px] font-bold tracking-wide">Chat</span>

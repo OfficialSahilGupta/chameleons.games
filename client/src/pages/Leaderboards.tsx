@@ -199,7 +199,7 @@ export default function Leaderboards() {
       </div>
 
       {/* ── HEADER ───────────────────────────────────────────── */}
-      <header className="relative flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
+      <header className="relative flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-white/95 md:bg-white/80 dark:bg-slate-900/95 md:dark:bg-slate-900/80 md:backdrop-blur-md">
         <div className="flex flex-col cursor-pointer z-10" onClick={() => navigate('/')}>
           <div className="font-display text-xl sm:text-2xl tracking-[0.2em] text-slate-800 dark:text-slate-100 uppercase transition-colors hover:text-green-600 dark:hover:text-green-400">
             CHAMELEONS

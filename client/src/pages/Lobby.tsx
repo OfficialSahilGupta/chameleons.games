@@ -140,16 +140,26 @@ export default function Lobby() {
       </div>
 
       {/* HEADER */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
-        <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
-          <div className="font-black text-xl sm:text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+      <header className="relative flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
+        <div className="flex flex-col cursor-pointer z-10" onClick={() => navigate('/')}>
+          <div className="font-display text-xl sm:text-2xl tracking-[0.2em] text-slate-800 dark:text-slate-100 uppercase transition-colors hover:text-green-600 dark:hover:text-green-400">
             CHAMELEONS
           </div>
-          <div className="text-xs text-slate-400 dark:text-gray-400 font-bold tracking-widest mt-1">
-            <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/40 px-2 py-0.5 rounded border border-green-300 dark:border-green-500/30 shadow-sm">LOBBY</span>
-          </div>
         </div>
-        <div className="flex items-center gap-2 sm:gap-4">
+
+        <div className="absolute left-1/2 -translate-x-1/2 z-10 pointer-events-none w-auto max-w-[50%] text-center hidden sm:block">
+          <h1 className="font-display tracking-[0.25em] text-lg sm:text-2xl xl:text-3xl uppercase text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-400 drop-shadow-sm truncate">
+            LOBBY
+          </h1>
+        </div>
+
+        <div className="sm:hidden z-10 text-center pointer-events-none absolute left-[55%] -translate-x-1/2">
+          <h1 className="font-display tracking-[0.2em] text-base uppercase text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-400 truncate">
+            LOBBY
+          </h1>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-4 z-10">
           {user?.isAdmin && (
             <button onClick={() => navigate('/admin')} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-purple-400 hover:text-purple-300 transition-colors mx-2">
               Admin
