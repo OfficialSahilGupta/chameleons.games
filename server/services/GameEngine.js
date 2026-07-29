@@ -244,11 +244,12 @@ class GameEngine {
     if (!game) return;
 
     game.phase = 'voting';
+    game.votes = []; // Ensure votes are cleared
     chatService.addSystemMessage(roomCode, 'Voting phase started.');
     const duration = (game.settings.votingSeconds || 30) * 1000;
     const endsAt = Date.now() + duration;
 
-    this.broadcastState(roomCode, game, { endsAt });
+    this.broadcastState(roomCode, game, { endsAt, fullClues: game.clues });
 
     game.timerTimeout = setTimeout(() => {
       this.endVoting(roomCode);
@@ -259,16 +260,16 @@ class GameEngine {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game || game.phase !== 'voting') return;
 
-    // A player cannot vote for themselves
-    if (voterId === votedForId) return;
-
     const existingVote = game.votes.find(v => v.voterId === voterId);
-    if (existingVote) return;
-
-    game.votes.push({ voterId, votedForId });
+    if (existingVote) {
+      existingVote.votedForId = votedForId;
+    } else {
+      game.votes.push({ voterId, votedForId });
+    }
     
     if (this.io) {
-      this.io.to(`room:${roomCode}`).emit('vote:submitted', { userId: voterId });
+      this.io.to(`room:${roomCode}`).emit('vote:submitted', { userId: voterId, votes: game.votes });
+      this.broadcastState(roomCode, game, { votes: game.votes });
     }
 
     const onlinePlayers = game.players.filter(p => p.isOnline !== false);
@@ -291,16 +292,23 @@ class GameEngine {
 
     let maxVotes = 0;
     let eliminatedId = null;
+    let isTie = false;
 
     Object.keys(voteCounts).forEach(id => {
       if (voteCounts[id] > maxVotes) {
         maxVotes = voteCounts[id];
         eliminatedId = id;
+        isTie = false;
       } else if (voteCounts[id] === maxVotes) {
-        // Tie - simple random breaker for now
-        if (Math.random() > 0.5) eliminatedId = id;
+        isTie = true;
       }
     });
+
+    if (isTie) {
+      chatService.addSystemMessage(roomCode, `The vote was a tie! The Chameleon escapes!`);
+      this.endRound(roomCode, null, null);
+      return;
+    }
 
     const isChameleonEliminated = eliminatedId === game.chameleonId;
     let eliminatedUser = game.players.find(p => p.id === eliminatedId);

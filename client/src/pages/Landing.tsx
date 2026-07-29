@@ -1018,7 +1018,7 @@ export default function Landing() {
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
               </div>
-              <LoginModalContent onSuccess={() => { setShowLoginModal(false); navigate('/lobby'); }}/>
+              <LoginModalContent onSuccess={() => { setShowLoginModal(false); }}/>
             </div>
           </motion.div>
         </div>
