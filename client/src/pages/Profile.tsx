@@ -12,6 +12,7 @@ export default function Profile() {
   const [friendInput, setFriendInput] = useState('');
   const [friendError, setFriendError] = useState('');
   const [friendSuccess, setFriendSuccess] = useState('');
+  const [friendToRemove, setFriendToRemove] = useState<any>(null);
 
   // Preferences State
   const [sfx, setSfx] = useState(true);
@@ -250,18 +251,7 @@ export default function Profile() {
                             <img src={friend.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-8 h-8 rounded-full" alt={friend.username} />
                             <div className="font-bold text-sm text-slate-900 dark:text-white truncate flex-1">{friend.username}</div>
                             <button
-                              onClick={async () => {
-                                if (!confirm(`Remove ${friend.username} from friends?`)) return;
-                                const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-                                try {
-                                  const res = await fetch(`${base}/api/user/friends/remove`, {
-                                    method: 'POST',
-                                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-                                    body: JSON.stringify({ friendId: friend._id })
-                                  });
-                                  if (res.ok) fetchFriends();
-                                } catch (e) { console.error(e); }
-                              }}
+                              onClick={() => setFriendToRemove(friend)}
                               className="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800/40"
                               title="Remove friend"
                             >
@@ -281,111 +271,115 @@ export default function Profile() {
           {/* RIGHT MAIN CONTENT */}
           <div className="flex-1 space-y-12 min-w-0">
 
-          {/* STATS GRID */}
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <svg className="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-              <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Player Stats</h3>
-            </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
-              {[
-                { num: gamesPlayed, title: 'Matches', desc: 'Total games played', color: '#22c55e', delay: 0 },
-                { num: chameleonWins, title: 'Chameleon Wins', desc: 'Wins as Chameleon', color: '#ec4899', delay: 0.1 },
-                { num: agentWins, title: 'Agent Wins', desc: 'Wins as Agent', color: '#3b82f6', delay: 0.2 },
-                { num: gamesWon, title: 'Total Wins', desc: 'Overall victories', color: '#eab308', delay: 0.3 }
-              ].map((stat, i) => (
-                <div key={i} className="relative group p-5 sm:p-6 rounded-3xl glass-card border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] bg-white/40 dark:bg-slate-900/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
-                  <h3 className="text-3xl sm:text-4xl font-black mb-1 drop-shadow-sm" style={{ color: stat.color }}>{stat.num}</h3>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-0.5">{stat.title}</h4>
-                  <p className="text-[10px] sm:text-xs text-slate-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{stat.desc}</p>
+          {!isGuest && (
+            <>
+              {/* STATS GRID */}
+              <div>
+                <div className="flex items-center gap-3 mb-6">
+                  <svg className="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+                  <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Player Stats</h3>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
-
-          {/* RECENT ACTIVITY & ACHIEVEMENTS */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
-            {/* Recent Operations (Match History Mock) */}
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Recent Matches</h3>
-              </div>
-              <div className="space-y-4">
-                {[
-                  { role: 'Agent', result: 'Victory', word: 'Casino', time: '2h ago', bg: 'bg-green-500/10', border: 'border-green-500/20', text: 'text-green-500' },
-                  { role: 'Chameleon', result: 'Escaped', word: '???', time: '5h ago', bg: 'bg-pink-500/10', border: 'border-pink-500/20', text: 'text-pink-500' },
-                  { role: 'Agent', result: 'Defeat', word: 'Astronaut', time: '1d ago', bg: 'bg-red-500/10', border: 'border-red-500/20', text: 'text-red-500' }
-                ].map((match, i) => (
-                  <div key={i} className="flex items-center justify-between p-4 rounded-2xl glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40">
-                    <div className="flex items-center gap-4">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${match.bg} ${match.border} border`}>
-                        {match.role === 'Chameleon' ? (
-                           <svg className={`w-5 h-5 ${match.text}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                        ) : (
-                           <svg className={`w-5 h-5 ${match.text}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
-                        )}
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">{match.result} <span className="text-slate-400 font-medium">as {match.role}</span></h4>
-                        <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5 font-mono">Secret: {match.word}</p>
-                      </div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
+                  {[
+                    { num: gamesPlayed, title: 'Matches', desc: 'Total games played', color: '#22c55e', delay: 0 },
+                    { num: chameleonWins, title: 'Chameleon Wins', desc: 'Wins as Chameleon', color: '#ec4899', delay: 0.1 },
+                    { num: agentWins, title: 'Agent Wins', desc: 'Wins as Agent', color: '#3b82f6', delay: 0.2 },
+                    { num: gamesWon, title: 'Total Wins', desc: 'Overall victories', color: '#eab308', delay: 0.3 }
+                  ].map((stat, i) => (
+                    <div key={i} className="relative group p-5 sm:p-6 rounded-3xl glass-card border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] bg-white/40 dark:bg-slate-900/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
+                      <h3 className="text-3xl sm:text-4xl font-black mb-1 drop-shadow-sm" style={{ color: stat.color }}>{stat.num}</h3>
+                      <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-0.5">{stat.title}</h4>
+                      <p className="text-[10px] sm:text-xs text-slate-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{stat.desc}</p>
                     </div>
-                    <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase">{match.time}</div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
+
+              {/* RECENT ACTIVITY & ACHIEVEMENTS */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                {/* Recent Operations (Match History Mock) */}
+                <div>
+                  <div className="flex items-center gap-3 mb-6">
+                    <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Recent Matches</h3>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Achievements Mock */}
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <svg className="w-5 h-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
-                <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Service Medals</h3>
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { 
-                    title: 'Master of Disguise', 
-                    desc: 'Won 10 games as Chameleon.', 
-                    icon: <svg className="w-8 h-8 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>, 
-                    active: chameleonWins >= 10 
-                  },
-                  { 
-                    title: 'Eagle Eye', 
-                    desc: 'Voted correctly 5 times in a row.', 
-                    icon: <svg className="w-8 h-8 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>, 
-                    active: true 
-                  },
-                  { 
-                    title: 'Smooth Talker', 
-                    desc: 'Escaped without a single vote.', 
-                    icon: <svg className="w-8 h-8 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>, 
-                    active: false 
-                  },
-                  { 
-                    title: 'Veteran', 
-                    desc: 'Played 50+ matches.', 
-                    icon: <svg className="w-8 h-8 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>, 
-                    active: gamesPlayed >= 50 
-                  }
-                ].map((badge, i) => (
-                  <div key={i} className={`p-4 rounded-2xl border transition-all ${badge.active ? 'border-yellow-500/30 bg-yellow-500/5 shadow-[0_0_15px_rgba(234,179,8,0.1)]' : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-800/50 opacity-60 grayscale'}`}>
-                    <div className="mb-3">{badge.icon}</div>
-                    <h4 className={`font-bold text-sm mb-1 ${badge.active ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-gray-400'}`}>{badge.title}</h4>
-                    <p className="text-[10px] text-slate-500 dark:text-gray-500 leading-snug">{badge.desc}</p>
+                  <div className="space-y-4">
+                    {[
+                      { role: 'Agent', result: 'Victory', word: 'Casino', time: '2h ago', bg: 'bg-green-500/10', border: 'border-green-500/20', text: 'text-green-500' },
+                      { role: 'Chameleon', result: 'Escaped', word: '???', time: '5h ago', bg: 'bg-pink-500/10', border: 'border-pink-500/20', text: 'text-pink-500' },
+                      { role: 'Agent', result: 'Defeat', word: 'Astronaut', time: '1d ago', bg: 'bg-red-500/10', border: 'border-red-500/20', text: 'text-red-500' }
+                    ].map((match, i) => (
+                      <div key={i} className="flex items-center justify-between p-4 rounded-2xl glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40">
+                        <div className="flex items-center gap-4">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${match.bg} ${match.border} border`}>
+                            {match.role === 'Chameleon' ? (
+                              <svg className={`w-5 h-5 ${match.text}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            ) : (
+                              <svg className={`w-5 h-5 ${match.text}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                            )}
+                          </div>
+                          <div>
+                            <h4 className="font-bold text-slate-900 dark:text-white text-sm">{match.result} <span className="text-slate-400 font-medium">as {match.role}</span></h4>
+                            <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5 font-mono">Secret: {match.word}</p>
+                          </div>
+                        </div>
+                        <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase">{match.time}</div>
+                      </div>
+                    ))}
                   </div>
-                ))}
+                </div>
+
+                {/* Achievements Mock */}
+                <div>
+                  <div className="flex items-center gap-3 mb-6">
+                    <svg className="w-5 h-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                    <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Service Medals</h3>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      { 
+                        title: 'Master of Disguise', 
+                        desc: 'Won 10 games as Chameleon.', 
+                        icon: <svg className="w-8 h-8 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>, 
+                        active: chameleonWins >= 10 
+                      },
+                      { 
+                        title: 'Eagle Eye', 
+                        desc: 'Voted correctly 5 times in a row.', 
+                        icon: <svg className="w-8 h-8 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>, 
+                        active: true 
+                      },
+                      { 
+                        title: 'Smooth Talker', 
+                        desc: 'Escaped without a single vote.', 
+                        icon: <svg className="w-8 h-8 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>, 
+                        active: false 
+                      },
+                      { 
+                        title: 'Veteran', 
+                        desc: 'Played 50+ matches.', 
+                        icon: <svg className="w-8 h-8 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>, 
+                        active: gamesPlayed >= 50 
+                      }
+                    ].map((badge, i) => (
+                      <div key={i} className={`p-4 rounded-2xl border transition-all ${badge.active ? 'border-yellow-500/30 bg-yellow-500/5 shadow-[0_0_15px_rgba(234,179,8,0.1)]' : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-800/50 opacity-60 grayscale'}`}>
+                        <div className="mb-3">{badge.icon}</div>
+                        <h4 className={`font-bold text-sm mb-1 ${badge.active ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-gray-400'}`}>{badge.title}</h4>
+                        <p className="text-[10px] text-slate-500 dark:text-gray-500 leading-snug">{badge.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
               </div>
-            </div>
 
-          </div>
-
-          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8 opacity-50"></div>
+              <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8 opacity-50"></div>
+            </>
+          )}
 
           {/* APP SETTINGS */}
           <div>
@@ -448,9 +442,48 @@ export default function Profile() {
               </div>
             </div>
           </div>
-
         </div>
       </div>
+
+      {/* Unfriend Confirmation Modal */}
+      {friendToRemove && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 bg-black/50 backdrop-blur-sm">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 w-full max-w-sm border border-slate-200 dark:border-white/10 shadow-2xl transform transition-all">
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Remove Friend?</h3>
+            <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">
+              Are you sure you want to remove <span className="font-bold text-slate-900 dark:text-white">{friendToRemove.username}</span> from your friends list? They will no longer be able to message you directly.
+            </p>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setFriendToRemove(null)}
+                className="flex-1 py-2.5 px-4 rounded-xl font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={async () => {
+                  const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+                  try {
+                    const res = await fetch(`${base}/api/user/friends/remove`, {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                      body: JSON.stringify({ friendId: friendToRemove._id })
+                    });
+                    if (res.ok) {
+                      fetchFriends();
+                      setFriendToRemove(null);
+                    }
+                  } catch (e) { console.error(e); }
+                }}
+                className="flex-1 py-2.5 px-4 rounded-xl font-bold text-white bg-red-500 hover:bg-red-600 shadow-[0_4px_12px_rgba(239,68,68,0.3)] transition-all"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </PageLayout>
   );
 }

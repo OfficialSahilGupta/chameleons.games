@@ -11,9 +11,6 @@ export default function MobileNavbar() {
 
   const isActive = (path: string) => location.pathname === path;
 
-  // Do not show the navbar in the actual game room to save screen real estate
-  if (location.pathname.startsWith('/room/')) return null;
-
   return (
     <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[100] border-t border-slate-200/80 dark:border-white/10 shadow-[0_-4px_30px_rgba(0,0,0,0.07)] dark:shadow-[0_-4px_30px_rgba(0,0,0,0.35)] bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       <div className="flex items-center justify-around px-1 py-1.5">
@@ -38,7 +35,7 @@ export default function MobileNavbar() {
           <span className="text-[9px] font-bold tracking-wide">Scores</span>
         </button>
         {/* Chat */}
-        {token && !user?.isGuest && (
+        {token && (
           <button onClick={() => toggleMessages()} className="relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all active:scale-90 text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
             <span className="text-[9px] font-bold tracking-wide">Chat</span>

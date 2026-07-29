@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { useUIStore } from '../store/uiStore';
 import { getDMSocket } from '../store/socketStore';
@@ -69,10 +70,19 @@ export default function GlobalMessages() {
   useEffect(() => { myIdRef.current = myId; }, [myId]);
   useEffect(() => { activeFriendRef.current = activeFriend; }, [activeFriend]);
 
+  const location = useLocation();
+
   useEffect(() => {
     if (isMessagesOpen) requestAnimationFrame(() => setIsVisible(true));
     else setIsVisible(false);
   }, [isMessagesOpen]);
+
+  // Close chat when route changes
+  useEffect(() => {
+    if (isMessagesOpen) {
+      handleClose();
+    }
+  }, [location.pathname]);
 
   useEffect(() => {
     if (activeFriend) setTimeout(() => inputRef.current?.focus(), 100);
