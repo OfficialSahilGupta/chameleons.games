@@ -539,10 +539,10 @@ export default function Room() {
       </div>
 
       {/* Mobile Chat Drawer */}
-      <div className={`lg:hidden fixed inset-0 z-50 transition-transform duration-300 ease-out ${isMobileChatOpen ? 'translate-y-0' : 'translate-y-full'}`}>
+      <div className={`lg:hidden fixed inset-0 z-[110] transition-transform duration-300 ease-out ${isMobileChatOpen ? 'translate-y-0' : 'translate-y-full'}`}>
         <div 
           className={`absolute inset-0 bg-slate-200 dark:bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} 
-          onClick={() => setIsMobileChatOpen(true)} 
+          onClick={() => setIsMobileChatOpen(false)} 
         />
         <div className="absolute inset-x-0 bottom-0 h-[85dvh] bg-white dark:bg-slate-900 border-t border-slate-700 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden">
           <div className="flex justify-between items-center px-4 py-3 shrink-0 bg-slate-100 dark:bg-slate-800/80 cursor-pointer border-b border-slate-200 dark:border-slate-700" onClick={() => setIsMobileChatOpen(false)}>
