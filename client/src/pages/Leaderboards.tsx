@@ -199,16 +199,23 @@ export default function Leaderboards() {
       </div>
 
       {/* ── HEADER ───────────────────────────────────────────── */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
-        <div className="flex flex-col cursor-pointer" onClick={() => navigate('/')}>
-          <div className="font-black text-xl sm:text-2xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase">
+      <header className="relative flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
+        <div className="flex flex-col cursor-pointer z-10" onClick={() => navigate('/')}>
+          <div className="font-display text-xl sm:text-2xl tracking-[0.2em] text-slate-800 dark:text-slate-100 uppercase transition-colors hover:text-green-600 dark:hover:text-green-400">
             CHAMELEONS
           </div>
-          <div className="text-xs text-slate-400 dark:text-gray-400 font-bold tracking-widest mt-1">
-            <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/40 px-2 py-0.5 rounded border border-green-300 dark:border-green-500/30 shadow-sm">
-              LEADERBOARD
-            </span>
-          </div>
+        </div>
+
+        <div className="absolute left-1/2 -translate-x-1/2 z-10 pointer-events-none w-auto max-w-[50%] text-center hidden sm:block">
+          <h1 className="font-display tracking-[0.25em] text-lg sm:text-2xl xl:text-3xl uppercase text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-400 drop-shadow-sm truncate">
+            LEADERBOARD
+          </h1>
+        </div>
+        
+        <div className="sm:hidden z-10 ml-auto max-w-[50%] text-right pointer-events-none">
+          <h1 className="font-display tracking-[0.1em] text-sm uppercase text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-400 truncate">
+            LEADERBOARD
+          </h1>
         </div>
       </header>
 
@@ -319,7 +326,7 @@ export default function Leaderboards() {
           </div>
 
           {/* ── LEFT: Leaderboard list ──────────────────────── */}
-          <div className="flex-1 w-full h-full flex flex-col gap-2 lg:gap-4 min-w-0 pb-2">
+          <div className="flex-1 w-full min-h-0 flex flex-col gap-2 lg:gap-4 pb-2">
 
             {/* Section header */}
             <div className="flex items-center justify-between mb-2">
