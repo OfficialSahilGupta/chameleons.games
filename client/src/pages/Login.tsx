@@ -7,6 +7,7 @@ export default function Login() {
   const [mode, setMode] = useState<'login' | 'register' | 'guest'>('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
@@ -56,13 +57,21 @@ export default function Login() {
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!username || (mode !== 'guest' && !password)) return;
+    if (!username || (mode !== 'guest' && !password) || (mode === 'register' && !email)) return;
     
     setLoading(true);
     setError(null);
     
     const endpoint = mode === 'guest' ? '/api/auth/guest' : `/api/auth/${mode}`;
-    const payload = mode === 'guest' ? { username } : { username, password };
+    const payload: any = mode === 'guest' ? { username } : { username, password };
+    if (mode === 'register') payload.email = email;
+    
+    const storedConsent = localStorage.getItem('chameleons_cookie_consent');
+    if (storedConsent) {
+      try {
+        payload.cookieConsent = JSON.parse(storedConsent);
+      } catch (e) {}
+    }
 
     try {
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + endpoint, {
@@ -89,6 +98,7 @@ export default function Login() {
     setMode(m);
     setUsername('');
     setPassword('');
+    setEmail('');
     setError(null);
   };
 
@@ -286,8 +296,20 @@ export default function Login() {
                     </motion.p>
                   )}
                 </div>
-                
-                {mode !== 'guest' && (
+                  {mode === 'register' && (
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="pt-2">
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        placeholder="Email Address"
+                        className="w-full bg-slate-950/50 border border-slate-800 text-white font-bold rounded-2xl px-5 py-4 focus:outline-none focus:border-green-500 focus:bg-slate-900 focus:ring-4 focus:ring-green-500/20 transition-all placeholder:text-slate-600 shadow-inner"
+                      />
+                    </motion.div>
+                  )}
+                  
+                  {mode !== 'guest' && (
                   <div className="relative">
                     <input
                       type={showPassword ? "text" : "password"}

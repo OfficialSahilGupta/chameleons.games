@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 import { lazy, Suspense, useEffect } from 'react';
+import CookieBanner from './components/CookieBanner';
 
 // Lazy load components for better performance (code splitting)
 const Login = lazy(() => import('./pages/Login'));
@@ -63,6 +64,7 @@ function App() {
           <Route path="/rules" element={<Rules />} />
           <Route path="/support" element={<Support />} />
         </Routes>
+        <CookieBanner />
       </main>
     </Suspense>
   );

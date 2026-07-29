@@ -16,7 +16,7 @@ const generateToken = (user) => {
 // @desc Create a guest user and return JWT
 router.post('/guest', async (req, res) => {
   try {
-    const { username, avatarUrl } = req.body;
+    const { username, avatarUrl, cookieConsent } = req.body;
     
     if (!username) {
       return res.status(400).json({ message: 'Username is required' });
@@ -25,7 +25,8 @@ router.post('/guest', async (req, res) => {
     const guestUser = new User({
       username,
       avatarUrl: avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`,
-      isGuest: true
+      isGuest: true,
+      cookieConsent: cookieConsent || { necessary: true, analytics: false, timestamp: new Date() }
     });
 
     await guestUser.save();
@@ -42,10 +43,10 @@ router.post('/guest', async (req, res) => {
 // @desc Register an account with username/password (no email)
 router.post('/register', async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, email, cookieConsent } = req.body;
 
-    if (!username || !password) {
-      return res.status(400).json({ message: 'Please provide username and password' });
+    if (!username || !password || !email) {
+      return res.status(400).json({ message: 'Please provide username, email, and password' });
     }
 
     if (password.length < 8) {
@@ -67,9 +68,11 @@ router.post('/register', async (req, res) => {
 
     user = new User({
       username,
+      email,
       passwordHash,
       isGuest: false,
-      avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`
+      avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`,
+      cookieConsent: cookieConsent || { necessary: true, analytics: false, timestamp: new Date() }
     });
 
     await user.save();

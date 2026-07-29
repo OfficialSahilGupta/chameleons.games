@@ -13,6 +13,11 @@ const UserSchema = new mongoose.Schema({
   isGuest: { type: Boolean, default: true },
   isAdmin: { type: Boolean, default: false },
   avatarUrl: { type: String },
+  cookieConsent: {
+    necessary: { type: Boolean, default: true },
+    analytics: { type: Boolean, default: false },
+    timestamp: { type: Date, default: Date.now }
+  },
   stats: {
     gamesPlayed: { type: Number, default: 0 },
     gamesWon: { type: Number, default: 0 },
