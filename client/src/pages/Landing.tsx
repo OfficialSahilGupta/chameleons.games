@@ -861,42 +861,45 @@ export default function Landing() {
           </section>
 
           {/* FOOTER */}
-          <footer className="border-t border-slate-100 dark:border-white/5 py-16 px-6 bg-slate-50 dark:bg-slate-900">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-12">
+          <footer className="border-t border-slate-100 dark:border-white/5 pt-8 pb-20 lg:py-12 px-6 bg-slate-50 dark:bg-slate-900">
+            <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-12 gap-6 lg:gap-8 mb-4 lg:mb-10">
               
               {/* Brand & Newsletter */}
-              <div className="md:col-span-5 lg:col-span-4">
-                <div className="flex items-center gap-2 mb-6">
-                  <svg viewBox="0 0 100 100" className="w-6 h-6 text-green-500" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
+              <div className="col-span-2 md:col-span-5 lg:col-span-4 flex flex-col items-center lg:items-start mb-2 lg:mb-0">
+                <div className="flex items-center gap-2 mb-2 lg:mb-6">
+                  <svg viewBox="0 0 100 100" className="w-5 h-5 lg:w-6 lg:h-6 text-green-500" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
                     <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
                   </svg>
-                  <span className="font-display text-xl tracking-widest text-slate-900 dark:text-white">CHAMELEONS</span>
+                  <span className="font-display text-lg lg:text-xl tracking-widest text-slate-900 dark:text-white">CHAMELEONS</span>
                 </div>
-                <p className="text-sm text-slate-500 dark:text-gray-400 mb-6 leading-relaxed">
-                  Join our newsletter for updates, new roles, and early access to upcoming games. Send us your feedback anytime!
-                </p>
-                <form className="flex gap-2 max-w-sm" onSubmit={(e) => { e.preventDefault(); alert('Subscribed to newsletter!'); }}>
-                  <input type="email" placeholder="Enter your email" className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-green-500 transition-colors shadow-sm" required />
-                  <button type="submit" className="bg-green-500 hover:bg-green-400 text-white px-5 py-2 rounded-full text-sm font-bold transition-colors shadow-sm">Subscribe</button>
-                </form>
+                {/* Hidden on mobile to save vertical space */}
+                <div className="hidden lg:block">
+                  <p className="text-sm text-slate-500 dark:text-gray-400 mb-6 leading-relaxed">
+                    Join our newsletter for updates, new roles, and early access to upcoming games. Send us your feedback anytime!
+                  </p>
+                  <form className="flex gap-2 max-w-sm" onSubmit={(e) => { e.preventDefault(); alert('Subscribed to newsletter!'); }}>
+                    <input type="email" placeholder="Enter your email" className="w-full bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-green-500 transition-colors shadow-sm" required />
+                    <button type="submit" className="bg-green-500 hover:bg-green-400 text-white px-5 py-2 rounded-full text-sm font-bold transition-colors shadow-sm whitespace-nowrap">Subscribe</button>
+                  </form>
+                </div>
               </div>
 
               {/* Navigation Links */}
-              <div className="md:col-span-3 md:col-start-7 lg:col-start-8">
-                <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-xs uppercase mb-6">Game</h4>
-                <div className="flex flex-col gap-4 items-start">
-                  {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Changelog', '/changelog']].map(([label, path]) => (
-                    <button key={label} onClick={() => navigate(path)} className="text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors text-left">{label}</button>
+              <div className="col-span-1 md:col-span-3 md:col-start-7 lg:col-start-8 text-center lg:text-left">
+                <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-[10px] lg:text-xs uppercase mb-3 lg:mb-6">Game</h4>
+                <div className="flex flex-col gap-2 lg:gap-4 items-center lg:items-start">
+                  {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support Us', '/support'], ['Changelog', '/changelog']].map(([label, path]) => (
+                    <button key={label} onClick={() => navigate(path)} className="text-xs lg:text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">{label}</button>
                   ))}
                 </div>
               </div>
 
               {/* Other Games */}
-              <div className="md:col-span-3 lg:col-span-2">
-                <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-xs uppercase mb-6">Our Other Games</h4>
-                <div className="flex flex-col gap-4">
-                  <a href="https://cluegrid.games" target="_blank" rel="noopener noreferrer" className="text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-1 group">
+              <div className="col-span-1 md:col-span-3 lg:col-span-2 text-center lg:text-left">
+                <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-[10px] lg:text-xs uppercase mb-3 lg:mb-6">Other Games</h4>
+                <div className="flex flex-col gap-2 lg:gap-4 items-center lg:items-start">
+                  <a href="https://cluegrid.games" target="_blank" rel="noopener noreferrer" className="text-xs lg:text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-1 group">
                     Cluegrid
                     <svg className="w-3 h-3 opacity-40 group-hover:opacity-100 transition-opacity" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
                   </a>
@@ -906,10 +909,10 @@ export default function Landing() {
             </div>
             
             {/* Bottom Bar */}
-            <div className="max-w-7xl mx-auto pt-8 border-t border-slate-200/60 dark:border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-              <p className="text-xs text-slate-400 dark:text-slate-600">© 2025 Chameleons • v2.2.0</p>
-              <a href="mailto:feedback@chameleons.games" className="text-xs text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-2">
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div className="max-w-7xl mx-auto pt-4 lg:pt-6 border-t border-slate-200/60 dark:border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 lg:gap-4">
+              <p className="text-[9px] lg:text-xs text-slate-400 dark:text-slate-600">© 2025 Chameleons • v2.2.0</p>
+              <a href="mailto:feedback@chameleons.games" className="text-[9px] lg:text-xs text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-1.5 lg:gap-2">
+                <svg className="w-3 h-3 lg:w-3.5 lg:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 Send Feedback
               </a>
             </div>
