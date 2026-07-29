@@ -113,36 +113,38 @@ export default function Profile() {
   // Use real stats if available, otherwise fallback to defaults
   const gamesPlayed = user.stats?.gamesPlayed || 0;
   const gamesWon = user.stats?.gamesWon || 0;
-  const winRate = gamesPlayed > 0 ? Math.round((gamesWon / gamesPlayed) * 100) : 0;
-  const timesCaught = user.stats?.timesCaughtAsChameleon || 0;
+  const chameleonWins = user.leaderboard?.asChameleon?.wins || 0;
+  const agentWins = user.leaderboard?.asVillager?.wins || 0;
 
   return (
-    <PageLayout title="Profile">
-      <div className="w-full space-y-12 pb-12 pt-4">
+    <PageLayout title="Profile" fullWidth>
+      <div className="flex flex-col lg:flex-row gap-8 pb-12 pt-4 max-w-[1400px] mx-auto w-full">
           
-          {/* PROFILE HEADER */}
-          <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-emerald-500/5 to-transparent rounded-3xl blur-xl transition-all duration-500 group-hover:bg-green-500/20 pointer-events-none" />
-            <div className="relative glass-card border border-slate-200/60 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl shadow-sm overflow-hidden">
-              
-              {/* Background ambient elements */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-[40px] pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/10 rounded-full blur-[40px] pointer-events-none" />
+          {/* LEFT SIDEBAR: PROFILE & NETWORK */}
+          <div className="w-full lg:w-[340px] shrink-0 space-y-8">
+            
+            {/* PROFILE CARD */}
+            <div className="relative group">
+              <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-emerald-500/5 to-transparent rounded-3xl blur-xl transition-all duration-500 group-hover:bg-green-500/20 pointer-events-none" />
+              <div className="relative glass-card border border-slate-200/60 dark:border-white/10 rounded-3xl p-8 flex flex-col items-center text-center bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl shadow-sm overflow-hidden">
+                
+                {/* Background ambient elements */}
+                <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-[40px] pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/10 rounded-full blur-[40px] pointer-events-none" />
 
-              <div className="relative shrink-0">
-                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative">
-                  <img src={user.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
+                <div className="relative mb-6">
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative">
+                    <img src={user.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
+                  </div>
+                  {/* Status indicator */}
+                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm" title="Online" />
                 </div>
-                {/* Status indicator */}
-                <div className="absolute bottom-1 sm:bottom-2 right-1 sm:right-2 w-5 h-5 sm:w-6 sm:h-6 bg-green-500 border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm" title="Online" />
-              </div>
 
-              <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left z-10 w-full">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-2 w-full justify-center sm:justify-start">
-                  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white drop-shadow-sm tracking-tight truncate max-w-full">
+                <div className="z-10 w-full flex flex-col items-center">
+                  <h2 className="text-3xl font-black text-slate-900 dark:text-white drop-shadow-sm tracking-tight truncate max-w-full mb-3">
                     {user.username}
                   </h2>
-                  <div className="flex justify-center sm:justify-start">
+                  <div className="flex justify-center mb-4">
                     {isGuest ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest shadow-inner">
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
@@ -155,31 +157,109 @@ export default function Profile() {
                       </span>
                     )}
                   </div>
-                </div>
 
-                <div className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 font-mono bg-slate-100 dark:bg-slate-800/50 px-3 py-1 rounded-lg border border-slate-200 dark:border-white/5 inline-block mx-auto sm:mx-0">
-                  ID: {user._id?.substring(0, 8) || 'N/A'}
-                </div>
-
-                {isGuest && (
-                  <div className="w-full bg-gradient-to-r from-red-500/10 to-orange-500/10 border border-red-500/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="text-left flex items-start gap-3">
-                      <div className="mt-0.5 w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
-                        <svg className="w-4 h-4 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                      </div>
-                      <div>
-                        <h4 className="text-red-700 dark:text-red-400 font-bold text-sm">Account Unsecured</h4>
-                        <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5 leading-snug">Guest accounts are temporary. Secure your alias to save your stats and progress.</p>
-                      </div>
-                    </div>
-                    <button onClick={() => navigate('/login')} className="w-full sm:w-auto shrink-0 bg-red-500 hover:bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all shadow-[0_4px_15px_rgba(239,68,68,0.25)] hover:shadow-[0_4px_20px_rgba(239,68,68,0.4)] hover:-translate-y-0.5 active:scale-95">
-                      Secure Account
-                    </button>
+                  <div className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 font-mono bg-slate-100 dark:bg-slate-800/50 px-3 py-1 rounded-lg border border-slate-200 dark:border-white/5 inline-block">
+                    ID: {user._id?.substring(0, 8) || 'N/A'}
                   </div>
-                )}
+
+                  {isGuest && (
+                    <div className="w-full bg-gradient-to-br from-red-500/10 to-orange-500/10 border border-red-500/20 rounded-2xl p-5 flex flex-col items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+                        <svg className="w-5 h-5 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                      </div>
+                      <h4 className="text-red-700 dark:text-red-400 font-bold text-sm">Account Unsecured</h4>
+                      <p className="text-slate-600 dark:text-slate-400 text-xs leading-relaxed px-2">Guest accounts are temporary. Secure your alias to save your stats and progress.</p>
+                      <button onClick={() => navigate('/login')} className="w-full mt-2 bg-red-500 hover:bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-5 py-3 rounded-xl transition-all shadow-[0_4px_15px_rgba(239,68,68,0.25)] hover:shadow-[0_4px_20px_rgba(239,68,68,0.4)] hover:-translate-y-0.5 active:scale-95">
+                        Secure Account
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
+
+            {/* FRIENDS SECTION */}
+            {!isGuest && (
+              <div>
+                <div className="flex items-center gap-3 mb-4 px-2">
+                  <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                  <h3 className="font-black text-slate-900 dark:text-white text-lg tracking-wide uppercase">Network</h3>
+                </div>
+
+                <div className="space-y-6">
+                  {/* Add Friend */}
+                  <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-5">
+                    <form onSubmit={handleSendRequest} className="relative">
+                      <input 
+                        type="text" 
+                        value={friendInput}
+                        onChange={(e) => setFriendInput(e.target.value)}
+                        placeholder="Add Friend (username)" 
+                        className="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-4 pr-16 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                      />
+                      <button type="submit" className="absolute right-1.5 top-1.5 bottom-1.5 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold px-3 rounded-lg transition-colors">
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                      </button>
+                    </form>
+                    {friendError && <p className="text-red-500 text-xs mt-2 font-semibold text-center">{friendError}</p>}
+                    {friendSuccess && <p className="text-green-500 text-xs mt-2 font-semibold text-center">{friendSuccess}</p>}
+                  </div>
+
+                  {/* Incoming Requests */}
+                  {requests.length > 0 && (
+                    <div className="glass-card border border-indigo-500/30 bg-indigo-500/5 rounded-3xl p-5 relative overflow-hidden">
+                      <h4 className="font-bold text-indigo-900 dark:text-indigo-400 mb-3 text-sm flex items-center gap-2">
+                        <span className="relative flex h-2.5 w-2.5">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+                        </span>
+                        Pending Requests ({requests.length})
+                      </h4>
+                      <div className="space-y-2">
+                        {requests.map((req, i) => (
+                          <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-white/60 dark:bg-slate-800 border border-indigo-500/20">
+                            <div className="flex items-center gap-3">
+                              <img src={req.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${req.username}`} className="w-8 h-8 rounded-full" alt={req.username} />
+                              <div className="font-bold text-sm text-slate-900 dark:text-white truncate max-w-[80px]">{req.username}</div>
+                            </div>
+                            <div className="flex gap-1.5 shrink-0">
+                              <button onClick={() => handleRespondRequest(req._id, 'accept')} className="p-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors shadow-sm">
+                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                              </button>
+                              <button onClick={() => handleRespondRequest(req._id, 'reject')} className="p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors shadow-sm">
+                                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Friends List */}
+                  <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-5">
+                    <h4 className="font-bold text-slate-900 dark:text-white mb-3 text-sm">Friends List ({friends.length})</h4>
+                    <div className="space-y-2 max-h-[300px] overflow-y-auto no-scrollbar pr-1">
+                      {friends.length === 0 ? (
+                        <p className="text-xs text-slate-500 dark:text-gray-400 text-center py-4 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-100 dark:border-white/5">You have no friends yet.</p>
+                      ) : (
+                        friends.map((friend, i) => (
+                          <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
+                            <img src={friend.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-8 h-8 rounded-full" alt={friend.username} />
+                            <div className="font-bold text-sm text-slate-900 dark:text-white truncate">{friend.username}</div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            )}
           </div>
+
+          {/* RIGHT MAIN CONTENT */}
+          <div className="flex-1 space-y-12 min-w-0">
 
           {/* STATS GRID */}
           <div>
@@ -191,9 +271,9 @@ export default function Profile() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
               {[
                 { num: gamesPlayed, title: 'Matches', desc: 'Total games played', color: '#22c55e', delay: 0 },
-                { num: `${winRate}%`, title: 'Win Rate', desc: 'Success ratio', color: '#3b82f6', delay: 0.1 },
-                { num: timesCaught, title: 'Caught', desc: 'As Chameleon', color: '#ec4899', delay: 0.2 },
-                { num: gamesWon, title: 'Victories', desc: 'Total wins', color: '#eab308', delay: 0.3 }
+                { num: chameleonWins, title: 'Chameleon Wins', desc: 'Wins as Chameleon', color: '#ec4899', delay: 0.1 },
+                { num: agentWins, title: 'Agent Wins', desc: 'Wins as Agent', color: '#3b82f6', delay: 0.2 },
+                { num: gamesWon, title: 'Total Wins', desc: 'Overall victories', color: '#eab308', delay: 0.3 }
               ].map((stat, i) => (
                 <div key={i} className="relative group p-5 sm:p-6 rounded-3xl glass-card border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] bg-white/40 dark:bg-slate-900/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
                   <h3 className="text-3xl sm:text-4xl font-black mb-1 drop-shadow-sm" style={{ color: stat.color }}>{stat.num}</h3>
@@ -253,7 +333,7 @@ export default function Profile() {
                     title: 'Master of Disguise', 
                     desc: 'Won 10 games as Chameleon.', 
                     icon: <svg className="w-8 h-8 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>, 
-                    active: timesCaught > 0 
+                    active: chameleonWins >= 10 
                   },
                   { 
                     title: 'Eagle Eye', 
@@ -285,91 +365,7 @@ export default function Profile() {
 
           </div>
 
-          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
-
-          {/* FRIENDS SECTION */}
-          {!isGuest && (
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Friends</h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {/* Left Col: Friends List */}
-                <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-6">
-                  <h4 className="font-bold text-slate-900 dark:text-white mb-4">Friends List ({friends.length})</h4>
-                  <div className="space-y-3">
-                    {friends.length === 0 ? (
-                      <p className="text-sm text-slate-500 dark:text-gray-400">You have no friends yet.</p>
-                    ) : (
-                      friends.map((friend, i) => (
-                        <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5">
-                          <img src={friend.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-10 h-10 rounded-full" alt={friend.username} />
-                          <div className="font-bold text-sm text-slate-900 dark:text-white">{friend.username}</div>
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </div>
-
-                {/* Right Col: Add Friend & Requests */}
-                <div className="space-y-6">
-                  {/* Add Friend */}
-                  <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-6">
-                    <h4 className="font-bold text-slate-900 dark:text-white mb-4">Add Friend</h4>
-                    <form onSubmit={handleSendRequest} className="relative">
-                      <input 
-                        type="text" 
-                        value={friendInput}
-                        onChange={(e) => setFriendInput(e.target.value)}
-                        placeholder="Enter username" 
-                        className="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-4 pr-24 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-                      />
-                      <button type="submit" className="absolute right-1.5 top-1.5 bottom-1.5 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold px-4 rounded-lg transition-colors">
-                        Send
-                      </button>
-                    </form>
-                    {friendError && <p className="text-red-500 text-xs mt-2 font-semibold">{friendError}</p>}
-                    {friendSuccess && <p className="text-green-500 text-xs mt-2 font-semibold">{friendSuccess}</p>}
-                  </div>
-
-                  {/* Incoming Requests */}
-                  {requests.length > 0 && (
-                    <div className="glass-card border border-indigo-500/30 bg-indigo-500/5 rounded-3xl p-6 relative overflow-hidden">
-                      <h4 className="font-bold text-indigo-900 dark:text-indigo-400 mb-4 flex items-center gap-2">
-                        <span className="relative flex h-3 w-3">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
-                        </span>
-                        Pending Requests ({requests.length})
-                      </h4>
-                      <div className="space-y-3">
-                        {requests.map((req, i) => (
-                          <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white/60 dark:bg-slate-800 border border-indigo-500/20">
-                            <div className="flex items-center gap-3">
-                              <img src={req.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${req.username}`} className="w-8 h-8 rounded-full" alt={req.username} />
-                              <div className="font-bold text-sm text-slate-900 dark:text-white">{req.username}</div>
-                            </div>
-                            <div className="flex gap-2">
-                              <button onClick={() => handleRespondRequest(req._id, 'accept')} className="p-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors">
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                              </button>
-                              <button onClick={() => handleRespondRequest(req._id, 'reject')} className="p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors">
-                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
+          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8 opacity-50"></div>
 
           {/* APP SETTINGS */}
           <div>
@@ -433,6 +429,7 @@ export default function Profile() {
             </div>
           </div>
 
+        </div>
       </div>
     </PageLayout>
   );
