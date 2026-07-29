@@ -385,6 +385,7 @@ function FooterEnvelope({ children, scrollYProgress }: { children: React.ReactNo
 
 export default function Landing() {
   const navigate = useNavigate();
+  const { token, user } = useAuthStore();
   const containerRef = useRef<HTMLDivElement>(null);
   const [mx, setMx] = useState(0);
   const [my, setMy] = useState(0);
@@ -534,26 +535,37 @@ export default function Landing() {
           </div>
 
           <div className="flex items-center gap-4">
-            <motion.button onClick={() => navigate('/login')}
-              whileHover={{ scale: 1.05, rotateX: 12, rotateY: -12, z: 20 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative px-7 py-3 bg-white text-slate-900 font-black text-sm rounded-full transition-shadow duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.4),0_0_40px_rgba(34,197,94,0.4)] flex items-center gap-3 overflow-hidden group/btn border border-white/80"
-              style={{ transformStyle: 'preserve-3d', perspective: 1000 }}>
-              
-              {/* Sweeping glare effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-100 to-transparent opacity-80 -skew-x-12 -translate-x-[150%] group-hover/btn:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0" />
-              
-              {/* Inner glowing pulse */}
-              <div className="absolute inset-0 bg-green-400/10 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 z-0" />
-
-              <span className="relative z-10 flex items-center gap-2 drop-shadow-sm" style={{ transform: 'translateZ(20px)' }}>
-                Register / Login
-                <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-              </span>
-            </motion.button>
+            {!token ? (
+              <motion.button onClick={() => navigate('/login')}
+                whileHover={{ scale: 1.05, rotateX: 12, rotateY: -12, z: 20 }}
+                whileTap={{ scale: 0.95 }}
+                className="relative px-7 py-3 bg-white text-slate-900 font-black text-sm rounded-full transition-shadow duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.4),0_0_40px_rgba(34,197,94,0.4)] flex items-center gap-3 overflow-hidden group/btn border border-white/80"
+                style={{ transformStyle: 'preserve-3d', perspective: 1000 }}>
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-100 to-transparent opacity-80 -skew-x-12 -translate-x-[150%] group-hover/btn:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0" />
+                <div className="absolute inset-0 bg-green-400/10 opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 z-0" />
+                <span className="relative z-10 flex items-center gap-2 drop-shadow-sm" style={{ transform: 'translateZ(20px)' }}>
+                  Register / Login
+                  <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </span>
+              </motion.button>
+            ) : (
+              <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2">
+                <img src={user?.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} className="w-8 h-8 rounded-full border border-slate-700 bg-slate-800" alt="avatar" />
+                <span className="font-bold text-sm text-slate-900 dark:text-white">{user?.username}</span>
+                <button onClick={() => navigate('/lobby')} className="ml-2 px-4 py-1.5 bg-green-500 hover:bg-green-400 text-white rounded-full text-xs font-black shadow-sm">LOBBY</button>
+              </div>
+            )}
           </div>
         </div>
       </nav>
+
+      {/* Guest Sticky Banner */}
+      {token && user?.isGuest && (
+        <div className="fixed top-[60px] sm:top-[70px] left-0 right-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-white/10 px-4 py-2 flex items-center justify-center gap-3">
+          <span className="text-xs font-bold text-slate-300">Playing as Guest. Your stats are temporary.</span>
+          <button onClick={() => navigate('/login')} className="text-xs font-black text-green-400 hover:text-green-300 underline underline-offset-4">Secure Account</button>
+        </div>
+      )}
 
       {/* §1 HERO */}
       <section className="relative flex items-start lg:min-h-[100dvh] lg:pt-36 overflow-hidden">
@@ -578,7 +590,7 @@ export default function Landing() {
           <div className="text-left flex flex-col justify-between lg:justify-center min-h-[100dvh] lg:min-h-0 pt-[80px] lg:pt-0 pb-[90px] lg:pb-0 px-4 sm:px-6 w-full max-w-xl mx-auto md:mx-0 lg:col-span-5 relative z-10">
             
             {/* Mobile Only: Top Extra (Premium Badge) */}
-            <motion.div className="lg:hidden flex justify-center w-full mt-2 mb-4" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 1 }}>
+            <motion.div className={`lg:hidden flex justify-center w-full mb-4 ${token && user?.isGuest ? 'mt-10' : 'mt-2'}`} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 1 }}>
               <div className="relative group cursor-default">
                 <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full animate-pulse group-hover:bg-green-500/30 transition-colors duration-500"></div>
                 <div className="relative flex items-center gap-3 px-5 py-2.5 border border-slate-700/50 bg-slate-900/80 backdrop-blur-md rounded-full shadow-[0_0_15px_rgba(0,0,0,0.5)]">
@@ -609,31 +621,55 @@ export default function Landing() {
             
             <div className="mb-3 sm:mb-5">
               <motion.h1 className="font-display flex flex-col" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...easeOut }}>
-                <span className="block text-sm sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">WHO IS THE</span>
+                <span className="block text-sm sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">
+                  {!token ? "WHO IS THE" : (user?.isGuest ? "WELCOME BACK," : "READY FOR YOUR NEXT MISSION,")}
+                </span>
                 <span className="block text-[3rem] sm:text-6xl lg:text-[5rem] xl:text-[6.5rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1"
                   style={{ filter: 'drop-shadow(0 0 20px rgba(34,197,94,0.15))' }}>
-                  CHAMELEON?
+                  {!token ? "CHAMELEON?" : (user?.isGuest ? `AGENT ${user?.username?.toUpperCase()}` : `${user?.username?.toUpperCase()}`)}
                 </span>
               </motion.h1>
             </div>
             
             <motion.p className="text-[13px] sm:text-base lg:text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-6 sm:mb-8"
               initial={{ opacity: 0, filter: 'blur(8px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ delay: 0.6, duration: 0.8 }}>
-              One secret word. One imposter with no idea.{' '}
-              <strong className="text-green-600 dark:text-green-400 font-bold">Blend in. Deceive. Survive.</strong>{' '}
-              Or unmask the liar before they steal the win. Experience the ultimate party game of deduction, trust, and beautiful betrayal.
+              {!token ? (
+                <>One secret word. One imposter with no idea. <strong className="text-green-600 dark:text-green-400 font-bold">Blend in. Deceive. Survive.</strong> Or unmask the liar before they steal the win. Experience the ultimate party game of deduction, trust, and beautiful betrayal.</>
+              ) : (user?.isGuest ? (
+                <>Your current session stats and alias are temporary. <strong className="text-green-600 dark:text-green-400 font-bold">Secure your account</strong> to track your operative record and climb the leaderboards permanently.</>
+              ) : (
+                <>Your operative dashboard is ready. <strong className="text-green-600 dark:text-green-400 font-bold">Review your stats</strong> or jump straight into the next match and continue your climb up the ranks.</>
+              ))}
             </motion.p>
 
             <motion.div className="flex flex-row flex-wrap gap-2 sm:gap-3 mb-5 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
-              <button onClick={() => setShowLoginModal(true)}
-                className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
-                <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                Play Now — Free
-              </button>
-              <button onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-4 sm:px-6 py-3 border border-slate-200 dark:border-white/10 hover:border-green-500/40 text-slate-600 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 font-bold rounded-2xl text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
-                How It Works <span className="animate-bounce">↓</span>
-              </button>
+              {!token ? (
+                <button onClick={() => setShowLoginModal(true)}
+                  className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  Play Now — Free
+                </button>
+              ) : (
+                <button onClick={() => navigate('/lobby')}
+                  className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  Enter Lobby
+                </button>
+              )}
+              
+              {user?.isGuest && (
+                <button onClick={() => navigate('/login')}
+                  className="px-4 sm:px-6 py-3 border border-green-500/50 bg-green-500/10 hover:bg-green-500/20 text-green-700 dark:text-green-400 font-bold rounded-2xl text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(34,197,94,0.15)]">
+                  Claim Alias (Save Stats)
+                </button>
+              )}
+
+              {!token && (
+                <button onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="px-4 sm:px-6 py-3 border border-slate-200 dark:border-white/10 hover:border-green-500/40 text-slate-600 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 font-bold rounded-2xl text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-1.5">
+                  How It Works <span className="animate-bounce">↓</span>
+                </button>
+              )}
             </motion.div>
             
             <motion.div className="flex gap-6 flex-wrap justify-start" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
@@ -713,24 +749,47 @@ export default function Landing() {
         </motion.div>
       </section>
 
-      {/* §2 HOW IT WORKS */}
-      <section id="how-it-works" ref={howRef} className="py-24 lg:py-32 px-6 max-w-7xl mx-auto">
-        <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} animate={howInView ? { opacity: 1, y: 0 } : {}} transition={easeOut}>
-          <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">The Rules</p>
-          <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-slate-900 dark:text-white">HOW IT WORKS</h2>
-        </motion.div>
-        <div className="relative">
-          <svg className="absolute top-20 left-0 w-full h-2 hidden lg:block" viewBox="0 0 1200 8" preserveAspectRatio="none">
-            <path d="M0 4 H1200" stroke="rgba(34,197,94,0.15)" strokeWidth="1.5" strokeDasharray="8 6"/>
-            {howInView && <path d="M0 4 H1200" stroke="rgba(34,197,94,0.45)" strokeWidth="2" strokeDasharray="1200" style={{ animation: 'line-draw 2s ease forwards' }}/>}
-          </svg>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
-            {STEPS.map((step, i) => (
-              <StepCard key={step.num} step={step} index={i} scrollYProgress={howScroll} />
+      {/* §2 HOW IT WORKS OR DASHBOARD */}
+      {token && !user?.isGuest ? (
+        <section className="py-24 lg:py-32 px-6 max-w-7xl mx-auto">
+          <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={easeOut}>
+            <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">Your Operative Record</p>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-slate-900 dark:text-white">SERVICE HISTORY</h2>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 perspective-[1200px]">
+            {[
+              { num: '42', title: 'Matches Played', desc: 'Total covert operations.', color: '#22c55e' },
+              { num: '14', title: 'Times Chameleon', desc: 'Successfully infiltrated the herd.', color: '#ec4899' },
+              { num: '68%', title: 'Win Rate', desc: 'Elite deception status.', color: '#3b82f6' }
+            ].map((stat, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.1 }}
+                className="relative group p-6 sm:p-8 rounded-3xl glass-card border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)]">
+                <h3 className="text-5xl font-black mb-2" style={{ color: stat.color }}>{stat.num}</h3>
+                <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-1">{stat.title}</h4>
+                <p className="text-sm text-slate-500 dark:text-gray-400">{stat.desc}</p>
+              </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section id="how-it-works" ref={howRef} className="py-24 lg:py-32 px-6 max-w-7xl mx-auto">
+          <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} animate={howInView ? { opacity: 1, y: 0 } : {}} transition={easeOut}>
+            <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">The Rules</p>
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-7xl text-slate-900 dark:text-white">HOW IT WORKS</h2>
+          </motion.div>
+          <div className="relative">
+            <svg className="absolute top-20 left-0 w-full h-2 hidden lg:block" viewBox="0 0 1200 8" preserveAspectRatio="none">
+              <path d="M0 4 H1200" stroke="rgba(34,197,94,0.15)" strokeWidth="1.5" strokeDasharray="8 6"/>
+              {howInView && <path d="M0 4 H1200" stroke="rgba(34,197,94,0.45)" strokeWidth="2" strokeDasharray="1200" style={{ animation: 'line-draw 2s ease forwards' }}/>}
+            </svg>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
+              {STEPS.map((step, i) => (
+                <StepCard key={step.num} step={step} index={i} scrollYProgress={howScroll} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* §3 ROLES */}
       <section ref={rolesRef} className="relative py-24 px-6 overflow-hidden">
@@ -942,36 +1001,6 @@ export default function Landing() {
         </div>
       )}
 
-      {/* ── MOBILE BOTTOM NAVBAR ── */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-[60] glass-nav-bg border-t border-slate-200/80 dark:border-white/10 shadow-[0_-4px_30px_rgba(0,0,0,0.07)] dark:shadow-[0_-4px_30px_rgba(0,0,0,0.35)]" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
-        <div className="flex items-center justify-around px-1 py-1.5">
-          {/* Home */}
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
-            <span className="text-[9px] font-bold tracking-wide">Home</span>
-          </button>
-          {/* How */}
-          <button onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            <span className="text-[9px] font-bold tracking-wide">How</span>
-          </button>
-          {/* PLAY — Centre highlight tab */}
-          <button onClick={() => setShowLoginModal(true)} className="flex flex-col items-center gap-0.5 px-4 py-2 rounded-2xl bg-green-500 text-white shadow-[0_0_20px_rgba(34,197,94,0.5)] -mt-3 transition-all active:scale-90 border-2 border-white dark:border-slate-900">
-            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <span className="text-[9px] font-black tracking-wider">PLAY</span>
-          </button>
-          {/* Scores */}
-          <button onClick={() => navigate('/leaderboards')} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
-            <span className="text-[9px] font-bold tracking-wide">Scores</span>
-          </button>
-          {/* Login */}
-          <button onClick={() => navigate('/login')} className="flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400 transition-all active:scale-90">
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
-            <span className="text-[9px] font-bold tracking-wide">Login</span>
-          </button>
-        </div>
-      </nav>
     </div>
   );
 }
