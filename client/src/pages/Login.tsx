@@ -109,8 +109,16 @@ export default function Login() {
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Dynamic Star Particles */}
         <div className="absolute inset-0 opacity-[0.15] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')] pointer-events-none" />
-        <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15], rotate: [0, 90, 0] }} transition={{ duration: 15, repeat: Infinity, ease: "linear" }} className="absolute top-[-10%] lg:top-[-20%] left-[-10%] w-[80%] lg:w-[60%] h-[60%] bg-blue-600/20 rounded-full blur-[100px] lg:blur-[120px]" />
-        <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.15, 0.3, 0.15], rotate: [0, -90, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }} className="absolute bottom-[-10%] lg:bottom-[-20%] right-[-10%] w-[80%] lg:w-[70%] h-[70%] bg-emerald-600/20 rounded-full blur-[100px] lg:blur-[130px]" />
+        <motion.div
+          animate={isMobile ? {} : { scale: [1, 1.2, 1], opacity: [0.15, 0.3, 0.15], rotate: [0, 90, 0] }}
+          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+          className="absolute top-[-10%] lg:top-[-20%] left-[-10%] w-[80%] lg:w-[60%] h-[60%] bg-blue-600/20 rounded-full blur-[60px] lg:blur-[120px]"
+        />
+        <motion.div
+          animate={isMobile ? {} : { scale: [1, 1.5, 1], opacity: [0.15, 0.3, 0.15], rotate: [0, -90, 0] }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute bottom-[-10%] lg:bottom-[-20%] right-[-10%] w-[80%] lg:w-[70%] h-[70%] bg-emerald-600/20 rounded-full blur-[60px] lg:blur-[130px]"
+        />
         <div className="absolute bottom-0 left-0 right-0 h-[30vh] lg:h-[50vh] opacity-30 pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(34,197,94,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.1) 1px, transparent 1px)', backgroundSize: '40px 40px', transform: 'perspective(1000px) rotateX(75deg)', transformOrigin: 'top center' }}/>
       </div>
 
@@ -136,7 +144,11 @@ export default function Login() {
             {/* Floating Assets Visual */}
             <div className="grid grid-cols-2 gap-2 sm:gap-4 w-full max-w-[480px] perspective-[1000px] mb-4 lg:mb-8 mx-auto lg:mx-0">
               {/* Agent Card */}
-              <motion.div animate={{ y: [-3, 3, -3] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }} className="rounded-2xl border border-blue-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(59,130,246,0.1)] bg-slate-900/90 md:bg-slate-900/50 md:backdrop-blur-sm relative overflow-hidden group hover:border-blue-500/40 transition-colors min-h-[90px] sm:min-h-[140px]">
+              <motion.div
+                animate={isMobile ? {} : { y: [-3, 3, -3] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                className="rounded-2xl border border-blue-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(59,130,246,0.1)] bg-slate-900/90 md:bg-slate-900/50 md:backdrop-blur-sm relative overflow-hidden group hover:border-blue-500/40 transition-colors min-h-[90px] sm:min-h-[140px]"
+              >
                 <div className="absolute top-0 right-0 w-16 h-16 sm:w-24 sm:h-24 bg-blue-500/10 rounded-full blur-[20px] sm:blur-[30px] pointer-events-none" />
                 <div className="w-6 h-6 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shadow-inner mb-2 sm:mb-4 relative z-10 mx-auto lg:mx-0">
                   <svg className="w-3 h-3 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -151,7 +163,11 @@ export default function Login() {
               </motion.div>
 
               {/* Chameleon Card */}
-              <motion.div animate={{ y: [3, -3, 3] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }} className="rounded-2xl border border-green-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(34,197,94,0.1)] bg-slate-900/90 md:bg-slate-900/50 md:backdrop-blur-sm relative overflow-hidden group hover:border-green-500/40 transition-colors min-h-[90px] sm:min-h-[140px]">
+              <motion.div
+                animate={isMobile ? {} : { y: [3, -3, 3] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="rounded-2xl border border-green-500/20 p-2 sm:p-4 flex flex-col justify-center shadow-[0_10px_30px_rgba(34,197,94,0.1)] bg-slate-900/90 md:bg-slate-900/50 md:backdrop-blur-sm relative overflow-hidden group hover:border-green-500/40 transition-colors min-h-[90px] sm:min-h-[140px]"
+              >
                 <div className="absolute top-0 right-0 w-16 h-16 sm:w-24 sm:h-24 bg-green-500/10 rounded-full blur-[20px] sm:blur-[30px] pointer-events-none" />
                 <div className="w-6 h-6 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-green-500/20 border border-green-500/40 flex items-center justify-center shadow-inner mb-2 sm:mb-4 relative z-10 mx-auto lg:mx-0">
                   <svg viewBox="0 0 100 100" className="w-3 h-3 sm:w-6 sm:h-6 text-green-400" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">

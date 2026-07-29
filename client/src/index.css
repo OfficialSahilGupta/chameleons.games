@@ -52,6 +52,15 @@ html, body {
   40%, 60% { transform: translate3d(4px, 0, 0); }
 }
 
+/* ── Reduced-motion: disable all infinite CSS animations on low-power / accessibility preference ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

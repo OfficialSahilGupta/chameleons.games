@@ -132,7 +132,7 @@ const SCORE_COLOR = ['text-yellow-400', 'text-slate-300', 'text-orange-400'];
 function SkeletonRow({ delay }: { delay: number }) {
   return (
     <div className="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-white/5 overflow-hidden relative h-[76px]" style={{ animationDelay: `${delay}ms` }}>
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-500/8 to-transparent bg-[length:200%_100%] animate-[shimmer_1.8s_infinite_linear]" />
+      <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-green-500/8 to-transparent animate-[shimmer_1.8s_infinite_linear]" style={{ willChange: 'transform' }} />
     </div>
   );
 }
@@ -170,7 +170,7 @@ export default function Leaderboards() {
       <SidebarMenu />
 
       <style>{`
-        @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+        @keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
         @keyframes camouflage {
           0%   { filter: hue-rotate(0deg)   brightness(1);   }
           25%  { filter: hue-rotate(90deg)  brightness(1.2); }
@@ -220,7 +220,7 @@ export default function Leaderboards() {
           <div className="w-full lg:w-80 h-auto lg:h-full flex flex-col gap-2 lg:gap-5 shrink-0 overflow-visible lg:overflow-y-auto no-scrollbar lg:pb-4">
 
             {/* Filter Card */}
-            <div className="relative rounded-xl lg:rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden shrink-0">
+            <div className="relative rounded-xl lg:rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 md:bg-white/80 md:dark:bg-slate-800/40 md:backdrop-blur-xl overflow-hidden shrink-0">
               <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
               <div className="p-2 sm:p-4 lg:p-5 flex flex-col gap-2 lg:gap-5">
 
@@ -342,7 +342,7 @@ export default function Leaderboards() {
 
               <button
                 onClick={fetchLeaderboard}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase border border-slate-200 dark:border-white/10 hover:border-green-500/40 text-slate-500 dark:text-gray-400 hover:text-green-400 bg-white/60 dark:bg-slate-800/30 backdrop-blur-md transition-all"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold tracking-wider uppercase border border-slate-200 dark:border-white/10 hover:border-green-500/40 text-slate-500 dark:text-gray-400 hover:text-green-400 bg-white/60 dark:bg-slate-800/30 transition-all"
               >
                 <IconRefresh className="w-3.5 h-3.5" />
                 Refresh

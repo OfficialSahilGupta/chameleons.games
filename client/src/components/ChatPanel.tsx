@@ -182,7 +182,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
     : [];
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-slate-900/60 rounded-2xl overflow-hidden backdrop-blur-xl border border-slate-200 dark:border-slate-700 relative">
+    <div className="flex flex-col h-full bg-white dark:bg-slate-900 md:bg-white md:dark:bg-slate-900/60 rounded-2xl overflow-hidden md:backdrop-blur-xl border border-slate-200 dark:border-slate-700 relative">
       <div className="bg-slate-100 dark:bg-slate-900/80 p-3 md:p-4 border-b border-slate-200 dark:border-slate-700 shrink-0 flex items-center justify-between shadow-md z-20">
         <h3 className="font-black text-slate-700 dark:text-gray-300 text-sm tracking-widest uppercase flex items-center gap-2">
           <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
@@ -221,7 +221,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
                 <div className={`max-w-[85%] flex flex-col ${isMe ? 'items-end' : 'items-start'}`}>
                   {/* Message bubble + react toggle */}
                   <div className={`flex items-end gap-2 ${isMe ? 'flex-row-reverse' : 'flex-row'}`}>
-                    <div className={`px-5 py-3 text-[15px] rounded-2xl shadow-xl border backdrop-blur-md flex flex-col gap-2 ${
+                    <div className={`px-5 py-3 text-[15px] rounded-2xl shadow-xl border md:backdrop-blur-md flex flex-col gap-2 ${
                       isMe 
                         ? 'bg-emerald-900/30 text-emerald-50 border-emerald-500/30 rounded-tr-sm shadow-[0_4px_20px_rgba(16,185,129,0.15)]' 
                         : 'bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-gray-100 border-slate-200 dark:border-slate-700 rounded-tl-sm shadow-[0_4px_20px_rgba(0,0,0,0.3)]'

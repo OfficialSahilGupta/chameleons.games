@@ -92,10 +92,10 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="room-settings-title">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-slate-100 dark:bg-slate-950/80 backdrop-blur-md" onClick={onClose} />
+      <div className="absolute inset-0 bg-slate-100/90 dark:bg-slate-950/90" onClick={onClose} />
       
       {/* Modal */}
-      <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900/60 border border-slate-700/50 rounded-2xl shadow-[0_0_80px_rgba(15,23,42,0.8),inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-2xl flex flex-col max-h-[90dvh] overflow-hidden transform transition-all">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 md:dark:bg-slate-900/60 border border-slate-700/50 rounded-2xl shadow-[0_0_80px_rgba(15,23,42,0.8),inset_0_1px_0_rgba(255,255,255,0.05)] md:backdrop-blur-2xl flex flex-col max-h-[90dvh] overflow-hidden transform transition-all">
         {/* Top accent line */}
         <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/80 to-transparent" />
 

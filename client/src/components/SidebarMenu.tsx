@@ -19,7 +19,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
       {/* Backdrop for open state */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-slate-200 dark:bg-black/60 backdrop-blur-sm z-40 transition-opacity" 
+          className="fixed inset-0 bg-slate-200/95 dark:bg-black/70 z-40 transition-opacity" 
           onClick={() => setIsOpen(false)}
         />
       )}

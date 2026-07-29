@@ -7,17 +7,27 @@ const easeOut: Transition = { type: 'spring', stiffness: 60, damping: 18 };
 const stagger = (i: number): Transition => ({ delay: i * 0.1, type: 'spring', stiffness: 60, damping: 18 });
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/* ── Particles ── */
-function Particles() {
+/* ── Particles — memoized to prevent re-renders causing random() jitter ── */
+const PARTICLE_DATA = Array.from({ length: 18 }, (_, i) => ({
+  width: `${2 + Math.random() * 2}px`,
+  height: `${2 + Math.random() * 2}px`,
+  left: `${Math.random() * 100}%`,
+  top: `${20 + Math.random() * 80}%`,
+  opacity: 0.1 + Math.random() * 0.2,
+  animationDuration: `${6 + Math.random() * 8}s`,
+  animationDelay: `${Math.random() * 8}s`,
+  key: i,
+}));
+const Particles = React.memo(function Particles() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {Array.from({ length: 18 }).map((_, i) => (
-        <div key={i} className="absolute rounded-full bg-green-500"
-          style={{ width: `${2 + Math.random() * 2}px`, height: `${2 + Math.random() * 2}px`, left: `${Math.random() * 100}%`, top: `${20 + Math.random() * 80}%`, opacity: 0.1 + Math.random() * 0.2, animation: `particle-rise ${6 + Math.random() * 8}s ${Math.random() * 8}s ease-in-out infinite` }}/>
+      {PARTICLE_DATA.map((p) => (
+        <div key={p.key} className="absolute rounded-full bg-green-500"
+          style={{ width: p.width, height: p.height, left: p.left, top: p.top, opacity: p.opacity, animation: `particle-rise ${p.animationDuration} ${p.animationDelay} ease-in-out infinite`, willChange: 'transform, opacity' }}/>
       ))}
     </div>
   );
-}
+});
 
 /* ── Animated Counter ── */
 function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
@@ -128,21 +138,21 @@ function GameplayMockup() {
 
   useEffect(() => {
     if (!inView) return;
-    let t: ReturnType<typeof setTimeout>;
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
     let active = true;
     const reset = () => {
       setPhase('joining'); setVisiblePlayers(0); setVisibleClues(0); setVotes([]); setRevealed(false);
-      scenario.players.forEach((_, i) => { t = setTimeout(() => active && setVisiblePlayers(i + 1), 400 + i * 350); });
-      t = setTimeout(() => active && setPhase('word'), 400 + scenario.players.length * 350 + 400);
-      t = setTimeout(() => active && setPhase('clues'), 400 + scenario.players.length * 350 + 1800);
-      scenario.clues.forEach((_, i) => { t = setTimeout(() => active && setVisibleClues(i + 1), 400 + scenario.players.length * 350 + 2200 + i * 900); });
-      t = setTimeout(() => active && setPhase('voting'), 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 500);
-      scenario.votes.forEach((v, i) => { t = setTimeout(() => active && setVotes(prev => [...prev, v]), 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 1000 + i * 400); });
-      t = setTimeout(() => { if(active) { setPhase('reveal'); setRevealed(true); } }, 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 4000);
-      t = setTimeout(() => { if(active) { setScenarioIdx((prev) => (prev + 1) % SCENARIOS.length); setKey(k => k + 1); } }, 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 8000);
+      scenario.players.forEach((_, i) => { timeouts.push(setTimeout(() => active && setVisiblePlayers(i + 1), 400 + i * 350)); });
+      timeouts.push(setTimeout(() => active && setPhase('word'), 400 + scenario.players.length * 350 + 400));
+      timeouts.push(setTimeout(() => active && setPhase('clues'), 400 + scenario.players.length * 350 + 1800));
+      scenario.clues.forEach((_, i) => { timeouts.push(setTimeout(() => active && setVisibleClues(i + 1), 400 + scenario.players.length * 350 + 2200 + i * 900)); });
+      timeouts.push(setTimeout(() => active && setPhase('voting'), 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 500));
+      scenario.votes.forEach((v, i) => { timeouts.push(setTimeout(() => active && setVotes(prev => [...prev, v]), 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 1000 + i * 400)); });
+      timeouts.push(setTimeout(() => { if(active) { setPhase('reveal'); setRevealed(true); } }, 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 4000));
+      timeouts.push(setTimeout(() => { if(active) { setScenarioIdx((prev) => (prev + 1) % SCENARIOS.length); setKey(k => k + 1); } }, 400 + scenario.players.length * 350 + 2200 + scenario.clues.length * 900 + 8000));
     };
     reset();
-    return () => { active = false; clearTimeout(t); };
+    return () => { active = false; timeouts.forEach(clearTimeout); };
   }, [inView, scenario, key]);
 
   return (
@@ -387,8 +397,7 @@ export default function Landing() {
   const navigate = useNavigate();
   const { token, user } = useAuthStore();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mx, setMx] = useState(0);
-  const [my, setMy] = useState(0);
+  const ambientBlobRef = useRef<HTMLDivElement>(null);
   const [navScrolled, setNavScrolled] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [onlineCount, setOnlineCount] = useState<number>(0);
@@ -437,10 +446,24 @@ export default function Landing() {
   }, []);
 
   useEffect(() => {
+    // Skip mouse parallax on touch/mobile devices — no hover events anyway
+    if (window.matchMedia('(hover: none)').matches) return;
     let curX = 0, curY = 0, tgtX = 0, tgtY = 0, raf: number;
-    const onMove = (e: MouseEvent) => { tgtX = (e.clientX / window.innerWidth) * 2 - 1; tgtY = (e.clientY / window.innerHeight) * 2 - 1; };
-    const tick = () => { curX = lerp(curX, tgtX, 0.06); curY = lerp(curY, tgtY, 0.06); setMx(+curX.toFixed(3)); setMy(+curY.toFixed(3)); raf = requestAnimationFrame(tick); };
-    window.addEventListener('mousemove', onMove); tick();
+    const onMove = (e: MouseEvent) => {
+      tgtX = (e.clientX / window.innerWidth) * 2 - 1;
+      tgtY = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    const tick = () => {
+      curX = lerp(curX, tgtX, 0.06);
+      curY = lerp(curY, tgtY, 0.06);
+      // Drive blob imperatively — no React state update, no re-render
+      if (ambientBlobRef.current) {
+        ambientBlobRef.current.style.transform = `translate(${+(curX * -25).toFixed(2)}px, ${+(curY * -25).toFixed(2)}px)`;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener('mousemove', onMove);
+    tick();
     return () => { window.removeEventListener('mousemove', onMove); cancelAnimationFrame(raf); };
   }, []);
 
@@ -503,7 +526,7 @@ export default function Landing() {
         @keyframes line-draw { from{stroke-dashoffset:1200} to{stroke-dashoffset:0} }
         @keyframes scroll-wheel { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(16px);opacity:0} }
         .sonar { position:relative; }
-        .sonar::before,.sonar::after { content:''; position:absolute; inset:-3px; border-radius:inherit; border:1.5px solid rgba(34,197,94,0.4); animation:sonar-ring 2.5s ease-out infinite; pointer-events:none; }
+        .sonar::before,.sonar::after { content:''; position:absolute; inset:-3px; border-radius:inherit; border:1.5px solid rgba(34,197,94,0.4); animation:sonar-ring 2.5s ease-out infinite; pointer-events:none; will-change: transform, opacity; }
         .sonar::after { animation-delay:1.25s; }
         .glass-card { background:rgba(255,255,255,0.7); border:1px solid rgba(0,0,0,0.06); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
         .dark .glass-card { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07); }
@@ -575,10 +598,10 @@ export default function Landing() {
             style={{ backgroundImage: 'linear-gradient(rgba(34,197,94,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.07) 1px, transparent 1px)', backgroundSize: '60px 60px', transform: 'perspective(800px) rotateX(70deg)', transformOrigin: 'top center' }}/>
         </div>
         {/* Ambient blobs */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(ellipse, rgba(34,197,94,0.05) 0%, transparent 70%)', transform: `translate(${mx * -25}px, ${my * -25}px)` }}/>
+        <div ref={ambientBlobRef} className="absolute top-1/4 left-1/4 w-[500px] h-[500px] rounded-full pointer-events-none" style={{ background: 'radial-gradient(ellipse, rgba(34,197,94,0.05) 0%, transparent 70%)', willChange: 'transform' }}/>
         {/* Hexagons */}
         {[{ size: 70, x: '8%', y: '20%', d: '0s', du: '6s' }, { size: 45, x: '82%', y: '18%', d: '2s', du: '8s' }, { size: 85, x: '76%', y: '62%', d: '1s', du: '7s' }, { size: 50, x: '4%', y: '68%', d: '3s', du: '9s' }].map((h, i) => (
-          <div key={i} className="absolute pointer-events-none opacity-50 dark:opacity-30" style={{ left: h.x, top: h.y, animation: `float-hex ${h.du} ${h.d} ease-in-out infinite` }}>
+          <div key={i} className="absolute pointer-events-none opacity-50 dark:opacity-30" style={{ left: h.x, top: h.y, animation: `float-hex ${h.du} ${h.d} ease-in-out infinite`, willChange: 'transform' }}>
             <svg width={h.size} height={h.size} viewBox="0 0 100 100" fill="none"><path d="M50 5 L95 27.5 L95 72.5 L50 95 L5 72.5 L5 27.5 Z" stroke="rgba(34,197,94,0.25)" strokeWidth="2" fill="rgba(34,197,94,0.02)"/></svg>
           </div>
         ))}
@@ -645,13 +668,13 @@ export default function Landing() {
             <motion.div className="flex flex-row flex-wrap gap-2 sm:gap-3 mb-5 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
               {!token ? (
                 <button onClick={() => setShowLoginModal(true)}
-                  className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
+                  className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 shadow-[0_4px_20px_rgba(34,197,94,0.25)] md:animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                   Play Now — Free
                 </button>
               ) : (
                 <button onClick={() => navigate('/lobby')}
-                  className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
+                  className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 shadow-[0_4px_20px_rgba(34,197,94,0.25)] md:animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                   Enter Lobby
                 </button>
