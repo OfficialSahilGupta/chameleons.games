@@ -555,7 +555,7 @@ export default function Landing() {
       </nav>
 
       {/* §1 HERO */}
-      <section className="relative flex items-start pt-16 sm:pt-20 lg:min-h-[100dvh] lg:pt-36 overflow-hidden">
+      <section className="relative flex items-start lg:min-h-[100dvh] lg:pt-36 overflow-hidden">
         {/* Animated grid floor */}
         <div className="absolute bottom-0 left-0 right-0 h-[45vh] pointer-events-none overflow-hidden">
           <div className="absolute inset-0 animate-[grid-move_8s_linear_infinite]"
@@ -571,42 +571,59 @@ export default function Landing() {
         ))}
         <Particles />
 
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 pb-12 sm:pb-16 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-center z-10">
+        <div className="max-w-[90rem] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-16 items-center z-10">
           {/* Left: Text & CTA */}
-          <div className="text-left flex flex-col justify-center h-full w-full max-w-xl mx-auto md:mx-0 lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-4 mb-6 self-start">
+          {/* Left: Text & CTA */}
+          <div className="text-left flex flex-col justify-between lg:justify-center min-h-[100dvh] lg:min-h-0 pt-[80px] lg:pt-0 pb-[90px] lg:pb-0 px-4 sm:px-6 w-full max-w-xl mx-auto md:mx-0 lg:col-span-5 relative z-10">
+            
+            {/* Mobile Only: Top Extra (Premium Badge) */}
+            <motion.div className="lg:hidden flex justify-center w-full mt-2 mb-4" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 1 }}>
+              <div className="relative group cursor-default">
+                <div className="absolute inset-0 bg-green-500/20 blur-xl rounded-full animate-pulse group-hover:bg-green-500/30 transition-colors duration-500"></div>
+                <div className="relative flex items-center gap-3 px-5 py-2.5 border border-slate-700/50 bg-slate-900/80 backdrop-blur-md rounded-full shadow-[0_0_15px_rgba(0,0,0,0.5)]">
+                  <svg className="w-4 h-4 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3" className="animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite] origin-center" /><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">
+                    Trust <span className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">Nobody</span>
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Main Center Content */}
+            <div className="flex flex-col justify-center flex-grow">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-4 sm:mb-6 self-start">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 border border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400 rounded-full text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.1)]">
+                className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 border border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(34,197,94,0.1)]">
                 A Psychological Game of Deception
               </motion.div>
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
-                className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
-                <span className="relative flex h-2.5 w-2.5">
+                className="flex items-center gap-2 text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+                <span className="relative flex h-2 sm:h-2.5 w-2 sm:w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                  <span className="relative inline-flex rounded-full h-2 sm:h-2.5 w-2 sm:w-2.5 bg-green-500"></span>
                 </span>
                 {onlineCount} Online
               </motion.div>
             </div>
             
-            <div className="mb-4 sm:mb-5">
+            <div className="mb-3 sm:mb-5">
               <motion.h1 className="font-display flex flex-col" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...easeOut }}>
-                <span className="block text-base sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">WHO IS THE</span>
-                <span className="block text-4xl sm:text-6xl lg:text-[5rem] xl:text-[6.5rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1"
+                <span className="block text-sm sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">WHO IS THE</span>
+                <span className="block text-[3rem] sm:text-6xl lg:text-[5rem] xl:text-[6.5rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1"
                   style={{ filter: 'drop-shadow(0 0 20px rgba(34,197,94,0.15))' }}>
                   CHAMELEON?
                 </span>
               </motion.h1>
             </div>
             
-            <motion.p className="text-sm sm:text-base lg:text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-8"
+            <motion.p className="text-[13px] sm:text-base lg:text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-6 sm:mb-8"
               initial={{ opacity: 0, filter: 'blur(8px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ delay: 0.6, duration: 0.8 }}>
               One secret word. One imposter with no idea.{' '}
               <strong className="text-green-600 dark:text-green-400 font-bold">Blend in. Deceive. Survive.</strong>{' '}
               Or unmask the liar before they steal the win. Experience the ultimate party game of deduction, trust, and beautiful betrayal.
             </motion.p>
 
-            <motion.div className="flex flex-row flex-wrap gap-3 mb-6 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
+            <motion.div className="flex flex-row flex-wrap gap-2 sm:gap-3 mb-5 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
               <button onClick={() => setShowLoginModal(true)}
                 className="relative sonar group px-5 sm:px-8 py-3 sm:py-4 bg-green-500 hover:bg-green-400 text-white font-black rounded-2xl text-sm sm:text-lg transition-all duration-200 hover:-translate-y-1 animate-[glow-pulse_3s_ease-in-out_infinite] flex items-center justify-center gap-2">
                 <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -627,21 +644,25 @@ export default function Landing() {
                 <div key={label} className="flex items-center gap-1.5 text-sm text-slate-400 dark:text-slate-500"><span>{icon}</span><span>{label}</span></div>
               ))}
             </motion.div>
+            </div>
 
-            {/* Community strip — compact inline on mobile only */}
-            <motion.div className="mt-4 pt-4 border-t border-slate-200/50 dark:border-white/5 flex sm:hidden items-center gap-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
-              <a href="#" title="Discord" className="w-7 h-7 rounded-full bg-[#5865F2] flex items-center justify-center text-white shadow hover:-translate-y-0.5 transition-transform shrink-0">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-              </a>
-              <a href="#" title="Reddit" className="w-7 h-7 rounded-full bg-[#FF4500] flex items-center justify-center text-white shadow hover:-translate-y-0.5 transition-transform shrink-0">
-                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249z"/></svg>
-              </a>
-              <div className="flex flex-col min-w-0">
-                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
-                  <span className="relative flex h-1.5 w-1.5 shrink-0"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span></span>
-                  Gaining Traction
-                </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium truncate">Join on <strong className="text-[#5865F2]">Discord</strong> &amp; <strong className="text-[#FF4500]">Reddit</strong></span>
+            {/* Mobile Only: Bottom Extra (Avatars & Social) */}
+            <motion.div className="lg:hidden w-full flex flex-col items-center mt-2 border-t border-slate-800/50 pt-5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+              <p className="text-slate-500 text-[9px] font-bold tracking-widest uppercase mb-3 text-center">Trusted by 50,000+ Agents</p>
+              <div className="flex -space-x-2.5 mb-3">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <img key={i} src={`https://api.dicebear.com/7.x/notionists/svg?seed=agent${i}&backgroundColor=1e293b`} alt="player" className="w-7 h-7 rounded-full border border-slate-800 bg-slate-900" />
+                ))}
+              </div>
+              <div className="flex gap-3">
+                <a href="#" className="flex items-center gap-1.5 bg-[#5865F2]/10 text-[#5865F2] hover:bg-[#5865F2]/20 transition-colors px-3 py-1.5 rounded-lg text-[10px] font-bold border border-[#5865F2]/20">
+                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+                  Discord
+                </a>
+                <a href="#" className="flex items-center gap-1.5 bg-[#FF4500]/10 text-[#FF4500] hover:bg-[#FF4500]/20 transition-colors px-3 py-1.5 rounded-lg text-[10px] font-bold border border-[#FF4500]/20">
+                  <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+                  Reddit
+                </a>
               </div>
             </motion.div>
 
@@ -672,7 +693,7 @@ export default function Landing() {
           </div>
 
           {/* Right: WATCH A ROUND */}
-          <motion.div className="w-full lg:col-span-7" 
+          <motion.div className="w-full min-h-[100dvh] lg:min-h-0 flex flex-col justify-center px-4 sm:px-6 lg:px-0 lg:col-span-7 pb-16 lg:pb-0" 
              initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, type: 'spring', stiffness: 50 }}>
             <div className="flex items-center gap-3 mb-6">
                <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase">▶ Watch A Round</p>
