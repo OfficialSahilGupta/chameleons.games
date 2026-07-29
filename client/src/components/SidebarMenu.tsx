@@ -5,11 +5,14 @@ interface SidebarMenuProps {
   // empty for now
 }
 
+import { useUIStore } from '../store/uiStore';
+
 export default function SidebarMenu({}: SidebarMenuProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
+  const { toggleMessages, unreadCount } = useUIStore();
 
   return (
     <>
@@ -53,7 +56,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         </div>
 
         {/* Navigation Links */}
-        <nav className="flex flex-row md:flex-1 md:flex-col gap-0.5 sm:gap-1 md:py-4 px-1 md:px-2 items-center w-full md:w-auto justify-between md:justify-start">
+        <nav className="flex flex-row md:flex-1 md:flex-col gap-1 sm:gap-2 md:py-4 px-2 items-center w-max md:w-auto justify-start">
           
           {/* Home — house with chimney + inner window */}
           <button onClick={() => navigate('/')} className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group ${path === '/' || path === '/home' ? 'bg-green-500/10' : 'hover:bg-green-500/5'} shrink-0`}>
@@ -185,10 +188,38 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
             </div>
             {isOpen && <span className={`font-bold tracking-wide text-sm whitespace-nowrap ${path === '/support' ? 'text-amber-400' : 'text-slate-700 dark:text-gray-300 group-hover:text-amber-400'}`}>Support us</span>}
           </button>
+
         </nav>
 
         {/* Bottom Section */}
-        <div className="flex flex-row md:flex-col gap-0.5 sm:gap-1 md:pb-6 px-1 md:px-2 items-center justify-between md:justify-center">
+        <div className="flex flex-row md:flex-col gap-1 sm:gap-2 md:pb-6 px-2 items-center justify-start md:justify-center">
+          
+          {/* Messages — chat bubbles */}
+          <button onClick={() => toggleMessages()} className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group hover:bg-indigo-500/10 shrink-0 relative`}>
+            <div className="relative shrink-0 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6 transition-all group-hover:scale-110 text-slate-500 dark:text-gray-400 group-hover:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="currentColor" fillOpacity="0.2" stroke="none" />
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                <path d="M8 9h8" />
+                <path d="M8 13h6" />
+              </svg>
+              {unreadCount > 0 && !isOpen && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center text-[9px] font-black text-white shadow-sm ring-2 ring-white dark:ring-black">
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </div>
+            {isOpen && (
+              <div className="flex items-center gap-3">
+                <span className="font-bold tracking-wide text-sm whitespace-nowrap text-slate-700 dark:text-gray-300 group-hover:text-indigo-400">Messages</span>
+                {unreadCount > 0 && (
+                  <span className="bg-red-500 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full min-w-[20px] text-center shadow-sm">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </div>
+            )}
+          </button>
           {/* Online — signal / wifi bars */}
           <button className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl hover:bg-green-500/10 transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group shrink-0`}>
             <div className="relative shrink-0 flex flex-col items-center justify-center">

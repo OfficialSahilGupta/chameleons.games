@@ -113,6 +113,20 @@ io.on('connection', (socket) => {
   
   if (socket.user && socket.user.id) {
     socket.join(`user:${socket.user.id}`);
+
+    // Notify friends that this user came online
+    (async () => {
+      try {
+        const User = require('./models/User');
+        const me = await User.findById(socket.user.id).select('friends').lean();
+        if (me?.friends?.length) {
+          const onlinePayload = { userId: String(socket.user.id) };
+          for (const friendId of me.friends) {
+            io.to(`user:${friendId}`).emit('user:online', onlinePayload);
+          }
+        }
+      } catch (e) { /* silent */ }
+    })();
   }
   
   // Send initial room list when user connects
@@ -341,6 +355,112 @@ io.on('connection', (socket) => {
     }
   });
 
+  // DM EVENTS
+  socket.on('dm:history', async ({ targetUserId }, callback) => {
+    try {
+      const DirectMessage = require('./models/DirectMessage');
+      const history = await DirectMessage.find({
+        $or: [
+          { senderId: socket.user.id, receiverId: targetUserId },
+          { senderId: targetUserId, receiverId: socket.user.id }
+        ]
+      }).sort({ createdAt: 1 }).limit(100).lean();
+      if (callback) callback({ success: true, history });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  socket.on('dm:send', async ({ targetUserId, text, replyTo }, callback) => {
+    console.log(`[dm:send] from=${socket.user.id} (${socket.user.username}) to=${targetUserId} text="${text}"`);
+    try {
+      const DirectMessage = require('./models/DirectMessage');
+      const chatService = require('./services/ChatService');
+      const cleanText = chatService.filterProfanity(text);
+
+      const msgData = {
+        senderId: socket.user.id,
+        receiverId: targetUserId,
+        text: cleanText
+      };
+
+      // Attach reply context if provided
+      if (replyTo?.messageId) {
+        const original = await DirectMessage.findById(replyTo.messageId)
+          .populate('senderId', 'username').lean();
+        if (original) {
+          msgData.replyTo = {
+            messageId: original._id,
+            text: original.text,
+            senderUsername: original.senderId?.username || 'Unknown'
+          };
+        }
+      }
+
+      const msg = new DirectMessage(msgData);
+      await msg.save();
+      console.log(`[dm:send] saved msg._id=${msg._id}`);
+
+      const payload = {
+        _id: String(msg._id),
+        senderId: String(socket.user.id),
+        receiverId: String(targetUserId),
+        text: cleanText,
+        replyTo: msg.replyTo || null,
+        reactions: [],
+        createdAt: msg.createdAt
+      };
+
+      const senderRoom = `user:${socket.user.id}`;
+      const recipientRoom = `user:${targetUserId}`;
+      console.log(`[dm:send] emitting to ${senderRoom} and ${recipientRoom}`);
+
+      io.to(senderRoom).emit('dm:receive', payload);
+      io.to(recipientRoom).emit('dm:receive', payload);
+
+      if (callback) callback({ success: true });
+      console.log(`[dm:send] callback sent: success`);
+    } catch (err) {
+      console.error('[dm:send] ERROR:', err);
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  // React to a DM
+  socket.on('dm:react', async ({ messageId, emoji, targetUserId }, callback) => {
+    try {
+      const DirectMessage = require('./models/DirectMessage');
+      const msg = await DirectMessage.findById(messageId);
+      if (!msg) return callback && callback({ success: false, message: 'Message not found' });
+
+      const userId = socket.user.id;
+      const existingIdx = msg.reactions.findIndex(
+        r => r.userId.toString() === userId && r.emoji === emoji
+      );
+
+      if (existingIdx !== -1) {
+        // Toggle off
+        msg.reactions.splice(existingIdx, 1);
+      } else {
+        msg.reactions.push({ emoji, userId });
+      }
+      await msg.save();
+
+      const payload = {
+        messageId: String(messageId),
+        reactions: msg.reactions.map(r => ({ emoji: r.emoji, userId: String(r.userId) }))
+      };
+
+      io.to(`user:${socket.user.id}`).emit('dm:reaction_update', payload);
+      io.to(`user:${targetUserId}`).emit('dm:reaction_update', payload);
+
+      if (callback) callback({ success: true });
+    } catch (err) {
+      console.error('[dm:react] ERROR:', err);
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
   socket.on('user:updateAvatar', async ({ seed }, callback) => {
     try {
       const User = require('./models/User');
@@ -382,10 +502,26 @@ io.on('connection', (socket) => {
     if (code && socket.user) {
       engine.handleDisconnect(code, socket.user.id);
       socketRooms.delete(socket.id);
-
-      // Mark player as disconnected/offline so red dot shows for others
       await roomService.setConnected(code, socket.user.id, false);
       emitRoomState(code);
+    }
+
+    // Notify friends that this user went offline (only if no other sockets for this user)
+    if (socket.user?.id) {
+      const userRoom = io.sockets.adapter.rooms.get(`user:${socket.user.id}`);
+      const stillConnected = userRoom && userRoom.size > 0;
+      if (!stillConnected) {
+        try {
+          const User = require('./models/User');
+          const me = await User.findById(socket.user.id).select('friends').lean();
+          if (me?.friends?.length) {
+            const offlinePayload = { userId: String(socket.user.id) };
+            for (const friendId of me.friends) {
+              io.to(`user:${friendId}`).emit('user:offline', offlinePayload);
+            }
+          }
+        } catch (e) { /* silent */ }
+      }
     }
   });
 });

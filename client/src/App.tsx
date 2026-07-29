@@ -3,6 +3,7 @@ import { useAuthStore } from './store/authStore';
 import { lazy, Suspense, useEffect } from 'react';
 import CookieBanner from './components/CookieBanner';
 import MobileNavbar from './components/MobileNavbar';
+import GlobalMessages from './components/GlobalMessages';
 
 // Lazy load components for better performance (code splitting)
 const Login = lazy(() => import('./pages/Login'));
@@ -67,6 +68,7 @@ function App() {
         </Routes>
         <CookieBanner />
         <MobileNavbar />
+        <GlobalMessages />
       </main>
     </Suspense>
   );

@@ -25,21 +25,21 @@ function getScore(entry: LeaderboardEntry, role: RoleFilter, rounds: RoundOption
   const lb = entry.leaderboard || {};
   if (rounds !== null) return (lb[`rounds${rounds}` as keyof typeof lb] as any)?.score ?? 0;
   if (role === 'chameleon') return lb.asChameleon?.score ?? 0;
-  if (role === 'villager') return lb.asVillager?.score ?? 0;
+  if (role === 'agent') return lb.asVillager?.score ?? 0;
   return lb.totalScore ?? 0;
 }
 function getWins(entry: LeaderboardEntry, role: RoleFilter, rounds: RoundOption | null): number {
   const lb = entry.leaderboard || {};
   if (rounds !== null) return (lb[`rounds${rounds}` as keyof typeof lb] as any)?.wins ?? 0;
   if (role === 'chameleon') return lb.asChameleon?.wins ?? 0;
-  if (role === 'villager') return lb.asVillager?.wins ?? 0;
+  if (role === 'agent') return lb.asVillager?.wins ?? 0;
   return (lb.asChameleon?.wins ?? 0) + (lb.asVillager?.wins ?? 0);
 }
 function getGames(entry: LeaderboardEntry, role: RoleFilter, rounds: RoundOption | null): number {
   const lb = entry.leaderboard || {};
   if (rounds !== null) return (lb[`rounds${rounds}` as keyof typeof lb] as any)?.gamesPlayed ?? 0;
   if (role === 'chameleon') return lb.asChameleon?.gamesPlayed ?? 0;
-  if (role === 'villager') return lb.asVillager?.gamesPlayed ?? 0;
+  if (role === 'agent') return lb.asVillager?.gamesPlayed ?? 0;
   return (lb.asChameleon?.gamesPlayed ?? 0) + (lb.asVillager?.gamesPlayed ?? 0);
 }
 
@@ -61,7 +61,7 @@ const IconChameleon = ({ className = '' }: { className?: string }) => (
     <path d="M8 19l-1 3"/><path d="M11 19v3"/>
   </svg>
 );
-const IconVillager = ({ className = '' }: { className?: string }) => (
+const IconAgent = ({ className = '' }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
     <circle cx="9" cy="7" r="4"/>
@@ -162,7 +162,7 @@ export default function Leaderboards() {
   const activeLabel =
     rounds !== null ? `${rounds}-Round Games`
     : role === 'chameleon' ? 'As Chameleon'
-    : role === 'villager' ? 'As Villager'
+    : role === 'agent' ? 'As Agent'
     : 'Overall';
 
   return (
@@ -214,7 +214,109 @@ export default function Leaderboards() {
 
       {/* ── MAIN ─────────────────────────────────────────────── */}
       <div className="flex-1 min-h-0 overflow-hidden z-10 px-2 sm:px-6 md:px-12 py-2 sm:py-4 md:py-8">
-        <div className="max-w-7xl mx-auto h-full flex flex-col-reverse lg:flex-row gap-3 sm:gap-6 lg:gap-8 items-start">
+        <div className="max-w-7xl mx-auto h-full flex flex-col lg:flex-row gap-3 sm:gap-6 lg:gap-8 items-start">
+
+          {/* ── RIGHT SIDEBAR (Filters moved to top for mobile) ───────────────────────────────── */}
+          <div className="w-full lg:w-80 h-auto lg:h-full flex flex-col gap-2 lg:gap-5 shrink-0 overflow-visible lg:overflow-y-auto no-scrollbar lg:pb-4">
+
+            {/* Filter Card */}
+            <div className="relative rounded-xl lg:rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden shrink-0">
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
+              <div className="p-2 sm:p-4 lg:p-5 flex flex-col gap-2 lg:gap-5">
+
+                {/* Role filter */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-1.5">
+                    <IconShield className="w-3 h-3 text-slate-400 dark:text-gray-500" />
+                    <span className="text-[9px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500">Role</span>
+                  </div>
+                  <div className="flex flex-row lg:flex-col gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
+                    {([
+                      { id: 'all' as RoleFilter, label: 'All Players', icon: <IconTrophy className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
+                      { id: 'chameleon' as RoleFilter, label: 'Chameleon', icon: <IconChameleon className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
+                      { id: 'agent' as RoleFilter, label: 'Agent', icon: <IconAgent className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
+                    ]).map(({ id, label, icon }) => {
+                      const active = role === id && rounds === null;
+                      return (
+                        <button
+                          key={id}
+                          onClick={() => { setRole(id); setRounds(null); }}
+                          className={`w-auto shrink-0 snap-start flex items-center justify-center lg:justify-start gap-1.5 lg:gap-3 px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 ${
+                            active
+                              ? 'bg-green-500 text-black shadow-[0_0_20px_rgba(34,197,94,0.3)]'
+                              : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
+                          }`}
+                        >
+                          {icon}{label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Round type filter */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-1.5">
+                    <IconGamepad className="w-3 h-3 text-slate-400 dark:text-gray-500" />
+                    <span className="text-[9px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500">Round Type</span>
+                  </div>
+                  <div className="flex flex-row lg:grid lg:grid-cols-2 gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
+                    <button
+                      onClick={() => setRounds(null)}
+                      className={`shrink-0 snap-start w-auto px-3 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 lg:col-span-2 flex items-center justify-center ${
+                        rounds === null
+                          ? 'bg-green-500 text-black shadow-[0_0_20px_rgba(34,197,94,0.3)]'
+                          : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
+                      }`}
+                    >
+                      Any Round Count
+                    </button>
+                    {ROUND_OPTIONS.map(n => (
+                      <button
+                        key={n}
+                        onClick={() => setRounds(n)}
+                        className={`shrink-0 snap-start w-auto px-3 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-center ${
+                          rounds === n
+                            ? 'bg-green-500 text-black shadow-[0_0_15px_rgba(34,197,94,0.3)]'
+                            : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
+                        }`}
+                      >
+                        {n} Rounds
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Point System Card */}
+            <div className="hidden lg:block relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/40 to-transparent" />
+              <div className="p-4 sm:p-5 space-y-4">
+                <div className="flex items-center gap-2">
+                  <IconTrophy className="w-4 h-4 text-green-400" />
+                  <span className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-500 dark:text-gray-400">Point System</span>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-green-500/5 border border-green-500/15">
+                    <div className="flex items-center gap-2">
+                      <IconChameleon className="w-5 h-5 text-green-400 shrink-0" />
+                      <span className="text-xs font-bold text-slate-700 dark:text-gray-300">Chameleon wins</span>
+                    </div>
+                    <span className="font-black text-green-400 text-base font-mono shrink-0">+100</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
+                    <div className="flex items-center gap-2">
+                      <IconAgent className="w-5 h-5 text-emerald-400 shrink-0" />
+                      <span className="text-xs font-bold text-slate-700 dark:text-gray-300">Agents win</span>
+                    </div>
+                    <span className="font-black text-emerald-400 text-base font-mono shrink-0">+50</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
 
           {/* ── LEFT: Leaderboard list ──────────────────────── */}
           <div className="flex-1 w-full h-full flex flex-col gap-2 lg:gap-4 min-w-0 pb-2">
@@ -356,108 +458,6 @@ export default function Leaderboards() {
                 Guest scores exist only for that session and are not saved to this leaderboard.
               </p>
             </div>
-          </div>
-
-          {/* ── RIGHT SIDEBAR ───────────────────────────────── */}
-          <div className="w-full lg:w-80 h-auto lg:h-full flex flex-col gap-2 lg:gap-5 shrink-0 overflow-visible lg:overflow-y-auto no-scrollbar lg:pb-4">
-
-            {/* Filter Card */}
-            <div className="relative rounded-xl lg:rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden shrink-0">
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/60 to-transparent" />
-              <div className="p-2 sm:p-4 lg:p-5 flex flex-col gap-2 lg:gap-5">
-
-                {/* Role filter */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5">
-                    <IconShield className="w-3 h-3 text-slate-400 dark:text-gray-500" />
-                    <span className="text-[9px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500">Role</span>
-                  </div>
-                  <div className="flex flex-row lg:flex-col gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
-                    {([
-                      { id: 'all' as RoleFilter, label: 'All Players', icon: <IconTrophy className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
-                      { id: 'chameleon' as RoleFilter, label: 'Chameleon', icon: <IconChameleon className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
-                      { id: 'villager' as RoleFilter, label: 'Villager', icon: <IconVillager className="w-3 h-3 lg:w-4 lg:h-4 shrink-0" /> },
-                    ]).map(({ id, label, icon }) => {
-                      const active = role === id && rounds === null;
-                      return (
-                        <button
-                          key={id}
-                          onClick={() => { setRole(id); setRounds(null); }}
-                          className={`w-auto shrink-0 snap-start flex items-center justify-center lg:justify-start gap-1.5 lg:gap-3 px-3 lg:px-4 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 ${
-                            active
-                              ? 'bg-green-500 text-black shadow-[0_0_20px_rgba(34,197,94,0.3)]'
-                              : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
-                          }`}
-                        >
-                          {icon}{label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Round type filter */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-1.5">
-                    <IconGamepad className="w-3 h-3 text-slate-400 dark:text-gray-500" />
-                    <span className="text-[9px] font-black tracking-[0.2em] uppercase text-slate-400 dark:text-gray-500">Round Type</span>
-                  </div>
-                  <div className="flex flex-row lg:grid lg:grid-cols-2 gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0 snap-x">
-                    <button
-                      onClick={() => setRounds(null)}
-                      className={`shrink-0 snap-start w-auto px-3 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 lg:col-span-2 flex items-center justify-center ${
-                        rounds === null
-                          ? 'bg-green-500 text-black shadow-[0_0_20px_rgba(34,197,94,0.3)]'
-                          : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
-                      }`}
-                    >
-                      Any Round Count
-                    </button>
-                    {ROUND_OPTIONS.map(n => (
-                      <button
-                        key={n}
-                        onClick={() => setRounds(n)}
-                        className={`shrink-0 snap-start w-auto px-3 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl text-[9px] lg:text-xs font-black tracking-wider uppercase transition-all duration-200 flex items-center justify-center ${
-                          rounds === n
-                            ? 'bg-green-500 text-black shadow-[0_0_15px_rgba(34,197,94,0.3)]'
-                            : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-gray-400 border border-slate-200 dark:border-white/8 hover:border-green-500/40 hover:text-green-500 dark:hover:text-green-400'
-                        }`}
-                      >
-                        {n} Rounds
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Point System Card */}
-            <div className="hidden lg:block relative rounded-2xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-slate-800/40 backdrop-blur-xl overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-green-500/40 to-transparent" />
-              <div className="p-4 sm:p-5 space-y-4">
-                <div className="flex items-center gap-2">
-                  <IconTrophy className="w-4 h-4 text-green-400" />
-                  <span className="text-[10px] font-black tracking-[0.2em] uppercase text-slate-500 dark:text-gray-400">Point System</span>
-                </div>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-green-500/5 border border-green-500/15">
-                    <div className="flex items-center gap-2">
-                      <IconChameleon className="w-5 h-5 text-green-400 shrink-0" />
-                      <span className="text-xs font-bold text-slate-700 dark:text-gray-300">Chameleon wins</span>
-                    </div>
-                    <span className="font-black text-green-400 text-base font-mono shrink-0">+100</span>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/15">
-                    <div className="flex items-center gap-2">
-                      <IconVillager className="w-5 h-5 text-emerald-400 shrink-0" />
-                      <span className="text-xs font-bold text-slate-700 dark:text-gray-300">Villagers win</span>
-                    </div>
-                    <span className="font-black text-emerald-400 text-base font-mono shrink-0">+50</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
 
         </div>

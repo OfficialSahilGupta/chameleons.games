@@ -1,10 +1,13 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
+import { useUIStore } from '../store/uiStore';
 
 export default function MobileNavbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const { token, user } = useAuthStore();
+  const unreadCount = useUIStore((s) => s.unreadCount);
+  const toggleMessages = useUIStore((s) => s.toggleMessages);
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -34,6 +37,16 @@ export default function MobileNavbar() {
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
           <span className="text-[9px] font-bold tracking-wide">Scores</span>
         </button>
+        {/* Chat */}
+        {token && !user?.isGuest && (
+          <button onClick={() => toggleMessages()} className="relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all active:scale-90 text-slate-500 dark:text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400">
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+            <span className="text-[9px] font-bold tracking-wide">Chat</span>
+            {unreadCount > 0 && (
+              <span className="absolute top-1 right-2 w-2.5 h-2.5 bg-red-500 rounded-full border border-white dark:border-slate-900"></span>
+            )}
+          </button>
+        )}
         {/* Profile / Upgrade */}
         {token && user?.isGuest ? (
           <button onClick={() => navigate('/login')} className={`relative flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl transition-all active:scale-90 ${isActive('/login') ? 'text-green-600 dark:text-green-400' : 'text-slate-500 dark:text-slate-400 hover:text-green-600 dark:hover:text-green-400'}`}>

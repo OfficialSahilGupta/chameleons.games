@@ -160,7 +160,7 @@ router.post('/friends/request', authMiddleware, async (req, res) => {
     if (req.user.isGuest) return res.status(400).json({ message: 'Guests cannot send friend requests' });
     if (!targetUsername) return res.status(400).json({ message: 'Target username is required' });
     
-    const targetUser = await User.findOne({ username: targetUsername, isGuest: { $ne: true } });
+    const targetUser = await User.findOne({ username: new RegExp(`^${targetUsername}$`, 'i'), isGuest: { $ne: true } });
     if (!targetUser) return res.status(404).json({ message: 'User not found' });
     if (targetUser._id.toString() === req.user.id) return res.status(400).json({ message: 'Cannot send request to yourself' });
     
@@ -226,6 +226,30 @@ router.post('/friends/reject', authMiddleware, async (req, res) => {
     res.json({ message: 'Friend request rejected' });
   } catch (error) {
     console.error('Reject friend error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Remove Friend (Unfriend)
+router.post('/friends/remove', authMiddleware, async (req, res) => {
+  try {
+    const { friendId } = req.body;
+    if (!friendId) return res.status(400).json({ message: 'Friend ID is required' });
+
+    const user = await User.findById(req.user.id);
+    const friend = await User.findById(friendId);
+
+    if (!user || !friend) return res.status(404).json({ message: 'User not found' });
+
+    user.friends = user.friends.filter(id => id.toString() !== friendId);
+    friend.friends = friend.friends.filter(id => id.toString() !== req.user.id);
+
+    await user.save();
+    await friend.save();
+
+    res.json({ message: 'Friend removed' });
+  } catch (error) {
+    console.error('Unfriend error:', error);
     res.status(500).json({ message: 'Server error' });
   }
 });

@@ -36,7 +36,7 @@ export default function Profile() {
   const fetchFriends = async () => {
     if (!token) return;
     try {
-      const res = await fetch('http://localhost:4001/api/users/friends', {
+      const res = await fetch('http://localhost:4001/api/user/friends', {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -62,7 +62,7 @@ export default function Profile() {
     if (!friendInput.trim()) return;
 
     try {
-      const res = await fetch('http://localhost:4001/api/users/friends/request', {
+      const res = await fetch('http://localhost:4001/api/user/friends/request', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ export default function Profile() {
 
   const handleRespondRequest = async (senderId: string, action: 'accept' | 'reject') => {
     try {
-      const res = await fetch(`http://localhost:4001/api/users/friends/${action}`, {
+      const res = await fetch(`http://localhost:4001/api/user/friends/${action}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -126,22 +126,22 @@ export default function Profile() {
             {/* PROFILE CARD */}
             <div className="relative group">
               <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-emerald-500/5 to-transparent rounded-3xl blur-xl transition-all duration-500 group-hover:bg-green-500/20 pointer-events-none" />
-              <div className="relative glass-card border border-slate-200/60 dark:border-white/10 rounded-3xl p-8 flex flex-col items-center text-center bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl shadow-sm overflow-hidden">
+              <div className="relative glass-card border border-slate-200/60 dark:border-white/10 rounded-3xl p-6 lg:p-8 flex flex-col items-center text-center bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl shadow-sm overflow-hidden">
                 
                 {/* Background ambient elements */}
-                <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-[40px] pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/10 rounded-full blur-[40px] pointer-events-none" />
+                <div className="absolute top-0 right-0 w-24 h-24 lg:w-32 lg:h-32 bg-green-500/10 rounded-full blur-[40px] pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-24 h-24 lg:w-32 lg:h-32 bg-blue-500/10 rounded-full blur-[40px] pointer-events-none" />
 
-                <div className="relative mb-6">
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative">
+                <div className="relative mb-4 lg:mb-6">
+                  <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative transition-all">
                     <img src={user.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
                   </div>
                   {/* Status indicator */}
-                  <div className="absolute bottom-2 right-2 w-6 h-6 bg-green-500 border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm" title="Online" />
+                  <div className="absolute bottom-0.5 right-0.5 lg:bottom-2 lg:right-2 w-4 h-4 lg:w-6 lg:h-6 bg-green-500 border-2 lg:border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm transition-all" title="Online" />
                 </div>
 
                 <div className="z-10 w-full flex flex-col items-center">
-                  <h2 className="text-3xl font-black text-slate-900 dark:text-white drop-shadow-sm tracking-tight truncate max-w-full mb-3">
+                  <h2 className="text-2xl lg:text-3xl font-black text-slate-900 dark:text-white drop-shadow-sm tracking-tight truncate max-w-full mb-2 lg:mb-3">
                     {user.username}
                   </h2>
                   <div className="flex justify-center mb-4">
@@ -189,16 +189,18 @@ export default function Profile() {
                 <div className="space-y-6">
                   {/* Add Friend */}
                   <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-5">
-                    <form onSubmit={handleSendRequest} className="relative">
+                    <form onSubmit={handleSendRequest} className="flex gap-2">
                       <input 
                         type="text" 
                         value={friendInput}
                         onChange={(e) => setFriendInput(e.target.value)}
                         placeholder="Add Friend (username)" 
-                        className="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-4 pr-16 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                        className="flex-1 min-w-0 bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl py-3 px-4 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
                       />
-                      <button type="submit" className="absolute right-1.5 top-1.5 bottom-1.5 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold px-3 rounded-lg transition-colors">
-                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                      <button type="submit" className="shrink-0 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold px-4 rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                        <span className="hidden sm:inline">Send Request</span>
+                        <span className="inline sm:hidden">Send</span>
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                       </button>
                     </form>
                     {friendError && <p className="text-red-500 text-xs mt-2 font-semibold text-center">{friendError}</p>}
@@ -244,9 +246,27 @@ export default function Profile() {
                         <p className="text-xs text-slate-500 dark:text-gray-400 text-center py-4 bg-slate-50 dark:bg-slate-800/30 rounded-xl border border-slate-100 dark:border-white/5">You have no friends yet.</p>
                       ) : (
                         friends.map((friend, i) => (
-                          <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
+                          <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors group">
                             <img src={friend.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-8 h-8 rounded-full" alt={friend.username} />
-                            <div className="font-bold text-sm text-slate-900 dark:text-white truncate">{friend.username}</div>
+                            <div className="font-bold text-sm text-slate-900 dark:text-white truncate flex-1">{friend.username}</div>
+                            <button
+                              onClick={async () => {
+                                if (!confirm(`Remove ${friend.username} from friends?`)) return;
+                                const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+                                try {
+                                  const res = await fetch(`${base}/api/user/friends/remove`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                                    body: JSON.stringify({ friendId: friend._id })
+                                  });
+                                  if (res.ok) fetchFriends();
+                                } catch (e) { console.error(e); }
+                              }}
+                              className="opacity-0 group-hover:opacity-100 transition-opacity px-2.5 py-1 text-xs font-bold text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800/40"
+                              title="Remove friend"
+                            >
+                              Unfriend
+                            </button>
                           </div>
                         ))
                       )}
