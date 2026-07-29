@@ -214,27 +214,16 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
             )}
           </button>
 
-          {/* Preferences — sliders (horizontal bars with knobs) */}
-          <button onClick={() => navigate('/preferences')} className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl hover:bg-slate-200/50 dark:hover:bg-gray-500/10 transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group shrink-0`}>
+          {/* Profile — user icon (to replace sliders) */}
+          <button onClick={() => navigate('/profile')} className={`flex items-center gap-4 px-2 sm:px-3 md:px-4 py-3 rounded-xl hover:bg-slate-200/50 dark:hover:bg-gray-500/10 transition-all ${isOpen ? 'md:justify-start' : 'justify-center'} group shrink-0`}>
             <div className="relative shrink-0">
               <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 sm:w-6 sm:h-6 text-slate-500 dark:text-gray-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-                {/* Track lines */}
-                <line x1="3" y1="7" x2="21" y2="7" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="17" x2="21" y2="17" />
-                {/* Knob 1 */}
-                <circle cx="8" cy="7" r="2.5" fill="currentColor" fillOpacity="0.3" />
-                <circle cx="8" cy="7" r="2.5" />
-                {/* Knob 2 */}
-                <circle cx="15" cy="12" r="2.5" fill="currentColor" fillOpacity="0.3" />
-                <circle cx="15" cy="12" r="2.5" />
-                {/* Knob 3 */}
-                <circle cx="10" cy="17" r="2.5" fill="currentColor" fillOpacity="0.3" />
-                <circle cx="10" cy="17" r="2.5" />
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
               </svg>
             </div>
 
-            {isOpen && <span className="font-bold text-slate-700 dark:text-gray-300 group-hover:text-slate-900 dark:group-hover:text-white tracking-wide text-sm whitespace-nowrap">Preferences</span>}
+            {isOpen && <span className="font-bold text-slate-700 dark:text-gray-300 group-hover:text-slate-900 dark:group-hover:text-white tracking-wide text-sm whitespace-nowrap">Profile</span>}
           </button>
         </div>
       </div>

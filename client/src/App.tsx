@@ -13,7 +13,7 @@ const Room = lazy(() => import('./pages/Room'));
 const About = lazy(() => import('./pages/About'));
 const ChangeLog = lazy(() => import('./pages/ChangeLog'));
 const Leaderboards = lazy(() => import('./pages/Leaderboards'));
-const Preferences = lazy(() => import('./pages/Preferences'));
+const Profile = lazy(() => import('./pages/Profile'));
 const Rules = lazy(() => import('./pages/Rules'));
 const Support = lazy(() => import('./pages/Support'));
 
@@ -61,7 +61,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/changelog" element={<ChangeLog />} />
           <Route path="/leaderboards" element={<Leaderboards />} />
-          <Route path="/preferences" element={<Preferences />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/rules" element={<Rules />} />
           <Route path="/support" element={<Support />} />
         </Routes>

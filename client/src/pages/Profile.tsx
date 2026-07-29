@@ -1,0 +1,439 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import PageLayout from '../components/PageLayout';
+import { useAuthStore } from '../store/authStore';
+
+export default function Profile() {
+  const { user, token } = useAuthStore();
+  const navigate = useNavigate();
+
+  const [friends, setFriends] = useState<any[]>([]);
+  const [requests, setRequests] = useState<any[]>([]);
+  const [friendInput, setFriendInput] = useState('');
+  const [friendError, setFriendError] = useState('');
+  const [friendSuccess, setFriendSuccess] = useState('');
+
+  // Preferences State
+  const [sfx, setSfx] = useState(true);
+  const [music, setMusic] = useState(true);
+  const [animations, setAnimations] = useState(true);
+  const [isLightMode, setIsLightMode] = useState(() => {
+    return localStorage.getItem('theme') === 'light';
+  });
+
+  const toggleTheme = () => {
+    const newValue = !isLightMode;
+    setIsLightMode(newValue);
+    if (newValue) {
+      localStorage.setItem('theme', 'light');
+      document.documentElement.classList.remove('dark');
+    } else {
+      localStorage.setItem('theme', 'dark');
+      document.documentElement.classList.add('dark');
+    }
+  };
+
+  const fetchFriends = async () => {
+    if (!token) return;
+    try {
+      const res = await fetch('http://localhost:4001/api/users/friends', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFriends(data.friends || []);
+        setRequests(data.friendRequests || []);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    if (token) {
+      fetchFriends();
+    }
+  }, [token]);
+
+  const handleSendRequest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFriendError('');
+    setFriendSuccess('');
+    if (!friendInput.trim()) return;
+
+    try {
+      const res = await fetch('http://localhost:4001/api/users/friends/request', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ targetUsername: friendInput.trim() })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setFriendSuccess('Request sent!');
+        setFriendInput('');
+      } else {
+        setFriendError(data.message || 'Failed to send request');
+      }
+    } catch (err) {
+      setFriendError('Server error');
+    }
+  };
+
+  const handleRespondRequest = async (senderId: string, action: 'accept' | 'reject') => {
+    try {
+      const res = await fetch(`http://localhost:4001/api/users/friends/${action}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ senderId })
+      });
+      if (res.ok) {
+        fetchFriends(); // Refresh list
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!token) {
+      navigate('/login');
+    }
+  }, [token, navigate]);
+
+  if (!user) return null;
+
+  const isGuest = user.isGuest;
+  // Use real stats if available, otherwise fallback to defaults
+  const gamesPlayed = user.stats?.gamesPlayed || 0;
+  const gamesWon = user.stats?.gamesWon || 0;
+  const winRate = gamesPlayed > 0 ? Math.round((gamesWon / gamesPlayed) * 100) : 0;
+  const timesCaught = user.stats?.timesCaughtAsChameleon || 0;
+
+  return (
+    <PageLayout title="Profile">
+      <div className="w-full space-y-12 pb-12 pt-4">
+          
+          {/* PROFILE HEADER */}
+          <div className="relative group">
+            <div className="absolute inset-0 bg-gradient-to-br from-green-500/10 via-emerald-500/5 to-transparent rounded-3xl blur-xl transition-all duration-500 group-hover:bg-green-500/20 pointer-events-none" />
+            <div className="relative glass-card border border-slate-200/60 dark:border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl shadow-sm overflow-hidden">
+              
+              {/* Background ambient elements */}
+              <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/10 rounded-full blur-[40px] pointer-events-none" />
+              <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-500/10 rounded-full blur-[40px] pointer-events-none" />
+
+              <div className="relative shrink-0">
+                <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative">
+                  <img src={user.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
+                </div>
+                {/* Status indicator */}
+                <div className="absolute bottom-1 sm:bottom-2 right-1 sm:right-2 w-5 h-5 sm:w-6 sm:h-6 bg-green-500 border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm" title="Online" />
+              </div>
+
+              <div className="flex-1 flex flex-col items-center sm:items-start text-center sm:text-left z-10 w-full">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-2 w-full justify-center sm:justify-start">
+                  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white drop-shadow-sm tracking-tight truncate max-w-full">
+                    {user.username}
+                  </h2>
+                  <div className="flex justify-center sm:justify-start">
+                    {isGuest ? (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest shadow-inner">
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+                        Guest
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-500/30 text-xs font-bold text-green-700 dark:text-green-400 uppercase tracking-widest shadow-inner">
+                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        Registered
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-6 font-mono bg-slate-100 dark:bg-slate-800/50 px-3 py-1 rounded-lg border border-slate-200 dark:border-white/5 inline-block mx-auto sm:mx-0">
+                  ID: {user._id?.substring(0, 8) || 'N/A'}
+                </div>
+
+                {isGuest && (
+                  <div className="w-full bg-gradient-to-r from-red-500/10 to-orange-500/10 border border-red-500/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="text-left flex items-start gap-3">
+                      <div className="mt-0.5 w-8 h-8 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+                        <svg className="w-4 h-4 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                      </div>
+                      <div>
+                        <h4 className="text-red-700 dark:text-red-400 font-bold text-sm">Account Unsecured</h4>
+                        <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5 leading-snug">Guest accounts are temporary. Secure your alias to save your stats and progress.</p>
+                      </div>
+                    </div>
+                    <button onClick={() => navigate('/login')} className="w-full sm:w-auto shrink-0 bg-red-500 hover:bg-red-600 text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-xl transition-all shadow-[0_4px_15px_rgba(239,68,68,0.25)] hover:shadow-[0_4px_20px_rgba(239,68,68,0.4)] hover:-translate-y-0.5 active:scale-95">
+                      Secure Account
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* STATS GRID */}
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <svg className="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+              <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Player Stats</h3>
+            </div>
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 perspective-[1200px]">
+              {[
+                { num: gamesPlayed, title: 'Matches', desc: 'Total games played', color: '#22c55e', delay: 0 },
+                { num: `${winRate}%`, title: 'Win Rate', desc: 'Success ratio', color: '#3b82f6', delay: 0.1 },
+                { num: timesCaught, title: 'Caught', desc: 'As Chameleon', color: '#ec4899', delay: 0.2 },
+                { num: gamesWon, title: 'Victories', desc: 'Total wins', color: '#eab308', delay: 0.3 }
+              ].map((stat, i) => (
+                <div key={i} className="relative group p-5 sm:p-6 rounded-3xl glass-card border border-slate-200/60 dark:border-white/10 hover:shadow-[0_8px_30px_rgba(34,197,94,0.12)] bg-white/40 dark:bg-slate-900/40 backdrop-blur-md transition-all duration-300 hover:-translate-y-1">
+                  <h3 className="text-3xl sm:text-4xl font-black mb-1 drop-shadow-sm" style={{ color: stat.color }}>{stat.num}</h3>
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-0.5">{stat.title}</h4>
+                  <p className="text-[10px] sm:text-xs text-slate-500 dark:text-gray-400 uppercase tracking-wider font-semibold">{stat.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
+
+          {/* RECENT ACTIVITY & ACHIEVEMENTS */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            {/* Recent Operations (Match History Mock) */}
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <svg className="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Recent Matches</h3>
+              </div>
+              <div className="space-y-4">
+                {[
+                  { role: 'Agent', result: 'Victory', word: 'Casino', time: '2h ago', bg: 'bg-green-500/10', border: 'border-green-500/20', text: 'text-green-500' },
+                  { role: 'Chameleon', result: 'Escaped', word: '???', time: '5h ago', bg: 'bg-pink-500/10', border: 'border-pink-500/20', text: 'text-pink-500' },
+                  { role: 'Agent', result: 'Defeat', word: 'Astronaut', time: '1d ago', bg: 'bg-red-500/10', border: 'border-red-500/20', text: 'text-red-500' }
+                ].map((match, i) => (
+                  <div key={i} className="flex items-center justify-between p-4 rounded-2xl glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40">
+                    <div className="flex items-center gap-4">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${match.bg} ${match.border} border`}>
+                        {match.role === 'Chameleon' ? (
+                           <svg className={`w-5 h-5 ${match.text}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        ) : (
+                           <svg className={`w-5 h-5 ${match.text}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                        )}
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">{match.result} <span className="text-slate-400 font-medium">as {match.role}</span></h4>
+                        <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5 font-mono">Secret: {match.word}</p>
+                      </div>
+                    </div>
+                    <div className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase">{match.time}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Achievements Mock */}
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <svg className="w-5 h-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Service Medals</h3>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { 
+                    title: 'Master of Disguise', 
+                    desc: 'Won 10 games as Chameleon.', 
+                    icon: <svg className="w-8 h-8 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>, 
+                    active: timesCaught > 0 
+                  },
+                  { 
+                    title: 'Eagle Eye', 
+                    desc: 'Voted correctly 5 times in a row.', 
+                    icon: <svg className="w-8 h-8 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>, 
+                    active: true 
+                  },
+                  { 
+                    title: 'Smooth Talker', 
+                    desc: 'Escaped without a single vote.', 
+                    icon: <svg className="w-8 h-8 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="14" x2="15" y2="14"/></svg>, 
+                    active: false 
+                  },
+                  { 
+                    title: 'Veteran', 
+                    desc: 'Played 50+ matches.', 
+                    icon: <svg className="w-8 h-8 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>, 
+                    active: gamesPlayed >= 50 
+                  }
+                ].map((badge, i) => (
+                  <div key={i} className={`p-4 rounded-2xl border transition-all ${badge.active ? 'border-yellow-500/30 bg-yellow-500/5 shadow-[0_0_15px_rgba(234,179,8,0.1)]' : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-800/50 opacity-60 grayscale'}`}>
+                    <div className="mb-3">{badge.icon}</div>
+                    <h4 className={`font-bold text-sm mb-1 ${badge.active ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-gray-400'}`}>{badge.title}</h4>
+                    <p className="text-[10px] text-slate-500 dark:text-gray-500 leading-snug">{badge.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
+
+          {/* FRIENDS SECTION */}
+          {!isGuest && (
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <svg className="w-5 h-5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Friends</h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Left Col: Friends List */}
+                <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-6">
+                  <h4 className="font-bold text-slate-900 dark:text-white mb-4">Friends List ({friends.length})</h4>
+                  <div className="space-y-3">
+                    {friends.length === 0 ? (
+                      <p className="text-sm text-slate-500 dark:text-gray-400">You have no friends yet.</p>
+                    ) : (
+                      friends.map((friend, i) => (
+                        <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5">
+                          <img src={friend.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-10 h-10 rounded-full" alt={friend.username} />
+                          <div className="font-bold text-sm text-slate-900 dark:text-white">{friend.username}</div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                {/* Right Col: Add Friend & Requests */}
+                <div className="space-y-6">
+                  {/* Add Friend */}
+                  <div className="glass-card border border-slate-200 dark:border-white/5 bg-white/40 dark:bg-slate-900/40 rounded-3xl p-6">
+                    <h4 className="font-bold text-slate-900 dark:text-white mb-4">Add Friend</h4>
+                    <form onSubmit={handleSendRequest} className="relative">
+                      <input 
+                        type="text" 
+                        value={friendInput}
+                        onChange={(e) => setFriendInput(e.target.value)}
+                        placeholder="Enter username" 
+                        className="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-white/10 rounded-xl py-3 pl-4 pr-24 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                      />
+                      <button type="submit" className="absolute right-1.5 top-1.5 bottom-1.5 bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-bold px-4 rounded-lg transition-colors">
+                        Send
+                      </button>
+                    </form>
+                    {friendError && <p className="text-red-500 text-xs mt-2 font-semibold">{friendError}</p>}
+                    {friendSuccess && <p className="text-green-500 text-xs mt-2 font-semibold">{friendSuccess}</p>}
+                  </div>
+
+                  {/* Incoming Requests */}
+                  {requests.length > 0 && (
+                    <div className="glass-card border border-indigo-500/30 bg-indigo-500/5 rounded-3xl p-6 relative overflow-hidden">
+                      <h4 className="font-bold text-indigo-900 dark:text-indigo-400 mb-4 flex items-center gap-2">
+                        <span className="relative flex h-3 w-3">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-3 w-3 bg-indigo-500"></span>
+                        </span>
+                        Pending Requests ({requests.length})
+                      </h4>
+                      <div className="space-y-3">
+                        {requests.map((req, i) => (
+                          <div key={i} className="flex items-center justify-between p-3 rounded-xl bg-white/60 dark:bg-slate-800 border border-indigo-500/20">
+                            <div className="flex items-center gap-3">
+                              <img src={req.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${req.username}`} className="w-8 h-8 rounded-full" alt={req.username} />
+                              <div className="font-bold text-sm text-slate-900 dark:text-white">{req.username}</div>
+                            </div>
+                            <div className="flex gap-2">
+                              <button onClick={() => handleRespondRequest(req._id, 'accept')} className="p-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors">
+                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
+                              </button>
+                              <button onClick={() => handleRespondRequest(req._id, 'reject')} className="p-1.5 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors">
+                                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <div className="w-full h-px bg-slate-200 dark:bg-slate-800 my-8"></div>
+
+          {/* APP SETTINGS */}
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <svg className="w-5 h-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <h3 className="font-black text-slate-900 dark:text-white text-xl tracking-wide uppercase">Preferences</h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base tracking-wide">Light Mode</h3>
+                  <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Switch to a bright, daytime aesthetic</p>
+                </div>
+                <button 
+                  onClick={toggleTheme} 
+                  className={`w-12 h-6 rounded-full transition-colors relative ${isLightMode ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.3)]' : 'bg-slate-300 dark:bg-gray-700'}`}
+                >
+                  <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${isLightMode ? 'translate-x-7' : 'translate-x-1'}`} />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base tracking-wide">Sound Effects</h3>
+                  <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">UI clicks and game alerts</p>
+                </div>
+                <button 
+                  onClick={() => setSfx(!sfx)} 
+                  className={`w-12 h-6 rounded-full transition-colors relative ${sfx ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.3)]' : 'bg-slate-300 dark:bg-gray-700'}`}
+                >
+                  <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${sfx ? 'translate-x-7' : 'translate-x-1'}`} />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base tracking-wide">Music</h3>
+                  <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Background ambiance</p>
+                </div>
+                <button 
+                  onClick={() => setMusic(!music)} 
+                  className={`w-12 h-6 rounded-full transition-colors relative ${music ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.3)]' : 'bg-slate-300 dark:bg-gray-700'}`}
+                >
+                  <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${music ? 'translate-x-7' : 'translate-x-1'}`} />
+                </button>
+              </div>
+
+              <div className="flex items-center justify-between p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-sm">
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base tracking-wide">Animations</h3>
+                  <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">Smooth visual transitions</p>
+                </div>
+                <button 
+                  onClick={() => setAnimations(!animations)} 
+                  className={`w-12 h-6 rounded-full transition-colors relative ${animations ? 'bg-green-500 shadow-[0_0_15px_rgba(34,197,94,0.3)]' : 'bg-slate-300 dark:bg-gray-700'}`}
+                >
+                  <div className={`w-4 h-4 rounded-full bg-white absolute top-1 transition-transform ${animations ? 'translate-x-7' : 'translate-x-1'}`} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+      </div>
+    </PageLayout>
+  );
+}

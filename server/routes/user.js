@@ -131,5 +131,105 @@ router.get('/leaderboard', async (req, res) => {
   }
 });
 
+// --- Friends Functionality ---
+
+// Get friends and requests
+router.get('/friends', authMiddleware, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id)
+      .populate('friends', 'username avatarUrl')
+      .populate('friendRequests', 'username avatarUrl');
+    
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    res.json({
+      friends: user.friends,
+      friendRequests: user.friendRequests
+    });
+  } catch (error) {
+    console.error('Friends fetch error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Send Friend Request
+router.post('/friends/request', authMiddleware, async (req, res) => {
+  try {
+    const { targetUsername } = req.body;
+    
+    if (req.user.isGuest) return res.status(400).json({ message: 'Guests cannot send friend requests' });
+    if (!targetUsername) return res.status(400).json({ message: 'Target username is required' });
+    
+    const targetUser = await User.findOne({ username: targetUsername, isGuest: { $ne: true } });
+    if (!targetUser) return res.status(404).json({ message: 'User not found' });
+    if (targetUser._id.toString() === req.user.id) return res.status(400).json({ message: 'Cannot send request to yourself' });
+    
+    const senderUser = await User.findById(req.user.id);
+    
+    if (targetUser.friends.includes(req.user.id)) return res.status(400).json({ message: 'Already friends' });
+    if (targetUser.friendRequests.includes(req.user.id)) return res.status(400).json({ message: 'Request already sent' });
+    if (senderUser.friendRequests.includes(targetUser._id)) return res.status(400).json({ message: 'They already sent you a request. Check your requests.' });
+
+    targetUser.friendRequests.push(req.user.id);
+    await targetUser.save();
+    
+    res.json({ message: 'Friend request sent' });
+  } catch (error) {
+    console.error('Friend request error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Accept Friend Request
+router.post('/friends/accept', authMiddleware, async (req, res) => {
+  try {
+    const { senderId } = req.body;
+    
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    if (!user.friendRequests.includes(senderId)) {
+      return res.status(400).json({ message: 'No request found from this user' });
+    }
+    
+    const sender = await User.findById(senderId);
+    if (!sender) return res.status(404).json({ message: 'Sender not found' });
+    
+    // Add to each other's friends list
+    if (!user.friends.includes(senderId)) user.friends.push(senderId);
+    if (!sender.friends.includes(user._id)) sender.friends.push(user._id);
+    
+    // Remove from requests
+    user.friendRequests = user.friendRequests.filter(id => id.toString() !== senderId);
+    
+    await user.save();
+    await sender.save();
+    
+    res.json({ message: 'Friend request accepted' });
+  } catch (error) {
+    console.error('Accept friend error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Reject Friend Request
+router.post('/friends/reject', authMiddleware, async (req, res) => {
+  try {
+    const { senderId } = req.body;
+    
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    user.friendRequests = user.friendRequests.filter(id => id.toString() !== senderId);
+    await user.save();
+    
+    res.json({ message: 'Friend request rejected' });
+  } catch (error) {
+    console.error('Reject friend error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
+
 

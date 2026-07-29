@@ -18,6 +18,8 @@ const UserSchema = new mongoose.Schema({
     analytics: { type: Boolean, default: false },
     timestamp: { type: Date, default: Date.now }
   },
+  friends: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+  friendRequests: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
   stats: {
     gamesPlayed: { type: Number, default: 0 },
     gamesWon: { type: Number, default: 0 },
