@@ -146,9 +146,9 @@ function GameplayMockup() {
   }, [inView, scenario, key]);
 
   return (
-    <div ref={ref} className="w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl glass-card flex flex-row h-[200px] sm:h-[320px] md:h-[460px] lg:h-[500px]">
+    <div ref={ref} className="w-full relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl glass-card flex flex-col sm:flex-row min-h-[500px] sm:h-[320px] md:h-[460px] lg:h-[500px]">
        {/* Left Panel: Players & Room Info */}
-       <div className="w-[38%] sm:w-[35%] lg:w-[30%] border-r border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/80 p-2 sm:p-6 flex flex-col overflow-hidden">
+       <div className="w-full sm:w-[35%] lg:w-[30%] border-b sm:border-b-0 sm:border-r border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/80 p-3 sm:p-6 flex flex-col overflow-hidden shrink-0">
           <div className="flex justify-between items-center mb-6">
              <span className="text-xs font-bold tracking-widest text-green-600 dark:text-green-400 uppercase">Room X7K2</span>
              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${phase === 'clues' ? 'bg-green-500/10 text-green-600 dark:text-green-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'}`}>
@@ -180,13 +180,14 @@ function GameplayMockup() {
        </div>
 
        {/* Right Panel: Game Board */}
-       <div className="w-[62%] sm:w-[65%] lg:w-[70%] p-2 sm:p-6 flex flex-col bg-white/40 dark:bg-slate-950/40 relative overflow-hidden">
+       <div className="w-full sm:w-[65%] lg:w-[70%] p-4 sm:p-6 flex flex-col bg-white/40 dark:bg-slate-950/40 relative overflow-hidden flex-1">
           {/* Scenarios Controls */}
-          <div className="absolute top-4 right-4 z-10">
+          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10">
              <button onClick={() => { setScenarioIdx((prev) => (prev + 1) % SCENARIOS.length); setKey(k => k + 1); }} 
-                className="px-4 py-2 bg-green-500 hover:bg-green-400 text-white text-xs font-bold rounded-lg shadow-lg flex items-center gap-2 transition-transform hover:-translate-y-0.5">
-                Next Scenario
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                className="px-2.5 py-1.5 sm:px-4 sm:py-2 bg-green-500 hover:bg-green-400 text-white text-[10px] sm:text-xs font-bold rounded-md sm:rounded-lg shadow-lg flex items-center gap-1 sm:gap-2 transition-transform hover:-translate-y-0.5">
+                <span className="hidden sm:inline">Next Scenario</span>
+                <span className="sm:hidden">Next</span>
+                <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
              </button>
           </div>
 
