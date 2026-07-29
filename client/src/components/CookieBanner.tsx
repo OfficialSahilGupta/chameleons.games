@@ -38,7 +38,7 @@ export default function CookieBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: '100%', opacity: 0 }}
           transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-          className="fixed bottom-0 left-0 right-0 z-[100] p-4 sm:p-6 flex justify-center pointer-events-none"
+          className="fixed bottom-[72px] lg:bottom-0 left-0 right-0 z-[110] p-4 sm:p-6 flex justify-center pointer-events-none"
         >
           <div className="w-full max-w-4xl bg-slate-900/90 backdrop-blur-xl border border-slate-700/50 rounded-3xl p-5 sm:p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.5)] flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pointer-events-auto overflow-hidden relative">
             
