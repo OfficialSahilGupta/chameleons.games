@@ -4,7 +4,10 @@ import { useAuthStore } from '../store/authStore';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export default function Login() {
-  const [mode, setMode] = useState<'login' | 'register' | 'guest'>('login');
+  const { setAuth, user } = useAuthStore();
+  const [mode, setMode] = useState<'login' | 'register' | 'guest'>(
+    user?.isGuest ? 'register' : 'login'
+  );
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -13,7 +16,7 @@ export default function Login() {
   const [showRulesModal, setShowRulesModal] = useState(false);
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   
-  const { setAuth } = useAuthStore();
+  // user is already extracted above
   const navigate = useNavigate();
 
   // --- 3D Parallax Tilt Logic ---

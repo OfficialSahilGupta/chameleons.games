@@ -536,7 +536,7 @@ export default function Landing() {
 
           <div className="flex items-center gap-4">
             {!token ? (
-              <motion.button onClick={() => navigate('/login')}
+              <motion.button onClick={() => setShowLoginModal(true)}
                 whileHover={{ scale: 1.05, rotateX: 12, rotateY: -12, z: 20 }}
                 whileTap={{ scale: 0.95 }}
                 className="relative px-7 py-3 bg-white text-slate-900 font-black text-sm rounded-full transition-shadow duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.4),0_0_40px_rgba(34,197,94,0.4)] flex items-center gap-3 overflow-hidden group/btn border border-white/80"
@@ -561,7 +561,7 @@ export default function Landing() {
 
       {/* Guest Sticky Banner */}
       {token && user?.isGuest && (
-        <div className="fixed top-[60px] sm:top-[70px] left-0 right-0 z-40 bg-slate-900/95 md:bg-slate-900/90 md:backdrop-blur-md border-b border-white/10 px-4 py-2 flex items-center justify-center gap-3">
+        <div className="fixed top-[80px] sm:top-[90px] left-0 right-0 z-40 bg-slate-900/95 md:bg-slate-900/90 md:backdrop-blur-md border-b border-white/10 px-4 py-2 flex items-center justify-center gap-3">
           <span className="text-xs font-bold text-slate-300">Playing as Guest. Your stats are temporary.</span>
           <button onClick={() => navigate('/login')} className="text-xs font-black text-green-400 hover:text-green-300 underline underline-offset-4">Secure Account</button>
         </div>
@@ -658,7 +658,7 @@ export default function Landing() {
               )}
               
               {user?.isGuest && (
-                <button onClick={() => navigate('/login')}
+                <button onClick={() => setShowLoginModal(true)}
                   className="px-4 sm:px-6 py-3 border border-green-500/50 bg-green-500/10 hover:bg-green-500/20 text-green-700 dark:text-green-400 font-bold rounded-2xl text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(34,197,94,0.15)]">
                   Claim Alias (Save Stats)
                 </button>
