@@ -155,24 +155,24 @@ function GameplayMockup() {
                 {phase.toUpperCase()}
              </span>
           </div>
-          <div className="space-y-3 flex-1">
+          <div className="grid grid-cols-2 sm:flex sm:flex-col gap-2 sm:gap-3 flex-1 content-start">
             {scenario.players.slice(0, visiblePlayers).map((p, i) => (
               <motion.div key={p.name} initial={{ scale: 0.9, opacity: 0, x: -20 }} animate={{ scale: 1, opacity: 1, x: 0 }} 
-                className={`flex items-center gap-3 p-2 rounded-xl border ${revealed && i === scenario.chameleon ? 'border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/10' : 'border-slate-200 dark:border-white/5 bg-white/50 dark:bg-white/5'}`}>
-                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${p.seed}&size=32`} alt={p.name} className="w-8 h-8 rounded-full bg-slate-100" />
-                <div className="flex-1 relative">
-                   <div className="text-sm font-bold" style={{ color: revealed && i === scenario.chameleon ? '#ef4444' : p.color }}>{p.name}</div>
-                   {votes.filter(v => v === i).length > 0 && <div className="text-[10px] font-bold text-yellow-600 dark:text-yellow-400">{votes.filter(v => v === i).length} Votes</div>}
+                className={`flex items-center gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-xl border ${revealed && i === scenario.chameleon ? 'border-red-300 dark:border-red-500/40 bg-red-50 dark:bg-red-500/10' : 'border-slate-200 dark:border-white/5 bg-white/50 dark:bg-white/5'}`}>
+                <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${p.seed}&size=32`} alt={p.name} className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-slate-100 shrink-0" />
+                <div className="flex-1 relative min-w-0">
+                   <div className="text-xs sm:text-sm font-bold truncate" style={{ color: revealed && i === scenario.chameleon ? '#ef4444' : p.color }}>{p.name}</div>
+                   {votes.filter(v => v === i).length > 0 && <div className="text-[9px] sm:text-[10px] font-bold text-yellow-600 dark:text-yellow-400">{votes.filter(v => v === i).length} Votes</div>}
                 </div>
                 
                 {revealed && (
-                  <motion.div initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', bounce: 0.5 }} className="font-black text-sm text-green-500 tracking-tighter">
+                  <motion.div initial={{ opacity: 0, y: 10, scale: 0.8 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ type: 'spring', bounce: 0.5 }} className="font-black text-[10px] sm:text-sm text-green-500 tracking-tighter shrink-0">
                     {scenario.chameleonWon ? (i === scenario.chameleon ? '+200' : '') : (i !== scenario.chameleon ? '+150' : '')}
                   </motion.div>
                 )}
 
                 {revealed && i === scenario.chameleon && (
-                   <svg viewBox="0 0 24 24" className="w-6 h-6 text-red-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                   <svg viewBox="0 0 24 24" className="w-4 h-4 sm:w-6 sm:h-6 text-red-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
                 )}
               </motion.div>
             ))}
@@ -204,13 +204,13 @@ function GameplayMockup() {
              )}
              
              {phase !== 'joining' && phase !== 'word' && (
-                <div className="w-full max-w-lg space-y-2">
+                <div className="w-full max-w-lg grid grid-cols-2 sm:flex sm:flex-col gap-2 sm:gap-2">
                    {scenario.clues.slice(0, visibleClues).map((clue, i) => (
                       <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} 
-                         className={`flex items-center gap-4 p-3 rounded-xl border ${i === scenario.chameleon ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/5' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-slate-800'}`}>
-                         <span className="font-bold text-sm w-16 truncate" style={{ color: i === scenario.chameleon ? '#ef4444' : scenario.players[i].color }}>{scenario.players[i].name}</span>
-                         <div className="flex-1 h-px bg-slate-100 dark:bg-slate-700"></div>
-                         <span className={`text-base md:text-lg font-bold text-slate-900 dark:text-white ${i === scenario.chameleon ? 'italic' : ''}`}>{clue}</span>
+                         className={`flex items-center gap-2 sm:gap-4 p-2 sm:p-3 rounded-xl border ${i === scenario.chameleon ? 'border-red-200 dark:border-red-500/20 bg-red-50 dark:bg-red-500/5' : 'border-slate-200 dark:border-white/5 bg-white dark:bg-slate-800'}`}>
+                         <span className="font-bold text-xs sm:text-sm w-12 sm:w-16 truncate shrink-0" style={{ color: i === scenario.chameleon ? '#ef4444' : scenario.players[i].color }}>{scenario.players[i].name}</span>
+                         <div className="flex-1 h-px bg-slate-200 dark:bg-slate-700 min-w-[4px]"></div>
+                         <span className={`text-sm sm:text-base md:text-lg font-bold text-slate-900 dark:text-white truncate ${i === scenario.chameleon ? 'italic' : ''}`}>{clue}</span>
                       </motion.div>
                    ))}
                 </div>
