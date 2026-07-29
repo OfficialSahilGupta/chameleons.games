@@ -97,7 +97,7 @@ export default function UserMenu() {
             </div>
             {!user.isGuest && (
               <button 
-                onClick={() => { setIsDropdownOpen(false); setIsProfileModalOpen(true); }}
+                onClick={() => { setIsDropdownOpen(false); navigate('/profile'); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -129,7 +129,7 @@ export default function UserMenu() {
               </button>
             ) : (
               <button 
-                onClick={handleLogout}
+                onClick={() => { logout(); navigate('/login'); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-green-400 hover:text-green-300 hover:bg-green-500/10 transition-colors text-left border-t border-slate-200 dark:border-white/5"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
