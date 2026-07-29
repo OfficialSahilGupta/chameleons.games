@@ -660,7 +660,7 @@ export default function Landing() {
               {user?.isGuest && (
                 <button onClick={() => setShowLoginModal(true)}
                   className="px-4 sm:px-6 py-3 border border-green-500/50 bg-green-500/10 hover:bg-green-500/20 text-green-700 dark:text-green-400 font-bold rounded-2xl text-sm sm:text-base transition-all duration-200 hover:-translate-y-0.5 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(34,197,94,0.15)]">
-                  Claim Alias (Save Stats)
+                  Update Your Name
                 </button>
               )}
 
