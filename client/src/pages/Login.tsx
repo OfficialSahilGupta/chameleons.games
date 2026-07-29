@@ -226,6 +226,23 @@ export default function Login() {
         </div>
       </div>
 
+      {/* CENTER DECORATIVE VS BADGE (Visible only on lg+ screens) */}
+      <div className="hidden lg:flex absolute top-1/2 right-[480px] xl:right-[540px] translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none items-center justify-center">
+        <motion.div 
+          animate={{ rotate: 360 }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          className="absolute w-28 h-28 border border-slate-700/50 border-dashed rounded-full"
+        />
+        <motion.div 
+          animate={{ scale: [1, 1.1, 1] }}
+          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          className="w-20 h-20 bg-slate-900 border-[3px] border-green-500/50 rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.3)] backdrop-blur-md relative overflow-hidden"
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-green-500/20 to-blue-500/20" />
+          <span className="font-display font-black text-2xl text-white drop-shadow-md relative z-10 italic">VS</span>
+        </motion.div>
+      </div>
+
       {/* RIGHT COLUMN - Login Panel */}
       <div className="w-full lg:w-[480px] xl:w-[540px] shrink-0 bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-700/50 shadow-[-20px_0_40px_rgba(0,0,0,0.5)] relative z-20 flex flex-col items-center justify-center p-6 sm:p-12 min-h-[100dvh]">
         
