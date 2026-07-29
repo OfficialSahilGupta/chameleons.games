@@ -249,7 +249,7 @@ export default function GlobalMessages() {
               </div>
             </>
           )}
-          <button onClick={handleClose} className="ml-auto p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/8 transition-all">
+          <button onClick={handleClose} aria-label="Close messages" className="ml-auto p-1.5 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/8 transition-all">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
         </div>
@@ -442,7 +442,9 @@ export default function GlobalMessages() {
             )}
             <form onSubmit={handleSend} className="flex items-center gap-2 px-3 py-3">
               <div className="flex-1 flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-2xl px-3 py-1 ring-1 ring-transparent focus-within:ring-green-500/40 transition-all">
+                <label htmlFor="dm-input" className="sr-only">Message {activeFriend?.username}</label>
                 <input
+                  id="dm-input"
                   ref={inputRef}
                   type="text"
                   value={inputText}
@@ -453,6 +455,7 @@ export default function GlobalMessages() {
               </div>
               <button
                 type="submit"
+                aria-label="Send direct message"
                 disabled={!inputText.trim()}
                 className={`shrink-0 w-9 h-9 rounded-xl flex items-center justify-center transition-all active:scale-90 ${inputText.trim() ? 'bg-green-500 hover:bg-green-600 shadow-[0_2px_10px_rgba(34,197,94,0.45)] text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-400 cursor-not-allowed'}`}
               >

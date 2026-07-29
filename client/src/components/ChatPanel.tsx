@@ -320,7 +320,9 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
           </div>
         )}
         <form onSubmit={handleSend} className="relative">
+          <label htmlFor="chat-input" className="sr-only">Type a message</label>
           <input 
+            id="chat-input"
             ref={inputRef}
             type="text" 
             value={inputText}
@@ -332,6 +334,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
           />
           <button 
             type="submit" 
+            aria-label="Send message"
             disabled={disabled || !inputText.trim()}
             className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-emerald-500/10 rounded-lg text-emerald-500 hover:bg-emerald-500 hover:text-slate-900 dark:text-white disabled:bg-transparent disabled:text-slate-600 transition-all"
           >

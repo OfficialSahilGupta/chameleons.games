@@ -68,13 +68,16 @@ export default function UserMenu() {
       <div className="relative z-50" ref={dropdownRef}>
         <button 
           onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+          aria-label={`User menu for ${user.username}`}
+          aria-expanded={isDropdownOpen}
+          aria-haspopup="menu"
           className="flex items-center gap-3 bg-slate-100 dark:bg-black/40 hover:bg-slate-200 dark:hover:bg-black/60 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/20 transition-all rounded-full pl-1.5 pr-3 py-1.5 shadow-sm dark:shadow-[0_0_15px_rgba(0,0,0,0.5)]"
         >
           <div className="w-8 h-8 rounded-full border border-green-500/30 overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
             {displayAvatar ? (
-              <img src={displayAvatar} alt="Avatar" className="w-full h-full object-cover" />
+              <img src={displayAvatar} alt={`${user.username}'s avatar`} className="w-full h-full object-cover" />
             ) : (
-              <svg className="w-4 h-4 text-slate-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg aria-hidden="true" className="w-4 h-4 text-slate-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
             )}
@@ -82,13 +85,13 @@ export default function UserMenu() {
           <span className="text-sm font-bold text-slate-800 dark:text-gray-200 truncate max-w-[100px] sm:max-w-[150px] hidden sm:block">
             {user.username}
           </span>
-          <svg className="w-4 h-4 text-slate-400 dark:text-gray-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg aria-hidden="true" className="w-4 h-4 text-slate-400 dark:text-gray-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
           </svg>
         </button>
 
         {isDropdownOpen && (
-          <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden fade-up">
+          <div role="menu" aria-label="User menu" className="absolute right-0 mt-2 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-xl shadow-2xl overflow-hidden fade-up">
             <div className="p-3 border-b border-slate-200 dark:border-white/5 sm:hidden">
               <p className="text-xs text-slate-400 dark:text-gray-500 font-bold uppercase tracking-widest mb-1">
                 {user.isGuest ? 'Playing as' : 'Signed in as'}
@@ -97,6 +100,7 @@ export default function UserMenu() {
             </div>
             {!user.isGuest && (
               <button 
+                role="menuitem"
                 onClick={() => { setIsDropdownOpen(false); navigate('/profile'); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
               >
@@ -108,6 +112,7 @@ export default function UserMenu() {
             )}
             {user.isGuest && (
               <button 
+                role="menuitem"
                 onClick={() => { setIsDropdownOpen(false); setNewName(user.username); setError(null); setIsEditNameOpen(true); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
               >
@@ -119,6 +124,7 @@ export default function UserMenu() {
             )}
             {!user.isGuest ? (
               <button 
+                role="menuitem"
                 onClick={handleLogout}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors text-left border-t border-slate-200 dark:border-white/5"
               >
@@ -129,6 +135,7 @@ export default function UserMenu() {
               </button>
             ) : (
               <button 
+                role="menuitem"
                 onClick={() => { logout(); navigate('/login'); }}
                 className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-green-400 hover:text-green-300 hover:bg-green-500/10 transition-colors text-left border-t border-slate-200 dark:border-white/5"
               >
@@ -143,17 +150,18 @@ export default function UserMenu() {
       </div>
 
       {isEditNameOpen && createPortal(
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 fade-in">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 fade-in" role="dialog" aria-modal="true" aria-labelledby="edit-name-title">
           <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-sm border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden p-6 relative fade-up">
             <button 
               onClick={() => setIsEditNameOpen(false)}
+              aria-label="Close dialog"
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
-            <h2 className="text-xl font-black text-slate-900 dark:text-white mb-2">Change Name</h2>
+            <h2 id="edit-name-title" className="text-xl font-black text-slate-900 dark:text-white mb-2">Change Name</h2>
             <p className="text-sm text-slate-500 dark:text-gray-400 mb-6">Choose a new alias for your current session.</p>
             
             <form onSubmit={handleEditName} className="flex flex-col gap-4">
@@ -165,7 +173,9 @@ export default function UserMenu() {
                   <div className="text-xs font-bold">{error}</div>
                 </div>
               )}
+              <label htmlFor="new-name-input" className="sr-only">New Alias</label>
               <input 
+                id="new-name-input"
                 type="text" 
                 value={newName} 
                 onChange={e => setNewName(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}

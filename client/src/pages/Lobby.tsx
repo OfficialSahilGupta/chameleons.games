@@ -161,8 +161,9 @@ export default function Lobby() {
 
       {/* MAIN CONTENT AREA (Scrollable internally) */}
       <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar z-10 px-3 sm:px-6 md:px-12 py-4 md:py-8">
-        <div className="max-w-7xl mx-auto flex flex-col-reverse lg:flex-row gap-8 items-start">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
 
+          {/* LEFT: Room list (first on all screens) */}
           <div className="flex-1 w-full flex flex-col gap-6">
             
             {errorMsg && (
@@ -290,8 +291,8 @@ export default function Lobby() {
             </div>
           </div>
 
-          {/* RIGHT SIDEBAR: PROFILE & ACTIONS */}
-          <div className="w-full lg:w-80 flex flex-col gap-6 shrink-0">
+          {/* RIGHT SIDEBAR: PROFILE & ACTIONS — shown below rooms on mobile, sticky on desktop */}
+          <div className="w-full lg:w-80 flex flex-col gap-4 lg:gap-6 shrink-0 lg:sticky lg:top-4">
             {/* Identity Card */}
             <div className="glass-panel rounded-2xl p-6 relative overflow-hidden group">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-green-500 to-transparent opacity-50" />

@@ -587,7 +587,7 @@ export default function Landing() {
         <div className="max-w-[90rem] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-16 items-center z-10">
           {/* Left: Text & CTA */}
           {/* Left: Text & CTA */}
-          <div className="text-left flex flex-col justify-between lg:justify-center min-h-[100dvh] lg:min-h-0 pt-[80px] lg:pt-0 pb-[90px] lg:pb-0 px-4 sm:px-6 w-full max-w-xl mx-auto md:mx-0 lg:col-span-5 relative z-10">
+          <div className="text-left flex flex-col justify-between lg:justify-center min-h-[100dvh] lg:min-h-0 pt-[80px] lg:pt-0 pb-[104px] lg:pb-0 px-4 sm:px-6 w-full max-w-xl mx-auto md:mx-0 lg:col-span-5 relative z-10">
             
             {/* Mobile Only: Top Extra (Premium Badge) */}
             <motion.div className={`lg:hidden flex justify-center w-full mb-4 ${token && user?.isGuest ? 'mt-10' : 'mt-2'}`} initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 1 }}>
@@ -730,7 +730,7 @@ export default function Landing() {
           </div>
 
           {/* Right: WATCH A ROUND */}
-          <motion.div className="w-full lg:min-h-0 flex flex-col justify-center px-4 sm:px-6 lg:px-0 lg:col-span-7 pb-16 lg:pb-0 mt-8 lg:mt-0" 
+          <motion.div className="w-full lg:min-h-0 flex flex-col justify-center px-4 sm:px-6 lg:px-0 lg:col-span-7 pb-6 lg:pb-0 mt-6 lg:mt-0" 
              initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, type: 'spring', stiffness: 50 }}>
             <div className="flex items-center gap-3 mb-6">
                <p className="text-green-600 dark:text-green-400 text-xs font-bold tracking-[0.3em] uppercase">▶ Watch A Round</p>
