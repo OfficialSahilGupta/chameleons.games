@@ -87,7 +87,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
       setTimeout(() => {
         scrollRef.current!.scrollTo({
           top: scrollRef.current!.scrollHeight,
-          behavior: 'smooth'
+          behavior: 'auto'
         });
       }, 50);
     }

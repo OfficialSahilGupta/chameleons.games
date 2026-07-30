@@ -89,7 +89,7 @@ export default function GlobalMessages() {
   }, [activeFriend]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'auto' });
   }, [messages]);
 
   // Close reaction picker on outside click
@@ -167,7 +167,7 @@ export default function GlobalMessages() {
           reactions: m.reactions || []
         }));
         setMessages(normalized);
-        setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' }), 80);
+        setTimeout(() => messagesEndRef.current?.scrollIntoView({ behavior: 'auto' }), 80);
       }
     });
   }, [activeFriend, token]);
