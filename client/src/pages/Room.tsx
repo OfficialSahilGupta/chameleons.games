@@ -321,12 +321,12 @@ export default function Room() {
         <div className={`absolute inset-0 pointer-events-none transition-colors duration-1000 ${room.status === 'lobby' ? 'bg-gradient-to-r from-green-500/5 via-emerald-500/5 to-teal-500/5' : 'bg-gradient-to-r from-amber-500/5 via-orange-500/5 to-red-500/5'}`} />
         
         {/* Left: Room Details */}
-        <div className="flex flex-col min-w-0 shrink z-10 w-1/3">
+        <div className="flex flex-col min-w-0 shrink z-10 flex-1 md:flex-none md:w-1/3 mr-2 sm:mr-4">
           <div className="font-display font-black text-lg sm:text-2xl tracking-[0.1em] sm:tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase truncate">
             {room.name}
           </div>
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-[0.2em] uppercase">ROOM CODE</span>
+            <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-[0.2em] uppercase hidden sm:inline">ROOM CODE</span>
             <span className="text-[10px] sm:text-xs text-green-700 dark:text-green-300 font-mono bg-green-500/10 px-2 py-0.5 rounded-md border border-green-500/20 shadow-[0_0_10px_rgba(34,197,94,0.1)] tracking-widest whitespace-nowrap">
               {room.code}
             </span>
@@ -334,7 +334,7 @@ export default function Room() {
         </div>
 
         {/* Center: Frosted Status Badge */}
-        <div className="absolute left-1/2 -translate-x-1/2 flex items-center z-10 pointer-events-none hidden md:flex">
+        <div className="absolute left-1/2 -translate-x-1/2 items-center z-10 pointer-events-none hidden md:flex">
           <div className={`relative px-5 sm:px-8 py-2 border rounded-full backdrop-blur-md shadow-inner flex items-center gap-3 transition-colors duration-500 ${
             room.status === 'lobby' 
               ? 'bg-green-500/5 border-green-500/20 dark:bg-white/5 dark:border-white/10' 
@@ -363,7 +363,7 @@ export default function Room() {
         </div>
 
         {/* Right: Actions & Profile */}
-        <div className="flex items-center justify-end gap-2 sm:gap-4 z-20 w-1/3">
+        <div className="flex items-center justify-end gap-2 sm:gap-4 z-20 shrink-0 md:w-1/3">
           <button 
             className="relative lg:hidden flex items-center justify-center w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full border border-blue-500/30 transition-all group shadow-[0_0_15px_rgba(59,130,246,0.15)]"
             onClick={() => { setIsMobileChatOpen(true); setHasUnreadMessages(false); }}
