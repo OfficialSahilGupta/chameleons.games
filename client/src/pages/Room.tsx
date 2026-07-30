@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
+import { getAvatarUrl } from '../utils/avatar';
 import GameUI from '../components/GameUI';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import ChatPanel from '../components/ChatPanel';
@@ -428,7 +429,7 @@ export default function Room() {
                       >
                         <div className="relative">
                           <img 
-                            src={p.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
+                            src={getAvatarUrl(p.userId.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.userId.username}`} 
                             alt="avatar" 
                             className={`w-8 h-8 sm:w-12 sm:h-12 shrink-0 rounded-full bg-white dark:bg-black/40 border ${p.isConnected ? 'border-green-500/50' : 'border-red-500/40 grayscale opacity-60'}`}
                           />
@@ -597,7 +598,7 @@ export default function Room() {
             >
               <div className="text-[9px] sm:text-[10px] font-black tracking-widest uppercase text-slate-400 dark:text-slate-500 mb-2 sm:mb-3 flex items-center gap-2">
                 <img
-                  src={targetPlayer.userId.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${targetPlayer.userId.username}`}
+                  src={getAvatarUrl(targetPlayer.userId.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${targetPlayer.userId.username}`}
                   alt="avatar"
                   className="w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0"
                 />

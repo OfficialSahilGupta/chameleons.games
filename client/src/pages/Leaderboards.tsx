@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getAvatarUrl } from '../utils/avatar';
 import SidebarMenu from '../components/SidebarMenu';
 
 const ROUND_OPTIONS = [5, 10, 15, 20] as const;
@@ -401,7 +402,7 @@ export default function Leaderboards() {
                       {/* Avatar */}
                       <div className={`relative shrink-0 ${isTop ? 'w-12 h-12' : 'w-10 h-10'}`}>
                         <div className={`w-full h-full rounded-full overflow-hidden border-2 bg-white/5 ${i === 0 ? 'border-yellow-400/60' : i === 1 ? 'border-slate-400/40' : i === 2 ? 'border-orange-500/40' : 'border-white/10'}`}>
-                          <img src={entry.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${entry.username}`} alt={entry.username} className="w-full h-full object-cover" />
+                          <img src={getAvatarUrl(entry.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${entry.username}`} alt={entry.username} className="w-full h-full object-cover" />
                         </div>
                         {i === 0 && (
                           <div className="absolute -top-1 -right-1 w-4 h-4 bg-yellow-400 rounded-full flex items-center justify-center">

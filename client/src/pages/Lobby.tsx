@@ -4,6 +4,7 @@ import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import SidebarMenu from '../components/SidebarMenu';
+import { getAvatarUrl } from '../utils/avatar';
 import UserMenu from '../components/UserMenu';
 
 export default function Lobby() {
@@ -310,7 +311,7 @@ export default function Lobby() {
                 <div className="relative cursor-pointer hover:scale-105 transition-transform" onClick={randomizeAvatar} title="Randomize Avatar">
                   <div className="w-14 h-14 rounded-full bg-white/80 dark:bg-black/40 border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden">
                     <img 
-                      src={user?.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} 
+                      src={getAvatarUrl(user?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} 
                       alt="avatar" 
                       className="w-12 h-12"
                     />

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useInView, useMotionValue, animate, useScroll, useTransform, useSpring, type Transition } from 'framer-motion';
 import { useAuthStore } from '../store/authStore';
+import { getAvatarUrl } from '../utils/avatar';
 
 const easeOut: Transition = { type: 'spring', stiffness: 60, damping: 18 };
 const stagger = (i: number): Transition => ({ delay: i * 0.1, type: 'spring', stiffness: 60, damping: 18 });
@@ -550,7 +551,7 @@ export default function Landing() {
           </div>
 
           <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support', '/support'], ['Changelog', '/changelog']].map(([label, path]) => (
+            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support', '/support'], ['Changelog', '/changelog'], ['Profile', '/profile']].map(([label, path]) => (
               <button key={label} onClick={() => navigate(path)} className="px-3 xl:px-5 py-2.5 rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all duration-300">
                 {label}
               </button>
@@ -572,9 +573,9 @@ export default function Landing() {
                 </span>
               </motion.button>
             ) : (
-              <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2">
-                <img src={user?.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} className="w-8 h-8 rounded-full border border-slate-700 bg-slate-800" alt="avatar" />
-                <span className="font-bold text-sm text-slate-900 dark:text-white">{user?.username}</span>
+              <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-4 py-2 cursor-pointer hover:bg-white/10 transition-colors" onClick={() => navigate('/profile')}>
+                <img src={getAvatarUrl(user?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${user?.username}`} className="w-8 h-8 rounded-full border border-slate-700 bg-slate-800" alt="avatar" />
+                <span className="font-bold text-sm text-slate-900 dark:text-white hidden sm:block">{user?.username}</span>
                 <button onClick={() => navigate('/lobby')} className="ml-2 px-4 py-1.5 bg-green-500 hover:bg-green-400 text-white rounded-full text-xs font-black shadow-sm">LOBBY</button>
               </div>
             )}

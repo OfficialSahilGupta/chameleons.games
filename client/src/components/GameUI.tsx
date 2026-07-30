@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Socket } from 'socket.io-client';
 import confetti from 'canvas-confetti';
 import { playTick, playDing, playSting, playWin } from '../utils/soundFx';
+import { getAvatarUrl } from '../utils/avatar';
 
 interface GameUIProps {
   socket: Socket | null;
@@ -226,7 +227,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                   <div key={p.id} className="relative flex flex-col items-center">
                     <div className={`relative rounded-full p-0.5 border-2 transition-colors ${hasSubmitted ? 'border-green-500' : 'border-slate-300 dark:border-gray-600'}`}>
                       <img 
-                        src={p.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                        src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
                         alt="avatar" 
                         className={`w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-100 dark:bg-gray-800 transition ${hasSubmitted ? 'opacity-50' : ''}`}
                       />
@@ -468,7 +469,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                 >
                   <div className="relative">
                     <img 
-                      src={p.avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                      src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
                       alt="avatar" 
                       className={`w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-slate-100 dark:bg-gray-800 ${hasVoted ? 'border-2 border-green-500' : ''} ${p.isOnline === false ? 'opacity-30 grayscale' : ''}`}
                     />
