@@ -305,12 +305,12 @@ export default function Room() {
         }
       `}</style>
 
-      {/* TOAST NOTIFICATIONS - top center */}
-      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none items-center">
+      {/* TOAST NOTIFICATIONS - just below navbar on mobile, top center on desktop */}
+      <div className="fixed top-20 md:top-6 left-1/2 -translate-x-1/2 z-[200] flex flex-col gap-2 pointer-events-none items-center max-w-[90vw] md:max-w-none">
         {notifications.map(n => (
-          <div key={n.id} className="bg-slate-100 dark:bg-slate-800 border border-slate-700/50 text-slate-900 dark:text-white px-5 py-3 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-sm font-bold tracking-wide animate-[fade-up_0.3s_ease-out] flex items-center gap-3 whitespace-nowrap">
-            <svg className="w-4 h-4 text-green-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            {n.text}
+          <div key={n.id} className="bg-slate-100 dark:bg-slate-800 border border-slate-700/50 text-slate-900 dark:text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-xs sm:text-sm font-bold tracking-wide animate-[fade-up_0.3s_ease-out] flex items-center gap-2.5 sm:gap-3 whitespace-nowrap">
+            <svg className="w-4 h-4 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <span className="truncate">{n.text}</span>
           </div>
         ))}
       </div>

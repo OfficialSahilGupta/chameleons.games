@@ -71,22 +71,28 @@ export default function UserMenu() {
           aria-label={`User menu for ${user.username}`}
           aria-expanded={isDropdownOpen}
           aria-haspopup="menu"
-          className="flex items-center gap-3 bg-slate-100 dark:bg-black/40 hover:bg-slate-200 dark:hover:bg-black/60 border border-slate-300 dark:border-white/10 hover:border-slate-400 dark:hover:border-white/20 transition-all rounded-full pl-1.5 pr-3 py-1.5 shadow-sm dark:shadow-[0_0_15px_rgba(0,0,0,0.5)]"
+          className={`flex items-center gap-2 sm:gap-3 p-1 sm:pr-4 rounded-full transition-all duration-300 border backdrop-blur-xl group ${
+            isDropdownOpen 
+              ? 'bg-slate-200/80 dark:bg-white/15 border-slate-300 dark:border-white/20 shadow-inner' 
+              : 'bg-slate-100/50 dark:bg-white/5 border-slate-200 dark:border-white/10 hover:bg-slate-200/50 dark:hover:bg-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.05)]'
+          }`}
         >
-          <div className="w-8 h-8 rounded-full border border-green-500/30 overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
-            {displayAvatar ? (
-              <img src={displayAvatar} alt={`${user.username}'s avatar`} className="w-full h-full object-cover" />
-            ) : (
-              <svg aria-hidden="true" className="w-4 h-4 text-slate-500 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-              </svg>
-            )}
+          <div className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full p-[2px] bg-gradient-to-br from-green-400 to-emerald-600 shrink-0 group-hover:shadow-[0_0_15px_rgba(34,197,94,0.4)] transition-shadow">
+            <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 flex items-center justify-center relative">
+              {displayAvatar ? (
+                <img src={displayAvatar} alt={`${user.username}'s avatar`} className="w-full h-full object-cover relative z-10" />
+              ) : (
+                <svg aria-hidden="true" className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              )}
+            </div>
           </div>
-          <span className="text-sm font-bold text-slate-800 dark:text-gray-200 truncate max-w-[100px] sm:max-w-[150px] hidden sm:block">
+          <span className="text-sm font-bold text-slate-800 dark:text-gray-100 truncate max-w-[100px] sm:max-w-[150px] hidden sm:block">
             {user.username}
           </span>
-          <svg aria-hidden="true" className="w-4 h-4 text-slate-400 dark:text-gray-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+          <svg aria-hidden="true" className={`w-3.5 h-3.5 text-slate-500 dark:text-gray-400 shrink-0 transition-transform duration-300 hidden sm:block ${isDropdownOpen ? 'rotate-180' : 'rotate-0'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
           </svg>
         </button>
 
