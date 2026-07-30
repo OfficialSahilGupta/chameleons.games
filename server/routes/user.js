@@ -34,7 +34,7 @@ router.post('/avatar', authMiddleware, upload.single('avatar'), async (req, res)
     const user = await User.findById(req.user.id);
     if (!user) return res.status(404).json({ message: 'User not found' });
 
-    user.avatarUrl = `/uploads/${req.file.filename}`;
+    user.avatarUrl = `/api/uploads/${req.file.filename}`;
     await user.save();
     
     res.json({ message: 'Avatar updated', avatarUrl: user.avatarUrl });
