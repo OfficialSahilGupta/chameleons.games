@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 interface SidebarMenuProps {
@@ -9,10 +9,29 @@ import { useUIStore } from '../store/uiStore';
 
 export default function SidebarMenu({}: SidebarMenuProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
+  const [onlineCount, setOnlineCount] = useState<number | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
   const { toggleMessages, unreadCount } = useUIStore();
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const statsUrl = import.meta.env.PROD ? '/api/stats' : `http://${window.location.hostname}:4001/api/stats`;
+        const res = await fetch(statsUrl);
+        const data = await res.json();
+        if (typeof data.online === 'number') {
+          setOnlineCount(data.online);
+        }
+      } catch (err) {
+        // silently fail
+      }
+    };
+    fetchStats();
+    const interval = setInterval(fetchStats, 15000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <>
@@ -235,12 +254,12 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
                 {/* Live green dot badge */}
                 <circle cx="19" cy="6" r="3" fill="#22c55e" fillOpacity="0.9" strokeWidth={0} />
               </svg>
-              {!isOpen && <span className="absolute -bottom-2 text-[8px] sm:text-[10px] font-black text-green-500 bg-slate-200 dark:bg-black px-1 rounded drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">26</span>}
+              {!isOpen && <span className="absolute -bottom-2 text-[8px] sm:text-[10px] font-black text-green-500 bg-slate-200 dark:bg-black px-1 rounded drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]">{onlineCount ?? '...'}</span>}
             </div>
             {isOpen && (
               <div className="flex justify-between items-center w-full">
                 <span className="font-bold text-slate-700 dark:text-gray-300 group-hover:text-green-400 tracking-wide text-sm whitespace-nowrap">Online</span>
-                <span className="text-xs font-black text-green-500 bg-green-500/10 px-2 py-0.5 rounded-full drop-shadow-[0_0_5px_rgba(34,197,94,0.4)]">26 Users</span>
+                <span className="text-xs font-black text-green-500 bg-green-500/10 px-2 py-0.5 rounded-full drop-shadow-[0_0_5px_rgba(34,197,94,0.4)]">{onlineCount ?? '...'} Users</span>
               </div>
             )}
           </button>

@@ -551,7 +551,7 @@ export default function Landing() {
           </div>
 
           <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
-            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support', '/support'], ['Changelog', '/changelog'], ['Profile', '/profile']].map(([label, path]) => (
+            {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['Changelog', '/changelog'], ['About', '/about'], ['Support', '/support'], ['Profile', '/profile']].map(([label, path]) => (
               <button key={label} onClick={() => navigate(path)} className="px-3 xl:px-5 py-2.5 rounded-full text-sm font-bold text-slate-500 dark:text-gray-400 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white transition-all duration-300">
                 {label}
               </button>
@@ -972,7 +972,7 @@ export default function Landing() {
               <div className="col-span-1 md:col-span-3 md:col-start-7 lg:col-start-8 text-center lg:text-left">
                 <h4 className="text-slate-900 dark:text-white font-bold tracking-widest text-[10px] lg:text-xs uppercase mb-3 lg:mb-6">Game</h4>
                 <div className="flex flex-col gap-2 lg:gap-4 items-center lg:items-start">
-                  {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['About', '/about'], ['Support Us', '/support'], ['Changelog', '/changelog']].map(([label, path]) => (
+                  {[['Rules', '/rules'], ['Leaderboard', '/leaderboards'], ['Changelog', '/changelog'], ['About', '/about'], ['Support Us', '/support']].map(([label, path]) => (
                     <button key={label} onClick={() => navigate(path)} className="text-xs lg:text-sm text-slate-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400 transition-colors">{label}</button>
                   ))}
                 </div>
