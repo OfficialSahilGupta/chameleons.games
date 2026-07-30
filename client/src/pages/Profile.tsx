@@ -37,7 +37,8 @@ export default function Profile() {
   const fetchFriends = async () => {
     if (!token) return;
     try {
-      const res = await fetch('http://localhost:4001/api/user/friends', {
+      const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+      const res = await fetch(`${base}/api/user/friends`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -63,7 +64,8 @@ export default function Profile() {
     if (!friendInput.trim()) return;
 
     try {
-      const res = await fetch('http://localhost:4001/api/user/friends/request', {
+      const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+      const res = await fetch(`${base}/api/user/friends/request`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -85,7 +87,8 @@ export default function Profile() {
 
   const handleRespondRequest = async (senderId: string, action: 'accept' | 'reject') => {
     try {
-      const res = await fetch(`http://localhost:4001/api/user/friends/${action}`, {
+      const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+      const res = await fetch(`${base}/api/user/friends/${action}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
