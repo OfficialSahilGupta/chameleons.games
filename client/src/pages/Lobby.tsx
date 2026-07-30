@@ -140,33 +140,63 @@ export default function Lobby() {
         </svg>
       </div>
 
-      {/* HEADER */}
-      <header className="relative flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
-        <div className="flex flex-col cursor-pointer z-10" onClick={() => navigate('/')}>
-          <div className="font-display text-xl sm:text-2xl tracking-[0.2em] text-slate-800 dark:text-slate-100 uppercase transition-colors hover:text-green-600 dark:hover:text-green-400">
-            CHAMELEONS
+      {/* ── STUNNING LOBBY HEADER ── */}
+      <header className="relative flex-none px-4 sm:px-6 md:px-12 py-4 flex justify-between items-center z-50 border-b border-white/5 bg-white/90 dark:bg-[#050505]/80 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        {/* Subtle Ambient Glow */}
+        <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 via-emerald-500/5 to-teal-500/5 pointer-events-none" />
+        
+        {/* Left: Branding & Connection Status */}
+        <div className="flex items-center gap-4 sm:gap-8 z-10">
+          <div className="flex items-center gap-3 cursor-pointer group" onClick={() => navigate('/')}>
+            <div className="relative flex items-center justify-center w-10 h-10 bg-gradient-to-br from-green-400 to-emerald-600 rounded-xl shadow-[0_0_20px_rgba(34,197,94,0.3)] rotate-3 group-hover:rotate-6 transition-transform duration-300">
+              <div className="absolute inset-0 bg-white/20 rounded-xl mix-blend-overlay"></div>
+              <svg viewBox="0 0 100 100" className="w-[65%] h-[65%] text-white" fill="none" stroke="currentColor" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 85,25 C 50,5 15,10 10,50 C 5,85 40,95 70,85 C 85,80 90,65 75,60 C 60,55 50,65 55,75 C 60,80 70,80 70,75"/>
+                <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div className="hidden sm:flex flex-col">
+              <span className="font-display text-lg sm:text-xl tracking-[0.2em] text-slate-900 dark:text-white uppercase leading-none">
+                CHAMELEONS
+              </span>
+              <span className="text-[10px] text-green-600 dark:text-green-400 font-bold tracking-widest uppercase mt-1 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+                Secure Connection
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="absolute left-1/2 -translate-x-1/2 z-10 pointer-events-none w-auto max-w-[50%] text-center hidden sm:block">
-          <h1 className="font-display tracking-[0.25em] text-lg sm:text-2xl xl:text-3xl uppercase text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-400 drop-shadow-sm truncate">
-            LOBBY
-          </h1>
+        {/* Center: Frosted Glass LOBBY Badge */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center z-10 pointer-events-none">
+          <div className="relative px-5 sm:px-8 py-2 bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 rounded-full backdrop-blur-md shadow-inner flex items-center gap-3">
+            <svg className="w-4 h-4 text-emerald-500 hidden sm:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <h1 className="font-display tracking-[0.3em] text-sm sm:text-lg uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-300 drop-shadow-sm font-bold">
+              LOBBY
+            </h1>
+          </div>
         </div>
 
-        <div className="sm:hidden z-10 text-center pointer-events-none absolute left-[55%] -translate-x-1/2">
-          <h1 className="font-display tracking-[0.2em] text-base uppercase text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-600 dark:from-green-400 dark:to-emerald-400 truncate">
-            LOBBY
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-2 sm:gap-4 z-10">
+        {/* Right: Actions & Profile */}
+        <div className="flex items-center gap-3 sm:gap-5 z-20">
           {user?.isAdmin && (
-            <button onClick={() => navigate('/admin')} className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-purple-400 hover:text-purple-300 transition-colors mx-2">
-              Admin
+            <button 
+              onClick={() => navigate('/admin')} 
+              className="flex items-center gap-2 px-3 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg border border-purple-500/30 transition-all group"
+            >
+              <svg className="w-3.5 h-3.5 group-hover:rotate-90 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span className="text-[10px] font-black uppercase tracking-widest hidden lg:block">Admin</span>
             </button>
           )}
-          <UserMenu />
+          
+          <div className="pl-1 sm:pl-3 border-l border-slate-300 dark:border-white/10 flex items-center">
+            <UserMenu />
+          </div>
         </div>
       </header>
 

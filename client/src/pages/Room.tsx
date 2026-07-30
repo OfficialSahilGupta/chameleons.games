@@ -315,43 +315,87 @@ export default function Room() {
         ))}
       </div>
 
-      {/* HEADER */}
-      <header className="flex-none p-4 md:p-6 lg:px-12 flex justify-between items-center z-20 border-b border-slate-200 dark:border-slate-700 bg-slate-200/95 md:bg-slate-200/50 dark:bg-slate-800/95 md:dark:bg-slate-800/50 md:backdrop-blur-md">
-        <div className="flex flex-col min-w-0 shrink pr-2 sm:pr-4">
-          <div className="font-black text-lg sm:text-2xl tracking-[0.1em] sm:tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase truncate">
+      {/* ── STUNNING ROOM HEADER ── */}
+      <header className="relative flex-none px-4 sm:px-6 md:px-12 py-3 sm:py-4 flex justify-between items-center z-50 border-b border-white/5 bg-white/90 dark:bg-[#050505]/80 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        {/* Subtle Ambient Glow based on status */}
+        <div className={`absolute inset-0 pointer-events-none transition-colors duration-1000 ${room.status === 'lobby' ? 'bg-gradient-to-r from-green-500/5 via-emerald-500/5 to-teal-500/5' : 'bg-gradient-to-r from-amber-500/5 via-orange-500/5 to-red-500/5'}`} />
+        
+        {/* Left: Room Details */}
+        <div className="flex flex-col min-w-0 shrink z-10 w-1/3">
+          <div className="font-display font-black text-lg sm:text-2xl tracking-[0.1em] sm:tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-600 uppercase truncate">
             {room.name}
           </div>
-          <div className="text-[10px] sm:text-xs text-slate-400 dark:text-gray-500 font-bold tracking-widest mt-1 truncate">
-            CODE: <span className="text-green-700 dark:text-green-400 font-mono bg-green-100 dark:bg-green-900/20 px-1.5 sm:px-2 py-0.5 rounded border border-green-300 dark:border-green-500/20 ml-1 sm:ml-2 shadow-sm whitespace-nowrap">{room.code}</span>
+          <div className="flex items-center gap-2 mt-1">
+            <span className="text-[9px] sm:text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-[0.2em] uppercase">ROOM CODE</span>
+            <span className="text-[10px] sm:text-xs text-green-700 dark:text-green-300 font-mono bg-green-500/10 px-2 py-0.5 rounded-md border border-green-500/20 shadow-[0_0_10px_rgba(34,197,94,0.1)] tracking-widest whitespace-nowrap">
+              {room.code}
+            </span>
           </div>
         </div>
-        <div className="flex items-center gap-2 sm:gap-4">
+
+        {/* Center: Frosted Status Badge */}
+        <div className="absolute left-1/2 -translate-x-1/2 flex items-center z-10 pointer-events-none hidden md:flex">
+          <div className={`relative px-5 sm:px-8 py-2 border rounded-full backdrop-blur-md shadow-inner flex items-center gap-3 transition-colors duration-500 ${
+            room.status === 'lobby' 
+              ? 'bg-green-500/5 border-green-500/20 dark:bg-white/5 dark:border-white/10' 
+              : 'bg-amber-500/5 border-amber-500/20 dark:bg-amber-500/10 dark:border-amber-500/30'
+          }`}>
+            {room.status === 'lobby' ? (
+              <>
+                <svg className="w-4 h-4 text-emerald-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h1 className="font-display tracking-[0.2em] text-sm sm:text-base uppercase text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-300 drop-shadow-sm font-bold">
+                  WAITING IN LOBBY
+                </h1>
+              </>
+            ) : (
+              <>
+                <svg className="w-4 h-4 text-amber-500 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                <h1 className="font-display tracking-[0.2em] text-sm sm:text-base uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-400 drop-shadow-sm font-bold">
+                  GAME IN PROGRESS
+                </h1>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Right: Actions & Profile */}
+        <div className="flex items-center justify-end gap-2 sm:gap-4 z-20 w-1/3">
           <button 
-            className="relative lg:hidden flex items-center gap-1.5 bg-blue-100 dark:bg-blue-600/20 hover:bg-blue-200 dark:hover:bg-blue-600/40 text-blue-700 dark:text-blue-400 border border-blue-300 dark:border-blue-500/30 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest transition-colors shadow-sm"
+            className="relative lg:hidden flex items-center justify-center w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-full border border-blue-500/30 transition-all group shadow-[0_0_15px_rgba(59,130,246,0.15)]"
             onClick={() => { setIsMobileChatOpen(true); setHasUnreadMessages(false); }}
           >
             {hasUnreadMessages && (
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)]"></span>
               </span>
             )}
-            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-            Chat
+            <svg className="w-4 h-4 sm:mr-1.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+            <span className="hidden sm:block text-[10px] font-black uppercase tracking-widest">Chat</span>
           </button>
-          <span className={`hidden sm:inline-block text-[10px] px-3 py-1.5 rounded-full font-bold tracking-widest uppercase shadow-sm ${room.status === 'lobby' ? 'bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 border border-green-300 dark:border-green-500/20' : 'bg-yellow-100 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border border-yellow-300 dark:border-yellow-500/20'}`}>
-            {room.status === 'lobby' ? 'WAITING IN LOBBY' : 'IN GAME'}
+          
+          {/* Mobile status indicator (since center pill is hidden) */}
+          <span className={`md:hidden text-[9px] px-2 py-1 rounded-full font-bold tracking-widest uppercase shadow-sm ${room.status === 'lobby' ? 'bg-green-500/10 text-green-500 border border-green-500/20' : 'bg-amber-500/10 text-amber-500 border border-amber-500/20'}`}>
+            {room.status === 'lobby' ? 'WAIT' : 'LIVE'}
           </span>
+
           <button 
             onClick={handleLeaveRoom} 
-            className="text-[10px] sm:text-xs font-bold uppercase tracking-widest bg-red-100 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-300 dark:border-red-500/20 hover:bg-red-200 dark:hover:bg-red-500/20 transition-colors px-3 py-1.5 rounded-full shadow-sm mx-2 sm:mx-4 flex items-center gap-1.5"
+            className="flex items-center justify-center w-8 h-8 sm:w-auto sm:px-3 sm:py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-500 border border-red-500/30 transition-all rounded-full group shadow-[0_0_15px_rgba(239,68,68,0.15)] sm:mx-2"
           >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            <svg className="w-4 h-4 sm:mr-1.5 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
-            <span className="hidden sm:inline">Leave</span>
+            <span className="hidden sm:block text-[10px] font-black uppercase tracking-widest">Leave</span>
           </button>
-          <UserMenu />
+
+          <div className="pl-1 sm:pl-2 border-l border-slate-300 dark:border-white/10 flex items-center">
+            <UserMenu />
+          </div>
         </div>
       </header>
 
