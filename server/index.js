@@ -11,6 +11,7 @@ const categoryRoutes = require('./routes/categories');
 const userRoutes = require('./routes/user');
 const feedbackRoutes = require('./routes/feedback');
 const socketAuthMiddleware = require('./middleware/socketAuth');
+const path = require('path');
 
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
