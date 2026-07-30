@@ -35,19 +35,21 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
   if (!isOpen || !user) return null;
 
   const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !token) return;
+    const rawFile = e.target.files?.[0];
+    if (!rawFile || !token) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-      showError('File is too large! Maximum size is 5MB.');
+    if (rawFile.size > 5 * 1024 * 1024) {
+      showError('File is too large! Maximum size is 5MB before compression.');
       return;
     }
 
-    const formData = new FormData();
-    formData.append('avatar', file);
-
     setUploading(true);
     try {
+      const { compressImage } = await import('../utils/imageCompression');
+      const blob = await compressImage(rawFile, 400, 400, 0.6); // Compress to max 400x400 with 60% quality
+
+      const formData = new FormData();
+      formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".jpg");
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
@@ -129,8 +131,8 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
             </div>
           )}
 
-          <div className="relative group">
-            <div className="w-24 h-24 rounded-full border-2 border-green-500/30 overflow-hidden bg-white/80 dark:bg-black/40 flex items-center justify-center relative">
+          <div className="relative group cursor-pointer" onClick={() => !user.isGuest && fileInputRef.current?.click()}>
+            <div className="w-24 h-24 rounded-full border-2 border-indigo-500/30 overflow-hidden bg-white/80 dark:bg-black/40 flex items-center justify-center relative">
               {displayAvatar ? (
                 <img src={displayAvatar} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
@@ -139,34 +141,42 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
                 </svg>
               )}
               {!user.isGuest && (
-                <div className="absolute inset-0 bg-slate-200 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 cursor-pointer">
-                  <button 
-                    onClick={() => fileInputRef.current?.click()} 
-                    disabled={uploading}
-                    className="text-[10px] font-bold text-slate-900 dark:text-white hover:text-green-400 uppercase"
-                  >
-                    Upload
-                  </button>
-                  {user.avatarUrl && (
-                    <button 
-                      onClick={handleAvatarRemove} 
-                      disabled={uploading}
-                      className="text-[10px] font-bold text-slate-900 dark:text-white hover:text-red-400 uppercase"
-                    >
-                      Remove
-                    </button>
-                  )}
+                <div className="absolute inset-0 bg-slate-200/80 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                  <span className="text-[10px] font-bold text-slate-900 dark:text-white uppercase">Change</span>
                 </div>
               )}
             </div>
+
             {!user.isGuest && (
-              <input 
-                type="file" 
-                accept="image/*" 
-                ref={fileInputRef} 
-                onChange={handleAvatarUpload} 
-                className="hidden" 
-              />
+              <>
+                <div className="absolute bottom-0 right-0 bg-indigo-500 text-white p-1.5 rounded-full shadow-lg border-2 border-white dark:border-slate-900 hover:bg-indigo-600 transition-colors">
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+
+                {user.avatarUrl && (
+                  <button 
+                    onClick={(e) => { e.stopPropagation(); handleAvatarRemove(); }} 
+                    disabled={uploading}
+                    className="absolute top-0 right-0 bg-slate-200 dark:bg-slate-700 text-red-500 p-1 rounded-full shadow-lg border-2 border-white dark:border-slate-900 hover:bg-red-500 hover:text-white transition-colors"
+                    title="Remove Avatar"
+                  >
+                    <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                )}
+
+                <input 
+                  type="file" 
+                  accept="image/*" 
+                  ref={fileInputRef} 
+                  onChange={handleAvatarUpload} 
+                  className="hidden" 
+                />
+              </>
             )}
           </div>
 

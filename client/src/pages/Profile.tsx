@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import { useAuthStore } from '../store/authStore';
+import { getAvatarUrl } from '../utils/avatar';
 
 export default function Profile() {
-  const { user, token } = useAuthStore();
+  const { user, token, updateUser } = useAuthStore();
   const navigate = useNavigate();
 
   const [friends, setFriends] = useState<any[]>([]);
@@ -13,6 +14,15 @@ export default function Profile() {
   const [friendError, setFriendError] = useState('');
   const [friendSuccess, setFriendSuccess] = useState('');
   const [friendToRemove, setFriendToRemove] = useState<any>(null);
+  
+  const [uploading, setUploading] = useState(false);
+  const [avatarError, setAvatarError] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const showAvatarError = (msg: string) => {
+    setAvatarError(msg);
+    setTimeout(() => setAvatarError(''), 4000);
+  };
 
   // Preferences State
   const [sfx, setSfx] = useState(true);
@@ -31,6 +41,65 @@ export default function Profile() {
     } else {
       localStorage.setItem('theme', 'dark');
       document.documentElement.classList.add('dark');
+    }
+  };
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile || !token) return;
+
+    if (rawFile.size > 5 * 1024 * 1024) {
+      showAvatarError('File is too large! Maximum size is 5MB.');
+      return;
+    }
+
+    setUploading(true);
+    try {
+      const { compressImage } = await import('../utils/imageCompression');
+      const blob = await compressImage(rawFile, 400, 400, 0.6);
+
+      const formData = new FormData();
+      formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".jpg");
+      
+      const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+      const res = await fetch(`${base}/api/user/avatar`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: formData
+      });
+      
+      if (res.ok) {
+        const data = await res.json();
+        updateUser({ avatarUrl: data.avatarUrl });
+      } else {
+        showAvatarError('Failed to upload avatar');
+      }
+    } catch (err) {
+      console.error(err);
+      showAvatarError('Error uploading avatar');
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleAvatarRemove = async () => {
+    if (!token) return;
+    setUploading(true);
+    try {
+      const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
+      const res = await fetch(`${base}/api/user/avatar`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      
+      if (res.ok) {
+        updateUser({ avatarUrl: '' });
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -137,12 +206,65 @@ export default function Profile() {
                 <div className="absolute bottom-0 left-0 w-24 h-24 lg:w-32 lg:h-32 bg-blue-500/10 rounded-full blur-[40px] pointer-events-none" />
 
                 <div className="relative mb-4 lg:mb-6">
-                  <div className="w-20 h-20 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative transition-all">
-                    <img src={user.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
+                  <div 
+                    className={`group w-20 h-20 lg:w-32 lg:h-32 rounded-full border-4 border-white dark:border-slate-800 shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.05)] bg-slate-100 dark:bg-slate-800 z-10 relative transition-all ${!isGuest ? 'cursor-pointer' : ''}`}
+                    onClick={() => !isGuest && fileInputRef.current?.click()}
+                  >
+                    <div className="w-full h-full rounded-full overflow-hidden relative">
+                      <img src={getAvatarUrl(user.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
+                      {!isGuest && (
+                        <div className="absolute inset-0 bg-slate-200/80 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                          <span className="text-xs font-bold text-slate-900 dark:text-white uppercase">Change</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {!isGuest && (
+                      <>
+                        <div className="absolute bottom-0 right-0 bg-indigo-500 text-white p-1.5 lg:p-2 rounded-full shadow-lg border-2 border-white dark:border-slate-800 hover:bg-indigo-600 transition-colors z-20">
+                          <svg className="w-4 h-4 lg:w-5 lg:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                        </div>
+
+                        {user.avatarUrl && (
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); handleAvatarRemove(); }} 
+                            disabled={uploading}
+                            className="absolute top-0 right-0 bg-slate-200 dark:bg-slate-700 text-red-500 p-1 lg:p-1.5 rounded-full shadow-lg border-2 border-white dark:border-slate-800 hover:bg-red-500 hover:text-white transition-colors z-20"
+                            title="Remove Avatar"
+                          >
+                            <svg className="w-3 h-3 lg:w-4 lg:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                          </button>
+                        )}
+                      </>
+                    )}
                   </div>
+
+                  {!isGuest && (
+                    <input 
+                      type="file" 
+                      accept="image/*" 
+                      ref={fileInputRef} 
+                      onChange={handleAvatarUpload} 
+                      className="hidden" 
+                    />
+                  )}
                   {/* Status indicator */}
-                  <div className="absolute bottom-0.5 right-0.5 lg:bottom-2 lg:right-2 w-4 h-4 lg:w-6 lg:h-6 bg-green-500 border-2 lg:border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm transition-all" title="Online" />
+                  {/* <div className="absolute bottom-0.5 right-0.5 lg:bottom-2 lg:right-2 w-4 h-4 lg:w-6 lg:h-6 bg-green-500 border-2 lg:border-4 border-white dark:border-slate-900 rounded-full z-20 shadow-sm transition-all" title="Online" /> */}
                 </div>
+
+                {avatarError && (
+                  <div className="mb-4 px-4 py-2 bg-red-500/10 border border-red-500/20 rounded-xl flex items-center gap-2 animate-[pulse_2s_ease-in-out_infinite]">
+                    <svg className="w-4 h-4 text-red-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span className="text-xs font-semibold text-red-400">{avatarError}</span>
+                  </div>
+                )}
 
                 <div className="z-10 w-full flex flex-col items-center">
                   <h2 className="text-2xl lg:text-3xl font-black text-slate-900 dark:text-white drop-shadow-sm tracking-tight truncate max-w-full mb-2 lg:mb-3">
@@ -225,7 +347,7 @@ export default function Profile() {
                         {requests.map((req, i) => (
                           <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-white/60 dark:bg-slate-800 border border-indigo-500/20">
                             <div className="flex items-center gap-3">
-                              <img src={req.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${req.username}`} className="w-8 h-8 rounded-full" alt={req.username} />
+                              <img src={getAvatarUrl(req.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${req.username}`} className="w-8 h-8 rounded-full" alt={req.username} />
                               <div className="font-bold text-sm text-slate-900 dark:text-white truncate max-w-[80px]">{req.username}</div>
                             </div>
                             <div className="flex gap-1.5 shrink-0">
@@ -251,7 +373,7 @@ export default function Profile() {
                       ) : (
                         friends.map((friend, i) => (
                           <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors group">
-                            <img src={friend.avatarUrl || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-8 h-8 rounded-full" alt={friend.username} />
+                            <img src={getAvatarUrl(friend.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-8 h-8 rounded-full" alt={friend.username} />
                             <div className="font-bold text-sm text-slate-900 dark:text-white truncate flex-1">{friend.username}</div>
                             <button
                               onClick={() => setFriendToRemove(friend)}
