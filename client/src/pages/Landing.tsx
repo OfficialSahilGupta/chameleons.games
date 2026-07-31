@@ -447,8 +447,12 @@ export default function Landing() {
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
-    // Generate a unique session ID for this browser tab
-    const sessionId = Math.random().toString(36).substring(2, 15);
+    // Generate or retrieve a unique session ID for this browser tab
+    let sessionId = sessionStorage.getItem('visitor_session_id');
+    if (!sessionId) {
+      sessionId = Math.random().toString(36).substring(2, 15);
+      sessionStorage.setItem('visitor_session_id', sessionId);
+    }
     
     const fetchStats = async () => {
       try {

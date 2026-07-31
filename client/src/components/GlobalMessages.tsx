@@ -141,6 +141,9 @@ export default function GlobalMessages() {
     sock.on('user:offline', ({ userId }: { userId: string }) => {
       setOnlineUsers(prev => { const n = new Set(prev); n.delete(String(userId)); return n; });
     });
+    sock.on('friends:online_list', ({ onlineFriends }: { onlineFriends: string[] }) => {
+      setOnlineUsers(new Set(onlineFriends.map(String)));
+    });
   }, [token]);
 
   // Fetch friends

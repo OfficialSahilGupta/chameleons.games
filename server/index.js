@@ -146,9 +146,21 @@ io.on('connection', (socket) => {
         const me = await User.findById(socket.user.id).select('friends').lean();
         if (me?.friends?.length) {
           const onlinePayload = { userId: String(socket.user.id) };
+          const onlineFriends = [];
+          
           for (const friendId of me.friends) {
+            // Tell this friend that I am online
             io.to(`user:${friendId}`).emit('user:online', onlinePayload);
+            
+            // Check if this friend is online so I know
+            const friendRoom = io.sockets.adapter.rooms.get(`user:${friendId}`);
+            if (friendRoom && friendRoom.size > 0) {
+              onlineFriends.push(String(friendId));
+            }
           }
+          
+          // Tell the newly connected socket which of their friends are currently online
+          socket.emit('friends:online_list', { onlineFriends });
         }
       } catch (e) { /* silent */ }
     })();
