@@ -750,7 +750,7 @@ export default function Landing() {
                 ))}
               </div>
               <div className="flex gap-3">
-                <a href="#" className="flex items-center gap-1.5 bg-[#5865F2]/10 text-[#5865F2] hover:bg-[#5865F2]/20 transition-colors px-3 py-1.5 rounded-lg text-[10px] font-bold border border-[#5865F2]/20">
+                <a href="https://discord.gg/XJ3r6zZG3c" target="_blank" rel="noreferrer" className="flex items-center gap-1.5 bg-[#5865F2]/10 text-[#5865F2] hover:bg-[#5865F2]/20 transition-colors px-3 py-1.5 rounded-lg text-[10px] font-bold border border-[#5865F2]/20">
                   <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
                   Discord
                 </a>
@@ -762,7 +762,7 @@ export default function Landing() {
             </motion.div>
 
             {/* Desktop Community Strip */}
-            <motion.div className="hidden sm:flex mt-6 pt-6 border-t border-slate-200/50 dark:border-white/5 items-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
+            <motion.div className="hidden lg:flex mt-6 pt-6 border-t border-slate-200/50 dark:border-white/5 items-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>
               <div className="flex -space-x-3">
                 {['Aria', 'Blaze', 'Nova'].map((seed, i) => (
                   <img key={seed} src={`https://api.dicebear.com/7.x/notionists/svg?seed=${seed}&backgroundColor=e2e8f0`} className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 shadow-sm" alt="player avatar" width="40" height="40" loading="lazy" />
