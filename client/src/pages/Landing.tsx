@@ -679,7 +679,7 @@ export default function Landing() {
             </div>
             
             <div className="mb-3 sm:mb-5">
-              <motion.h1 className="font-display flex flex-col" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35, ...easeOut }}>
+              <h1 className="font-display flex flex-col slide-in-bottom">
                 <span className="block text-sm sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">
                   {!token ? "WHO IS THE" : (user?.isGuest ? "WELCOME BACK," : "READY FOR YOUR NEXT MISSION,")}
                 </span>
@@ -687,11 +687,10 @@ export default function Landing() {
                   style={{ filter: 'drop-shadow(0 0 20px rgba(34,197,94,0.15))' }}>
                   {!token ? "CHAMELEON?" : (user?.isGuest ? `AGENT ${user?.username?.toUpperCase()}` : `${user?.username?.toUpperCase()}`)}
                 </span>
-              </motion.h1>
+              </h1>
             </div>
             
-            <motion.p className="text-[13px] sm:text-base lg:text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-6 sm:mb-8"
-              initial={{ opacity: 0, filter: 'blur(8px)' }} animate={{ opacity: 1, filter: 'blur(0px)' }} transition={{ delay: 0.6, duration: 0.8 }}>
+            <p className="text-[13px] sm:text-base lg:text-lg text-slate-500 dark:text-gray-400 max-w-xl leading-relaxed mb-6 sm:mb-8 slide-in-bottom" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
               {!token ? (
                 <>One secret word. One imposter with no idea. <strong className="text-green-600 dark:text-green-400 font-bold">Blend in. Deceive. Survive.</strong> Or unmask the liar before they steal the win. Experience the ultimate party game of deduction, trust, and beautiful betrayal.</>
               ) : (user?.isGuest ? (
@@ -699,7 +698,7 @@ export default function Landing() {
               ) : (
                 <>Your operative dashboard is ready. <strong className="text-green-600 dark:text-green-400 font-bold">Review your stats</strong> or jump straight into the next match and continue your climb up the ranks.</>
               ))}
-            </motion.p>
+            </p>
 
             <motion.div className="flex flex-row flex-wrap gap-2 sm:gap-3 mb-5 justify-start" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}>
               {!token ? (
