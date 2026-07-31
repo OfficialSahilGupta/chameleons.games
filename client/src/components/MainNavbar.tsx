@@ -21,9 +21,17 @@ export default function MainNavbar({ title }: MainNavbarProps) {
               <path d="M 75,10 C 95,0 100,25 85,35 Z" fill="currentColor" stroke="none"/>
             </svg>
           </div>
-          <div className="font-display text-lg sm:text-xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 uppercase hidden md:block">
+          <div className={`font-display text-lg sm:text-xl tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-slate-600 dark:from-white dark:to-slate-300 uppercase ${title ? 'hidden md:block' : 'hidden md:block'}`}>
             CHAMELEONS
           </div>
+          {title && (
+            <>
+              <div className="hidden md:block text-slate-300 dark:text-slate-600 font-light mx-1">/</div>
+              <div className="font-display text-base sm:text-lg tracking-[0.15em] text-slate-700 dark:text-slate-200 uppercase">
+                {title}
+              </div>
+            </>
+          )}
         </div>
         
         {/* Separator */}
