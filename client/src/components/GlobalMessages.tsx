@@ -145,11 +145,16 @@ export default function GlobalMessages() {
       setOnlineUsers(new Set(onlineFriends.map(String)));
     };
 
+    const handleStatsUpdate = ({ online }: { online: number }) => {
+      useUIStore.getState().setOnlineCount(online);
+    };
+
     sock.on('dm:receive', handleReceive);
     sock.on('dm:reaction_update', handleReaction);
     sock.on('user:online', handleOnline);
     sock.on('user:offline', handleOffline);
     sock.on('friends:online_list', handleOnlineList);
+    sock.on('stats:update', handleStatsUpdate);
 
     return () => {
       sock.off('dm:receive', handleReceive);
@@ -157,6 +162,7 @@ export default function GlobalMessages() {
       sock.off('user:online', handleOnline);
       sock.off('user:offline', handleOffline);
       sock.off('friends:online_list', handleOnlineList);
+      sock.off('stats:update', handleStatsUpdate);
     };
   }, [token]);
 

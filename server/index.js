@@ -108,26 +108,56 @@ const Round = require('./models/Round');
 const activeSessions = new Map();
 
 // Cleanup stale sessions every 10 seconds
+const broadcastStats = async () => {
+  try {
+    let onlineCount = 0;
+    if (redisClient.isReady) {
+      const cutoff = Date.now() - 12000;
+      await redisClient.zRemRangeByScore('active_sessions', '-inf', cutoff);
+      onlineCount = await redisClient.zCard('active_sessions');
+    } else {
+      onlineCount = activeSessions.size;
+    }
+    io.emit('stats:update', { online: onlineCount });
+  } catch(e) {}
+};
+
 setInterval(() => {
   const now = Date.now();
   for (const [id, time] of activeSessions.entries()) {
-    if (now - time > 20000) activeSessions.delete(id);
+    if (now - time > 12000) activeSessions.delete(id);
   }
-}, 10000);
+  broadcastStats();
+}, 3000);
 
-app.post('/api/stats/ping', (req, res) => {
-  const sessionId = req.body?.sessionId || req.ip;
-  activeSessions.set(sessionId, Date.now());
-  res.json({ success: true });
+app.post('/api/stats/ping', async (req, res) => {
+  try {
+    const sessionId = req.body?.sessionId || req.ip;
+    if (redisClient.isReady) {
+      await redisClient.zAdd('active_sessions', [{ score: Date.now(), value: sessionId }]);
+    } else {
+      activeSessions.set(sessionId, Date.now());
+    }
+    res.json({ success: true });
+  } catch (err) {
+    res.json({ success: false });
+  }
 });
 
 app.get('/api/stats', async (req, res) => {
   try {
     const roundsCount = await Round.countDocuments();
-    // Guarantee at least 1 online user if they just pinged, or just rely on size
-    res.json({ online: activeSessions.size, gamesPlayed: roundsCount });
+    let onlineCount = 0;
+    if (redisClient.isReady) {
+      const cutoff = Date.now() - 12000;
+      await redisClient.zRemRangeByScore('active_sessions', '-inf', cutoff);
+      onlineCount = await redisClient.zCard('active_sessions');
+    } else {
+      onlineCount = activeSessions.size;
+    }
+    res.json({ online: onlineCount, gamesPlayed: roundsCount });
   } catch (err) {
-    res.json({ online: activeSessions.size, gamesPlayed: 10000 });
+    res.json({ online: activeSessions.size || 1, gamesPlayed: 10000 });
   }
 });
 

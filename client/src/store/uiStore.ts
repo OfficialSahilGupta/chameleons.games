@@ -7,6 +7,8 @@ interface UIState {
   unreadCount: number;
   incrementUnread: () => void;
   clearUnread: () => void;
+  onlineCount: number | null;
+  setOnlineCount: (count: number) => void;
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -15,5 +17,7 @@ export const useUIStore = create<UIState>((set) => ({
   setMessagesOpen: (open) => set({ isMessagesOpen: open }),
   unreadCount: 0,
   incrementUnread: () => set((state) => ({ unreadCount: state.unreadCount + 1 })),
-  clearUnread: () => set({ unreadCount: 0 })
+  clearUnread: () => set({ unreadCount: 0 }),
+  onlineCount: null,
+  setOnlineCount: (count) => set({ onlineCount: count })
 }));

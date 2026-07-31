@@ -20,6 +20,7 @@ class GameEngine {
     const playersWithScores = room.players.map(p => ({
       id: p.userId._id.toString(),
       username: p.userId.username,
+      avatarUrl: p.userId.avatarUrl,
       score: 0,
       isOnline: true
     }));

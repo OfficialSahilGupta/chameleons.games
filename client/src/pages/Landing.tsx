@@ -467,7 +467,7 @@ export default function Landing() {
         });
         
         // Fetch real stats
-        const res = await fetch(statsUrl);
+        const res = await fetch(statsUrl, { cache: 'no-store' });
         const data = await res.json();
         if (typeof data.online === 'number') {
           setOnlineCount(data.online);
@@ -481,7 +481,7 @@ export default function Landing() {
     };
     
     fetchStats();
-    const int = setInterval(fetchStats, 10000);
+    const int = setInterval(fetchStats, 5000);
     return () => clearInterval(int);
   }, []);
 

@@ -9,17 +9,28 @@ import { useUIStore } from '../store/uiStore';
 
 export default function SidebarMenu({}: SidebarMenuProps = {}) {
   const [isOpen, setIsOpen] = useState(false);
-  const [onlineCount, setOnlineCount] = useState<number | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
-  const { toggleMessages, unreadCount } = useUIStore();
+  const { toggleMessages, unreadCount, onlineCount, setOnlineCount } = useUIStore();
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
+        const pingUrl = import.meta.env.PROD ? '/api/stats/ping' : `http://${window.location.hostname}:4001/api/stats/ping`;
+        let sessionId = sessionStorage.getItem('visitor_session_id');
+        if (!sessionId) {
+          sessionId = 'sess_' + Math.random().toString(36).substr(2, 9);
+          sessionStorage.setItem('visitor_session_id', sessionId);
+        }
+        await fetch(pingUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId })
+        });
+
         const statsUrl = import.meta.env.PROD ? '/api/stats' : `http://${window.location.hostname}:4001/api/stats`;
-        const res = await fetch(statsUrl);
+        const res = await fetch(statsUrl, { cache: 'no-store' });
         const data = await res.json();
         if (typeof data.online === 'number') {
           setOnlineCount(data.online);
@@ -29,7 +40,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
       }
     };
     fetchStats();
-    const interval = setInterval(fetchStats, 15000);
+    const interval = setInterval(fetchStats, 5000);
     return () => clearInterval(interval);
   }, []);
 
