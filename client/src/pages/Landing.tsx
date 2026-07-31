@@ -767,9 +767,9 @@ export default function Landing() {
                 {['Aria', 'Blaze', 'Nova'].map((seed, i) => (
                   <img key={seed} src={`https://api.dicebear.com/7.x/notionists/svg?seed=${seed}&backgroundColor=e2e8f0`} className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 shadow-sm" alt="player avatar" width="40" height="40" loading="lazy" />
                 ))}
-                <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#5865F2] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Discord">
+                <a href="https://discord.gg/XJ3r6zZG3c" target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#5865F2] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Discord">
                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/></svg>
-                </div>
+                </a>
                 <div className="w-10 h-10 rounded-full border-2 border-slate-50 dark:border-slate-900 bg-[#FF4500] flex items-center justify-center text-white shadow-sm hover:-translate-y-1 transition-transform cursor-pointer" title="Join Reddit">
                    <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
                 </div>
@@ -782,7 +782,7 @@ export default function Landing() {
                   </span>
                   <span className="text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">Gaining Traction</span>
                 </div>
-                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Join our growing community on <strong className="text-[#5865F2] hover:underline cursor-pointer">Discord</strong> & <strong className="text-[#FF4500] hover:underline cursor-pointer">Reddit</strong></span>
+                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">Join our growing community on <a href="https://discord.gg/XJ3r6zZG3c" target="_blank" rel="noreferrer" className="text-[#5865F2] hover:underline cursor-pointer font-bold">Discord</a> & <strong className="text-[#FF4500] hover:underline cursor-pointer">Reddit</strong></span>
               </div>
             </motion.div>
           </div>
@@ -1058,10 +1058,16 @@ export default function Landing() {
             {/* Bottom Bar */}
             <div className="max-w-7xl mx-auto pt-4 lg:pt-6 border-t border-slate-200/60 dark:border-white/10 flex flex-col sm:flex-row justify-between items-center gap-2 lg:gap-4">
               <p className="text-[9px] lg:text-xs text-slate-400 dark:text-slate-600">© 2025 Chameleons • v2.2.0</p>
-              <button onClick={() => document.getElementById('footer-feedback')?.focus()} className="text-[9px] lg:text-xs text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-1.5 lg:gap-2">
-                <svg className="w-3 h-3 lg:w-3.5 lg:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                Send Feedback
-              </button>
+              <div className="flex items-center gap-4">
+                <a href="https://discord.gg/XJ3r6zZG3c" target="_blank" rel="noreferrer" aria-label="Join Discord" className="text-[9px] lg:text-xs text-slate-400 dark:text-slate-500 hover:text-[#5865F2] transition-colors flex items-center gap-1.5 lg:gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-3 h-3 lg:w-3.5 lg:h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                  Discord
+                </a>
+                <button onClick={() => document.getElementById('footer-feedback')?.focus()} className="text-[9px] lg:text-xs text-slate-400 dark:text-slate-500 hover:text-green-600 dark:hover:text-green-400 transition-colors flex items-center gap-1.5 lg:gap-2">
+                  <svg className="w-3 h-3 lg:w-3.5 lg:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Send Feedback
+                </button>
+              </div>
             </div>
           </footer>
         </div>

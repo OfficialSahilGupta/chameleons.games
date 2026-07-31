@@ -25,6 +25,7 @@ export function getDMSocket(token: string): Socket {
     : `http://${window.location.hostname}:4001`;
 
   dmSocket = io(url, {
+    withCredentials: true,
     auth: { token },
     transports: ['websocket', 'polling'],
   });
