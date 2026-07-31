@@ -62,7 +62,7 @@ export default function Profile() {
       formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".jpg");
       
       const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-      const res = await fetch(`${base}/api/user/avatar`, {
+      const res = await fetch(`${base}/api/user/avatar`, { credentials: 'include', 
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -88,7 +88,7 @@ export default function Profile() {
     setUploading(true);
     try {
       const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-      const res = await fetch(`${base}/api/user/avatar`, {
+      const res = await fetch(`${base}/api/user/avatar`, { credentials: 'include', 
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -107,7 +107,7 @@ export default function Profile() {
     if (!token) return;
     try {
       const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-      const res = await fetch(`${base}/api/user/friends`, {
+      const res = await fetch(`${base}/api/user/friends`, { credentials: 'include', 
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.ok) {
@@ -134,7 +134,7 @@ export default function Profile() {
 
     try {
       const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-      const res = await fetch(`${base}/api/user/friends/request`, {
+      const res = await fetch(`${base}/api/user/friends/request`, { credentials: 'include', 
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -157,7 +157,7 @@ export default function Profile() {
   const handleRespondRequest = async (senderId: string, action: 'accept' | 'reject') => {
     try {
       const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-      const res = await fetch(`${base}/api/user/friends/${action}`, {
+      const res = await fetch(`${base}/api/user/friends/${action}`, { credentials: 'include', 
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -589,7 +589,7 @@ export default function Profile() {
                 onClick={async () => {
                   const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
                   try {
-                    const res = await fetch(`${base}/api/user/friends/remove`, {
+                    const res = await fetch(`${base}/api/user/friends/remove`, { credentials: 'include', 
                       method: 'POST',
                       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
                       body: JSON.stringify({ friendId: friendToRemove._id })

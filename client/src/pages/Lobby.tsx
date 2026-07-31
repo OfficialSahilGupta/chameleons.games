@@ -33,7 +33,7 @@ export default function Lobby() {
       return;
     }
 
-    const newSocket = io(import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`, {
+    const newSocket = io(import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`, { withCredentials: true, 
       auth: { token },
     });
     

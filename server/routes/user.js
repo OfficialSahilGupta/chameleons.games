@@ -103,6 +103,10 @@ router.put('/username', authMiddleware, async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: '24h' }
     );
+    
+    if (req.session) {
+      req.session.user = { id: user._id, username: user.username, isGuest: user.isGuest };
+    }
 
     res.json({ message: 'Username updated', token, user });
   } catch (error) {

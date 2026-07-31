@@ -18,7 +18,7 @@ export default function About() {
     try {
       // Get base URL from environment or fallback to localhost
       const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:4001';
-      const res = await fetch(`${baseUrl}/api/feedback`, {
+      const res = await fetch(`${baseUrl}/api/feedback`, { credentials: 'include', 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

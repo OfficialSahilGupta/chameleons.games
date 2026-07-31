@@ -1,7 +1,14 @@
 const jwt = require('jsonwebtoken');
 
 module.exports = (socket, next) => {
-  // Client can send token in auth payload: io("url", { auth: { token: "..." } })
+  // 1) Check session via express-session
+  const session = socket.request.session;
+  if (session && session.user) {
+    socket.user = session.user;
+    return next();
+  }
+
+  // 2) Client can send token in auth payload: io("url", { auth: { token: "..." } })
   const token = socket.handshake.auth?.token;
 
   if (!token) {

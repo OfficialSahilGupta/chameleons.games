@@ -290,7 +290,7 @@ function LoginModalContent({ onSuccess }: { onSuccess: () => void }) {
     if (!alias.trim()) return;
     setLoading(true); setError(null);
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', { credentials: 'include', 
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: alias }),
       });
       const data = await res.json();
@@ -413,7 +413,7 @@ export default function Landing() {
     setFeedbackStatus('submitting');
     try {
       const baseUrl = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`);
-      const res = await fetch(`${baseUrl}/api/feedback`, {
+      const res = await fetch(`${baseUrl}/api/feedback`, { credentials: 'include', 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -456,7 +456,7 @@ export default function Landing() {
         const statsUrl = import.meta.env.PROD ? '/api/stats' : `http://${window.location.hostname}:4001/api/stats`;
         
         // Ping to register as an active visitor
-        await fetch(pingUrl, {
+        await fetch(pingUrl, { credentials: 'include', 
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ sessionId })
@@ -476,7 +476,7 @@ export default function Landing() {
       }
     };
     
-    fetchStats();
+    fetchStats(, { credentials: 'include' });
     const int = setInterval(fetchStats, 10000);
     return () => clearInterval(int);
   }, []);

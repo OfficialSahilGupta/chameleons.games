@@ -31,6 +31,8 @@ router.post('/guest', async (req, res) => {
 
     await guestUser.save();
     const token = generateToken(guestUser);
+    
+    req.session.user = { id: guestUser._id, username: guestUser.username, isGuest: guestUser.isGuest };
 
     res.json({ token, user: guestUser });
   } catch (err) {
@@ -76,6 +78,8 @@ router.post('/register', async (req, res) => {
 
     await user.save();
     const token = generateToken(user);
+    
+    req.session.user = { id: user._id, username: user.username, isGuest: user.isGuest };
 
     res.json({ token, user });
   } catch (err) {
@@ -100,9 +104,26 @@ router.post('/login', async (req, res) => {
     }
 
     const token = generateToken(user);
+    
+    req.session.user = { id: user._id, username: user.username, isGuest: user.isGuest };
+    
     res.json({ token, user });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// @route POST /api/auth/logout
+// @desc Logout
+router.post('/logout', (req, res) => {
+  if (req.session) {
+    req.session.destroy(err => {
+      if (err) return res.status(500).json({ message: 'Could not log out' });
+      res.clearCookie('connect.sid');
+      return res.json({ message: 'Logged out' });
+    });
+  } else {
+    res.json({ message: 'Logged out' });
   }
 });
 

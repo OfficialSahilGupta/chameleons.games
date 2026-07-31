@@ -55,7 +55,7 @@ export default function Room() {
     setGuestLoading(true);
     setGuestError('');
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/guest', { credentials: 'include', 
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: guestName }),
       });
@@ -73,7 +73,7 @@ export default function Room() {
       return;
     }
 
-    const newSocket = io(import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`, {
+    const newSocket = io(import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`, { withCredentials: true, 
       auth: { token },
     });
     setSocket(newSocket);

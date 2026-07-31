@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const WordCategory = require('../models/WordCategory');
+const Category = require('../models/Category');
 const wordBankService = require('../services/WordBankService');
 
 let mongoServer;
@@ -56,7 +56,7 @@ describe('WordBankService', () => {
     await wordBankService.addWord(cat._id, 'Banana');
     
     // Deactivate Banana
-    const category = await WordCategory.findById(cat._id);
+    const category = await Category.findById(cat._id);
     const banana = category.words.find(w => w.word === 'Banana');
     await wordBankService.updateWord(cat._id, banana._id, { isActive: false });
 

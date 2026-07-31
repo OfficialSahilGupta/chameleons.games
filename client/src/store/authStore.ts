@@ -30,7 +30,13 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       setAuth: (token, user) => set({ token, user }),
       updateUser: (updates) => set((state) => ({ user: state.user ? { ...state.user, ...updates } : null })),
-      logout: () => set({ token: null, user: null }),
+      logout: () => {
+        fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/auth/logout', { 
+          method: 'POST', 
+          credentials: 'include' 
+        }).catch(() => {});
+        set({ token: null, user: null });
+      },
     }),
     {
       name: 'auth-storage',

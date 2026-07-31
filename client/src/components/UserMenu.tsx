@@ -43,7 +43,7 @@ export default function UserMenu() {
     setIsSavingName(true);
     setError(null);
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/username', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/username', { credentials: 'include', 
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ newUsername: newName }),

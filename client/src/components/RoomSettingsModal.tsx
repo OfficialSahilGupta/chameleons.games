@@ -26,7 +26,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
 
   useEffect(() => {
     fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/categories')
-      .then(res => res.json())
+      .then(res => res.json(), { credentials: 'include' })
       .then(data => {
         const sortedData = data.sort((a: any, b: any) => {
           if (a.name === 'Marvel') return 1;

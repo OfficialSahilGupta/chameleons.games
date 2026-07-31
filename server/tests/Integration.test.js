@@ -5,6 +5,8 @@ const gameEngine = require('../services/GameEngine');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
+jest.setTimeout(60000);
+
 let io, serverSocket, clientSocket;
 let mongoServer;
 

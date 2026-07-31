@@ -22,8 +22,29 @@ if (!fs.existsSync(uploadsPath)) {
 }
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:3001',
+  credentials: true
+}));
 app.use(express.json());
+
+const session = require('express-session');
+const { RedisStore } = require('connect-redis');
+const redisClient = require('./redisClient');
+
+const sessionMiddleware = session({
+  store: new RedisStore({ client: redisClient }),
+  secret: process.env.JWT_SECRET || 'chameleons_secret_key',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: process.env.NODE_ENV === 'production',
+    httpOnly: true,
+    maxAge: 1000 * 60 * 60 * 24 * 30 // 30 days
+  }
+});
+
+app.use(sessionMiddleware);
 app.use('/api/uploads', express.static(uploadsPath));
 app.use('/uploads', express.static(uploadsPath));
 
@@ -54,7 +75,6 @@ const io = new Server(server, {
 
 // Setup Redis adapter for Socket.io
 const { createAdapter } = require('@socket.io/redis-adapter');
-const redisClient = require('./redisClient');
 const pubClient = redisClient.duplicate();
 const subClient = redisClient.duplicate();
 
@@ -71,6 +91,7 @@ const gameEngine = require('./services/GameEngine');
 const chatService = require('./services/ChatService');
 
 // Socket auth middleware
+io.engine.use(sessionMiddleware);
 io.use(socketAuthMiddleware);
 
 chatService.setIO(io);

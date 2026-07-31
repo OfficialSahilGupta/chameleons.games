@@ -28,7 +28,7 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
         // silently fail
       }
     };
-    fetchStats();
+    fetchStats(, { credentials: 'include' });
     const interval = setInterval(fetchStats, 15000);
     return () => clearInterval(interval);
   }, []);

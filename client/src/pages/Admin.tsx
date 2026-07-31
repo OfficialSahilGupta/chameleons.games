@@ -29,7 +29,7 @@ export default function Admin() {
 
   const fetchCategories = async () => {
     try {
-      const res = await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/admin/categories', {
+      const res = await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/admin/categories', { credentials: 'include', 
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -41,7 +41,7 @@ export default function Admin() {
 
   const fetchFeedbacks = async () => {
     try {
-      const res = await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/feedback', {
+      const res = await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/feedback', { credentials: 'include', 
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -61,7 +61,7 @@ export default function Admin() {
     e.preventDefault();
     if (!newCategoryName) return;
     try {
-      await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/admin/categories', {
+      await fetch((import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`) + '/api/admin/categories', { credentials: 'include', 
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ name: newCategoryName })
@@ -75,7 +75,7 @@ export default function Admin() {
 
   const toggleCategory = async (id: string, isActive: boolean) => {
     try {
-      await fetch(`${import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`}/api/admin/categories/${id}`, {
+      await fetch(`${import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`}/api/admin/categories/${id}`, { credentials: 'include', 
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ isActive: !isActive })
@@ -91,7 +91,7 @@ export default function Admin() {
     if (!selectedCategory || !newWordsInput) return;
     const wordsArray = newWordsInput.split(/[\n,]+/).map(w => w.trim()).filter(w => w);
     try {
-      await fetch(`${import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`}/api/admin/categories/${selectedCategory._id}/words`, {
+      await fetch(`${import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`}/api/admin/categories/${selectedCategory._id}/words`, { credentials: 'include', 
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ words: wordsArray })
@@ -108,7 +108,7 @@ export default function Admin() {
 
   const toggleWord = async (categoryId: string, wordId: string, isActive: boolean) => {
     try {
-      await fetch(`${import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`}/api/admin/categories/${categoryId}/words/${wordId}`, {
+      await fetch(`${import.meta.env.PROD ? "" : `http://${window.location.hostname}:4001`}/api/admin/categories/${categoryId}/words/${wordId}`, { credentials: 'include', 
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ isActive: !isActive })

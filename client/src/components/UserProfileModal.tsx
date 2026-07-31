@@ -19,7 +19,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
 
   useEffect(() => {
     if (isOpen && token) {
-      fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/profile', {
+      fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/profile', { credentials: 'include', 
         headers: { 'Authorization': `Bearer ${token}` }
       })
       .then(res => res.json())
@@ -50,7 +50,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
 
       const formData = new FormData();
       formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".jpg");
-      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', { credentials: 'include', 
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },
         body: formData
@@ -84,7 +84,7 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
     if (!token) return;
     setUploading(true);
     try {
-      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', { credentials: 'include', 
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });

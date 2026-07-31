@@ -148,7 +148,7 @@ export default function GlobalMessages() {
     if (!isMessagesOpen || !token) return;
     clearUnread();
     const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
-    fetch(`${base}/api/user/friends`, { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${base}/api/user/friends`, { credentials: 'include',  headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.json())
       .then(data => setFriends(data.friends || []))
       .catch(console.error);
