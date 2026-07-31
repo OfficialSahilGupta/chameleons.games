@@ -242,16 +242,6 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('room:toggleReady', async ({ code, isReady }, callback) => {
-    try {
-      await roomService.toggleReady(code, socket.user.id, isReady);
-      emitRoomState(code);
-      if (callback) callback({ success: true });
-    } catch (err) {
-      if (callback) callback({ success: false, message: err.message });
-    }
-  });
-
   socket.on('room:startGame', async ({ code }, callback) => {
     try {
       await roomService.startGame(code, socket.user.id);

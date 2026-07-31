@@ -26,7 +26,6 @@ const RoomSchema = new mongoose.Schema({
   players: [{
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     socketId: { type: String },
-    isReady: { type: Boolean, default: false },
     isConnected: { type: Boolean, default: true },
     isChameleon: { type: Boolean, default: false },
     hasSubmittedClue: { type: Boolean, default: false },

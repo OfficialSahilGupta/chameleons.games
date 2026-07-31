@@ -238,11 +238,6 @@ export default function Room() {
     (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(currentUserId)))
   );
   const myPlayer = room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId));
-  const isReady = myPlayer?.isReady;
-  
-  const handleToggleReady = () => {
-    socket?.emit('room:toggleReady', { code, isReady: !isReady });
-  };
 
   const handleUpdateSettings = (newSettings: any) => {
     if (!isHost) return;
@@ -282,8 +277,7 @@ export default function Room() {
     });
   };
 
-  const allReady = room.players.every((p: any) => p.isReady || p.userId._id === room.hostId._id);
-  const canStart = room.players.length >= room.settings.minPlayers && allReady;
+  const canStart = room.players.length >= room.settings.minPlayers;
 
   return (
     <div className="min-h-[100dvh] lg:h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-900 text-slate-900 dark:text-white relative lg:overflow-hidden font-sans flex flex-col pb-16 md:pb-0 md:pl-20">
@@ -430,12 +424,9 @@ export default function Room() {
                       )}
                     </div>
                   ) : room.status === 'lobby' && (
-                    <button
-                      onClick={handleToggleReady}
-                      className={`px-4 sm:px-8 py-2 sm:py-3 rounded-xl font-black text-[10px] sm:text-xs tracking-widest uppercase transition-all hover:scale-105 ${isReady ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500 shadow-[0_0_20px_rgba(234,179,8,0.2)]' : 'bg-green-500/20 text-green-400 border border-green-500 shadow-[0_0_20px_rgba(34,197,94,0.2)]'}`}
-                    >
-                      {isReady ? 'UNREADY' : 'READY UP'}
-                    </button>
+                    <div className="px-4 sm:px-8 py-2 sm:py-3 rounded-xl font-black text-[10px] sm:text-xs tracking-widest uppercase bg-slate-200/50 dark:bg-slate-800/50 text-slate-400 dark:text-gray-600 border border-slate-300 dark:border-white/10">
+                      WAITING FOR HOST
+                    </div>
                   )}
                 </div>
 
@@ -445,7 +436,7 @@ export default function Room() {
                     const isPlayerHost = String(p.userId._id || p.userId) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(p.userId._id || p.userId)));
                     const isSelected = String(selectedPlayerId) === String(p.userId._id || p.userId);
                     const playerUserIdStr = String(p.userId._id || p.userId);
-                    const canShowActions = isHost && String(currentUserId) !== playerUserIdStr && room.status === 'lobby';
+                    const canShowActions = isHost && String(currentUserId) !== playerUserIdStr;
                     
                     return (
                       <div 
@@ -500,9 +491,7 @@ export default function Room() {
                             {isPlayerHost ? (
                               <span className="text-yellow-400">Host</span>
                             ) : (
-                              <span className={p.isReady ? 'text-green-400' : 'text-slate-400 dark:text-gray-500'}>
-                                {p.isReady ? 'Ready' : 'Waiting'}
-                              </span>
+                              <span className="text-slate-400 dark:text-gray-500">Player</span>
                             )}
                           </div>
                           {canShowActions && (
@@ -625,7 +614,7 @@ export default function Room() {
         if (!targetPlayer) return null;
         const playerUserIdStr = selectedPlayerId;
         const isPlayerHost = String(targetPlayer.userId._id || targetPlayer.userId) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(targetPlayer.userId._id || targetPlayer.userId)));
-        const canAct = isHost && String(currentUserId) !== playerUserIdStr && room.status === 'lobby';
+        const canAct = isHost && String(currentUserId) !== playerUserIdStr;
         if (!canAct) return null;
         return (
           <>
