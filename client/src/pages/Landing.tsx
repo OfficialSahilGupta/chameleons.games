@@ -624,9 +624,9 @@ export default function Landing() {
 
       {/* Guest Sticky Banner */}
       {token && user?.isGuest && (
-        <div className="fixed top-[80px] sm:top-[90px] left-0 right-0 z-40 bg-slate-900/95 md:bg-slate-900/90 md:backdrop-blur-md border-b border-white/10 px-4 py-2 flex items-center justify-center gap-3">
-          <span className="text-xs font-bold text-slate-300">Playing as Guest. Your stats are temporary.</span>
-          <button onClick={() => navigate('/login')} className="text-xs font-black text-green-400 hover:text-green-300 underline underline-offset-4">Secure Account</button>
+        <div className="fixed top-[80px] sm:top-[88px] left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 backdrop-blur-md border border-white/10 rounded-full px-4 sm:px-6 py-2 flex items-center justify-center gap-2 sm:gap-3 shadow-xl w-max max-w-[90vw]">
+          <span className="text-[10px] sm:text-xs font-bold text-slate-300 truncate">Guest Mode. Stats won't be saved.</span>
+          <button onClick={() => navigate('/login')} className="text-[10px] sm:text-xs font-black text-green-400 hover:text-green-300 underline underline-offset-4 shrink-0">Secure Account</button>
         </div>
       )}
 
