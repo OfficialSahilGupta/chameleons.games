@@ -476,7 +476,7 @@ export default function Landing() {
       }
     };
     
-    fetchStats(, { credentials: 'include' });
+    fetchStats();
     const int = setInterval(fetchStats, 10000);
     return () => clearInterval(int);
   }, []);

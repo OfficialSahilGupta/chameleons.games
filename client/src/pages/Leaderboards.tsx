@@ -159,7 +159,7 @@ export default function Leaderboards() {
       .catch(() => setLoading(false));
   };
 
-  useEffect(() => { fetchLeaderboard(, { credentials: 'include' }); }, [role, rounds]);
+  useEffect(() => { fetchLeaderboard(); }, [role, rounds]);
 
   const activeLabel =
     rounds !== null ? `${rounds}-Round Games`
