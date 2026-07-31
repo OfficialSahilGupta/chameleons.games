@@ -101,23 +101,21 @@ export default function GlobalMessages() {
     return () => document.removeEventListener('click', handler);
   }, [showReactionPicker]);
 
-  // Register socket listeners once
+  // Register socket listeners
   useEffect(() => {
-    if (!token || listenerRegistered.current) return;
+    if (!token) return;
     const sock = getDMSocket(token);
-    listenerRegistered.current = true;
 
-    sock.on('dm:receive', (msg: Message) => {
+    const handleReceive = (msg: Message) => {
+      const selfId = myIdRef.current;
       const msgSenderId = String(msg.senderId);
       const msgReceiverId = String(msg.receiverId);
-      const currentFriend = activeFriendRef.current;
-      const currentFriendId = currentFriend ? String(currentFriend._id) : '';
-      const selfId = myIdRef.current;
+      const currentFriendId = activeFriendRef.current ? String(activeFriendRef.current._id) : null;
 
       const isForCurrentChat =
-        currentFriend &&
-        (msgSenderId === currentFriendId ||
-          (msgSenderId === selfId && msgReceiverId === currentFriendId));
+        (currentFriendId !== null) &&
+        ((msgSenderId === currentFriendId && msgReceiverId === selfId) ||
+         (msgSenderId === selfId && msgReceiverId === currentFriendId));
 
       if (isForCurrentChat) {
         setMessages(prev => {
@@ -127,23 +125,39 @@ export default function GlobalMessages() {
       } else if (msgSenderId !== selfId) {
         incrementUnread();
       }
-    });
+    };
 
-    sock.on('dm:reaction_update', ({ messageId, reactions }: { messageId: string; reactions: Reaction[] }) => {
+    const handleReaction = ({ messageId, reactions }: { messageId: string; reactions: Reaction[] }) => {
       setMessages(prev =>
         prev.map(m => String(m._id) === String(messageId) ? { ...m, reactions } : m)
       );
-    });
+    };
 
-    sock.on('user:online', ({ userId }: { userId: string }) => {
+    const handleOnline = ({ userId }: { userId: string }) => {
       setOnlineUsers(prev => new Set([...prev, String(userId)]));
-    });
-    sock.on('user:offline', ({ userId }: { userId: string }) => {
+    };
+
+    const handleOffline = ({ userId }: { userId: string }) => {
       setOnlineUsers(prev => { const n = new Set(prev); n.delete(String(userId)); return n; });
-    });
-    sock.on('friends:online_list', ({ onlineFriends }: { onlineFriends: string[] }) => {
+    };
+
+    const handleOnlineList = ({ onlineFriends }: { onlineFriends: string[] }) => {
       setOnlineUsers(new Set(onlineFriends.map(String)));
-    });
+    };
+
+    sock.on('dm:receive', handleReceive);
+    sock.on('dm:reaction_update', handleReaction);
+    sock.on('user:online', handleOnline);
+    sock.on('user:offline', handleOffline);
+    sock.on('friends:online_list', handleOnlineList);
+
+    return () => {
+      sock.off('dm:receive', handleReceive);
+      sock.off('dm:reaction_update', handleReaction);
+      sock.off('user:online', handleOnline);
+      sock.off('user:offline', handleOffline);
+      sock.off('friends:online_list', handleOnlineList);
+    };
   }, [token]);
 
   // Fetch friends
