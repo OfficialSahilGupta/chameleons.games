@@ -26,6 +26,7 @@ describe('GameEngine Unit Tests', () => {
     const mockGame = {
       code,
       phase: 'discussion',
+      settings: { votingSeconds: 30 },
       players: [{ id: 'u1' }, { id: 'u2' }],
       votes: [],
       timerTimeout: setTimeout(() => {}, 1000)
@@ -67,5 +68,32 @@ describe('GameEngine Unit Tests', () => {
     
     // All 3 voted, should trigger endVoting
     expect(engine.endVoting).toHaveBeenCalledWith(code);
+  });
+
+  test('handleClueSubmit should only send clue peek to chameleon when peekProviderId submits', () => {
+    const code = 'TEST3';
+    const mockGame = {
+      code,
+      phase: 'clue_writing',
+      chameleonId: 'u3',
+      peekProviderId: 'u2', // Pre-selected random villager
+      settings: { timerSeconds: 60 },
+      players: [{ id: 'u1', isOnline: true }, { id: 'u2', isOnline: true }, { id: 'u3', isOnline: true }],
+      clues: [],
+      timerTimeout: setTimeout(() => {}, 1000)
+    };
+    require('../services/GameEngine').ACTIVE_GAMES.set(code, mockGame);
+
+    // Villager 1 submits (NOT the peek provider)
+    engine.handleClueSubmit(code, 'u1', 'First clue');
+    expect(mockIo.to).not.toHaveBeenCalledWith('user:u3'); // Should not get peek
+
+    // Villager 2 submits (THE peek provider)
+    engine.handleClueSubmit(code, 'u2', 'Peek clue');
+    expect(mockIo.to).toHaveBeenCalledWith('user:u3');
+    expect(mockIo.emit).toHaveBeenCalledWith('clue:peek', {
+      fromUserId: 'u2',
+      text: 'Peek clue'
+    });
   });
 });

@@ -73,6 +73,12 @@ class GameEngine {
     game.chameleonId = chameleon.id;
     game.previousChameleonId = chameleon.id;
 
+    // Pre-select a random villager to provide the peek clue to the chameleon
+    const villagers = game.players.filter(p => p.id !== game.chameleonId);
+    if (villagers.length > 0) {
+      game.peekProviderId = villagers[Math.floor(Math.random() * villagers.length)].id;
+    }
+
     // 2. Pick Word and Board
     const enabledCategories = game.settings.enabledCategories;
     if (enabledCategories.length === 0) throw new Error('No categories enabled');
@@ -147,13 +153,11 @@ class GameEngine {
       const chameleonClue = game.clues.find(c => c.userId === game.chameleonId);
       if (!chameleonClue) {
         // Chameleon hasn't submitted yet, maybe send them a peek
-        // Only send the peek ONCE when the first villager submits a clue
-        const villagerClues = game.clues.filter(c => c.userId !== game.chameleonId);
-        if (villagerClues.length === 1) {
-          const peekClue = villagerClues[0];
+        // Only send the peek when the randomly pre-selected villager submits their clue
+        if (userId === game.peekProviderId) {
           this.io.to(`user:${game.chameleonId}`).emit('clue:peek', {
-            fromUserId: peekClue.userId,
-            text: peekClue.text
+            fromUserId: userId,
+            text: text
           });
         }
       }
