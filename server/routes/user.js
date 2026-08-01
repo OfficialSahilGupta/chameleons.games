@@ -116,14 +116,14 @@ router.put('/username', authMiddleware, async (req, res) => {
 });
 
 // Get Leaderboard
-// Query params: ?role=chameleon|villager  &rounds=5|10|15|20
+// Query params: ?role=chameleon|agent  &rounds=3|5|10|15
 router.get('/leaderboard', async (req, res) => {
   try {
     const { role, rounds } = req.query;
 
     let sortField = 'leaderboard.totalScore';
     if (role === 'chameleon') sortField = 'leaderboard.asChameleon.score';
-    else if (role === 'villager') sortField = 'leaderboard.asVillager.score';
+    else if (role === 'agent') sortField = 'leaderboard.asAgent.score';
     else if (rounds === '5') sortField = 'leaderboard.rounds5.score';
     else if (rounds === '10') sortField = 'leaderboard.rounds10.score';
     else if (rounds === '15') sortField = 'leaderboard.rounds15.score';

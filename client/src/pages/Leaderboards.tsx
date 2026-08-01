@@ -6,7 +6,7 @@ import MainNavbar from '../components/MainNavbar';
 
 const ROUND_OPTIONS = [3, 5, 10, 15] as const;
 type RoundOption = typeof ROUND_OPTIONS[number];
-type RoleFilter = 'all' | 'chameleon' | 'villager';
+type RoleFilter = 'all' | 'chameleon' | 'agent';
 
 interface LeaderboardEntry {
   _id: string;
@@ -15,7 +15,7 @@ interface LeaderboardEntry {
   leaderboard: {
     totalScore: number;
     asChameleon?: { score: number; wins: number; gamesPlayed: number };
-    asVillager?: { score: number; wins: number; gamesPlayed: number };
+    asAgent?: { score: number; wins: number; gamesPlayed: number };
     rounds3?: { score: number; wins: number; gamesPlayed: number };
     rounds5?: { score: number; wins: number; gamesPlayed: number };
     rounds10?: { score: number; wins: number; gamesPlayed: number };
@@ -27,22 +27,22 @@ function getScore(entry: LeaderboardEntry, role: RoleFilter, rounds: RoundOption
   const lb = entry.leaderboard || {};
   if (rounds !== null) return (lb[`rounds${rounds}` as keyof typeof lb] as any)?.score ?? 0;
   if (role === 'chameleon') return lb.asChameleon?.score ?? 0;
-  if (role === 'agent') return lb.asVillager?.score ?? 0;
-  return lb.totalScore ?? 0;
+  if (role === 'agent') return lb.asAgent?.score ?? 0;
+  return (lb.asChameleon?.score ?? 0) + (lb.asAgent?.score ?? 0);
 }
 function getWins(entry: LeaderboardEntry, role: RoleFilter, rounds: RoundOption | null): number {
   const lb = entry.leaderboard || {};
   if (rounds !== null) return (lb[`rounds${rounds}` as keyof typeof lb] as any)?.wins ?? 0;
   if (role === 'chameleon') return lb.asChameleon?.wins ?? 0;
-  if (role === 'agent') return lb.asVillager?.wins ?? 0;
-  return (lb.asChameleon?.wins ?? 0) + (lb.asVillager?.wins ?? 0);
+  if (role === 'agent') return lb.asAgent?.wins ?? 0;
+  return (lb.asChameleon?.wins ?? 0) + (lb.asAgent?.wins ?? 0);
 }
 function getGames(entry: LeaderboardEntry, role: RoleFilter, rounds: RoundOption | null): number {
   const lb = entry.leaderboard || {};
   if (rounds !== null) return (lb[`rounds${rounds}` as keyof typeof lb] as any)?.gamesPlayed ?? 0;
   if (role === 'chameleon') return lb.asChameleon?.gamesPlayed ?? 0;
-  if (role === 'agent') return lb.asVillager?.gamesPlayed ?? 0;
-  return (lb.asChameleon?.gamesPlayed ?? 0) + (lb.asVillager?.gamesPlayed ?? 0);
+  if (role === 'agent') return lb.asAgent?.gamesPlayed ?? 0;
+  return (lb.asChameleon?.gamesPlayed ?? 0) + (lb.asAgent?.gamesPlayed ?? 0);
 }
 
 /* ── SVG Icons ─────────────────────────────────────────── */

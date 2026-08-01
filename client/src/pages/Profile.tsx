@@ -187,7 +187,7 @@ export default function Profile() {
   const gamesPlayed = user.stats?.gamesPlayed || 0;
   const gamesWon = user.stats?.gamesWon || 0;
   const chameleonWins = user.leaderboard?.asChameleon?.wins || 0;
-  const agentWins = user.leaderboard?.asVillager?.wins || 0;
+  const agentWins = user.leaderboard?.asAgent?.wins || 0;
 
   return (
     <PageLayout title="Profile" fullWidth>

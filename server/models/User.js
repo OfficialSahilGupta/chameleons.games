@@ -35,7 +35,7 @@ const UserSchema = new mongoose.Schema({
       wins: { type: Number, default: 0 },
       gamesPlayed: { type: Number, default: 0 }
     },
-    asVillager: {
+    asAgent: {
       score: { type: Number, default: 0 },
       wins: { type: Number, default: 0 },
       gamesPlayed: { type: Number, default: 0 }

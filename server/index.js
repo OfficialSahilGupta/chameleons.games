@@ -272,6 +272,19 @@ io.on('connection', (socket) => {
     }
   });
 
+  socket.on('room:nextRound', async ({ code }, callback) => {
+    try {
+      const room = await roomService.getRoomByCode(code);
+      if (!room) throw new Error('Room not found');
+      const isHost = room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id._id ? id._id.toString() === socket.user.id : id.toString() === socket.user.id));
+      if (!isHost) throw new Error('Only the host can proceed to the next round');
+      engine.nextRound(code);
+      if (callback) callback({ success: true });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
   socket.on('room:startGame', async ({ code }, callback) => {
     try {
       await roomService.startGame(code, socket.user.id);
@@ -289,6 +302,17 @@ io.on('connection', (socket) => {
         console.error('[Rollback Error]', rollbackErr);
       }
       if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  socket.on('game:requestState', async ({ code }) => {
+    try {
+      const room = await roomService.getRoomByCode(code);
+      if (room && (room.status === 'in_progress' || room.status === 'finished')) {
+        engine.sendStateToUser(code, socket.id, socket.user.id);
+      }
+    } catch (err) {
+      console.error(err);
     }
   });
 

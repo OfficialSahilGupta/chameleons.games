@@ -74,10 +74,10 @@ class GameEngine {
     game.chameleonId = chameleon.id;
     game.previousChameleonId = chameleon.id;
 
-    // Pre-select a random villager to provide the peek clue to the chameleon
-    const villagers = game.players.filter(p => p.id !== game.chameleonId);
-    if (villagers.length > 0) {
-      game.peekProviderId = villagers[Math.floor(Math.random() * villagers.length)].id;
+    // Pre-select a random agent to provide the peek clue to the chameleon
+    const agents = game.players.filter(p => p.id !== game.chameleonId);
+    if (agents.length > 0) {
+      game.peekProviderId = agents[Math.floor(Math.random() * agents.length)].id;
     }
 
     // 2. Pick Word and Board
@@ -154,7 +154,7 @@ class GameEngine {
       const chameleonClue = game.clues.find(c => c.userId === game.chameleonId);
       if (!chameleonClue) {
         // Chameleon hasn't submitted yet, maybe send them a peek
-        // Only send the peek when the randomly pre-selected villager submits their clue
+        // Only send the peek when the randomly pre-selected agent submits their clue
         if (userId === game.peekProviderId) {
           this.io.to(`user:${game.chameleonId}`).emit('clue:peek', {
             fromUserId: userId,
@@ -163,9 +163,9 @@ class GameEngine {
         }
       }
     } else {
-      // If chameleon submits, broadcast to villagers
+      // If chameleon submits, broadcast to agents
       const player = game.players.find(p => p.id === userId);
-      // Villagers see live feed
+      // Agents see live feed
       game.players.forEach(p => {
         if (p.id !== game.chameleonId) {
           this.io.to(`user:${p.id}`).emit('clue:feed', {
@@ -177,7 +177,7 @@ class GameEngine {
       });
     }
 
-    // Villagers also broadcast feed to other villagers
+    // Agents also broadcast feed to other agents
     if (userId !== game.chameleonId) {
        const player = game.players.find(p => p.id === userId);
        game.players.forEach(p => {
@@ -319,7 +319,7 @@ class GameEngine {
     let eliminatedUser = game.players.find(p => p.id === eliminatedId);
     let eliminatedUsername = eliminatedUser ? eliminatedUser.username : 'Someone';
 
-    await chatService.addSystemMessage(roomCode, `${eliminatedUsername} was eliminated! They were ${isChameleonEliminated ? 'the Chameleon' : 'an innocent Villager'}.`);
+    await chatService.addSystemMessage(roomCode, `${eliminatedUsername} was eliminated! They were ${isChameleonEliminated ? 'the Chameleon' : 'an innocent Agent'}.`);
 
     if (isChameleonEliminated) {
       game.phase = 'chameleon_guess';
@@ -359,7 +359,7 @@ class GameEngine {
     // Scoring logic:
     //   Chameleon escapes (innocent eliminated)      → +100 for chameleon
     //   Chameleon caught but guesses word correctly  → +100 for chameleon (still escapes penalty)
-    //   Villagers catch chameleon (failed guess)     → +50 for every villager
+    //   Agents catch chameleon (failed guess)     → +50 for agents who voted correctly
     if (isChameleonEliminated) {
       if (chameleonGuessedCorrectly) {
         // Chameleon caught, but saved themselves by guessing the word → chameleon gets points
@@ -367,9 +367,14 @@ class GameEngine {
           if (p.id === game.chameleonId) p.score += 100;
         });
       } else {
-        // Villagers successfully caught the chameleon and it failed the guess → villagers win
+        // Agents successfully caught the chameleon and it failed the guess → agents win
         game.players.forEach(p => {
-          if (p.id !== game.chameleonId) p.score += 50;
+          if (p.id !== game.chameleonId) {
+            const playerVote = game.votes.find(v => v.voterId === p.id);
+            if (playerVote && playerVote.votedForId === game.chameleonId) {
+              p.score += 50;
+            }
+          }
         });
       }
     } else {
@@ -392,15 +397,20 @@ class GameEngine {
 
     this.broadcastState(roomCode, game, { eliminatedId, isChameleonEliminated, chameleonGuessedCorrectly });
 
-    // Move to next round or end game after delay
-    setTimeout(() => {
-      if (game.currentRoundNumber >= game.settings.roundCount) {
-        this.endGame(roomCode);
-      } else {
-        game.currentRoundNumber++;
-        this.startRound(roomCode);
-      }
-    }, 10000);
+    // We now wait for the host to trigger the next round manually via 'nextRound'
+  }
+
+  nextRound(roomCode) {
+    const game = ACTIVE_GAMES.get(roomCode);
+    if (!game) return;
+    if (game.phase !== 'reveal') return; // Ensure we only trigger next round from reveal phase
+
+    if (game.currentRoundNumber >= game.settings.roundCount) {
+      this.endGame(roomCode);
+    } else {
+      game.currentRoundNumber++;
+      this.startRound(roomCode);
+    }
   }
 
   async endGame(roomCode) {
@@ -438,7 +448,7 @@ class GameEngine {
         const playerScore = player.score || 0;
 
         // Determine win condition
-        // Chameleon wins if they scored 100 in this game; villager wins if they scored 50
+        // Chameleon wins if they scored 100 in this game; agent wins if they scored 50
         const won = playerScore > 0;
 
         // Ensure leaderboard sub-document exists
@@ -454,10 +464,11 @@ class GameEngine {
           user.leaderboard.asChameleon.gamesPlayed += 1;
           if (won) user.leaderboard.asChameleon.wins += 1;
         } else {
-          if (!user.leaderboard.asVillager) user.leaderboard.asVillager = { score: 0, wins: 0, gamesPlayed: 0 };
-          user.leaderboard.asVillager.score += playerScore;
-          user.leaderboard.asVillager.gamesPlayed += 1;
-          if (won) user.leaderboard.asVillager.wins += 1;
+          // Track as Agent
+          if (!user.leaderboard.asAgent) user.leaderboard.asAgent = { score: 0, wins: 0, gamesPlayed: 0 };
+          user.leaderboard.asAgent.score += playerScore;
+          user.leaderboard.asAgent.gamesPlayed += 1;
+          if (won) user.leaderboard.asAgent.wins += 1;
         }
 
         // Round-type stats

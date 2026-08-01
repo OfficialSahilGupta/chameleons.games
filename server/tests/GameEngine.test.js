@@ -76,7 +76,7 @@ describe('GameEngine Unit Tests', () => {
       code,
       phase: 'clue_writing',
       chameleonId: 'u3',
-      peekProviderId: 'u2', // Pre-selected random villager
+      peekProviderId: 'u2', // Pre-selected random agent
       settings: { timerSeconds: 60 },
       players: [{ id: 'u1', isOnline: true }, { id: 'u2', isOnline: true }, { id: 'u3', isOnline: true }],
       clues: [],
@@ -84,11 +84,11 @@ describe('GameEngine Unit Tests', () => {
     };
     require('../services/GameEngine').ACTIVE_GAMES.set(code, mockGame);
 
-    // Villager 1 submits (NOT the peek provider)
+    // Agent 1 submits (NOT the peek provider)
     engine.handleClueSubmit(code, 'u1', 'First clue');
     expect(mockIo.to).not.toHaveBeenCalledWith('user:u3'); // Should not get peek
 
-    // Villager 2 submits (THE peek provider)
+    // Agent 2 submits (THE peek provider)
     engine.handleClueSubmit(code, 'u2', 'Peek clue');
     expect(mockIo.to).toHaveBeenCalledWith('user:u3');
     expect(mockIo.emit).toHaveBeenCalledWith('clue:peek', {
