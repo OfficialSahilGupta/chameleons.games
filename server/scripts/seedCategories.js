@@ -20,7 +20,7 @@ async function seedCategories() {
       process.exit(1);
     }
 
-    const files = fs.readdirSync(dataDir).filter(f => f.endsWith('.json'));
+    const files = fs.readdirSync(dataDir).filter(f => f.endsWith('.json') && !f.startsWith('.'));
     
     if (files.length === 0) {
       console.log('No JSON files found in data directory.');
