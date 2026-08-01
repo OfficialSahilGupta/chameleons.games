@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Socket } from 'socket.io-client';
 import confetti from 'canvas-confetti';
 import { playTick, playDing, playSting, playWin } from '../utils/soundFx';
@@ -27,6 +27,12 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   const [clueFeed, setClueFeed] = useState<any[]>([]);
   const [submittedPlayers, setSubmittedPlayers] = useState<Set<string>>(new Set());
 
+  const [scoreDeltas, setScoreDeltas] = useState<Record<string, number>>({});
+  const [animatedScores, setAnimatedScores] = useState<Record<string, number>>({});
+  const [showDeltas, setShowDeltas] = useState(false);
+  const prevScoresRef = useRef<Record<string, number>>({});
+  const prevPhaseRef = useRef<string | null>(null);
+
   useEffect(() => {
     if (!socket) return;
     
@@ -34,6 +40,36 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
     socket.emit('game:requestState', { code });
 
     const handleGameState = (state: any) => {
+      const newScores: Record<string, number> = {};
+      if (state.players) {
+        state.players.forEach((p: any) => {
+          newScores[p.id] = p.score || 0;
+        });
+      }
+
+      if (state.phase === 'reveal' && prevPhaseRef.current !== 'reveal') {
+        const deltas: Record<string, number> = {};
+        if (state.players) {
+          state.players.forEach((p: any) => {
+            const prevScore = prevScoresRef.current[p.id] || 0;
+            deltas[p.id] = p.score - prevScore;
+          });
+        }
+        setScoreDeltas(deltas);
+        setShowDeltas(true);
+        setAnimatedScores({...prevScoresRef.current});
+        
+        setTimeout(() => {
+          setAnimatedScores(newScores);
+        }, 1500);
+      } else if (state.phase !== 'reveal') {
+        setShowDeltas(false);
+        setAnimatedScores(newScores);
+      }
+
+      prevScoresRef.current = newScores;
+      prevPhaseRef.current = state.phase;
+
       setGameState(state);
       if (state.endsAt) {
         const remaining = Math.max(0, Math.floor((state.endsAt - Date.now()) / 1000));
@@ -565,7 +601,31 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
               </form>
             ) : (
               <div className="animate-pulse">
-                <div className="text-4xl mb-4">🙈</div>
+                <div className="flex justify-center mb-4">
+                  <svg width="80" height="80" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-[0_0_10px_rgba(74,222,128,0.8)] animate-[pulse_2s_infinite]">
+                    <ellipse cx="48" cy="46" rx="26" ry="18" fill="url(#grad)" />
+                    <ellipse cx="20" cy="38" rx="14" ry="12" fill="url(#grad)" />
+                    <path d="M 14,28 C 16,18 22,16 24,26" fill="#15803d" />
+                    <circle cx="14" cy="36" r="6" fill="#bbf7d0" />
+                    <circle cx="14" cy="36" r="3.5" fill="#166534" />
+                    <circle cx="13" cy="35" r="1.2" fill="white" className="animate-[ping_2s_infinite]"/>
+                    <path d="M 8,42 Q 4,48 2,46 Q 0,44 2,43" stroke="#f87171" strokeWidth="2" fill="none" strokeLinecap="round"/>
+                    <path d="M 36,62 L 32,76 M 52,64 L 50,78 M 62,58 L 66,72 M 44,63 L 42,77" stroke="url(#grad)" strokeWidth="4" strokeLinecap="round"/>
+                    <path d="M 72,48 C 84,46 90,52 88,60 C 86,68 80,70 78,66" stroke="url(#grad)" strokeWidth="5" fill="none" strokeLinecap="round"/>
+                    <ellipse cx="50" cy="38" rx="6" ry="4" fill="#16a34a" opacity="0.5"/>
+                    <ellipse cx="62" cy="42" rx="5" ry="3.5" fill="#16a34a" opacity="0.5"/>
+                    <defs>
+                      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#22c55e">
+                          <animate attributeName="stop-color" values="#22c55e;#3b82f6;#a855f7;#ef4444;#eab308;#22c55e" dur="4s" repeatCount="indefinite" />
+                        </stop>
+                        <stop offset="100%" stopColor="#16a34a">
+                          <animate attributeName="stop-color" values="#16a34a;#1d4ed8;#7e22ce;#b91c1c;#ca8a04;#16a34a" dur="4s" repeatCount="indefinite" />
+                        </stop>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
                 <div className="font-bold text-xl text-yellow-500">The Chameleon is guessing...</div>
                 <div className="text-slate-400 dark:text-gray-500 mt-2 text-sm">Hold your breath!</div>
               </div>
@@ -661,7 +721,16 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                         )}
                         {p.username}
                       </span>
-                      <span className="text-lg font-black text-yellow-500 shrink-0 tabular-nums">{p.score}</span>
+                      <div className="flex items-center gap-3">
+                        {showDeltas && scoreDeltas[p.id] > 0 && (
+                          <span className="text-sm font-black text-green-500 animate-bounce drop-shadow-sm shrink-0">
+                            +{scoreDeltas[p.id]}
+                          </span>
+                        )}
+                        <span className="text-lg font-black text-yellow-500 shrink-0 tabular-nums transition-all duration-500">
+                          {showDeltas ? (animatedScores[p.id] ?? p.score) : p.score}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>

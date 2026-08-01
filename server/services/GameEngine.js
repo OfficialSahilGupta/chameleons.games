@@ -354,7 +354,7 @@ class GameEngine {
     this.endRound(roomCode, game.chameleonId, correct);
   }
 
-  async endRound(roomCode, eliminatedId, chameleonGuessedCorrectly) {
+  async endRound(roomCode, eliminatedId, chameleonGuessedCorrectly, chameleonLeftGame = false) {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
 
@@ -374,9 +374,13 @@ class GameEngine {
         // Agents successfully caught the chameleon and it failed the guess → agents win
         game.players.forEach(p => {
           if (p.id !== game.chameleonId) {
-            const playerVote = game.votes.find(v => v.voterId === p.id);
-            if (playerVote && playerVote.votedForId === game.chameleonId) {
+            if (chameleonLeftGame && !p.hasLeftRound) {
               p.score += 50;
+            } else {
+              const playerVote = game.votes.find(v => v.voterId === p.id);
+              if (playerVote && playerVote.votedForId === game.chameleonId) {
+                p.score += 50;
+              }
             }
           }
         });
@@ -636,7 +640,7 @@ class GameEngine {
     }
 
     if (chameleonLeft) {
-      this.endRound(roomCode, game.chameleonId, false);
+      this.endRound(roomCode, game.chameleonId, false, true);
     } else {
       this.broadcastState(roomCode, game);
       this.checkPhaseCompletion(roomCode);
