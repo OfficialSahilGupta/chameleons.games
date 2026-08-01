@@ -714,17 +714,17 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
             <div className="w-full flex flex-col md:flex-row gap-6 md:gap-8 pt-2">
               {/* Votes */}
               {gameState.votes && gameState.votes.length > 0 && (
-                <div className="flex flex-col items-center flex-1">
+                <div className="flex flex-col items-center flex-1 min-w-0">
                   <h4 className="text-xs md:text-sm font-black uppercase tracking-widest mb-3 text-slate-500 dark:text-slate-400">Vote Breakdown</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
                     {gameState.votes.map((v: any, idx: number) => {
                       const voter = gameState.players.find((p: any) => p.id === v.voterId);
                       const votedFor = gameState.players.find((p: any) => p.id === v.votedForId);
                       return (
-                        <div key={idx} className="flex items-center justify-center w-full h-full text-sm bg-slate-100 dark:bg-slate-900/60 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm whitespace-nowrap">
-                          <span onClick={(e) => { e.stopPropagation(); voter && onPlayerClick?.(voter.id, e); }} className="font-bold text-slate-700 dark:text-slate-200 cursor-pointer hover:text-amber-500 transition-colors">{voter?.username || 'Someone'}</span>
-                          <span className="text-slate-400 dark:text-slate-500 px-2 italic text-xs">voted for</span>
-                          <span onClick={(e) => { e.stopPropagation(); votedFor && onPlayerClick?.(votedFor.id, e); }} className="font-bold text-red-500 dark:text-red-400 cursor-pointer hover:text-amber-500 transition-colors">{votedFor?.username || 'Someone'}</span>
+                        <div key={idx} className="flex items-center justify-center w-full h-full text-xs sm:text-sm bg-slate-100 dark:bg-slate-900/60 py-2 px-2 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm min-w-0 overflow-hidden">
+                          <span onClick={(e) => { e.stopPropagation(); voter && onPlayerClick?.(voter.id, e); }} className="font-bold text-slate-700 dark:text-slate-200 cursor-pointer hover:text-amber-500 transition-colors truncate max-w-[40%]" title={voter?.username || 'Someone'}>{voter?.username || 'Someone'}</span>
+                          <span className="text-slate-400 dark:text-slate-500 px-1 sm:px-2 italic text-[9px] sm:text-xs shrink-0">voted for</span>
+                          <span onClick={(e) => { e.stopPropagation(); votedFor && onPlayerClick?.(votedFor.id, e); }} className="font-bold text-red-500 dark:text-red-400 cursor-pointer hover:text-amber-500 transition-colors truncate max-w-[40%]" title={votedFor?.username || 'Someone'}>{votedFor?.username || 'Someone'}</span>
                         </div>
                       );
                     })}
@@ -733,12 +733,12 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
               )}
     
               {/* Scores */}
-              <div className="flex flex-col items-center flex-1">
+              <div className="flex flex-col items-center flex-1 min-w-0">
                 <h4 className="text-xs md:text-sm font-black uppercase tracking-widest mb-3 text-slate-500 dark:text-slate-400">Scores</h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
                   {[...gameState.players].sort((a:any, b:any) => b.score - a.score).map((p: any) => (
-                    <div key={p.id} className="flex items-center justify-between w-full h-full text-sm bg-slate-100 dark:bg-slate-900/60 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm min-w-[150px]">
-                      <span onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }} className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 cursor-pointer hover:text-amber-500 transition-colors">
+                    <div key={p.id} className="flex items-center justify-between w-full h-full text-sm bg-slate-100 dark:bg-slate-900/60 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm min-w-0">
+                      <span onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }} className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2 cursor-pointer hover:text-amber-500 transition-colors min-w-0 truncate" title={p.username}>
                         {p.id === gameState.chameleonId && !gameState.isChameleonEliminated && (
                           <span title="Chameleon" className="shrink-0 bg-green-500/20 p-0.5 rounded">
                             <svg width="12" height="12" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
