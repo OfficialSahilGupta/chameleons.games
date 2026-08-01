@@ -423,10 +423,10 @@ class GameEngine {
 
     // Map roundCount to the leaderboard field key
     const roundKey = {
+      3: 'rounds3',
       5: 'rounds5',
       10: 'rounds10',
-      15: 'rounds15',
-      20: 'rounds20'
+      15: 'rounds15'
     }[roundCount] || null;
 
     for (const player of game.players) {
@@ -488,6 +488,8 @@ class GameEngine {
       votes: game.votes,
       players: game.players,
       settings: game.settings,
+      chameleonId: ['reveal', 'game_over'].includes(game.phase) ? game.chameleonId : null,
+      secretWord: ['reveal', 'game_over'].includes(game.phase) ? game.secretWord : null,
       ...extraPayload
     };
     

@@ -547,7 +547,12 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
           <div className={`bg-slate-50 dark:bg-gray-900 p-4 md:p-6 rounded-xl border border-slate-300 dark:border-gray-700 w-full max-w-xl shadow-lg shrink-0 ${gameState.isChameleonEliminated ? '' : 'animate-shake border-red-500'}`}>
             {gameState.isChameleonEliminated ? (
               <div className="flex flex-col gap-3">
-                <div className="text-green-400 text-xl md:text-2xl font-bold animate-pop-in">The Villagers caught the Chameleon!</div>
+                <div className="text-green-400 text-xl md:text-2xl font-bold animate-pop-in">
+                  The Villagers caught the Chameleon! 
+                  {gameState.chameleonId && (
+                    <span className="block mt-1 text-slate-700 dark:text-white">It was <span className="text-green-500">{gameState.players.find((p: any) => p.id === gameState.chameleonId)?.username}</span>!</span>
+                  )}
+                </div>
                 {gameState.chameleonGuessedCorrectly === true && (
                   <div className="text-red-400 text-lg md:text-xl font-bold mt-1 border-t border-slate-300 dark:border-gray-700 pt-3">
                     ...but the Chameleon correctly guessed the word!
@@ -562,8 +567,13 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             ) : (
               <div className="flex flex-col gap-3">
                 <div className="text-red-500 text-2xl md:text-3xl font-bold">The Chameleon Escaped!</div>
-                <div className="text-slate-500 dark:text-gray-400 text-base border-t border-slate-300 dark:border-gray-700 pt-3">
-                  The vote eliminated an innocent villager — the Chameleon remains hidden.
+                {gameState.chameleonId && (
+                  <div className="text-xl md:text-2xl font-bold mt-1 text-slate-700 dark:text-white border-t border-slate-300 dark:border-gray-700 pt-3">
+                    The Chameleon was <span className="text-green-500">{gameState.players.find((p: any) => p.id === gameState.chameleonId)?.username}</span>!
+                  </div>
+                )}
+                <div className="text-slate-500 dark:text-gray-400 text-base mt-2">
+                  The vote eliminated an innocent villager — the Chameleon won this round.
                 </div>
               </div>
             )}

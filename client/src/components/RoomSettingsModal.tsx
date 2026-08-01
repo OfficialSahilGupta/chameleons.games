@@ -164,7 +164,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
               <div>
                 <label className="block text-[10px] text-slate-500 dark:text-gray-400 font-bold tracking-widest uppercase mb-2">Number of Rounds</label>
                 <div className="grid grid-cols-4 gap-2">
-                  {[5, 10, 15, 20].map(n => (
+                  {[3, 5, 10, 15].map(n => (
                     <button
                       key={n}
                       type="button"

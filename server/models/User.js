@@ -41,10 +41,10 @@ const UserSchema = new mongoose.Schema({
       gamesPlayed: { type: Number, default: 0 }
     },
     // Per round-type breakdowns
+    rounds3: roundTypeSchema,
     rounds5: roundTypeSchema,
     rounds10: roundTypeSchema,
-    rounds15: roundTypeSchema,
-    rounds20: roundTypeSchema
+    rounds15: roundTypeSchema
   },
   createdAt: { type: Date, default: Date.now }
 });

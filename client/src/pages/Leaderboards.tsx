@@ -4,7 +4,7 @@ import { getAvatarUrl } from '../utils/avatar';
 import SidebarMenu from '../components/SidebarMenu';
 import MainNavbar from '../components/MainNavbar';
 
-const ROUND_OPTIONS = [5, 10, 15, 20] as const;
+const ROUND_OPTIONS = [3, 5, 10, 15] as const;
 type RoundOption = typeof ROUND_OPTIONS[number];
 type RoleFilter = 'all' | 'chameleon' | 'villager';
 
@@ -16,10 +16,10 @@ interface LeaderboardEntry {
     totalScore: number;
     asChameleon?: { score: number; wins: number; gamesPlayed: number };
     asVillager?: { score: number; wins: number; gamesPlayed: number };
+    rounds3?: { score: number; wins: number; gamesPlayed: number };
     rounds5?: { score: number; wins: number; gamesPlayed: number };
     rounds10?: { score: number; wins: number; gamesPlayed: number };
     rounds15?: { score: number; wins: number; gamesPlayed: number };
-    rounds20?: { score: number; wins: number; gamesPlayed: number };
   };
 }
 
