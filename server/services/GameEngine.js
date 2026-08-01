@@ -366,21 +366,25 @@ class GameEngine {
     //   Agents catch chameleon (failed guess)     → +50 for agents who voted correctly
     if (isChameleonEliminated) {
       if (chameleonGuessedCorrectly) {
-        // Chameleon caught, but saved themselves by guessing the word → chameleon gets points
+        // Chameleon caught, but saved themselves by guessing the word → chameleon gets 100 points
+        // Agents get 0 points. Chameleon DOES NOT get +50 points for their vote.
         game.players.forEach(p => {
-          if (p.id === game.chameleonId) p.score += 100;
+          if (String(p.id) === String(game.chameleonId)) {
+            p.score += 100;
+          }
         });
       } else {
         // Agents successfully caught the chameleon and it failed the guess → agents win
         game.players.forEach(p => {
-          if (p.id !== game.chameleonId) {
-            if (chameleonLeftGame && !p.hasLeftRound) {
+          // STRICT RULE: Chameleon never gets +50 points for catching the chameleon (even if they voted for themselves)
+          if (String(p.id) === String(game.chameleonId)) return;
+
+          if (chameleonLeftGame && !p.hasLeftRound) {
+            p.score += 50;
+          } else {
+            const playerVote = game.votes.find(v => v.voterId === p.id);
+            if (playerVote && playerVote.votedForId === game.chameleonId) {
               p.score += 50;
-            } else {
-              const playerVote = game.votes.find(v => v.voterId === p.id);
-              if (playerVote && playerVote.votedForId === game.chameleonId) {
-                p.score += 50;
-              }
             }
           }
         });

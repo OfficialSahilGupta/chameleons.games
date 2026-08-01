@@ -273,16 +273,30 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
 
   return (
     <div className="w-full h-full glass-panel rounded-2xl p-3 md:p-5 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
-      <div className="flex flex-row flex-wrap justify-between items-center mb-3 pb-3 border-b border-slate-300 dark:border-gray-700 gap-2 shrink-0">
-        <h2 className="text-2xl font-bold text-green-400">Round {gameState.currentRoundNumber}</h2>
-        <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
-          Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
-        </div>
-        {timeLeft > 0 && (
-          <div className={`text-xl md:text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
-            00:{timeLeft.toString().padStart(2, '0')}
-          </div>
+      <div className="flex flex-row flex-wrap justify-between items-center mb-3 pb-3 border-b border-slate-300 dark:border-gray-700 gap-2 shrink-0 relative">
+        <h2 className="text-2xl font-bold text-green-400 z-10">Round {gameState.currentRoundNumber}</h2>
+        
+        {gameState.phase === 'reveal' && (
+          <h3 className="absolute left-1/2 -translate-x-1/2 text-2xl md:text-3xl font-black text-slate-800 dark:text-white uppercase tracking-widest drop-shadow-md w-max z-0 hidden md:block">
+            Round Over
+          </h3>
         )}
+
+        <div className="flex items-center gap-3 z-10">
+          {gameState.phase === 'reveal' && (
+            <h3 className="text-lg font-black text-slate-800 dark:text-white uppercase tracking-widest md:hidden">
+              Round Over
+            </h3>
+          )}
+          <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
+            Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
+          </div>
+          {timeLeft > 0 && (
+            <div className={`text-xl md:text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
+              00:{timeLeft.toString().padStart(2, '0')}
+            </div>
+          )}
+        </div>
       </div>
 
       {gameState.phase === 'assigning_roles' && (
@@ -491,13 +505,13 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
           <div className="bg-slate-50 dark:bg-gray-900 p-3 md:p-4 rounded-xl border border-slate-300 dark:border-gray-700 shadow-sm mt-2 mb-2">
              {renderBoardGrid()}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
             {gameState.fullClues?.map((c: any) => {
               const p = gameState.players.find((player: any) => player.id === c.userId);
               return (
-                <div key={c.userId} className="bg-slate-200 dark:bg-gray-700 p-4 rounded-xl text-center border border-slate-300 dark:border-gray-600">
-                  <div className="font-bold text-blue-400 mb-2 text-sm">{p?.username}</div>
-                  <div className="text-lg italic">"{c.text}"</div>
+                <div key={c.userId} className="bg-slate-200 dark:bg-gray-700 p-2.5 rounded-lg text-center border border-slate-300 dark:border-gray-600">
+                  <div className="font-bold text-blue-500 dark:text-blue-400 mb-0.5 text-[10px] md:text-xs uppercase tracking-wider">{p?.username}</div>
+                  <div className="text-sm md:text-base italic font-medium">"{c.text}"</div>
                 </div>
               );
             })}
@@ -635,60 +649,65 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       )}
 
       {gameState.phase === 'reveal' && (
-        <div className="flex flex-col flex-1 w-full max-w-5xl mx-auto h-full overflow-hidden p-2 md:p-4">
-          <h3 className="text-2xl md:text-3xl font-black mb-2 shrink-0 text-center text-slate-800 dark:text-white uppercase tracking-widest drop-shadow-sm">Round Over</h3>
+        <div className="flex flex-col w-full max-w-5xl mx-auto h-full overflow-hidden p-2 md:p-4 items-center md:pt-4">
           
-          <div className="flex-1 overflow-y-auto no-scrollbar w-full flex flex-col gap-3 md:gap-4">
-            <div className={`shrink-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl p-4 md:p-6 rounded-2xl border border-slate-200 dark:border-gray-700 w-full shadow-xl flex flex-col items-center text-center ${gameState.isChameleonEliminated ? '' : 'animate-shake border-red-500/50'}`}>
+          <div className="w-full flex flex-col gap-4 max-w-4xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-200 dark:border-slate-700/50 rounded-3xl p-5 md:p-8 shadow-2xl flex-1 md:flex-initial overflow-y-auto no-scrollbar">
+            {/* Outcome Section */}
+            <div className={`flex flex-col items-center text-center pb-5 border-b border-slate-200 dark:border-slate-700/50 ${gameState.isChameleonEliminated ? '' : 'animate-shake'}`}>
               {gameState.isChameleonEliminated ? (
-                <div className="flex flex-col gap-2">
-                  <div className="text-green-500 dark:text-green-400 text-xl md:text-2xl font-black uppercase tracking-wide animate-pop-in">
+                <div className="flex flex-col gap-1.5 items-center">
+                  <div className="text-green-600 dark:text-green-400 text-2xl md:text-3xl font-black uppercase tracking-wide animate-pop-in drop-shadow-[0_0_15px_rgba(34,197,94,0.2)]">
                     The Agents caught the Chameleon! 
                   </div>
                   {gameState.chameleonId && (
                     <div className="text-lg md:text-xl font-bold text-slate-700 dark:text-white">
-                      It was <span className="text-green-500">{gameState.players.find((p: any) => p.id === gameState.chameleonId)?.username}</span>!
+                      It was <span className="text-green-500 drop-shadow-sm">{gameState.players.find((p: any) => p.id === gameState.chameleonId)?.username}</span>!
                     </div>
                   )}
                   {gameState.chameleonGuessedCorrectly === true && (
-                    <div className="text-red-500 dark:text-red-400 text-base md:text-lg font-bold mt-2 border-t border-slate-200 dark:border-gray-700 pt-3">
-                      ...but the Chameleon correctly guessed the word!
+                    <div className="text-red-500 dark:text-red-400 text-sm md:text-base font-bold mt-2">
+                      ...but they correctly guessed the secret word: <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black px-2.5 py-0.5 rounded-md shadow-[0_0_10px_rgba(168,85,247,0.4)] mx-1 text-base">{gameState.secretWord}</span>
                     </div>
                   )}
                   {gameState.chameleonGuessedCorrectly === false && (
-                    <div className="text-blue-500 dark:text-blue-400 text-base md:text-lg font-bold mt-2 border-t border-slate-200 dark:border-gray-700 pt-3">
-                      ...and the Chameleon failed to guess the word! The word was <span className="bg-yellow-200 dark:bg-yellow-900 text-yellow-900 dark:text-yellow-100 px-2 py-1 rounded">{gameState.secretWord}</span>!
+                    <div className="text-blue-500 dark:text-blue-400 text-sm md:text-base font-bold mt-2">
+                      ...and they failed to guess the secret word: <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black px-2.5 py-0.5 rounded-md shadow-[0_0_10px_rgba(168,85,247,0.4)] mx-1 text-base">{gameState.secretWord}</span>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="flex flex-col gap-2">
-                  <div className="text-red-500 text-xl md:text-2xl font-black uppercase tracking-wide">The Chameleon Escaped!</div>
+                <div className="flex flex-col gap-1.5 items-center">
+                  <div className="text-red-600 dark:text-red-500 text-2xl md:text-3xl font-black uppercase tracking-wide drop-shadow-[0_0_15px_rgba(239,68,68,0.2)]">The Chameleon Escaped!</div>
                   {gameState.chameleonId && (
                     <div className="text-lg md:text-xl font-bold text-slate-700 dark:text-white">
-                      The Chameleon was <span className="text-green-500">{gameState.players.find((p: any) => p.id === gameState.chameleonId)?.username}</span>!
+                      The Chameleon was <span className="text-green-500 drop-shadow-sm">{gameState.players.find((p: any) => p.id === gameState.chameleonId)?.username}</span>!
                     </div>
                   )}
-                  <div className="text-slate-500 dark:text-gray-400 text-sm md:text-base font-semibold mt-2 border-t border-slate-200 dark:border-gray-700 pt-3">
-                    The vote eliminated an innocent agent — the Chameleon won this round.
+                  <div className="text-slate-500 dark:text-slate-400 text-sm md:text-base font-semibold mt-2">
+                    {gameState.eliminatedId 
+                      ? "The vote eliminated an innocent agent. " 
+                      : "The vote was a tie or skipped. "}
+                    Secret word: <span className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black px-2.5 py-0.5 rounded-md shadow-[0_0_10px_rgba(168,85,247,0.4)] mx-1 text-base">{gameState.secretWord}</span>
                   </div>
                 </div>
               )}
             </div>
             
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 shrink-0 pb-4">
+            {/* Split Section for Votes and Scores */}
+            <div className="w-full flex flex-col md:flex-row gap-6 md:gap-8 pt-2">
+              {/* Votes */}
               {gameState.votes && gameState.votes.length > 0 && (
-                <div className="bg-slate-100/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 border border-slate-200 dark:border-gray-700 w-full flex flex-col">
-                  <h4 className="text-sm md:text-base font-black uppercase tracking-wider mb-3 text-slate-700 dark:text-gray-300 text-center">Vote Breakdown</h4>
-                  <div className="flex flex-col gap-1.5 overflow-y-auto no-scrollbar max-h-[30vh]">
+                <div className="flex flex-col items-center flex-1">
+                  <h4 className="text-xs md:text-sm font-black uppercase tracking-widest mb-3 text-slate-500 dark:text-slate-400">Vote Breakdown</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
                     {gameState.votes.map((v: any, idx: number) => {
                       const voter = gameState.players.find((p: any) => p.id === v.voterId);
                       const votedFor = gameState.players.find((p: any) => p.id === v.votedForId);
                       return (
-                        <div key={idx} className="flex justify-between items-center text-xs md:text-sm bg-white/50 dark:bg-slate-900/50 p-2 rounded-lg border border-slate-200 dark:border-white/5">
-                          <span className="font-bold text-slate-800 dark:text-gray-200 truncate">{voter?.username || 'Someone'}</span>
-                          <span className="text-slate-400 dark:text-gray-500 px-2 shrink-0 italic">voted for</span>
-                          <span className="font-bold text-red-500 truncate">{votedFor?.username || 'Someone'}</span>
+                        <div key={idx} className="flex items-center justify-center w-full h-full text-sm bg-slate-100 dark:bg-slate-900/60 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm whitespace-nowrap">
+                          <span className="font-bold text-slate-700 dark:text-slate-200">{voter?.username || 'Someone'}</span>
+                          <span className="text-slate-400 dark:text-slate-500 px-2 italic text-xs">voted for</span>
+                          <span className="font-bold text-red-500 dark:text-red-400">{votedFor?.username || 'Someone'}</span>
                         </div>
                       );
                     })}
@@ -696,15 +715,16 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                 </div>
               )}
     
-              <div className="bg-slate-100/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 border border-slate-200 dark:border-gray-700 w-full flex flex-col">
-                <h4 className="text-sm md:text-base font-black uppercase tracking-wider mb-3 text-slate-700 dark:text-gray-300 text-center">Scores</h4>
-                <div className="flex flex-col gap-2 overflow-y-auto no-scrollbar max-h-[30vh]">
+              {/* Scores */}
+              <div className="flex flex-col items-center flex-1">
+                <h4 className="text-xs md:text-sm font-black uppercase tracking-widest mb-3 text-slate-500 dark:text-slate-400">Scores</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
                   {[...gameState.players].sort((a:any, b:any) => b.score - a.score).map((p: any) => (
-                    <div key={p.id} className="flex justify-between items-center bg-white/50 dark:bg-slate-900/50 p-2 md:p-2.5 rounded-xl border border-slate-200 dark:border-white/5">
-                      <span className="font-bold flex items-center gap-2 text-sm md:text-base text-slate-800 dark:text-gray-200 truncate">
+                    <div key={p.id} className="flex items-center justify-between w-full h-full text-sm bg-slate-100 dark:bg-slate-900/60 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700/50 shadow-sm min-w-[150px]">
+                      <span className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
                         {p.id === gameState.chameleonId && !gameState.isChameleonEliminated && (
-                          <span title="Chameleon" className="shrink-0 bg-green-500/20 p-1 rounded-md">
-                            <svg width="14" height="14" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-[0_0_2px_rgba(74,222,128,0.5)]">
+                          <span title="Chameleon" className="shrink-0 bg-green-500/20 p-0.5 rounded">
+                            <svg width="12" height="12" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
                               <ellipse cx="48" cy="46" rx="26" ry="18" fill="#22c55e"/>
                               <ellipse cx="20" cy="38" rx="14" ry="12" fill="#16a34a"/>
                               <path d="M 14,28 C 16,18 22,16 24,26" fill="#15803d" />
@@ -721,13 +741,13 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
                         )}
                         {p.username}
                       </span>
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-2 pl-3">
                         {showDeltas && scoreDeltas[p.id] > 0 && (
-                          <span className="text-sm font-black text-green-500 animate-bounce drop-shadow-sm shrink-0">
+                          <span className="text-xs font-black text-green-500 animate-bounce drop-shadow-sm">
                             +{scoreDeltas[p.id]}
                           </span>
                         )}
-                        <span className="text-lg font-black text-yellow-500 shrink-0 tabular-nums transition-all duration-500">
+                        <span className="text-base font-black text-yellow-500 tabular-nums transition-all duration-500">
                           {showDeltas ? (animatedScores[p.id] ?? p.score) : p.score}
                         </span>
                       </div>
