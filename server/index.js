@@ -255,7 +255,15 @@ io.on('connection', (socket) => {
 
       // Send current game state if in progress
       if (room.status === 'in_progress' || room.status === 'finished') {
-        engine.sendStateToUser(code, socket.id, socket.user.id);
+        if (!engine.isGameActive(code)) {
+          // The in-memory game state was lost (e.g., server restart). Gracefully recover by resetting to lobby.
+          room.status = 'lobby';
+          room.currentRound = 0;
+          await room.save();
+          emitRoomState(code);
+        } else {
+          engine.sendStateToUser(code, socket.id, socket.user.id);
+        }
       }
     } catch (err) {
       if (callback) callback({ success: false, message: err.message });
@@ -310,7 +318,14 @@ io.on('connection', (socket) => {
     try {
       const room = await roomService.getRoomByCode(code);
       if (room && (room.status === 'in_progress' || room.status === 'finished')) {
-        engine.sendStateToUser(code, socket.id, socket.user.id);
+        if (!engine.isGameActive(code)) {
+          room.status = 'lobby';
+          room.currentRound = 0;
+          await room.save();
+          emitRoomState(code);
+        } else {
+          engine.sendStateToUser(code, socket.id, socket.user.id);
+        }
       }
     } catch (err) {
       console.error(err);
@@ -415,6 +430,10 @@ io.on('connection', (socket) => {
 
   socket.on('game:chameleonGuess', ({ code, guess }) => {
     engine.handleChameleonGuess(code, socket.user.id, guess);
+  });
+
+  socket.on('game:playWithoutOffline', ({ code }) => {
+    engine.playWithoutOffline(code);
   });
 
   // CHAT EVENTS

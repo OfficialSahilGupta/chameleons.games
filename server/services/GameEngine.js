@@ -58,6 +58,10 @@ class GameEngine {
     }
   }
 
+  isGameActive(roomCode) {
+    return ACTIVE_GAMES.has(roomCode);
+  }
+
   async startRound(roomCode) {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
@@ -540,10 +544,29 @@ class GameEngine {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
 
+    // Build sanitized state for this specific user
+    const sanitizedGame = {
+      phase: game.phase,
+      currentRoundNumber: game.currentRoundNumber,
+      category: game.category,
+      boardWords: game.boardWords,
+      clues: game.clues,
+      votes: game.votes,
+      players: game.players,
+      settings: game.settings,
+      chameleonId: ['reveal', 'game_over'].includes(game.phase) ? game.chameleonId : null,
+      secretWord: ['reveal', 'game_over'].includes(game.phase) ? game.secretWord : null,
+    };
+
+    // Always send the base state to the specific socket
+    this.io.to(socketId).emit('game:state', sanitizedGame);
+
     const player = game.players.find(p => p.id === userId);
     if (player) {
-      player.isOnline = true;
-      this.broadcastState(roomCode, game); // Update others that they are online
+      if (player.isOnline !== true) {
+        player.isOnline = true;
+        this.broadcastState(roomCode, game); // Update others that they are online
+      }
 
       // Send the specific private info back to them
       const isChameleon = game.chameleonId === userId;
@@ -571,20 +594,52 @@ class GameEngine {
   checkPhaseCompletion(roomCode) {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
-    const onlinePlayers = game.players.filter(p => p.isOnline !== false);
+    
+    // If any player is offline and not explicitly skipped yet, pause phase completion
+    const pendingOffline = game.players.filter(p => !p.isOnline && !p.hasLeftRound);
+    if (pendingOffline.length > 0) return;
+
+    const activePlayers = game.players.filter(p => !p.hasLeftRound);
     
     if (game.phase === 'clue_writing') {
-      const expectedClues = onlinePlayers.length;
+      const expectedClues = activePlayers.length;
       if (game.clues.length >= expectedClues) {
         clearTimeout(game.timerTimeout);
         this.endClueWriting(roomCode);
       }
     } else if (game.phase === 'voting') {
-      const expectedVotes = onlinePlayers.length;
+      const expectedVotes = activePlayers.length;
       if (game.votes.length >= expectedVotes) {
         clearTimeout(game.timerTimeout);
         this.endVoting(roomCode);
       }
+    }
+  }
+
+  playWithoutOffline(roomCode) {
+    const game = ACTIVE_GAMES.get(roomCode);
+    if (!game) return;
+
+    const pendingOffline = game.players.filter(p => !p.isOnline && !p.hasLeftRound);
+    let chameleonLeft = false;
+
+    for (const p of pendingOffline) {
+      p.hasLeftRound = true;
+      if (p.id === game.chameleonId) {
+        chameleonLeft = true;
+        const chatService = require('./ChatService');
+        chatService.addSystemMessage(roomCode, `The Chameleon (${p.username}) left the game!`);
+      } else {
+        const chatService = require('./ChatService');
+        chatService.addSystemMessage(roomCode, `${p.username} left the game.`);
+      }
+    }
+
+    if (chameleonLeft) {
+      this.endRound(roomCode, game.chameleonId, false);
+    } else {
+      this.broadcastState(roomCode, game);
+      this.checkPhaseCompletion(roomCode);
     }
   }
 }

@@ -33,7 +33,7 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
     // Request initial state on mount
     socket.emit('game:requestState', { code });
 
-    socket.on('game:state', (state) => {
+    const handleGameState = (state: any) => {
       setGameState(state);
       if (state.endsAt) {
         const remaining = Math.max(0, Math.floor((state.endsAt - Date.now()) / 1000));
@@ -74,37 +74,44 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
       if (state.phase === 'game_over') {
         confetti({ particleCount: 300, spread: 100, origin: { y: 0.6 } });
       }
-    });
+    };
 
-    socket.on('word:reveal', (data) => {
+    const handleWordReveal = (data: any) => {
       setMyRoleData(data);
-    });
+    };
 
-    socket.on('clue:peek', (data) => {
+    const handleCluePeek = (data: any) => {
       setChameleonPeek(data);
-    });
+    };
 
-    socket.on('clue:feed', (data) => {
+    const handleClueFeed = (data: any) => {
       setClueFeed(prev => [...prev, data]);
-    });
+    };
 
-    socket.on('clue:submitted', (data) => {
+    const handleClueSubmitted = (data: any) => {
       setSubmittedPlayers(prev => new Set(prev).add(data.userId));
       playDing();
-    });
+    };
 
-    socket.on('vote:submitted', (data) => {
+    const handleVoteSubmitted = (data: any) => {
       setSubmittedPlayers(prev => new Set(prev).add(data.userId));
       playDing();
-    });
+    };
+
+    socket.on('game:state', handleGameState);
+    socket.on('word:reveal', handleWordReveal);
+    socket.on('clue:peek', handleCluePeek);
+    socket.on('clue:feed', handleClueFeed);
+    socket.on('clue:submitted', handleClueSubmitted);
+    socket.on('vote:submitted', handleVoteSubmitted);
 
     return () => {
-      socket.off('game:state');
-      socket.off('word:reveal');
-      socket.off('clue:peek');
-      socket.off('clue:feed');
-      socket.off('clue:submitted');
-      socket.off('vote:submitted');
+      socket.off('game:state', handleGameState);
+      socket.off('word:reveal', handleWordReveal);
+      socket.off('clue:peek', handleCluePeek);
+      socket.off('clue:feed', handleClueFeed);
+      socket.off('clue:submitted', handleClueSubmitted);
+      socket.off('vote:submitted', handleVoteSubmitted);
     };
   }, [socket]);
 
@@ -176,6 +183,9 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
   if (!gameState) {
     return <div className="text-center mt-20 text-xl animate-pulse">Initializing Game Engine...</div>;
   }
+
+  const pendingOffline = gameState.players?.filter((p: any) => p.isOnline === false && !p.hasLeftRound) || [];
+  const isPaused = pendingOffline.length > 0 && ['clue_writing', 'discussion', 'voting', 'chameleon_guess'].includes(gameState.phase);
 
   // Handle Game Over differently, as it's the end of the session
   if (gameState.phase === 'game_over') {
@@ -674,6 +684,38 @@ export default function GameUI({ socket, code, user, room }: GameUIProps) {
             ) : (
               <div className="px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-gray-700">
                 <p className="text-slate-500 dark:text-gray-400 text-sm font-bold animate-pulse uppercase tracking-wider">Waiting for host...</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Offline Player Overlay */}
+      {isPaused && (
+        <div className="absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-md flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-800 p-6 md:p-8 rounded-2xl shadow-2xl max-w-md w-full text-center border border-slate-200 dark:border-slate-700 animate-pop-in">
+            <div className="w-16 h-16 bg-red-100 dark:bg-red-900/30 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 5.658a9 9 0 01-2.167-9.238m7.824 2.163a1.5 1.5 0 112.121 2.121" />
+              </svg>
+            </div>
+            <h3 className="text-xl md:text-2xl font-black text-slate-800 dark:text-white mb-2">Player Disconnected</h3>
+            <p className="text-slate-600 dark:text-gray-400 mb-6 text-sm md:text-base">
+              <span className="font-bold text-red-500">{pendingOffline.map((p:any) => p.username).join(', ')}</span> left the game. Let's wait for them to return, or play without them.
+            </p>
+            {canControlGame ? (
+              <div className="flex flex-col gap-3">
+                <button
+                  onClick={() => socket?.emit('game:playWithoutOffline', { code })}
+                  className="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl shadow-lg transition active:scale-95"
+                >
+                  Play Without Them
+                </button>
+                <p className="text-xs text-slate-500">Wait as long as you'd like. The game will automatically resume if they rejoin.</p>
+              </div>
+            ) : (
+              <div className="py-3 px-4 bg-slate-100 dark:bg-slate-700 rounded-xl">
+                <p className="text-sm font-bold text-slate-500 dark:text-gray-400 animate-pulse">Waiting for host to decide...</p>
               </div>
             )}
           </div>
