@@ -186,6 +186,11 @@ class RoomService {
     const player = room.players.find(p => p.userId._id.toString() === userId.toString());
     if (player) {
       player.isConnected = connected;
+      if (!connected) {
+        player.offlineSince = new Date();
+      } else {
+        player.offlineSince = null;
+      }
       if (connected) room.emptySince = null; // reset grace period if someone reconnected
       await room.save();
     }

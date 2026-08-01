@@ -280,6 +280,14 @@ io.on('connection', (socket) => {
       await engine.initializeGame(code); // Start engine
       if (callback) callback({ success: true });
     } catch (err) {
+      console.error('[Start Game Error]', err);
+      try {
+        await roomService.resetRoom(code, socket.user.id);
+        emitRoomState(code);
+        broadcastRooms();
+      } catch (rollbackErr) {
+        console.error('[Rollback Error]', rollbackErr);
+      }
       if (callback) callback({ success: false, message: err.message });
     }
   });
@@ -583,7 +591,7 @@ io.on('connection', (socket) => {
   });
 });
 
-// Periodic Room Cleanup Job (Runs every 2 minutes)
+// Periodic Room Cleanup Job (Runs every 30 seconds)
 setInterval(async () => {
   try {
     const Room = require('./models/Room');
@@ -598,8 +606,8 @@ setInterval(async () => {
           // Just became empty (or wasn't tracked), start the timer
           room.emptySince = new Date();
           await room.save();
-        } else if (Date.now() - new Date(room.emptySince).getTime() > 2 * 60 * 1000) {
-          // Empty for > 2 mins, now we can safely destroy it
+        } else if (Date.now() - new Date(room.emptySince).getTime() > 60 * 1000) {
+          // Empty for > 1 mins, now we can safely destroy it
           room.status = 'finished';
           await room.save();
           
@@ -620,6 +628,24 @@ setInterval(async () => {
           room.emptySince = null;
           await room.save();
         }
+        
+        // Also check for individual stale players and kick them if they've been gone for 1 minute
+        let hasKicked = false;
+        const roomService = require('./services/RoomService');
+        for (const player of [...room.players]) {
+          if (!player.isConnected && player.offlineSince && (Date.now() - new Date(player.offlineSince).getTime() > 60 * 1000)) {
+            await roomService.leaveRoom(room.code, player.userId || player.userId._id);
+            hasKicked = true;
+          }
+        }
+        if (hasKicked) {
+          cleanedCount++;
+          // Notify room so UI updates for remaining players
+          const updatedRoom = await roomService.getRoomByCode(room.code);
+          if (updatedRoom) {
+            io.to(`room:${room.code}`).emit('room:stateUpdated', updatedRoom);
+          }
+        }
       }
     }
     
@@ -630,7 +656,7 @@ setInterval(async () => {
   } catch (err) {
     console.error('Room cleanup error:', err);
   }
-}, 2 * 60 * 1000); // 2 minutes
+}, 30 * 1000); // 30 seconds
 
 const PORT = process.env.PORT || 4001;
 server.listen(PORT, () => {
