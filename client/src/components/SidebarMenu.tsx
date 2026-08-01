@@ -49,14 +49,14 @@ export default function SidebarMenu({}: SidebarMenuProps = {}) {
       {/* Backdrop for open state */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-slate-200/95 dark:bg-black/70 z-40 transition-opacity" 
+          className="fixed inset-0 bg-slate-200/95 dark:bg-black/70 z-[60] transition-opacity" 
           onClick={() => setIsOpen(false)}
         />
       )}
 
       {/* Sidebar / Bottom Bar Container */}
       <div 
-        className={`hidden md:fixed md:flex z-50 transition-all duration-300 bg-white dark:bg-black/40 backdrop-blur-xl border-slate-200 dark:border-white/10
+        className={`hidden md:fixed md:flex z-[70] transition-all duration-300 bg-white dark:bg-black/40 backdrop-blur-xl border-slate-200 dark:border-white/10
           left-0 top-0 h-full flex-col items-center py-8 border-r overflow-visible ${
           isOpen ? 'w-64' : 'w-20'
         }`}

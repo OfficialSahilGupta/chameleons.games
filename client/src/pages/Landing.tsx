@@ -599,7 +599,7 @@ export default function Landing() {
 
           <div className="flex items-center gap-4">
             {!token ? (
-              <motion.button onClick={() => setShowLoginModal(true)}
+              <motion.button onClick={() => navigate('/login')}
                 whileHover={{ scale: 1.05, rotateX: 12, rotateY: -12, z: 20 }}
                 whileTap={{ scale: 0.95 }}
                 className="relative px-7 py-3 bg-white text-slate-900 font-black text-sm rounded-full transition-shadow duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_20px_40px_rgba(255,255,255,0.4),0_0_40px_rgba(34,197,94,0.4)] flex items-center gap-3 overflow-hidden group/btn border border-white/80"
@@ -687,9 +687,17 @@ export default function Landing() {
                 <span className="block text-sm sm:text-2xl lg:text-4xl tracking-[0.2em] text-slate-400 dark:text-slate-500 mb-1">
                   {!token ? "WHO IS THE" : (user?.isGuest ? "WELCOME BACK," : "READY FOR YOUR NEXT MISSION,")}
                 </span>
-                <span className="block text-[3rem] sm:text-6xl lg:text-[5rem] xl:text-[6.5rem] leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1"
+                <span className={`block leading-[0.85] text-transparent bg-clip-text bg-gradient-to-br from-slate-800 via-green-600 to-emerald-500 dark:from-white dark:via-green-300 dark:to-emerald-400 -ml-1 ${
+                  !token 
+                    ? 'text-[3rem] sm:text-6xl lg:text-[5rem] xl:text-[6.5rem]' 
+                    : ((user?.username?.length || 0) > 7 
+                        ? 'text-4xl sm:text-5xl lg:text-[4rem] xl:text-[5rem]'
+                        : 'text-[3rem] sm:text-6xl lg:text-[5rem] xl:text-[6.5rem]')
+                }`}
                   style={{ filter: 'drop-shadow(0 0 20px rgba(34,197,94,0.15))' }}>
-                  {!token ? "CHAMELEON?" : (user?.isGuest ? `AGENT ${user?.username?.toUpperCase()}` : `${user?.username?.toUpperCase()}`)}
+                  {!token ? "CHAMELEON?" : (user?.isGuest 
+                    ? `AGENT ${((user?.username?.length || 0) > 10 ? user?.username?.slice(0, 10) + '…' : user?.username)?.toUpperCase()}` 
+                    : `${((user?.username?.length || 0) > 10 ? user?.username?.slice(0, 10) + '…' : user?.username)?.toUpperCase()}`)}
                 </span>
               </h1>
             </div>
@@ -934,10 +942,10 @@ export default function Landing() {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 max-w-6xl mx-auto perspective-[1200px]">
             {[
-              { name: 'Shritik', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shudarsan&backgroundColor=e2e8f0', quote: "My friends and I play every Friday. Someone always flips out when caught. 10/10." },
+              { name: 'Rahul', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shudarsan&backgroundColor=e2e8f0', quote: "My friends and I play every Friday. Someone always flips out when caught. 10/10." },
               { name: 'Alisha', avatar: 'https://api.dicebear.com/7.x/lorelei/svg?seed=alisha&backgroundColor=e2e8f0', quote: "I was the Chameleon and guessed the word at the last second. The room went insane!" },
               { name: 'Bikash', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=bikash&backgroundColor=e2e8f0', quote: "Best free party game online. No downloads, no ads. Just pure chaos with friends." },
-              { name: 'Sumant', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=mia&backgroundColor=e2e8f0', quote: "Revealing the Chameleon feels like the best plot twist every single time." },
+              { name: 'Sumit', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=mia&backgroundColor=e2e8f0', quote: "Revealing the Chameleon feels like the best plot twist every single time." },
               { name: 'Shudarsan', avatar: 'https://api.dicebear.com/7.x/notionists/svg?seed=shritik&backgroundColor=e2e8f0', quote: "We played 12 rounds in one sitting. Lost count of how many times I was accused." },
               { name: 'Purnima', avatar: 'https://api.dicebear.com/7.x/lorelei/svg?seed=purnima&backgroundColor=e2e8f0', quote: "Simple rules, deep strategy. Perfect for any group size. My whole family loves it!" },
             ].map((t, i) => (
@@ -1077,7 +1085,6 @@ export default function Landing() {
         </div>
       </FooterEnvelope>
       </div>
-
 
       {/* LOGIN MODAL */}
       {showLoginModal && (

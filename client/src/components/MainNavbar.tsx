@@ -58,7 +58,7 @@ export default function MainNavbar({ title }: MainNavbarProps) {
       <div className="flex items-center gap-3 z-20">
         {!token ? (
           <button 
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/login')}
             className="px-5 py-2 sm:px-6 sm:py-2.5 bg-green-500 hover:bg-green-400 text-slate-950 font-black text-xs sm:text-sm rounded-full transition-all shadow-[0_0_15px_rgba(34,197,94,0.3)] hover:shadow-[0_0_25px_rgba(34,197,94,0.5)]"
           >
             Log in / Play
