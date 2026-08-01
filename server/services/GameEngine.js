@@ -22,7 +22,7 @@ class GameEngine {
       username: p.userId.username,
       avatarUrl: p.userId.avatarUrl,
       score: 0,
-      isOnline: true
+      isOnline: p.isConnected !== false
     }));
 
     const gameState = {
@@ -505,6 +505,35 @@ class GameEngine {
     };
     
     this.io.to(`room:${roomCode}`).emit('game:state', sanitizedGame);
+  }
+
+  syncPlayerProfiles(roomCode, populatedRoom) {
+    const game = ACTIVE_GAMES.get(roomCode);
+    if (!game) return;
+    
+    let changed = false;
+    populatedRoom.players.forEach(rp => {
+      const p = game.players.find(gp => gp.id === rp.userId._id.toString());
+      if (p) {
+        if (p.username !== rp.userId.username) {
+          p.username = rp.userId.username;
+          changed = true;
+        }
+        if (p.avatarUrl !== rp.userId.avatarUrl) {
+          p.avatarUrl = rp.userId.avatarUrl;
+          changed = true;
+        }
+        if (p.isOnline !== rp.isConnected && rp.isConnected !== undefined) {
+          p.isOnline = rp.isConnected;
+          changed = true;
+        }
+      }
+    });
+    
+    // Also update host online status if needed
+    if (changed) {
+      this.broadcastState(roomCode, game);
+    }
   }
 
   sendStateToUser(roomCode, socketId, userId) {

@@ -233,6 +233,7 @@ io.on('connection', (socket) => {
     try {
       const room = await roomService.getRoomByCode(code);
       if (room) {
+        engine.syncPlayerProfiles(code, room);
         io.to(`room:${code}`).emit('room:stateUpdated', room);
       }
     } catch (err) {
