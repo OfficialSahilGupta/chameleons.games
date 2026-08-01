@@ -122,6 +122,13 @@ export default function Room() {
       }
     });
 
+    newSocket.on('room:removed', ({ removedUserId }) => {
+      const currentUserId = (user as any)?._id || user?.id;
+      if (String(currentUserId) === String(removedUserId)) {
+        navigate('/lobby', { state: { errorMsg: 'You have been removed from the room. You may rejoin if you wish.' } });
+      }
+    });
+
     newSocket.on('room:notification', ({ text }) => {
       showToast(text);
     });
@@ -255,6 +262,13 @@ export default function Room() {
   const handleKickPlayer = (targetUserId: string) => {
     if (!isHost) return;
     socket?.emit('room:kickPlayer', { code, targetUserId });
+    setSelectedPlayerId(null);
+    setPopupPos(null);
+  };
+
+  const handleRemovePlayer = (targetUserId: string) => {
+    if (!isHost) return;
+    socket?.emit('room:removePlayer', { code, targetUserId });
     setSelectedPlayerId(null);
     setPopupPos(null);
   };
@@ -400,7 +414,18 @@ export default function Room() {
           {/* Main Content Area */}
           <div className="lg:col-span-7 flex flex-col flex-1 lg:h-full lg:min-h-0 relative">
             {room.status !== 'lobby' ? (
-              <GameUI socket={socket} code={code as string} user={user} room={room} />
+              <GameUI 
+                socket={socket} 
+                code={code as string} 
+                user={user} 
+                room={room} 
+                onPlayerClick={(userId, e) => {
+                  if (!isHost) return;
+                  const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                  setSelectedPlayerId(userId);
+                  setPopupPos({ top: rect.bottom + 8, left: rect.left });
+                }}
+              />
             ) : (
               <div className="glass-panel rounded-2xl p-3 sm:p-4 md:p-8 flex flex-col h-full lg:min-h-0 min-h-[400px]">
                 <div className="flex flex-row justify-between items-center mb-4 sm:mb-6 border-b border-slate-200 dark:border-slate-700 pb-4 sm:pb-6 gap-2 shrink-0">
@@ -625,7 +650,7 @@ export default function Room() {
             />
             {/* Popup */}
             <div
-              className="fixed z-[201] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.4)] p-3 sm:p-4 w-[180px] sm:w-[200px]"
+              className="fixed z-[201] bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.3)] p-2.5 sm:p-3 w-[150px] sm:w-[160px]"
               style={{ top: popupPos.top, left: popupPos.left }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -640,17 +665,24 @@ export default function Room() {
               <div className="flex flex-row sm:flex-col gap-1.5 sm:gap-2">
                 <button
                   onClick={() => handleKickPlayer(playerUserIdStr)}
-                  className="flex-1 w-full flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[9px] sm:text-sm font-black tracking-wider sm:tracking-widest uppercase bg-gradient-to-r from-red-600 to-rose-600 text-white border border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.3)] hover:shadow-[0_0_25px_rgba(239,68,68,0.5)] hover:scale-105 transition-all"
+                  className="flex-1 w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-red-600 to-rose-600 text-white border border-red-500 shadow-sm hover:shadow-md hover:scale-105 transition-all"
                 >
-                  <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
                   Kick
+                </button>
+                <button
+                  onClick={() => handleRemovePlayer(playerUserIdStr)}
+                  className="flex-1 w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-orange-500 to-amber-500 text-white border border-orange-400 shadow-sm hover:shadow-md hover:scale-105 transition-all"
+                >
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                  Remove
                 </button>
                 {!isPlayerHost && (
                   <button
                     onClick={() => handlePromoteHost(playerUserIdStr)}
-                    className="flex-1 w-full flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[9px] sm:text-sm font-black tracking-wider sm:tracking-widest uppercase bg-gradient-to-r from-amber-500 to-yellow-400 text-black border border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.3)] hover:shadow-[0_0_25px_rgba(245,158,11,0.5)] hover:scale-105 transition-all"
+                    className="flex-1 w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[9px] sm:text-[10px] font-black tracking-widest uppercase bg-gradient-to-r from-amber-500 to-yellow-400 text-black border border-amber-400 shadow-sm hover:shadow-md hover:scale-105 transition-all"
                   >
-                    <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
                     Co-host
                   </button>
                 )}

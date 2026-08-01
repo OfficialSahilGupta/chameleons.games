@@ -89,7 +89,7 @@ class GameEngine {
     if (enabledCategories.length === 0) throw new Error('No categories enabled');
     game.category = enabledCategories[Math.floor(Math.random() * enabledCategories.length)];
     
-    const { boardWords, secretWord } = await wordBankService.getRoundBoard(game.category, 16);
+    const { boardWords, secretWord } = await wordBankService.getRoundBoard(game.category, 9);
     game.secretWord = secretWord;
     game.boardWords = boardWords;
 

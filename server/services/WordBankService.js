@@ -13,7 +13,7 @@ class WordBankService {
     return activeWords[randomIndex].text;
   }
 
-  async getRoundBoard(categoryName, count = 16) {
+  async getRoundBoard(categoryName, count = 9) {
     const category = await Category.findOne({ name: categoryName, isActive: true });
     if (!category) throw new Error('Category not found or inactive');
     

@@ -356,6 +356,25 @@ io.on('connection', (socket) => {
     }
   });
 
+  socket.on('room:removePlayer', async ({ code, targetUserId }) => {
+    try {
+      const room = await roomService.getRoomByCode(code);
+      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id.toString() === socket.user.id)));
+      if (isHost) {
+        await roomService.leaveRoom(code, targetUserId);
+        
+        // Notify game engine that the player left
+        engine.handleDisconnect(code, targetUserId);
+        
+        emitRoomState(code);
+        broadcastRooms();
+        io.to(`room:${code}`).emit('room:removed', { removedUserId: targetUserId });
+      }
+    } catch (err) {
+      console.error('Error removing player:', err);
+    }
+  });
+
   socket.on('room:leave', async ({ code }, callback) => {
     try {
       await roomService.leaveRoom(code, socket.user.id);
