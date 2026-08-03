@@ -232,7 +232,7 @@ class GameEngine {
     // Attach full clues to state for discussion
     const stateToSend = { ...game };
     
-    this.broadcastState(roomCode, stateToSend, { endsAt, fullClues: game.clues });
+    this.broadcastState(roomCode, stateToSend, { endsAt });
 
     game.timerTimeout = setTimeout(() => {
       this.startVoting(roomCode);
@@ -258,7 +258,7 @@ class GameEngine {
     const duration = (game.settings.votingSeconds || 30) * 1000;
     const endsAt = Date.now() + duration;
 
-    this.broadcastState(roomCode, game, { endsAt, fullClues: game.clues });
+    this.broadcastState(roomCode, game, { endsAt });
 
     game.timerTimeout = setTimeout(() => {
       this.endVoting(roomCode);

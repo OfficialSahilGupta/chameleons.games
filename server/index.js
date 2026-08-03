@@ -725,3 +725,17 @@ const PORT = process.env.PORT || 4001;
 server.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
+// Graceful shutdown for nodemon (SIGUSR2) and normal termination (SIGINT)
+const gracefulShutdown = () => {
+  console.log('Shutting down server...');
+  io.close(() => {
+    server.close(() => {
+      console.log('Server and Socket.io closed.');
+      process.exit(0);
+    });
+  });
+};
+
+process.once('SIGUSR2', gracefulShutdown);
+process.once('SIGINT', gracefulShutdown);

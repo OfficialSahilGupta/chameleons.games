@@ -517,7 +517,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
              {renderBoardGrid()}
           </div>
           <div className="flex flex-wrap justify-center gap-2 md:gap-3">
-            {gameState.fullClues?.map((c: any) => {
+            {gameState.clues?.map((c: any) => {
               const p = gameState.players.find((player: any) => player.id === c.userId);
               return (
                 <div key={c.userId} className="bg-slate-200 dark:bg-gray-700 p-2.5 rounded-lg text-center border border-slate-300 dark:border-gray-600">
@@ -552,7 +552,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
             {gameState.players.map((p: any) => {
               const hasVoted = submittedPlayers.has(p.id);
               const isMyVote = myVote === p.id;
-              const clue = gameState.fullClues?.find((c: any) => c.userId === p.id);
+              const clue = gameState.clues?.find((c: any) => c.userId === p.id);
               const voteCount = gameState.votes?.filter((v: any) => v.votedForId === p.id).length || 0;
               const voters = gameState.votes?.filter((v: any) => v.votedForId === p.id).map((v: any) => {
                 return gameState.players.find((player: any) => player.id === v.voterId)?.username;
