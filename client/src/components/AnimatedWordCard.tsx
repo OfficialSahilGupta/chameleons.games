@@ -89,35 +89,8 @@ const fetchImageForWord = async (word: string, category: string): Promise<string
 };
 
 const getCategoryAnimation = (category: string) => {
-  const cat = category.toLowerCase();
-  
-  if (cat.includes('bird') || cat.includes('insect') || cat.includes('airline')) {
-    // Flapping / floating
-    return { y: [-4, 4, -4], transition: { duration: 1.5, repeat: Infinity, ease: "easeInOut" } };
-  }
-  if (cat.includes('transport') || cat.includes('car') || cat.includes('motorcycle')) {
-    // Parallax / driving forward
-    return { x: [-2, 2, -2], skewX: [-2, 2, -2], transition: { duration: 2, repeat: Infinity, ease: "easeInOut" } };
-  }
-  if (cat.includes('food') || cat.includes('dessert') || cat.includes('beverage') || cat.includes('fruit') || cat.includes('veg')) {
-    // Soft bounce / steam
-    return { scale: [1, 1.05, 1], rotate: [-2, 2, -2], transition: { duration: 2.5, repeat: Infinity, ease: "easeInOut" } };
-  }
-  if (cat.includes('planet') || cat.includes('ocean') || cat.includes('constellation')) {
-    // Slow rotation
-    return { rotate: [0, 360], transition: { duration: 25, repeat: Infinity, ease: "linear" } };
-  }
-  if (cat.includes('country') || cat.includes('state') || cat.includes('city') || cat.includes('river')) {
-    // Gentle flag wave / sway
-    return { rotateZ: [-3, 3, -3], transformOrigin: "bottom center", transition: { duration: 3.5, repeat: Infinity, ease: "easeInOut" } };
-  }
-  if (cat.includes('people') || cat.includes('bollywood') || cat.includes('hollywood') || cat.includes('poet') || cat.includes('star') || cat.includes('author') || cat.includes('scientist')) {
-    // Soft pulsing / glowing presence
-    return { scale: [0.97, 1.03, 0.97], filter: ["brightness(1)", "brightness(1.1)", "brightness(1)"], transition: { duration: 3, repeat: Infinity, ease: "easeInOut" } };
-  }
-  
-  // Default elegant breathing effect for everything else
-  return { scale: [0.98, 1.02, 0.98], transition: { duration: 3, repeat: Infinity, ease: "easeInOut" } };
+  // Removed shaking/moving animations to keep cards completely still as requested
+  return {};
 };
 
 export default function AnimatedWordCard({ word, category, isSecret }: AnimatedWordCardProps) {

@@ -223,9 +223,9 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
         </div>
 
         {/* The Grid Arena */}
-        <div className="relative w-full max-w-[500px] aspect-square flex justify-center z-10">
+        <div className="relative w-full max-w-[min(100%,55vh)] aspect-square flex justify-center z-10 mx-auto mt-2">
           <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5 rounded-[2rem] blur-xl pointer-events-none -z-10" />
-          <div className="grid grid-cols-3 gap-3 md:gap-4 p-4 md:p-5 bg-slate-900/90 rounded-[2rem] border-2 border-slate-700/80 shadow-[0_0_40px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(59,130,246,0.05)] backdrop-blur-xl w-full h-full relative overflow-hidden">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 md:p-4 bg-slate-900/90 rounded-[2rem] border-2 border-slate-700/80 shadow-[0_0_40px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(59,130,246,0.05)] backdrop-blur-xl w-full h-full relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.1),transparent_70%)] pointer-events-none" />
             
             {myRoleData.boardWords.map((bw, idx) => {
@@ -310,34 +310,69 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
     <div className="w-full h-full glass-panel rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
       
       {/* Pinned Header */}
-      <div className="p-3 md:p-5 pb-3 border-b border-slate-300 dark:border-gray-700 shrink-0 z-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm">
-        <div className="flex flex-row flex-wrap justify-between items-center gap-2 relative">
-          <h2 className="text-2xl font-bold text-green-400 z-10">Round {gameState.currentRoundNumber}</h2>
+      <div className="p-3 md:p-4 border-b border-slate-300 dark:border-gray-700 shrink-0 z-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm flex flex-col md:flex-row justify-between items-center gap-3">
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-5 w-full md:w-auto z-10">
+          <h2 className="text-2xl md:text-3xl font-bold text-green-400 whitespace-nowrap">Round {gameState.currentRoundNumber}</h2>
           
+          {['clue_writing', 'discussion', 'voting'].includes(gameState.phase) && (
+            <div className="hidden md:block w-px h-8 bg-slate-300 dark:bg-slate-700"></div>
+          )}
+          
+          {/* Phase-specific Header Info */}
+          {gameState.phase === 'clue_writing' && (
+            <div className="flex flex-col">
+              <h3 className="text-lg md:text-xl font-bold text-amber-500 drop-shadow-sm leading-tight">Write Your Clue</h3>
+              <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-0.5">One word or short phrase. Don't be too obvious!</p>
+            </div>
+          )}
+          
+          {gameState.phase === 'discussion' && (
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-4">
+              <div className="flex flex-col">
+                <h3 className="text-lg md:text-xl font-bold text-blue-400 drop-shadow-sm leading-tight">Discussion Phase</h3>
+                <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-0.5">Review the clues and find the Chameleon!</p>
+              </div>
+              <button 
+                onClick={callVote}
+                className="bg-red-600/90 hover:bg-red-500 active:scale-95 text-white font-bold py-1.5 px-3 rounded-xl transition-all shadow-sm flex items-center gap-1.5 text-xs border border-red-500/50 whitespace-nowrap"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                Call Vote Early
+              </button>
+            </div>
+          )}
+          
+          {gameState.phase === 'voting' && (
+            <div className="flex flex-col">
+              <h3 className="text-lg md:text-xl font-bold text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)] leading-tight">Vote!</h3>
+              <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-0.5">Who is the Chameleon? <span className="text-[10px] opacity-70 ml-1">Majority rules.</span></p>
+            </div>
+          )}
+        </div>
+
+        {gameState.phase === 'reveal' && (
+          <h3 className="absolute left-1/2 -translate-x-1/2 text-2xl md:text-3xl font-black text-slate-800 dark:text-white uppercase tracking-widest drop-shadow-md w-max z-0 hidden md:block pointer-events-none">
+            Round Over
+          </h3>
+        )}
+
+        <div className="flex items-center gap-3 z-10 w-full md:w-auto justify-end">
           {gameState.phase === 'reveal' && (
-            <h3 className="absolute left-1/2 -translate-x-1/2 text-2xl md:text-3xl font-black text-slate-800 dark:text-white uppercase tracking-widest drop-shadow-md w-max z-0 hidden md:block">
+            <h3 className="text-lg font-black text-slate-800 dark:text-white uppercase tracking-widest md:hidden">
               Round Over
             </h3>
           )}
-
-          <div className="flex items-center gap-3 z-10">
-            {gameState.phase === 'reveal' && (
-              <h3 className="text-lg font-black text-slate-800 dark:text-white uppercase tracking-widest md:hidden">
-                Round Over
-              </h3>
-            )}
-            <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
-              Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
-            </div>
-            {timeLeft > 0 && (
-              <div className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-gray-800 rounded-xl px-3 md:px-4 py-1 md:py-1.5 border shadow-sm shrink-0 transition-colors duration-300 ${timeLeft <= 10 ? 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-700 shadow-[0_0_15px_rgba(239,68,68,0.3)]' : 'border-slate-300 dark:border-gray-600'}`}>
-                <span className={`text-xl md:text-2xl font-black font-mono tracking-widest leading-none ${timeLeft <= 10 ? 'text-red-600 dark:text-red-400 animate-pulse' : 'text-slate-700 dark:text-slate-200'}`}>
-                  {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
-                </span>
-                <span className={`text-[9px] md:text-[10px] font-bold uppercase tracking-widest leading-none mt-1 ${timeLeft <= 10 ? 'text-red-500 dark:text-red-400' : 'text-slate-400'}`}>Left</span>
-              </div>
-            )}
+          <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
+            Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
           </div>
+          {timeLeft > 0 && (
+            <div className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-gray-800 rounded-xl px-3 md:px-4 py-1 md:py-1.5 border shadow-sm shrink-0 transition-colors duration-300 ${timeLeft <= 10 ? 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-700 shadow-[0_0_15px_rgba(239,68,68,0.3)]' : 'border-slate-300 dark:border-gray-600'}`}>
+              <span className={`text-xl md:text-2xl font-black font-mono tracking-widest leading-none ${timeLeft <= 10 ? 'text-red-600 dark:text-red-400 animate-pulse' : 'text-slate-700 dark:text-slate-200'}`}>
+                {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
+              </span>
+              <span className={`text-[9px] md:text-[10px] font-bold uppercase tracking-widest leading-none mt-1 ${timeLeft <= 10 ? 'text-red-500 dark:text-red-400' : 'text-slate-400'}`}>Left</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -352,15 +387,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
       )}
 
       {gameState.phase === 'clue_writing' && (
-        <div className="flex flex-col gap-6 shrink-0 flex-1">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto shrink-0 px-2 lg:px-0 mb-2">
-            <div className="mb-2 md:mb-0">
-              <h3 className="text-2xl font-bold text-amber-500 drop-shadow-sm">Write Your Clue</h3>
-              <p className="text-slate-400 text-sm mt-1">One word or short phrase. Don't be too obvious!</p>
-            </div>
-          </div>
-          
+        <div className="flex flex-col shrink-0 flex-1">
           <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto w-full flex-1">
             
             {/* Left Sidebar: Agents Status (Desktop Only) */}
@@ -514,21 +541,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
       )}
 
       {gameState.phase === 'discussion' && (
-        <div className="flex flex-col gap-6 shrink-0 flex-1">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto shrink-0 px-2 lg:px-0 mb-2">
-            <div className="mb-2 md:mb-0">
-              <h3 className="text-2xl font-bold text-blue-400 drop-shadow-sm">Discussion Phase</h3>
-              <p className="text-slate-400 text-sm mt-1">Review the clues and find the Chameleon!</p>
-            </div>
-            <button 
-              onClick={callVote}
-              className="bg-red-600/90 hover:bg-red-500 active:scale-95 text-white font-bold py-2.5 px-5 rounded-2xl transition-all shadow-[0_4px_15px_rgba(220,38,38,0.4)] flex items-center gap-2 text-sm mt-2 md:mt-0 border border-red-500/50"
-            >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-              Call Vote Early
-            </button>
-          </div>
-          
+        <div className="flex flex-col shrink-0 flex-1">
           <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto w-full flex-1">
             {/* Consistent Grid on Left */}
             <div className="flex-1 flex flex-col py-2 shrink-0 min-w-0">
@@ -569,14 +582,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
       )}
 
       {gameState.phase === 'voting' && (
-        <div className="flex flex-col gap-6 shrink-0 flex-1">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto shrink-0 px-2 lg:px-0 mb-2">
-            <div className="mb-2 md:mb-0">
-              <h3 className="text-2xl font-bold text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)]">Vote!</h3>
-              <p className="text-slate-400 text-sm mt-1">Who is the Chameleon? <span className="text-xs opacity-70">Majority rules.</span></p>
-            </div>
-          </div>
-          
+        <div className="flex flex-col shrink-0 flex-1">
           <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto w-full flex-1">
             {/* Consistent Grid on Left */}
             <div className="flex-1 flex flex-col py-2 shrink-0 min-w-0">
