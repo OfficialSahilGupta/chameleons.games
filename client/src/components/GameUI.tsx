@@ -3,6 +3,7 @@ import { Socket } from 'socket.io-client';
 import confetti from 'canvas-confetti';
 import { playTick, playDing, playSting, playWin } from '../utils/soundFx';
 import { getAvatarUrl } from '../utils/avatar';
+import AnimatedWordCard from './AnimatedWordCard';
 
 interface GameUIProps {
   socket: Socket | null;
@@ -195,23 +196,51 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
   const renderBoardGrid = () => {
     if (!myRoleData?.boardWords) return null;
     return (
-      <div className="relative z-10 w-full max-w-xl mx-auto">
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 md:gap-3 p-2 sm:p-3 bg-white/50 dark:bg-slate-900/40 rounded-xl md:rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-inner">
-          {myRoleData.boardWords.map((bw, idx) => {
-            const isSecret = !myRoleData.isChameleon && bw === myRoleData.word;
-            return (
-              <div 
-                key={idx} 
-                className={`flex items-center justify-center min-h-[40px] sm:min-h-[55px] md:min-h-[65px] p-1.5 sm:p-2 rounded-lg sm:rounded-xl border-2 text-[9px] sm:text-xs md:text-sm font-black text-center uppercase tracking-wide transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5 ${
-                  isSecret 
-                    ? 'bg-gradient-to-br from-green-500 to-emerald-600 border-green-400 text-white shadow-[0_4px_10px_rgba(16,185,129,0.3)] ring-2 ring-green-400/50 ring-offset-2 ring-offset-slate-50 dark:ring-offset-slate-900' 
-                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-400 dark:hover:border-blue-500'
-                }`}
-              >
-                {bw}
-              </div>
-            );
-          })}
+      <div className="w-full flex flex-col items-center gap-6">
+        {/* Holographic Header Badges */}
+        <div className="flex flex-row items-center justify-center gap-4 w-full">
+          {/* Category Badge */}
+          <div className="flex items-center h-10 px-5 rounded-full bg-slate-800/80 border border-slate-600/50 shadow-[0_0_15px_rgba(0,0,0,0.4)] backdrop-blur-md">
+            <span className="text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest mr-3">Category</span>
+            <div className="w-2 h-2 rounded-full bg-blue-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(59,130,246,0.8)] mr-2"></div>
+            <span className="text-blue-400 font-black uppercase tracking-widest text-xs sm:text-sm">{gameState.category}</span>
+          </div>
+          
+          {/* Role / Secret Word Badge */}
+          {myRoleData.isChameleon ? (
+            <div className="flex items-center h-10 px-5 rounded-full bg-red-900/30 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.2)] backdrop-blur-md">
+              <span className="text-red-400/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest mr-3">Role</span>
+              <div className="w-2 h-2 rounded-full bg-red-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(239,68,68,0.8)] mr-2"></div>
+              <span className="text-red-500 font-black tracking-widest uppercase text-xs sm:text-sm">Chameleon</span>
+            </div>
+          ) : (
+            <div className="flex items-center h-10 px-5 rounded-full bg-emerald-900/30 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
+              <span className="text-emerald-400/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest mr-3">Target</span>
+              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(16,185,129,0.8)] mr-2"></div>
+              <span className="text-emerald-400 font-black tracking-wider uppercase text-xs sm:text-sm">{myRoleData.word}</span>
+            </div>
+          )}
+        </div>
+
+        {/* The Grid Arena */}
+        <div className="relative w-full max-w-[500px] aspect-square flex justify-center z-10">
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5 rounded-[2rem] blur-xl pointer-events-none -z-10" />
+          <div className="grid grid-cols-3 gap-3 md:gap-4 p-4 md:p-5 bg-slate-900/90 rounded-[2rem] border-2 border-slate-700/80 shadow-[0_0_40px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(59,130,246,0.05)] backdrop-blur-xl w-full h-full relative overflow-hidden">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.1),transparent_70%)] pointer-events-none" />
+            
+            {myRoleData.boardWords.map((bw, idx) => {
+              const isSecret = !myRoleData.isChameleon && bw === myRoleData.word;
+              return (
+                <div key={idx} className="relative z-10">
+                  <AnimatedWordCard
+                    word={bw}
+                    category={gameState?.category || "default"}
+                    isSecret={isSecret}
+                  />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     );
@@ -278,32 +307,42 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
   }
 
   return (
-    <div className="w-full h-full glass-panel rounded-2xl p-3 md:p-5 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-y-auto no-scrollbar flex flex-col">
-      <div className="flex flex-row flex-wrap justify-between items-center mb-3 pb-3 border-b border-slate-300 dark:border-gray-700 gap-2 shrink-0 relative">
-        <h2 className="text-2xl font-bold text-green-400 z-10">Round {gameState.currentRoundNumber}</h2>
-        
-        {gameState.phase === 'reveal' && (
-          <h3 className="absolute left-1/2 -translate-x-1/2 text-2xl md:text-3xl font-black text-slate-800 dark:text-white uppercase tracking-widest drop-shadow-md w-max z-0 hidden md:block">
-            Round Over
-          </h3>
-        )}
-
-        <div className="flex items-center gap-3 z-10">
+    <div className="w-full h-full glass-panel rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
+      
+      {/* Pinned Header */}
+      <div className="p-3 md:p-5 pb-3 border-b border-slate-300 dark:border-gray-700 shrink-0 z-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm">
+        <div className="flex flex-row flex-wrap justify-between items-center gap-2 relative">
+          <h2 className="text-2xl font-bold text-green-400 z-10">Round {gameState.currentRoundNumber}</h2>
+          
           {gameState.phase === 'reveal' && (
-            <h3 className="text-lg font-black text-slate-800 dark:text-white uppercase tracking-widest md:hidden">
+            <h3 className="absolute left-1/2 -translate-x-1/2 text-2xl md:text-3xl font-black text-slate-800 dark:text-white uppercase tracking-widest drop-shadow-md w-max z-0 hidden md:block">
               Round Over
             </h3>
           )}
-          <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
-            Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
-          </div>
-          {timeLeft > 0 && (
-            <div className={`text-xl md:text-2xl font-bold ${timeLeft <= 10 ? 'text-red-500 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
-              00:{timeLeft.toString().padStart(2, '0')}
+
+          <div className="flex items-center gap-3 z-10">
+            {gameState.phase === 'reveal' && (
+              <h3 className="text-lg font-black text-slate-800 dark:text-white uppercase tracking-widest md:hidden">
+                Round Over
+              </h3>
+            )}
+            <div className="text-sm md:text-xl font-mono bg-slate-50 dark:bg-gray-900 px-3 md:px-4 py-1.5 md:py-2 rounded text-blue-400">
+              Phase: {gameState.phase.replace('_', ' ').toUpperCase()}
             </div>
-          )}
+            {timeLeft > 0 && (
+              <div className={`flex flex-col items-center justify-center bg-slate-100 dark:bg-gray-800 rounded-xl px-3 md:px-4 py-1 md:py-1.5 border shadow-sm shrink-0 transition-colors duration-300 ${timeLeft <= 10 ? 'bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-700 shadow-[0_0_15px_rgba(239,68,68,0.3)]' : 'border-slate-300 dark:border-gray-600'}`}>
+                <span className={`text-xl md:text-2xl font-black font-mono tracking-widest leading-none ${timeLeft <= 10 ? 'text-red-600 dark:text-red-400 animate-pulse' : 'text-slate-700 dark:text-slate-200'}`}>
+                  {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
+                </span>
+                <span className={`text-[9px] md:text-[10px] font-bold uppercase tracking-widest leading-none mt-1 ${timeLeft <= 10 ? 'text-red-500 dark:text-red-400' : 'text-slate-400'}`}>Left</span>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+
+      {/* Scrolling Content Area */}
+      <div className="flex-1 overflow-y-auto no-scrollbar p-3 md:p-5 flex flex-col relative pb-10">
 
       {gameState.phase === 'assigning_roles' && (
         <div className="text-center py-20 shrink-0">
@@ -313,294 +352,294 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
       )}
 
       {gameState.phase === 'clue_writing' && (
-        <div className="flex flex-col flex-1 gap-2 sm:gap-3 md:gap-4 min-h-0">
-          {/* Top: Avatars & Countdown */}
-          <div className="flex flex-col gap-2 shrink-0">
-            <div className="flex justify-center gap-1.5 sm:gap-2 md:gap-3 flex-wrap">
+        <div className="flex flex-col gap-6 shrink-0 flex-1">
+          {/* Header */}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto shrink-0 px-2 lg:px-0 mb-2">
+            <div className="mb-2 md:mb-0">
+              <h3 className="text-2xl font-bold text-amber-500 drop-shadow-sm">Write Your Clue</h3>
+              <p className="text-slate-400 text-sm mt-1">One word or short phrase. Don't be too obvious!</p>
+            </div>
+          </div>
+          
+          <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto w-full flex-1">
+            
+            {/* Left Sidebar: Agents Status (Desktop Only) */}
+            <div className="hidden lg:flex flex-col w-[280px] shrink-0 bg-slate-900/80 backdrop-blur-md rounded-3xl border border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.3)] overflow-hidden max-h-full">
+              <div className="bg-slate-800/80 px-5 py-4 border-b border-slate-700/50 shrink-0">
+                <h4 className="font-black text-xs uppercase tracking-widest text-slate-300 flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-amber-500"></div>
+                  Agents
+                </h4>
+              </div>
+              <div className="p-4 overflow-y-auto flex flex-col gap-3 no-scrollbar">
+                {gameState.players.map((p: any) => {
+                  const hasSubmitted = submittedPlayers.has(p.id);
+                  return (
+                    <div key={p.id} className={`flex items-center gap-3 p-3 rounded-2xl transition-all border ${hasSubmitted ? 'bg-emerald-900/20 border-emerald-500/30' : 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/80 shadow-sm'}`}>
+                      <img 
+                        src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                        className={`w-10 h-10 rounded-full bg-slate-900 ring-2 ring-slate-800 transition-opacity ${hasSubmitted ? 'opacity-80 ring-emerald-500/50' : ''}`}
+                        alt={p.username}
+                      />
+                      <div className="flex-1 min-w-0">
+                        <p className={`font-bold text-sm truncate ${hasSubmitted ? 'text-emerald-400' : 'text-slate-200'}`}>
+                          {p.username}
+                        </p>
+                        <p className="text-[10px] uppercase tracking-widest font-bold mt-1">
+                          {hasSubmitted ? (
+                            <span className="text-emerald-500 flex items-center gap-1">✓ Ready</span>
+                          ) : (
+                            <span className="text-slate-400 animate-pulse flex items-center gap-1">
+                              <span className="w-1 h-1 rounded-full bg-slate-400"></span> Writing...
+                            </span>
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Mobile Player Row (Hidden on Desktop) */}
+            <div className="lg:hidden flex justify-center gap-1.5 sm:gap-2 flex-wrap mb-2">
               {gameState.players.map((p: any) => {
                 const hasSubmitted = submittedPlayers.has(p.id);
                 return (
                   <div key={p.id} className="relative flex flex-col items-center">
-                    <div className={`relative rounded-full p-0.5 border-2 transition-colors ${hasSubmitted ? 'border-green-500' : 'border-slate-300 dark:border-gray-600'}`}>
+                    <div className={`relative rounded-full p-0.5 border-2 transition-colors ${hasSubmitted ? 'border-emerald-500' : 'border-slate-700'}`}>
                       <img 
                         src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
                         alt="avatar" 
                         onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }}
-                        className={`w-8 h-8 md:w-10 md:h-10 rounded-full bg-slate-100 dark:bg-gray-800 transition cursor-pointer hover:opacity-80 ${hasSubmitted ? 'opacity-50' : ''}`}
+                        className={`w-8 h-8 rounded-full bg-slate-900 transition cursor-pointer hover:opacity-80 ${hasSubmitted ? 'opacity-80' : ''}`}
                       />
                       {hasSubmitted && (
                         <div className="absolute inset-0 flex items-center justify-center animate-pop-in">
                           <svg width="20" height="20" viewBox="0 0 28 28" fill="none" className="drop-shadow-md">
-                            <circle cx="14" cy="14" r="13" fill="#16a34a" stroke="#bbf7d0" strokeWidth="1.5"/>
+                            <circle cx="14" cy="14" r="13" fill="#10b981" stroke="#064e3b" strokeWidth="1.5"/>
                             <polyline points="7,14 12,19 21,9" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
                           </svg>
                         </div>
                       )}
-                      {p.isOnline === false && (
-                        <div className="absolute -top-1 -right-1 bg-red-600 rounded text-[9px] px-1 font-bold animate-pulse">
-                          Off
-                        </div>
-                      )}
                     </div>
-                    <span className={`text-[10px] font-semibold mt-0.5 hidden sm:block ${p.isOnline === false ? 'text-red-400' : 'text-slate-500 dark:text-gray-400'}`}>{p.username}</span>
                   </div>
                 );
               })}
             </div>
-            
-            <div className="w-full max-w-md mx-auto bg-slate-200 dark:bg-gray-700 h-1.5 md:h-2 rounded-full overflow-hidden shadow-inner">
-              <div 
-                className={`h-full transition-all duration-1000 ease-linear ${timeLeft <= 10 ? 'bg-red-500' : 'bg-blue-500'}`}
-                style={{ width: `${Math.max(0, (timeLeft / gameState.settings.timerSeconds) * 100)}%` }}
-              ></div>
-            </div>
-          </div>
 
-          {/* Mobile: Clue Box pinned first, then board, then feed */}
-          {/* Desktop: Board (2/3) | Feed + Clue (1/3) */}
-          <div className="flex-1 flex flex-col lg:grid lg:grid-cols-3 gap-2 sm:gap-3 md:gap-4 min-h-0">
-
-            {/* === CLUE BOX — top on mobile, hidden on lg (shown in right column) === */}
-            <div className="lg:hidden bg-slate-200 dark:bg-gray-700 p-3 rounded-xl shadow-lg border border-slate-300 dark:border-gray-600 shrink-0">
-              <h4 className="font-bold mb-2 text-sm">Your Clue</h4>
-              {hasSubmittedClue ? (
-                <div className="text-green-400 font-bold text-center py-3 bg-slate-100 dark:bg-gray-800 rounded border border-green-500/30 animate-pop-in text-sm">
-                  <span className="inline-flex items-center gap-1.5">Clue submitted! ✓</span><br/>
-                  <span className="text-slate-500 dark:text-gray-400 text-xs font-normal">Waiting for others...</span>
-                </div>
-              ) : (
-                <form onSubmit={submitClue} className="flex gap-2">
-                  <input 
-                    type="text" 
-                    value={clueInput}
-                    onChange={e => setClueInput(e.target.value)}
-                    placeholder="Your one-word clue..."
-                    className="flex-1 p-2.5 rounded-lg bg-slate-100 dark:bg-gray-800 border border-slate-300 dark:border-gray-500 focus:outline-none focus:border-blue-500 text-sm shadow-inner"
-                    maxLength={50}
-                    required
-                  />
-                  <button type="submit" className="bg-blue-600 hover:bg-blue-500 px-4 py-2 rounded-lg font-bold text-sm shadow-md transition shrink-0">Send</button>
-                </form>
-              )}
-              {myRoleData?.isChameleon && chameleonPeek && (
-                <div className="mt-2 p-2 border border-dashed border-red-500/50 bg-red-900/20 rounded-lg">
-                  <p className="text-[11px] leading-tight text-red-400 font-bold">👁 Intel: <span className="italic text-slate-900 dark:text-white">"{chameleonPeek.text}"</span></p>
-                </div>
-              )}
-            </div>
-
-            {/* Board Section — full width on mobile, 2/3 on desktop */}
-            <div className="lg:col-span-2 text-center bg-slate-50 dark:bg-gray-900 p-3 md:p-5 rounded-xl border border-slate-300 dark:border-gray-700 shadow-xl flex flex-col justify-center animate-flip-in relative overflow-hidden shrink-0 lg:shrink">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-2 sm:mb-4">
-                <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow-sm">
-                  <span className="text-slate-500 dark:text-slate-400 text-[9px] sm:text-[10px] font-black uppercase tracking-widest">Category</span>
-                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></div>
-                  <span className="text-blue-600 dark:text-blue-400 font-black uppercase tracking-widest text-[10px] sm:text-xs">{gameState.category}</span>
-                </div>
-                
-                {myRoleData?.isChameleon ? (
-                  <div className="flex items-center gap-2 bg-red-500/10 border border-red-500/20 px-4 py-1.5 rounded-full relative overflow-hidden">
-                    <p className="text-red-500 font-black text-[9px] sm:text-[10px] uppercase tracking-widest">Role</p>
-                    <div className="w-1 h-3 bg-red-500/50 rounded-full"></div>
-                    <h3 className="text-xs sm:text-sm font-black text-red-500 tracking-widest drop-shadow-sm uppercase">Chameleon</h3>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2 bg-green-500/10 border border-green-500/20 px-4 py-1.5 rounded-full relative overflow-hidden">
-                    <p className="text-emerald-600 dark:text-emerald-400 font-black text-[9px] sm:text-[10px] uppercase tracking-widest">Secret Word</p>
-                    <div className="w-1 h-3 bg-green-500/50 rounded-full"></div>
-                    <h3 className="text-xs sm:text-sm font-black text-green-600 dark:text-green-400 tracking-wider drop-shadow-sm uppercase">{myRoleData?.word}</h3>
-                  </div>
-                )}
-              </div>
-              
-              {/* Board Grid */}
+            {/* Center Grid */}
+            <div className="flex-1 flex flex-col py-2 shrink-0 min-w-0">
               {renderBoardGrid()}
             </div>
-
-            {/* Right column: Live Feed (top) + Clue Input (bottom) — desktop only layout */}
-            <div className="lg:col-span-1 flex flex-col gap-2 sm:gap-3 md:gap-4 min-h-0">
-              {/* Live Feed */}
-              <div className="bg-slate-50 dark:bg-gray-900 p-2 sm:p-3 md:p-4 rounded-xl border border-slate-300 dark:border-gray-700 shadow-inner flex flex-col flex-1 min-h-[120px] lg:min-h-0">
-                <h4 className="font-bold mb-2 text-slate-500 dark:text-gray-400 shrink-0 text-sm">Live Feed</h4>
-                {!myRoleData?.isChameleon ? (
-                  <div className="space-y-2 flex-1 overflow-y-auto pr-1">
-                    {clueFeed.length === 0 && <div className="text-xs text-slate-400 dark:text-gray-500 italic">No clues yet...</div>}
-                    {clueFeed.map((c, i) => (
-                      <div key={i} className="bg-slate-100 dark:bg-gray-800 p-2 rounded-lg border border-slate-300 dark:border-gray-700 flex flex-col slide-in-bottom">
-                        <span className="font-bold text-blue-400 text-[10px] mb-0.5 uppercase">{c.username}</span> 
-                        <span className="italic text-xs md:text-sm">"{c.text}"</span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-center justify-center h-full text-gray-600 italic gap-1 bg-slate-100 dark:bg-gray-800/50 rounded-lg p-2">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-400 dark:text-gray-500 mb-1">
-                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
-                      <line x1="1" y1="1" x2="23" y2="23"></line>
-                    </svg>
-                    <span className="text-xs text-center">Chameleons cannot see the live feed.</span>
-                  </div>
-                )}
+            
+            {/* Clue Box and Live Feed on Right */}
+            <div className="lg:w-[320px] shrink-0 flex flex-col gap-6">
+              {/* Clue Box */}
+              <div className="bg-slate-900/80 backdrop-blur-md rounded-3xl border border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.3)] overflow-hidden shrink-0">
+                <div className="bg-slate-800/80 px-5 py-4 border-b border-slate-700/50 shrink-0">
+                  <h4 className="font-black text-xs uppercase tracking-widest text-slate-300 flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                    Your Clue
+                  </h4>
+                </div>
+                <div className="p-5">
+                  {hasSubmittedClue ? (
+                     <div className="text-emerald-400 font-bold text-center py-4 bg-emerald-900/20 rounded-2xl border border-emerald-500/30 text-sm shadow-inner">
+                      <span className="inline-flex items-center gap-1.5 text-emerald-300 drop-shadow-sm">Clue submitted! ✓</span><br/>
+                      <span className="text-emerald-500/70 text-xs font-normal mt-1.5 block">Waiting for others...</span>
+                    </div>
+                  ) : (
+                    <form onSubmit={submitClue} className="flex flex-col gap-4">
+                      <input 
+                        type="text" 
+                        value={clueInput}
+                        onChange={e => setClueInput(e.target.value)}
+                        placeholder="One word or short phrase..."
+                        className="p-3.5 rounded-2xl bg-slate-950/50 border border-slate-700 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm shadow-inner text-white placeholder-slate-500 transition-colors"
+                        maxLength={50}
+                        required
+                      />
+                      <button type="submit" className="bg-blue-600 hover:bg-blue-500 py-3 rounded-2xl font-bold text-sm text-white shadow-[0_0_15px_rgba(37,99,235,0.4)] transition-all w-full active:scale-95">Submit</button>
+                    </form>
+                  )}
+                  {myRoleData?.isChameleon && chameleonPeek && (
+                    <div className="mt-4 p-4 border border-red-500/30 bg-red-900/20 rounded-2xl shadow-inner">
+                      <p className="text-[11px] leading-relaxed text-red-400 font-bold flex items-start gap-2">
+                        <span className="text-sm">👁</span> 
+                        <span>Intel: <span className="italic text-red-200">"{chameleonPeek.text}"</span></span>
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* Clue Box — desktop only (mobile version is pinned above) */}
-              <div className="hidden lg:block bg-slate-200 dark:bg-gray-700 p-2.5 sm:p-3 md:p-4 rounded-xl shadow-lg border border-slate-300 dark:border-gray-600 shrink-0">
-                <h4 className="font-bold mb-2 text-sm md:text-base">Clue Box</h4>
-                {hasSubmittedClue ? (
-                   <div className="text-green-400 font-bold text-center py-4 bg-slate-100 dark:bg-gray-800 rounded border border-green-500/30 animate-pop-in text-sm">
-                    <span className="inline-flex items-center gap-1.5">Clue submitted!
-                      <svg width="14" height="14" viewBox="0 0 28 28" fill="none" className="inline ml-1 drop-shadow-sm">
-                        <circle cx="14" cy="14" r="13" fill="#16a34a" stroke="#bbf7d0" strokeWidth="1.5"/>
-                        <polyline points="7,14 12,19 21,9" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+              {/* Live Feed - Takes remaining space */}
+              <div className="bg-slate-900/80 backdrop-blur-md rounded-3xl border border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.3)] overflow-hidden flex-1 flex flex-col min-h-[250px]">
+                <div className="bg-slate-800/80 px-5 py-4 border-b border-slate-700/50 shrink-0">
+                  <h4 className="font-black text-xs uppercase tracking-widest text-slate-300 flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse"></div>
+                    Live Feed
+                  </h4>
+                </div>
+                <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar relative">
+                  {!myRoleData?.isChameleon ? (
+                    <>
+                      {clueFeed.length === 0 && (
+                        <div className="absolute inset-0 flex items-center justify-center text-xs text-slate-500 italic">
+                          Awaiting clues...
+                        </div>
+                      )}
+                      {clueFeed.map((c, i) => (
+                        <div key={i} className="bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/50 flex flex-col slide-in-bottom shadow-sm">
+                          <span className="font-bold text-blue-400 text-[10px] mb-1 uppercase tracking-widest">{c.username}</span> 
+                          <span className="font-bold text-sm text-slate-200">"{c.text}"</span>
+                        </div>
+                      ))}
+                    </>
+                  ) : (
+                    <div className="flex flex-col items-center justify-center h-full text-slate-500 italic gap-3 text-center px-4">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-slate-600">
+                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                        <line x1="1" y1="1" x2="23" y2="23"></line>
                       </svg>
-                    </span><br/>
-                    <span className="text-slate-500 dark:text-gray-400 text-xs font-normal">Waiting for others...</span>
-                  </div>
-                ) : (
-                  <form onSubmit={submitClue} className="flex flex-col gap-2.5">
-                    <input 
-                      type="text" 
-                      value={clueInput}
-                      onChange={e => setClueInput(e.target.value)}
-                      placeholder="One word or short phrase..."
-                      className="p-2 md:p-3 rounded-lg bg-slate-100 dark:bg-gray-800 border border-slate-300 dark:border-gray-500 focus:outline-none focus:border-blue-500 text-sm shadow-inner"
-                      maxLength={50}
-                      required
-                    />
-                    <button type="submit" className="bg-blue-600 hover:bg-blue-500 py-2 md:py-2.5 rounded-lg font-bold text-sm shadow-md transition">Submit Clue</button>
-                  </form>
-                )}
-
-                {myRoleData?.isChameleon && (
-                  <div className="mt-3 p-2 border-2 border-dashed border-red-500/50 bg-red-900/20 rounded-lg">
-                    <h4 className="text-red-400 font-bold mb-1 flex items-center gap-1 text-xs">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-red-400 drop-shadow-[0_0_5px_rgba(248,113,113,0.5)]">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                        <circle cx="12" cy="12" r="3"></circle>
-                      </svg> Intel
-                    </h4>
-                    {chameleonPeek ? (
-                      <p className="text-[11px] leading-tight">Someone said: <span className="italic font-bold text-slate-900 dark:text-white text-xs">"{chameleonPeek.text}"</span></p>
-                    ) : (
-                      <p className="text-[11px] text-slate-400 dark:text-gray-500 italic animate-pulse leading-tight">Waiting for an agent...</p>
-                    )}
-                  </div>
-                )}
+                      <span className="text-xs font-semibold leading-relaxed">Chameleons cannot see the live feed.</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-
           </div>
         </div>
       )}
 
       {gameState.phase === 'discussion' && (
-        <div className="flex flex-col gap-4 shrink-0">
-          {/* Header row — stacks cleanly on mobile */}
-          <div className="flex flex-col md:flex-row justify-between md:items-center gap-3">
-            <div>
-              <h3 className="text-2xl font-bold">Discussion Phase</h3>
-              <p className="text-slate-500 dark:text-gray-400 text-sm mt-1">Review the clues and find the Chameleon!</p>
-              <div className="text-slate-500 dark:text-gray-400 mt-1 font-semibold uppercase tracking-widest text-[10px] md:text-xs">
-                Category: <span className="font-bold text-slate-900 dark:text-white ml-1">{gameState.category}</span>
-              </div>
+        <div className="flex flex-col gap-6 shrink-0 flex-1">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto shrink-0 px-2 lg:px-0 mb-2">
+            <div className="mb-2 md:mb-0">
+              <h3 className="text-2xl font-bold text-blue-400 drop-shadow-sm">Discussion Phase</h3>
+              <p className="text-slate-400 text-sm mt-1">Review the clues and find the Chameleon!</p>
             </div>
             <button 
               onClick={callVote}
-              className="w-full sm:w-auto bg-red-600 hover:bg-red-500 active:scale-95 text-white font-bold py-2.5 px-6 rounded-xl transition shadow-md flex items-center justify-center gap-2"
+              className="bg-red-600/90 hover:bg-red-500 active:scale-95 text-white font-bold py-2.5 px-5 rounded-2xl transition-all shadow-[0_4px_15px_rgba(220,38,38,0.4)] flex items-center gap-2 text-sm mt-2 md:mt-0 border border-red-500/50"
             >
-              <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-              Call a Vote Early
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+              Call Vote Early
             </button>
           </div>
           
-          <div className="bg-slate-50 dark:bg-gray-900 p-3 md:p-4 rounded-xl border border-slate-300 dark:border-gray-700 shadow-sm mt-2 mb-2">
-             {renderBoardGrid()}
-          </div>
-          <div className="flex flex-wrap justify-center gap-2 md:gap-3">
-            {gameState.clues?.map((c: any) => {
-              const p = gameState.players.find((player: any) => player.id === c.userId);
-              return (
-                <div key={c.userId} className="bg-slate-200 dark:bg-gray-700 p-2.5 rounded-lg text-center border border-slate-300 dark:border-gray-600">
-                  <div 
-                    onClick={(e) => { e.stopPropagation(); p && onPlayerClick?.(p.id, e); }}
-                    className="font-bold text-blue-500 dark:text-blue-400 mb-0.5 text-[10px] md:text-xs uppercase tracking-wider cursor-pointer hover:text-amber-500 transition-colors"
-                  >
-                    {p?.username}
-                  </div>
-                  <div className="text-sm md:text-base italic font-medium">"{c.text}"</div>
-                </div>
-              );
-            })}
+          <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto w-full flex-1">
+            {/* Consistent Grid on Left */}
+            <div className="flex-1 flex flex-col py-2 shrink-0 min-w-0">
+              {renderBoardGrid()}
+            </div>
+            
+            {/* Clues Panel on Right */}
+            <div className="lg:w-[320px] shrink-0 flex flex-col bg-slate-900/80 backdrop-blur-md rounded-3xl border border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.3)] overflow-hidden max-h-full">
+              <div className="bg-slate-800/80 px-5 py-4 border-b border-slate-700/50 shrink-0">
+                <h4 className="font-black text-xs uppercase tracking-widest text-slate-300 flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                  Agent Intel
+                </h4>
+              </div>
+              <div className="flex-1 overflow-y-auto p-4 space-y-3 no-scrollbar">
+                {gameState.clues?.map((c: any) => {
+                  const p = gameState.players.find((player: any) => player.id === c.userId);
+                  return (
+                    <div key={c.userId} className="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/50 shadow-sm hover:bg-slate-800/80 transition-colors flex flex-col items-start">
+                      <div 
+                        onClick={(e) => { e.stopPropagation(); p && onPlayerClick?.(p.id, e); }}
+                        className="font-bold text-blue-400 mb-2 text-[10px] uppercase tracking-wider cursor-pointer hover:text-amber-400 transition-colors flex items-center gap-2"
+                      >
+                        <img 
+                          src={getAvatarUrl(p?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p?.username}`} 
+                          className="w-6 h-6 rounded-full bg-slate-900 ring-1 ring-slate-700" alt="avatar"
+                        />
+                        {p?.username}
+                      </div>
+                      <div className="text-sm font-black text-slate-200 px-1">"{c.text}"</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       )}
 
       {gameState.phase === 'voting' && (
-        <div className="flex flex-col gap-4 text-center shrink-0">
-          <div>
-            <h3 className="text-3xl font-bold text-red-500">Vote!</h3>
-            <p className="text-slate-500 dark:text-gray-400 text-sm mt-1">Who is the Chameleon? <span className="text-xs opacity-70">Majority rules.</span></p>
-            <div className="text-slate-500 dark:text-gray-400 mt-2 font-semibold uppercase tracking-widest text-[10px] md:text-xs text-center">
-              Category: <span className="font-bold text-slate-900 dark:text-white ml-1">{gameState.category}</span>
+        <div className="flex flex-col gap-6 shrink-0 flex-1">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full max-w-7xl mx-auto shrink-0 px-2 lg:px-0 mb-2">
+            <div className="mb-2 md:mb-0">
+              <h3 className="text-2xl font-bold text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)]">Vote!</h3>
+              <p className="text-slate-400 text-sm mt-1">Who is the Chameleon? <span className="text-xs opacity-70">Majority rules.</span></p>
             </div>
           </div>
           
-          <div className="bg-slate-50 dark:bg-gray-900 p-3 md:p-4 rounded-xl border border-slate-300 dark:border-gray-700 shadow-sm mx-auto w-full max-w-2xl mt-1 mb-2">
-             {renderBoardGrid()}
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-3">
-            {gameState.players.map((p: any) => {
-              const hasVoted = submittedPlayers.has(p.id);
-              const isMyVote = myVote === p.id;
-              const clue = gameState.clues?.find((c: any) => c.userId === p.id);
-              const voteCount = gameState.votes?.filter((v: any) => v.votedForId === p.id).length || 0;
-              const voters = gameState.votes?.filter((v: any) => v.votedForId === p.id).map((v: any) => {
-                return gameState.players.find((player: any) => player.id === v.voterId)?.username;
-              }) || [];
-              
-              return (
-                <button 
-                  key={p.id}
-                  onClick={() => submitVote(p.id)}
-                  className={`p-2 sm:p-3 rounded-xl border transition-all active:scale-95 flex flex-col items-center gap-1.5 relative ${
-                    isMyVote ? 'bg-red-600 border-red-400 shadow-[0_0_15px_rgba(220,38,38,0.5)]' : 
-                    'bg-slate-200 dark:bg-gray-700 hover:bg-slate-300 dark:hover:bg-gray-600 border-slate-300 dark:border-gray-600'
-                  }`}
-                >
-                  <div className="relative">
-                    <img 
-                      src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
-                      alt="avatar" 
-                      onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }}
-                      className={`w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-slate-100 dark:bg-gray-800 cursor-pointer hover:opacity-80 transition-opacity ${hasVoted ? 'border-2 border-green-500' : ''} ${p.isOnline === false ? 'opacity-30 grayscale' : ''}`}
-                    />
-                    {hasVoted && (
-                      <div className="absolute -bottom-1.5 -right-1.5 bg-slate-50 dark:bg-gray-900 rounded-full w-5 h-5 flex items-center justify-center border border-green-500 shadow-md animate-pop-in">
-                        <svg width="12" height="12" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <circle cx="14" cy="14" r="13" fill="#16a34a"/>
-                          <polyline points="7,14 12,19 21,9" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
+          <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto w-full flex-1">
+            {/* Consistent Grid on Left */}
+            <div className="flex-1 flex flex-col py-2 shrink-0 min-w-0">
+              {renderBoardGrid()}
+            </div>
+            
+            {/* Voting Panel on Right */}
+            <div className="lg:w-[360px] shrink-0 flex flex-col bg-slate-900/80 backdrop-blur-md rounded-3xl border border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.3)] overflow-hidden max-h-full">
+              <div className="bg-slate-800/80 px-5 py-4 border-b border-slate-700/50 shrink-0">
+                <h4 className="font-black text-xs uppercase tracking-widest text-slate-300 flex items-center justify-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></div>
+                  Cast Your Vote
+                </h4>
+              </div>
+              <div className="flex-1 overflow-y-auto p-4 grid grid-cols-2 gap-3 no-scrollbar content-start">
+                {gameState.players.map((p: any) => {
+                  const hasVoted = submittedPlayers.has(p.id);
+                  const isMyVote = myVote === p.id;
+                  const clue = gameState.clues?.find((c: any) => c.userId === p.id);
+                  const voteCount = gameState.votes?.filter((v: any) => v.votedForId === p.id).length || 0;
+                  const voters = gameState.votes?.filter((v: any) => v.votedForId === p.id).map((v: any) => {
+                    return gameState.players.find((player: any) => player.id === v.voterId)?.username;
+                  }) || [];
+                  
+                  return (
+                    <button 
+                      key={p.id}
+                      onClick={() => submitVote(p.id)}
+                      className={`p-3 rounded-2xl border transition-all active:scale-95 flex flex-col items-center gap-2 relative ${
+                        isMyVote ? 'bg-red-900/40 border-red-500 shadow-[0_0_20px_rgba(220,38,38,0.3)] text-white' : 
+                        'bg-slate-800/60 hover:bg-slate-800/80 border-slate-700/50 hover:border-slate-600 shadow-sm'
+                      }`}
+                    >
+                      <div className="relative">
+                        <img 
+                          src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                          alt="avatar" 
+                          onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }}
+                          className={`w-12 h-12 rounded-full bg-slate-900 ring-2 ring-slate-800 cursor-pointer hover:opacity-80 transition-opacity ${hasVoted ? 'ring-emerald-500/50' : ''} ${p.isOnline === false ? 'opacity-30 grayscale' : ''}`}
+                        />
+                        {hasVoted && (
+                          <div className="absolute -bottom-1 -right-1 bg-slate-800 rounded-full w-5 h-5 flex items-center justify-center border-2 border-emerald-500 shadow-md animate-pop-in">
+                            <svg width="12" height="12" viewBox="0 0 28 28" fill="none">
+                              <circle cx="14" cy="14" r="13" fill="#10b981"/>
+                              <polyline points="7,14 12,19 21,9" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          </div>
+                        )}
+                        {voteCount > 0 && (
+                          <div className="absolute -top-1 -right-1 bg-red-500 text-white font-bold text-xs rounded-full w-5 h-5 flex items-center justify-center shadow-[0_0_10px_rgba(239,68,68,0.5)] animate-pop-in border border-slate-900">
+                            {voteCount}
+                          </div>
+                        )}
                       </div>
-                    )}
-                    {voteCount > 0 && (
-                      <div className="absolute -top-2 -right-2 bg-red-500 text-white font-bold text-xs rounded-full w-6 h-6 flex items-center justify-center shadow-md animate-pop-in border-2 border-slate-900">
-                        {voteCount}
+                      <div className="flex flex-col items-center mt-1 w-full px-1">
+                        <span className={`font-bold text-xs leading-tight truncate w-full text-center ${p.isOnline === false ? 'text-red-400 line-through' : 'text-slate-200'}`}>{p.username}</span>
+                        {clue && <span className="text-[10px] text-slate-400 italic font-medium truncate w-full text-center mt-1">"{clue.text}"</span>}
                       </div>
-                    )}
-                    {p.isOnline === false && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="bg-red-900/80 text-white text-[9px] px-1.5 py-0.5 rounded">Off</span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex flex-col items-center mt-1 w-full px-1">
-                    <span className={`font-bold text-xs sm:text-sm leading-tight truncate w-full text-center ${p.isOnline === false ? 'text-red-400 line-through' : ''}`}>{p.username}</span>
-                    {clue && <span className="text-[10px] sm:text-xs text-slate-500 dark:text-gray-400 italic font-medium truncate w-full text-center mt-0.5">"{clue.text}"</span>}
-                    {voters.length > 0 && <span className="text-[9px] sm:text-[10px] text-blue-400 font-bold mt-1 truncate w-full text-center">Voted by: {voters.join(', ')}</span>}
-                  </div>
-                </button>
-              );
-            })}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -827,6 +866,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }
