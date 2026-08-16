@@ -17,6 +17,7 @@ const Leaderboards = lazy(() => import('./pages/Leaderboards'));
 const Profile = lazy(() => import('./pages/Profile'));
 const Rules = lazy(() => import('./pages/Rules'));
 const Support = lazy(() => import('./pages/Support'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 // Loading fallback component
 const PageLoader = () => (
@@ -65,6 +66,7 @@ function App() {
           <Route path="/profile" element={<Profile />} />
           <Route path="/rules" element={<Rules />} />
           <Route path="/support" element={<Support />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <CookieBanner />
         <MobileNavbar />
