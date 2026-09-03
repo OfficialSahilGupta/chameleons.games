@@ -161,22 +161,16 @@ export default function AnimatedWordCard({ word, category, isSecret }: AnimatedW
       whileHover={{ scale: 1.05, y: -4, zIndex: 30 }}
       whileTap={{ scale: 0.95 }}
       onClick={handleClick}
-      className={`group relative flex flex-col items-center justify-center w-full h-full p-2 md:p-3 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden select-none
+      className={`group relative flex flex-col items-center justify-end w-full h-full rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden select-none
         ${
           isSecret 
-            ? 'bg-gradient-to-b from-emerald-900/40 to-emerald-900/80 border-2 border-emerald-500/50 hover:border-emerald-400 shadow-[0_4px_20px_rgba(16,185,129,0.15)] hover:shadow-[0_8px_30px_rgba(16,185,129,0.3)]' 
-            : 'bg-gradient-to-b from-slate-800 to-slate-900 border-2 border-slate-700/80 hover:border-blue-500/60 shadow-lg hover:shadow-[0_8px_30px_rgba(59,130,246,0.2)]'
+            ? 'ring-2 ring-emerald-500 shadow-[0_0_20px_rgba(16,185,129,0.3)]' 
+            : 'ring-1 ring-slate-700/80 hover:ring-2 hover:ring-blue-500/60 shadow-lg hover:shadow-[0_8px_30px_rgba(59,130,246,0.2)]'
         }
       `}
     >
-      {/* Dark mode overlay / Highlights */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-
-      {/* Holographic shimmer effect */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-10 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,1),transparent)] -translate-x-[100%] group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none" />
-
-      {/* The Actual Picture with Category-Specific Physics */}
-      <div className="mb-2 md:mb-3 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 shrink-0 relative flex items-center justify-center rounded-full overflow-hidden bg-slate-950/50 shadow-inner ring-1 ring-white/10">
+      {/* Background Image Container */}
+      <div className="absolute inset-0 bg-slate-900 flex items-center justify-center">
         {!imgLoaded && (
           <div className="absolute inset-0 animate-pulse bg-slate-800" />
         )}
@@ -186,23 +180,35 @@ export default function AnimatedWordCard({ word, category, isSecret }: AnimatedW
             src={imageUrl} 
             alt=""
             onLoad={() => setImgLoaded(true)}
-            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${imgLoaded ? 'opacity-90 group-hover:opacity-100' : 'opacity-0'}`}
             style={{ WebkitUserDrag: 'none' }}
           />
         )}
       </div>
 
-      <span className={`text-[10px] sm:text-xs md:text-sm font-black text-center uppercase tracking-wider relative z-10 transition-colors duration-300 w-full px-1 leading-tight break-words
-        ${isSecret ? 'text-emerald-400 drop-shadow-sm group-hover:text-emerald-300' : 'text-slate-300 group-hover:text-blue-400'}
-      `}>
-        {word}
-      </span>
+      {/* Gradient Overlay for Text Legibility */}
+      <div className={`absolute inset-0 transition-opacity duration-300 pointer-events-none 
+        ${isSecret ? 'bg-gradient-to-t from-slate-950 via-emerald-950/70 to-emerald-900/30 opacity-90' : 'bg-gradient-to-t from-slate-950 via-slate-900/60 to-transparent opacity-80 group-hover:opacity-70'}`} 
+      />
+
+      {/* Word Text Wrapper */}
+      <div className="relative z-10 w-full px-1 sm:px-2 pb-1.5 sm:pb-3 pt-6 flex flex-col items-center justify-end">
+        <span className={`font-black text-center uppercase tracking-normal sm:tracking-wider md:tracking-widest leading-none drop-shadow-lg
+          ${isSecret ? 'text-emerald-300 group-hover:text-emerald-200' : 'text-slate-200 group-hover:text-white'}
+          ${word.length > 8 ? 'text-[8px] sm:text-[9px] md:text-xs' : 'text-[9px] sm:text-[11px] md:text-sm'}
+        `} style={{ wordBreak: 'keep-all', overflowWrap: 'normal' }}>
+          {word}
+        </span>
+      </div>
       
       {isSecret && (
-        <div className="absolute top-2 right-2 bg-emerald-500 text-white text-[8px] md:text-[9px] font-bold px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)] animate-pulse uppercase tracking-wider">
+        <div className="absolute top-1 sm:top-2 right-1 sm:right-2 bg-emerald-500 text-white text-[7px] sm:text-[8px] md:text-[9px] font-bold px-1.5 sm:px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.8)] animate-[pulse_2s_infinite] uppercase tracking-wider z-20 border border-emerald-300/50">
           Target
         </div>
       )}
+
+      {/* Holographic shimmer effect */}
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-15 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,1),transparent)] -translate-x-[100%] group-hover:animate-[shimmer_1.5s_infinite] pointer-events-none z-20" />
     </motion.div>
   );
 }

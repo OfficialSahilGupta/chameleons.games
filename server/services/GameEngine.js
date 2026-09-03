@@ -22,7 +22,8 @@ class GameEngine {
       username: p.userId.username,
       avatarUrl: p.userId.avatarUrl,
       score: 0,
-      isOnline: p.isConnected !== false
+      isOnline: p.isConnected !== false,
+      isSpectator: p.isSpectator || false
     }));
 
     const gameState = {
@@ -72,14 +73,14 @@ class GameEngine {
     this.broadcastState(roomCode, game);
 
     // 1. Assign Role
-    let potentialChameleons = game.players.filter(p => p.id !== game.previousChameleonId);
-    if (potentialChameleons.length === 0) potentialChameleons = game.players;
+    let potentialChameleons = game.players.filter(p => !p.isSpectator && p.id !== game.previousChameleonId);
+    if (potentialChameleons.length === 0) potentialChameleons = game.players.filter(p => !p.isSpectator);
     const chameleon = potentialChameleons[Math.floor(Math.random() * potentialChameleons.length)];
     game.chameleonId = chameleon.id;
     game.previousChameleonId = chameleon.id;
 
     // Pre-select a random agent to provide the peek clue to the chameleon
-    const agents = game.players.filter(p => p.id !== game.chameleonId);
+    const agents = game.players.filter(p => !p.isSpectator && p.id !== game.chameleonId);
     if (agents.length > 0) {
       game.peekProviderId = agents[Math.floor(Math.random() * agents.length)].id;
     }
@@ -111,7 +112,7 @@ class GameEngine {
         const isChameleon = p.id === game.chameleonId;
         this.io.to(`user:${p.id}`).emit('word:reveal', {
           category: game.category,
-          word: isChameleon ? null : game.secretWord,
+          word: (isChameleon || p.isSpectator) ? null : game.secretWord,
           boardWords: game.boardWords,
           isChameleon
         });
@@ -196,7 +197,7 @@ class GameEngine {
     }
 
     // Check if everyone online submitted
-    const expectedClues = game.players.filter(p => p.isOnline !== false).length;
+    const expectedClues = game.players.filter(p => p.isOnline !== false && !p.isSpectator).length;
     if (game.clues.length >= expectedClues) {
       clearTimeout(game.timerTimeout);
       this.endClueWriting(roomCode);
@@ -207,8 +208,8 @@ class GameEngine {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
 
-    // Auto-fill empty clues
-    game.players.forEach(p => {
+    // Auto-fill empty clues for non-spectators
+    game.players.filter(p => !p.isSpectator).forEach(p => {
       if (!game.clues.find(c => c.userId === p.id)) {
         game.clues.push({ userId: p.id, text: '*Time ran out*', submittedAt: new Date() });
       }
@@ -281,7 +282,7 @@ class GameEngine {
       this.broadcastState(roomCode, game, { votes: game.votes });
     }
 
-    const onlinePlayers = game.players.filter(p => p.isOnline !== false);
+    const onlinePlayers = game.players.filter(p => p.isOnline !== false && !p.isSpectator);
     const expectedVotes = onlinePlayers.length;
     if (expectedVotes > 0 && game.votes.length >= expectedVotes) {
       clearTimeout(game.timerTimeout);
@@ -429,7 +430,13 @@ class GameEngine {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
 
-    await Room.findByIdAndUpdate(game.roomId, { status: 'finished' });
+    // Reset spectator flag for all players in the room so they can play next time
+    const room = await Room.findById(game.roomId);
+    if (room) {
+      room.players.forEach(p => { p.isSpectator = false; });
+      room.status = 'finished';
+      await room.save();
+    }
     
     // Broadcast final state before cleaning up
     game.phase = 'game_over';
@@ -539,6 +546,17 @@ class GameEngine {
           p.isOnline = rp.isConnected;
           changed = true;
         }
+      } else {
+        // Player joined mid-game, add them to game state as spectator
+        game.players.push({
+          id: rp.userId._id.toString(),
+          username: rp.userId.username,
+          avatarUrl: rp.userId.avatarUrl,
+          score: 0,
+          isOnline: rp.isConnected !== false,
+          isSpectator: rp.isSpectator || true // they are a spectator if they join mid-game
+        });
+        changed = true;
       }
     });
     
@@ -580,7 +598,7 @@ class GameEngine {
       const isChameleon = game.chameleonId === userId;
       this.io.to(socketId).emit('word:reveal', {
         category: game.category,
-        word: isChameleon ? null : game.secretWord,
+        word: (isChameleon || player.isSpectator) ? null : game.secretWord,
         boardWords: game.boardWords,
         isChameleon
       });
@@ -603,11 +621,11 @@ class GameEngine {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
     
-    // If any player is offline and not explicitly skipped yet, pause phase completion
-    const pendingOffline = game.players.filter(p => !p.isOnline && !p.hasLeftRound);
+    // If any active player (non-spectator) is offline and not explicitly skipped yet, pause phase completion
+    const pendingOffline = game.players.filter(p => !p.isOnline && !p.hasLeftRound && !p.isSpectator);
     if (pendingOffline.length > 0) return;
 
-    const activePlayers = game.players.filter(p => !p.hasLeftRound);
+    const activePlayers = game.players.filter(p => !p.hasLeftRound && !p.isSpectator);
     
     if (game.phase === 'clue_writing') {
       const expectedClues = activePlayers.length;
@@ -628,7 +646,7 @@ class GameEngine {
     const game = ACTIVE_GAMES.get(roomCode);
     if (!game) return;
 
-    const pendingOffline = game.players.filter(p => !p.isOnline && !p.hasLeftRound);
+    const pendingOffline = game.players.filter(p => !p.isOnline && !p.hasLeftRound && !p.isSpectator);
     let chameleonLeft = false;
 
     for (const p of pendingOffline) {

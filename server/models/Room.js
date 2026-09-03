@@ -30,7 +30,8 @@ const RoomSchema = new mongoose.Schema({
     offlineSince: { type: Date, default: null },
     isChameleon: { type: Boolean, default: false },
     hasSubmittedClue: { type: Boolean, default: false },
-    score: { type: Number, default: 0 }
+    score: { type: Number, default: 0 },
+    isSpectator: { type: Boolean, default: false }
   }],
   bannedPlayers: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
   currentRound: { type: Number, default: 1 },

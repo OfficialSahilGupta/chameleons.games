@@ -302,12 +302,12 @@ export default function Room() {
         }
       `}</style>
 
-      {/* TOAST NOTIFICATIONS - safely positioned top-right to avoid overlapping header or content */}
-      <div className="fixed top-24 right-4 md:top-28 md:right-8 z-[250] flex flex-col gap-2 pointer-events-none items-end max-w-[90vw] md:max-w-md">
+      {/* TOAST NOTIFICATIONS - safely positioned upper-middle */}
+      <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[250] flex flex-col gap-2 pointer-events-none items-center max-w-[90vw] md:max-w-md w-max">
         {notifications.map(n => (
           <div key={n.id} className="bg-slate-800 border border-slate-700/50 text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-xs sm:text-sm font-bold tracking-wide animate-[fade-up_0.3s_ease-out] flex items-center gap-2.5 sm:gap-3">
             <svg className="w-4 h-4 text-green-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <span className="break-words">{n.text}</span>
+            <span className="break-words text-center">{n.text}</span>
           </div>
         ))}
       </div>
@@ -491,6 +491,8 @@ export default function Room() {
                           <div className="text-[9px] sm:text-xs mt-0.5 sm:mt-1 font-bold tracking-widest uppercase">
                             {isPlayerHost ? (
                               <span className="text-yellow-400">Host</span>
+                            ) : p.isSpectator ? (
+                              <span className="text-purple-400">Spectator</span>
                             ) : (
                               <span className="text-slate-400 dark:text-gray-500">Player</span>
                             )}
@@ -572,6 +574,7 @@ export default function Room() {
         players={room.players.map((p: any) => p.userId.username)}
         currentUsername={user?.username}
         currentUserId={currentUserId}
+        disabled={room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId))?.isSpectator}
       />
 
       {isHost && (

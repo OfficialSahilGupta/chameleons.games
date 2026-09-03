@@ -122,7 +122,8 @@ class RoomService {
     room.players.push({
       userId,
       isReady: false,
-      isConnected: true
+      isConnected: true,
+      isSpectator: room.status !== 'lobby'
     });
     
     room.emptySince = null; // Clear grace period when someone joins

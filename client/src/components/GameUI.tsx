@@ -21,6 +21,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
   const [myVote, setMyVote] = useState<string | null>(null);
   const [hasSubmittedClue, setHasSubmittedClue] = useState(false);
   const currentUserId = (user as any)?._id || user?.id;
+  const isSpectator = gameState?.players?.find((p: any) => String(p.id) === String(currentUserId))?.isSpectator;
   const isHost = String(room.hostId._id || room.hostId) === String(currentUserId);
   const isCoHost = room.coHosts?.some((id: any) => String(id._id || id) === String(currentUserId));
   const canControlGame = isHost || isCoHost;
@@ -197,33 +198,8 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
     if (!myRoleData?.boardWords) return null;
     return (
       <div className="w-full flex flex-col items-center gap-6">
-        {/* Holographic Header Badges */}
-        <div className="flex flex-row items-center justify-center gap-4 w-full">
-          {/* Category Badge */}
-          <div className="flex items-center h-10 px-5 rounded-full bg-slate-800/80 border border-slate-600/50 shadow-[0_0_15px_rgba(0,0,0,0.4)] backdrop-blur-md">
-            <span className="text-slate-400 text-[10px] sm:text-xs font-bold uppercase tracking-widest mr-3">Category</span>
-            <div className="w-2 h-2 rounded-full bg-blue-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(59,130,246,0.8)] mr-2"></div>
-            <span className="text-blue-400 font-black uppercase tracking-widest text-xs sm:text-sm">{gameState.category}</span>
-          </div>
-          
-          {/* Role / Secret Word Badge */}
-          {myRoleData.isChameleon ? (
-            <div className="flex items-center h-10 px-5 rounded-full bg-red-900/30 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.2)] backdrop-blur-md">
-              <span className="text-red-400/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest mr-3">Role</span>
-              <div className="w-2 h-2 rounded-full bg-red-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(239,68,68,0.8)] mr-2"></div>
-              <span className="text-red-500 font-black tracking-widest uppercase text-xs sm:text-sm">Chameleon</span>
-            </div>
-          ) : (
-            <div className="flex items-center h-10 px-5 rounded-full bg-emerald-900/30 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
-              <span className="text-emerald-400/80 text-[10px] sm:text-xs font-bold uppercase tracking-widest mr-3">Target</span>
-              <div className="w-2 h-2 rounded-full bg-emerald-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(16,185,129,0.8)] mr-2"></div>
-              <span className="text-emerald-400 font-black tracking-wider uppercase text-xs sm:text-sm">{myRoleData.word}</span>
-            </div>
-          )}
-        </div>
-
         {/* The Grid Arena */}
-        <div className="relative w-full max-w-[min(100%,55vh)] aspect-square flex justify-center z-10 mx-auto mt-2">
+        <div className="relative w-full max-w-[min(100%,48vh)] aspect-square flex justify-center z-10 mx-auto mt-2">
           <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 to-purple-500/5 rounded-[2rem] blur-xl pointer-events-none -z-10" />
           <div className="grid grid-cols-3 gap-2 sm:gap-3 p-3 md:p-4 bg-slate-900/90 rounded-[2rem] border-2 border-slate-700/80 shadow-[0_0_40px_rgba(0,0,0,0.6),inset_0_0_20px_rgba(59,130,246,0.05)] backdrop-blur-xl w-full h-full relative overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.1),transparent_70%)] pointer-events-none" />
@@ -242,6 +218,20 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
             })}
           </div>
         </div>
+
+        {/* Discussion Actions */}
+        {gameState.phase === 'discussion' && (
+          <div className="mt-0 animate-fade-in-up">
+            <button 
+              onClick={callVote}
+              className="group relative inline-flex items-center gap-2 justify-center px-6 sm:px-8 py-2.5 sm:py-3.5 bg-gradient-to-r from-red-600/90 to-rose-600/90 hover:from-red-500 hover:to-rose-500 active:scale-95 text-white font-black uppercase tracking-widest text-xs sm:text-sm rounded-2xl transition-all shadow-[0_4px_20px_rgba(225,29,72,0.4)] hover:shadow-[0_8px_30px_rgba(225,29,72,0.6)] border border-red-400/30 overflow-hidden w-full sm:w-auto max-w-xs"
+            >
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-[linear-gradient(110deg,transparent,rgba(255,255,255,1),transparent)] -translate-x-[100%] group-hover:animate-[shimmer_1.5s_infinite]" />
+              <svg className="w-4 h-4 sm:w-5 sm:h-5 text-red-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+              Call Vote Early
+            </button>
+          </div>
+        )}
       </div>
     );
   };
@@ -310,43 +300,63 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
     <div className="w-full h-full glass-panel rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
       
       {/* Pinned Header */}
-      <div className="p-3 md:p-4 border-b border-slate-300 dark:border-gray-700 shrink-0 z-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm flex flex-col md:flex-row justify-between items-center gap-3">
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-5 w-full md:w-auto z-10">
-          <h2 className="text-2xl md:text-3xl font-bold text-green-400 whitespace-nowrap">Round {gameState.currentRoundNumber}</h2>
+      <div className="p-2 sm:p-3 md:p-4 border-b border-slate-300 dark:border-gray-700 shrink-0 z-20 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md shadow-sm flex flex-col lg:flex-row justify-between items-center gap-2 md:gap-3">
+        <div className="flex flex-row flex-wrap md:flex-row items-center justify-center md:justify-start gap-2 md:gap-4 w-full lg:w-auto z-10 text-center md:text-left">
+          <h2 className="text-lg sm:text-xl md:text-3xl font-bold text-green-400 whitespace-nowrap">Round {gameState.currentRoundNumber}</h2>
           
           {['clue_writing', 'discussion', 'voting'].includes(gameState.phase) && (
-            <div className="hidden md:block w-px h-8 bg-slate-300 dark:bg-slate-700"></div>
+            <div className="hidden md:block w-px h-6 md:h-8 bg-slate-300 dark:bg-slate-700"></div>
           )}
           
           {/* Phase-specific Header Info */}
           {gameState.phase === 'clue_writing' && (
             <div className="flex flex-col">
-              <h3 className="text-lg md:text-xl font-bold text-amber-500 drop-shadow-sm leading-tight">Write Your Clue</h3>
-              <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-0.5">One word or short phrase. Don't be too obvious!</p>
+              <h3 className="text-base sm:text-lg md:text-xl font-bold text-amber-500 drop-shadow-sm leading-tight">Write Your Clue</h3>
+              <p className="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs md:text-sm mt-0.5">One word or short phrase. Don't be too obvious!</p>
             </div>
           )}
           
           {gameState.phase === 'discussion' && (
-            <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-4">
-              <div className="flex flex-col">
-                <h3 className="text-lg md:text-xl font-bold text-blue-400 drop-shadow-sm leading-tight">Discussion Phase</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-0.5">Review the clues and find the Chameleon!</p>
-              </div>
-              <button 
-                onClick={callVote}
-                className="bg-red-600/90 hover:bg-red-500 active:scale-95 text-white font-bold py-1.5 px-3 rounded-xl transition-all shadow-sm flex items-center gap-1.5 text-xs border border-red-500/50 whitespace-nowrap"
-              >
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-                Call Vote Early
-              </button>
+            <div className="flex flex-col">
+              <h3 className="text-base sm:text-lg md:text-xl font-bold text-blue-400 drop-shadow-sm leading-tight">Discussion Phase</h3>
+              <p className="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs md:text-sm mt-0.5">Review the clues and find the Chameleon!</p>
             </div>
           )}
           
           {gameState.phase === 'voting' && (
             <div className="flex flex-col">
-              <h3 className="text-lg md:text-xl font-bold text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)] leading-tight">Vote!</h3>
-              <p className="text-slate-500 dark:text-slate-400 text-xs md:text-sm mt-0.5">Who is the Chameleon? <span className="text-[10px] opacity-70 ml-1">Majority rules.</span></p>
+              <h3 className="text-base sm:text-lg md:text-xl font-bold text-red-500 drop-shadow-[0_0_15px_rgba(239,68,68,0.3)] leading-tight">Vote!</h3>
+              <p className="text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs md:text-sm mt-0.5">Who is the Chameleon? <span className="hidden sm:inline text-[10px] opacity-70 ml-1">Majority rules.</span></p>
             </div>
+          )}
+        </div>
+
+        {/* Middle: Holographic Header Badges */}
+        <div className="flex flex-row lg:flex-col items-center lg:items-start justify-center gap-1.5 md:gap-2 flex-1 w-full lg:w-auto my-1 lg:my-0 lg:ml-6 xl:ml-12">
+          {myRoleData && (
+            <>
+              {/* Category Badge */}
+              <div className="flex items-center h-6 sm:h-8 px-2.5 sm:px-4 rounded-full bg-slate-800/80 border border-slate-600/50 shadow-[0_0_15px_rgba(0,0,0,0.2)] backdrop-blur-md">
+                <span className="text-slate-400 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mr-2 md:mr-3">Category</span>
+                <div className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(59,130,246,0.8)] mr-1.5 md:mr-2"></div>
+                <span className="text-blue-400 font-black uppercase tracking-widest text-[10px] sm:text-xs">{gameState.category}</span>
+              </div>
+              
+              {/* Role / Secret Word Badge */}
+              {myRoleData.isChameleon ? (
+                <div className="flex items-center h-6 sm:h-8 px-2.5 sm:px-4 rounded-full bg-red-900/30 border border-red-500/30 shadow-[0_0_15px_rgba(239,68,68,0.2)] backdrop-blur-md">
+                  <span className="text-red-400/80 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mr-2 md:mr-3">Role</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(239,68,68,0.8)] mr-1.5 md:mr-2"></div>
+                  <span className="text-red-500 font-black tracking-widest uppercase text-[10px] sm:text-xs">Chameleon</span>
+                </div>
+              ) : (
+                <div className="flex items-center h-6 sm:h-8 px-2.5 sm:px-4 rounded-full bg-emerald-900/30 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.2)] backdrop-blur-md">
+                  <span className="text-emerald-400/80 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest mr-2 md:mr-3">Target</span>
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-[pulse_2s_infinite] shadow-[0_0_10px_rgba(16,185,129,0.8)] mr-1.5 md:mr-2"></div>
+                  <span className="text-emerald-400 font-black tracking-wider uppercase text-[10px] sm:text-xs">{myRoleData.word || '???'}</span>
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -471,7 +481,12 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
                   </h4>
                 </div>
                 <div className="p-5">
-                  {hasSubmittedClue ? (
+                  {isSpectator ? (
+                    <div className="text-purple-400 font-bold text-center py-4 bg-purple-900/20 rounded-2xl border border-purple-500/30 text-sm shadow-inner">
+                      <span className="inline-flex items-center gap-1.5 text-purple-300 drop-shadow-sm">Spectating Mode</span><br/>
+                      <span className="text-purple-500/70 text-xs font-normal mt-1.5 block">Waiting for players to submit clues...</span>
+                    </div>
+                  ) : hasSubmittedClue ? (
                      <div className="text-emerald-400 font-bold text-center py-4 bg-emerald-900/20 rounded-2xl border border-emerald-500/30 text-sm shadow-inner">
                       <span className="inline-flex items-center gap-1.5 text-emerald-300 drop-shadow-sm">Clue submitted! ✓</span><br/>
                       <span className="text-emerald-500/70 text-xs font-normal mt-1.5 block">Waiting for others...</span>
@@ -593,8 +608,8 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
             <div className="lg:w-[360px] shrink-0 flex flex-col bg-slate-900/80 backdrop-blur-md rounded-3xl border border-slate-700/50 shadow-[0_8px_30px_rgba(0,0,0,0.3)] overflow-hidden max-h-full">
               <div className="bg-slate-800/80 px-5 py-4 border-b border-slate-700/50 shrink-0">
                 <h4 className="font-black text-xs uppercase tracking-widest text-slate-300 flex items-center justify-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></div>
-                  Cast Your Vote
+                  <div className={`w-1.5 h-1.5 rounded-full ${isSpectator ? 'bg-purple-500' : 'bg-red-500 animate-pulse'}`}></div>
+                  {isSpectator ? 'Spectating Voting Phase' : 'Cast Your Vote'}
                 </h4>
               </div>
               <div className="flex-1 overflow-y-auto p-4 grid grid-cols-2 gap-3 no-scrollbar content-start">
@@ -610,10 +625,12 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
                   return (
                     <button 
                       key={p.id}
-                      onClick={() => submitVote(p.id)}
-                      className={`p-3 rounded-2xl border transition-all active:scale-95 flex flex-col items-center gap-2 relative ${
+                      onClick={() => !isSpectator && submitVote(p.id)}
+                      disabled={isSpectator}
+                      className={`p-3 rounded-2xl border transition-all flex flex-col items-center gap-2 relative ${
                         isMyVote ? 'bg-red-900/40 border-red-500 shadow-[0_0_20px_rgba(220,38,38,0.3)] text-white' : 
-                        'bg-slate-800/60 hover:bg-slate-800/80 border-slate-700/50 hover:border-slate-600 shadow-sm'
+                        isSpectator ? 'bg-slate-800/40 border-slate-700/30 cursor-not-allowed opacity-80' :
+                        'bg-slate-800/60 hover:bg-slate-800/80 border-slate-700/50 hover:border-slate-600 shadow-sm active:scale-95'
                       }`}
                     >
                       <div className="relative">

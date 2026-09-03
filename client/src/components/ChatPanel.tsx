@@ -327,7 +327,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
             type="text" 
             value={inputText}
             onChange={handleInputChange}
-            placeholder={disabled ? "Comms offline..." : "Type message or @player..."}
+            placeholder={disabled ? "Spectators cannot chat" : "Type message or @player..."}
             disabled={disabled}
             maxLength={200}
             className="w-full bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/50 rounded-xl pl-5 pr-14 py-4 text-[15px] focus:outline-none focus:border-indigo-500/50 focus:bg-slate-50 dark:focus:bg-slate-800 transition-all disabled:opacity-50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 shadow-inner font-medium"
