@@ -184,7 +184,7 @@ class RoomService {
   async setConnected(code, userId, connected) {
     const room = await this.getRoomByCode(code);
     if (!room) return;
-    const player = room.players.find(p => p.userId._id.toString() === userId.toString());
+    const player = room.players.find(p => p.userId && p.userId._id && p.userId._id.toString() === userId.toString());
     if (player) {
       player.isConnected = connected;
       if (!connected) {
