@@ -89,6 +89,7 @@ Promise.all([pubClient.connect(), subClient.connect()]).then(() => {
 
 const roomService = require('./services/RoomService');
 const gameEngine = require('./services/GameEngine');
+const girgitEngine = require('./services/GirgitEngine');
 const chatService = require('./services/ChatService');
 
 // Socket auth middleware
@@ -97,6 +98,7 @@ io.use(socketAuthMiddleware);
 
 chatService.setIO(io);
 const engine = gameEngine.init(io);
+const girgit = girgitEngine.init(io);
 
 const broadcastRooms = async () => {
   const rooms = await roomService.getAllRooms();
@@ -234,6 +236,7 @@ io.on('connection', (socket) => {
       const room = await roomService.getRoomByCode(code);
       if (room) {
         engine.syncPlayerProfiles(code, room);
+        girgit.syncPlayerProfiles(code, room);
         io.to(`room:${code}`).emit('room:stateUpdated', room);
       }
     } catch (err) {
@@ -287,7 +290,14 @@ io.on('connection', (socket) => {
       if (!room) throw new Error('Room not found');
       const isHost = room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id._id ? id._id.toString() === socket.user.id : id.toString() === socket.user.id));
       if (!isHost) throw new Error('Only the host can proceed to the next round');
-      engine.nextRound(code);
+
+      const isGirgitMode = room?.settings?.gameMode === 'girgit';
+      if (isGirgitMode) {
+        girgit.nextRound(code);
+      } else {
+        engine.nextRound(code);
+      }
+
       if (callback) callback({ success: true });
     } catch (err) {
       if (callback) callback({ success: false, message: err.message });
@@ -299,7 +309,17 @@ io.on('connection', (socket) => {
       await roomService.startGame(code, socket.user.id);
       emitRoomState(code);
       broadcastRooms();
-      await engine.initializeGame(code); // Start engine
+
+      // Dispatch to the correct engine based on gameMode
+      const room = await roomService.getRoomByCode(code);
+      const isGirgitMode = room?.settings?.gameMode === 'girgit';
+
+      if (isGirgitMode) {
+        await girgit.initializeGame(code);
+      } else {
+        await engine.initializeGame(code);
+      }
+
       if (callback) callback({ success: true });
     } catch (err) {
       console.error('[Start Game Error]', err);
@@ -318,13 +338,25 @@ io.on('connection', (socket) => {
     try {
       const room = await roomService.getRoomByCode(code);
       if (room && (room.status === 'in_progress' || room.status === 'finished')) {
-        if (!engine.isGameActive(code)) {
-          room.status = 'lobby';
-          room.currentRound = 0;
-          await room.save();
-          emitRoomState(code);
+        const isGirgitMode = room?.settings?.gameMode === 'girgit';
+        if (isGirgitMode) {
+          if (!girgit.isGameActive(code)) {
+            room.status = 'lobby';
+            room.currentRound = 0;
+            await room.save();
+            emitRoomState(code);
+          } else {
+            girgit.sendStateToUser(code, socket.id, socket.user.id);
+          }
         } else {
-          engine.sendStateToUser(code, socket.id, socket.user.id);
+          if (!engine.isGameActive(code)) {
+            room.status = 'lobby';
+            room.currentRound = 0;
+            await room.save();
+            emitRoomState(code);
+          } else {
+            engine.sendStateToUser(code, socket.id, socket.user.id);
+          }
         }
       }
     } catch (err) {
@@ -425,7 +457,7 @@ io.on('connection', (socket) => {
     try {
       await roomService.resetRoom(code, socket.user.id);
       engine.resetGame(code);
-      
+      girgit.resetGame(code);
       emitRoomState(code);
       broadcastRooms();
       if (callback) callback({ success: true });
@@ -434,7 +466,7 @@ io.on('connection', (socket) => {
     }
   });
 
-  // GAME ENGINE EVENTS
+  // GAME ENGINE EVENTS — Classic
   socket.on('game:clue:submit', ({ code, text }) => {
     engine.handleClueSubmit(code, socket.user.id, text);
   });
@@ -453,6 +485,19 @@ io.on('connection', (socket) => {
 
   socket.on('game:playWithoutOffline', ({ code }) => {
     engine.playWithoutOffline(code);
+  });
+
+  // GAME ENGINE EVENTS — Modern Girgit
+  socket.on('girgit:clue:submit', ({ code, text }) => {
+    girgit.handleClueSubmit(code, socket.user.id, text);
+  });
+
+  socket.on('girgit:vote:submit', ({ code, votedForId }) => {
+    girgit.handleVote(code, socket.user.id, votedForId);
+  });
+
+  socket.on('girgit:callVote', ({ code }) => {
+    girgit.callVote(code);
   });
 
   // CHAT EVENTS

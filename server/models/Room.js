@@ -16,7 +16,8 @@ const RoomSchema = new mongoose.Schema({
     isPrivate: { type: Boolean, default: false },
     password: { type: String },
     turnMode: { type: String, enum: ['simultaneous', 'sequential'], default: 'simultaneous' },
-    allowSpectators: { type: Boolean, default: false }
+    allowSpectators: { type: Boolean, default: false },
+    gameMode: { type: String, enum: ['classic', 'girgit'], default: 'classic' }
   },
   status: {
     type: String,

@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
 import RoomSettingsModal from '../components/RoomSettingsModal';
+import GameVersionPicker from '../components/GameVersionPicker';
+import ModernGirgitPreview from '../components/ModernGirgitPreview';
 import SidebarMenu from '../components/SidebarMenu';
 import { getAvatarUrl } from '../utils/avatar';
 import UserMenu from '../components/UserMenu';
@@ -56,7 +58,9 @@ export default function Lobby() {
     };
   }, [token, user, navigate, logout]);
 
+  const [isVersionPickerOpen, setIsVersionPickerOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isGirgitPreviewOpen, setIsGirgitPreviewOpen] = useState(false);
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
 
   const createRoom = (settings: any) => {
@@ -370,7 +374,7 @@ export default function Lobby() {
               </div>
               <p className="text-xs text-slate-500 dark:text-gray-400 mb-5 leading-relaxed">Create your own room, set the rules, and invite friends to play.</p>
               <button 
-                onClick={() => setIsCreateModalOpen(true)}
+                onClick={() => setIsVersionPickerOpen(true)}
                 className="w-full bg-green-500 hover:bg-green-400 text-black font-black py-4 px-4 rounded-xl transition-all shadow-[0_0_25px_rgba(34,197,94,0.4)] hover:shadow-[0_0_40px_rgba(74,222,128,0.6)] hover:scale-[1.03] active:scale-[0.98] flex items-center justify-center gap-3 text-sm tracking-widest uppercase"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4"/></svg>
@@ -415,6 +419,27 @@ export default function Lobby() {
         onSave={createRoom}
         isCreateMode={true}
         initialSettings={{ name: `${user?.username}'s Room` }}
+      />
+
+      <GameVersionPicker
+        isOpen={isVersionPickerOpen}
+        onClose={() => setIsVersionPickerOpen(false)}
+        onSelectClassic={() => {
+          setIsVersionPickerOpen(false);
+          setIsCreateModalOpen(true);
+        }}
+        onSelectModernGirgit={() => {
+          setIsVersionPickerOpen(false);
+          setIsGirgitPreviewOpen(true);
+        }}
+      />
+
+      <ModernGirgitPreview
+        isOpen={isGirgitPreviewOpen}
+        onClose={() => {
+          setIsGirgitPreviewOpen(false);
+          setIsVersionPickerOpen(true);
+        }}
       />
     </div>
   );

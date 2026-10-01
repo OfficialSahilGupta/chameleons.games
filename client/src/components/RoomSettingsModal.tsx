@@ -85,7 +85,7 @@ export default function RoomSettingsModal({ isOpen, onClose, onSave, initialSett
       enabledCategories,
       isPrivate,
       password,
-      allowSpectators
+      allowSpectators,
     });
   };
 
