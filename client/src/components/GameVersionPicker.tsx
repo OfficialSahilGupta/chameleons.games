@@ -1,3 +1,4 @@
+import ModernGirgitIllustration from '../modern-girgit/components/ModernGirgitIllustration';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { MODERN_GIRGIT_ENABLED } from '../config/features';

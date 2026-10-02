@@ -17,6 +17,7 @@ import VotingPhase from './phases/VotingPhase';
 import EliminationPhase from './phases/EliminationPhase';
 import GameOverPhase from './phases/GameOverPhase';
 import GirgitScoreboard from './components/GirgitScoreboard';
+import UserMenu from '../components/UserMenu';
 
 function MyWordChip({ word }: { word?: string }) {
   const [peek, setPeek] = useState(false);
@@ -54,9 +55,10 @@ interface Props {
   code: string;
   user: any;
   room: any;
+  onLeaveRoom: () => void;
 }
 
-export default function ModernGirgitGame({ socket, code, user, room }: Props) {
+export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom }: Props) {
   const currentUserId = (user as any)?._id || user?.id;
   const isHost = String(room.hostId._id || room.hostId) === String(currentUserId);
   const isCoHost = room.coHosts?.some((id: any) => String(id._id || id) === String(currentUserId));
@@ -128,16 +130,39 @@ export default function ModernGirgitGame({ socket, code, user, room }: Props) {
       </div>
 
       {/* ── PERSISTENT HEADER ── */}
-      {phase !== 'LOBBY' && phase !== 'ROLE_REVEAL' && phase !== 'GAME_OVER' && (
-        <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-3 bg-girgit-surface border border-girgit-border rounded-xl backdrop-blur-md">
+      <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-3 bg-girgit-surface border border-girgit-border rounded-xl backdrop-blur-md">
           <div className="flex items-center gap-3">
             <span className="text-[10px] font-black tracking-widest text-girgit-text-muted uppercase">
               Round {gameState.currentRoundNumber}
             </span>
           </div>
-          <MyWordChip word={myReveal?.word || undefined} />
+          <div className="flex items-center gap-3">
+            <MyWordChip word={myReveal?.word || undefined} />
+            <div className="w-px h-6 bg-girgit-border hidden sm:block"></div>
+            <button 
+              onClick={onLeaveRoom} 
+              className="flex items-center justify-center px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 transition-all rounded-full group shadow-[0_0_15px_rgba(239,68,68,0.15)] hidden sm:flex"
+            >
+              <svg className="w-3.5 h-3.5 mr-1 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span className="text-[10px] font-black uppercase tracking-widest">Leave</span>
+            </button>
+            <button 
+              onClick={onLeaveRoom} 
+              className="flex sm:hidden items-center justify-center w-8 h-8 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/30 transition-all rounded-full group shadow-[0_0_15px_rgba(239,68,68,0.15)]"
+              title="Leave Room"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </button>
+            <div className="pl-1 sm:pl-2 flex items-center">
+              <UserMenu />
+            </div>
+          </div>
         </div>
-      )}
+
 
       {/* ── MAIN COLUMNS ── */}
       <div className="flex-1 flex flex-col lg:flex-row min-h-0 gap-4 relative z-10">

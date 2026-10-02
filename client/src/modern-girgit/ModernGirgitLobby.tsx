@@ -191,8 +191,9 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                           </div>
                         )}
                         
-                        {isHost && !isPlayerHost && (
-                          <div className="absolute top-0 right-0 z-30" onClick={(e) => e.stopPropagation()}>
+                                              </div>
+{isHost && String(p.userId._id) !== String(currentUserId) && (
+                          <div className="absolute top-3 right-3 z-30" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => setOpenMenuId(openMenuId === p.userId._id ? null : p.userId._id)}
                               className="w-7 h-7 rounded-full bg-black/60 border border-white/10 hover:bg-black/80 flex items-center justify-center text-white/70 hover:text-white transition-colors shadow-lg backdrop-blur-md"
@@ -203,15 +204,17 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                             
                             {openMenuId === p.userId._id && (
                               <div className="absolute top-full right-0 mt-2 w-32 bg-girgit-bg border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden fade-up py-1 flex flex-col z-[100] backdrop-blur-xl">
-                                <button
-                                  onClick={() => {
-                                    onPromoteHost?.(p.userId._id);
-                                    setOpenMenuId(null);
-                                  }}
-                                  className="px-4 py-2.5 text-[10px] font-bold text-left text-girgit-text hover:bg-girgit-surface-2 opacity-10 uppercase tracking-wider transition-colors"
-                                >
-                                  Make Co-Host
-                                </button>
+                                {!isPlayerHost && (
+                                  <button
+                                    onClick={() => {
+                                      onPromoteHost?.(p.userId._id);
+                                      setOpenMenuId(null);
+                                    }}
+                                    className="px-4 py-2.5 text-[10px] font-bold text-left text-girgit-text hover:bg-girgit-surface-2 uppercase tracking-wider transition-colors"
+                                  >
+                                    Make Co-Host
+                                  </button>
+                                )}
                                 <button
                                   onClick={() => {
                                     onRemovePlayer?.(p.userId._id);
@@ -234,7 +237,6 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                             )}
                           </div>
                         )}
-                      </div>
                       <span className="text-[11px] font-black tracking-widest uppercase truncate w-full text-center text-white/80 mt-1.5 drop-shadow-md">
                         {p.userId.username}
                       </span>

@@ -379,7 +379,7 @@ io.on('connection', (socket) => {
   socket.on('room:kickPlayer', async ({ code, targetUserId }) => {
     try {
       const room = await roomService.getRoomByCode(code);
-      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id.toString() === socket.user.id)));
+      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => (id._id ? id._id.toString() : id.toString()) === socket.user.id)));
       if (isHost) {
         await roomService.leaveRoom(code, targetUserId);
         
@@ -403,7 +403,7 @@ io.on('connection', (socket) => {
   socket.on('room:removePlayer', async ({ code, targetUserId }) => {
     try {
       const room = await roomService.getRoomByCode(code);
-      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id.toString() === socket.user.id)));
+      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => (id._id ? id._id.toString() : id.toString()) === socket.user.id)));
       if (isHost) {
         await roomService.leaveRoom(code, targetUserId);
         
@@ -440,7 +440,7 @@ io.on('connection', (socket) => {
   socket.on('room:promoteHost', async ({ code, targetUserId }, callback) => {
     try {
       const room = await roomService.getRoomByCode(code);
-      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => id.toString() === socket.user.id)));
+      const isHost = room && (room.hostId._id.toString() === socket.user.id || (room.coHosts && room.coHosts.some(id => (id._id ? id._id.toString() : id.toString()) === socket.user.id)));
       if (isHost) {
         if (room.status !== 'lobby') {
           if (callback) callback({ success: false, message: 'Cannot promote host while game is active.' });
@@ -448,7 +448,7 @@ io.on('connection', (socket) => {
         }
         
         if (!room.coHosts) room.coHosts = [];
-        if (!room.coHosts.some(id => id.toString() === targetUserId)) {
+        if (!room.coHosts.some(id => (id._id ? id._id.toString() : id.toString()) === targetUserId)) {
           room.coHosts.push(targetUserId);
           await room.save();
         }

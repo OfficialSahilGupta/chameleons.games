@@ -414,6 +414,7 @@ export default function Room() {
                   code={code as string}
                   user={user}
                   room={room}
+                  onLeaveRoom={handleLeaveRoom}
                 />
               )
             ) : room.status !== 'lobby' ? (
