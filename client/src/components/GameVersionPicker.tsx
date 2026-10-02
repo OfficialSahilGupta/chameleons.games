@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { MODERN_GIRGIT_ENABLED } from '../config/features';
 
 
@@ -130,17 +131,17 @@ function GirgitArt() {
     <svg viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
       <defs>
         <linearGradient id="mg-body" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#c084fc" />
-          <stop offset="50%" stopColor="#9333ea" />
-          <stop offset="100%" stopColor="#6d28d9" />
+          <stop offset="0%" stopColor="var(--girgit-accent, #BCA6FF)" />
+          <stop offset="50%" stopColor="var(--girgit-muted, #594D99)" />
+          <stop offset="100%" stopColor="var(--girgit-surface-2, #282366)" />
         </linearGradient>
         <linearGradient id="mg-head" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#e879f9" />
-          <stop offset="100%" stopColor="#9333ea" />
+          <stop offset="0%" stopColor="var(--girgit-accent, #BCA6FF)" />
+          <stop offset="100%" stopColor="var(--girgit-muted, #594D99)" />
         </linearGradient>
         <linearGradient id="mg-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#818cf8" />
-          <stop offset="100%" stopColor="#e879f9" />
+          <stop offset="0%" stopColor="var(--girgit-accent, #BCA6FF)" />
+          <stop offset="100%" stopColor="var(--girgit-accent, #BCA6FF)" />
         </linearGradient>
         <filter id="mg-neon">
           <feGaussianBlur stdDeviation="4" result="blur" />
@@ -151,13 +152,13 @@ function GirgitArt() {
           <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
         <filter id="mg-shadow">
-          <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#4c1d95" floodOpacity="0.7" />
+          <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="var(--girgit-surface-2, #282366)" floodOpacity="0.7" />
         </filter>
       </defs>
 
       {/* ── Neon ground glow ── */}
-      <ellipse cx="170" cy="248" rx="120" ry="14" fill="#7c3aed" opacity="0.2" />
-      <ellipse cx="170" cy="248" rx="80" ry="8" fill="#c084fc" opacity="0.15" />
+      <ellipse cx="170" cy="248" rx="120" ry="14" fill="var(--girgit-muted, #594D99)" opacity="0.2" />
+      <ellipse cx="170" cy="248" rx="80" ry="8" fill="var(--girgit-accent, #BCA6FF)" opacity="0.15" />
 
       {/* ── Background hex grid (decorative) ── */}
       {[60,100,140,180,220,260,300].map((x, xi) =>
@@ -166,7 +167,7 @@ function GirgitArt() {
             key={`${xi}-${yi}`}
             points={`${x},${y-8} ${x+7},${y-4} ${x+7},${y+4} ${x},${y+8} ${x-7},${y+4} ${x-7},${y-4}`}
             fill="none"
-            stroke="#a855f7"
+            stroke="var(--girgit-accent, #BCA6FF)"
             strokeWidth="0.4"
             opacity="0.12"
           />
@@ -187,7 +188,7 @@ function GirgitArt() {
       <polyline
         points="76,188 58,180 44,196 28,190 16,206 24,216 38,204 50,212 66,196 76,188"
         fill="none"
-        stroke="#e879f9"
+        stroke="var(--girgit-accent, #BCA6FF)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -201,12 +202,12 @@ function GirgitArt() {
         filter="url(#mg-shadow)"
       />
       {/* Body sheen */}
-      <polygon points="100,128 160,118 196,136 188,154 120,148" fill="#f3e8ff" opacity="0.12" />
+      <polygon points="100,128 160,118 196,136 188,154 120,148" fill="var(--girgit-accent-soft, rgba(188,166,255,0.15))" opacity="0.12" />
       {/* Body neon border */}
       <polygon
         points="80,210 68,148 108,110 186,108 226,140 218,210 178,228 118,222"
         fill="none"
-        stroke="#c084fc"
+        stroke="var(--girgit-accent, #BCA6FF)"
         strokeWidth="1.5"
         opacity="0.5"
       />
@@ -221,9 +222,9 @@ function GirgitArt() {
         <polygon
           key={i}
           points={`${cx},${cy - 9} ${cx + 8},${cy - 4} ${cx + 8},${cy + 4} ${cx},${cy + 9} ${cx - 8},${cy + 4} ${cx - 8},${cy - 4}`}
-          fill="#c084fc"
+          fill="var(--girgit-accent, #BCA6FF)"
           opacity="0.18"
-          stroke="#e9d5ff"
+          stroke="var(--girgit-accent, #BCA6FF)"
           strokeWidth="0.5"
         />
       ))}
@@ -233,12 +234,12 @@ function GirgitArt() {
         <polygon
           key={i}
           points={`${x},${106 - 14 + i * 1.5} ${x + 6},${110} ${x - 6},${110}`}
-          fill="#e879f9"
+          fill="var(--girgit-accent, #BCA6FF)"
           opacity={0.8 - i * 0.1}
         />
       ))}
       {/* Crest neon glow line */}
-      <path d="M 108 110 C 128 96 168 94 208 110" stroke="#e879f9" strokeWidth="1" fill="none" opacity="0.4" strokeLinecap="round" />
+      <path d="M 108 110 C 128 96 168 94 208 110" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" fill="none" opacity="0.4" strokeLinecap="round" />
 
       {/* ── LEGS (angular, robot-like) ── */}
       {/* back legs */}
@@ -249,11 +250,11 @@ function GirgitArt() {
       {/* front legs */}
       <polyline points="104,148 88,128 78,108 80,90" stroke="url(#mg-body)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
       <polyline points="80,90 70,82 74,92 84,94" stroke="url(#mg-body)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="174,138 168,116 168,96 172,80" stroke="#a855f7" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="172,80 164,72 170,82 178,82" stroke="#a855f7" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="174,138 168,116 168,96 172,80" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="172,80 164,72 170,82 178,82" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
       {/* neon edge on legs */}
-      <polyline points="108,216 96,232 86,248 78,256" stroke="#e879f9" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
-      <polyline points="168,224 164,240 162,254 158,260" stroke="#e879f9" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
+      <polyline points="108,216 96,232 86,248 78,256" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
+      <polyline points="168,224 164,240 162,254 158,260" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
 
       {/* ── HEAD (hexagonal) ── */}
       <polygon
@@ -262,48 +263,48 @@ function GirgitArt() {
         filter="url(#mg-shadow)"
       />
       {/* Head sheen */}
-      <polygon points="232,136 264,126 280,138 270,146 238,144" fill="#f3e8ff" opacity="0.18" />
+      <polygon points="232,136 264,126 280,138 270,146 238,144" fill="var(--girgit-accent-soft, rgba(188,166,255,0.15))" opacity="0.18" />
       {/* Head neon border */}
       <polygon
         points="226,136 260,122 288,132 298,158 280,176 248,178 222,164"
         fill="none"
-        stroke="#e879f9"
+        stroke="var(--girgit-accent, #BCA6FF)"
         strokeWidth="1.5"
         opacity="0.6"
       />
 
       {/* Head crest spikes */}
-      <polygon points="250,120 244,102 256,121" fill="#f0abfc" opacity="0.9" />
-      <polygon points="266,116 262,96 272,118" fill="#f0abfc" opacity="0.75" />
-      <polygon points="280,122 278,104 286,124" fill="#f0abfc" opacity="0.6" />
+      <polygon points="250,120 244,102 256,121" fill="var(--girgit-accent, #BCA6FF)" opacity="0.9" />
+      <polygon points="266,116 262,96 272,118" fill="var(--girgit-accent, #BCA6FF)" opacity="0.75" />
+      <polygon points="280,122 278,104 286,124" fill="var(--girgit-accent, #BCA6FF)" opacity="0.6" />
 
       {/* ── SNOUT ── */}
-      <polygon points="296,152 320,148 318,168 294,166" fill="#7c3aed" />
-      <polygon points="296,152 320,148 318,168 294,166" fill="none" stroke="#e879f9" strokeWidth="1" opacity="0.5" />
+      <polygon points="296,152 320,148 318,168 294,166" fill="var(--girgit-muted, #594D99)" />
+      <polygon points="296,152 320,148 318,168 294,166" fill="none" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" opacity="0.5" />
       {/* nostril */}
-      <circle cx="316" cy="158" r="2.5" fill="#3b0764" />
+      <circle cx="316" cy="158" r="2.5" fill="var(--girgit-surface, #1B1B59)" />
 
       {/* ── EYE (hexagonal neon) ── */}
-      <polygon points="248,136 260,130 272,136 272,148 260,154 248,148" fill="#1e1b4b" />
-      <polygon points="250,138 260,133 270,138 270,146 260,151 250,146" fill="#4f46e5" />
-      <circle cx="260" cy="144" r="7" fill="#312e81" />
+      <polygon points="248,136 260,130 272,136 272,148 260,154 248,148" fill="var(--girgit-bg, #0F1340)" />
+      <polygon points="250,138 260,133 270,138 270,146 260,151 250,146" fill="var(--girgit-muted, #594D99)" />
+      <circle cx="260" cy="144" r="7" fill="var(--girgit-surface-2, #282366)" />
       <circle cx="260" cy="144" r="4" fill="#0c0a09" />
       {/* Glowing iris ring */}
-      <circle cx="260" cy="144" r="6" fill="none" stroke="#818cf8" strokeWidth="1.5" opacity="0.8" />
-      <circle cx="260" cy="144" r="8" fill="none" stroke="#6366f1" strokeWidth="0.8" opacity="0.4" />
+      <circle cx="260" cy="144" r="6" fill="none" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1.5" opacity="0.8" />
+      <circle cx="260" cy="144" r="8" fill="none" stroke="var(--girgit-muted, #594D99)" strokeWidth="0.8" opacity="0.4" />
       {/* Eye shine */}
       <ellipse cx="262" cy="140" rx="2.5" ry="3" fill="white" opacity="0.75" />
 
       {/* ── TONGUE (neon beam) ── */}
       <path d="M 318 156 C 335 150 352 144 368 140" stroke="url(#mg-accent)" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <ellipse cx="372" cy="138" rx="7" ry="5" fill="#e879f9" filter="url(#mg-neon)" />
-      <path d="M 368 136 C 372 132 378 135 372 140" stroke="#f0abfc" strokeWidth="1.5" fill="none" />
+      <ellipse cx="372" cy="138" rx="7" ry="5" fill="var(--girgit-accent, #BCA6FF)" filter="url(#mg-neon)" />
+      <path d="M 368 136 C 372 132 378 135 372 140" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1.5" fill="none" />
 
       {/* ── FLOATING DATA PARTICLES ── */}
       {[
-        [48, 96, "#e879f9", 0.8], [312, 94, "#818cf8", 0.7], [32, 168, "#a78bfa", 0.6],
-        [326, 200, "#e879f9", 0.5], [58, 236, "#818cf8", 0.55], [290, 228, "#c084fc", 0.6],
-        [170, 86, "#f0abfc", 0.5],
+        [48, 96, "var(--girgit-accent, #BCA6FF)", 0.8], [312, 94, "var(--girgit-accent, #BCA6FF)", 0.7], [32, 168, "var(--girgit-accent, #BCA6FF)", 0.6],
+        [326, 200, "var(--girgit-accent, #BCA6FF)", 0.5], [58, 236, "var(--girgit-accent, #BCA6FF)", 0.55], [290, 228, "var(--girgit-accent, #BCA6FF)", 0.6],
+        [170, 86, "var(--girgit-accent, #BCA6FF)", 0.5],
       ].map(([x, y, color, op], i) => (
         <rect key={i} x={Number(x) - 3} y={Number(y) - 3} width="6" height="6" rx="1.5"
           fill={String(color)} opacity={Number(op)}
@@ -331,20 +332,23 @@ export default function GameVersionPicker({
       if (e.key === 'Escape') onClose();
     };
     document.addEventListener('keydown', handleKey);
-    return () => document.removeEventListener('keydown', handleKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', handleKey);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[120] flex flex-col"
+      className="fixed inset-0 z-[9999] flex flex-col bg-[#05060f] overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Select Game Version"
     >
       {/* ── CINEMATIC FULL-SCREEN BACKGROUND ── */}
-      <div className="absolute inset-0 bg-[#020408]" />
 
       {/* Animated noise texture */}
       <div
@@ -371,12 +375,12 @@ export default function GameVersionPicker({
       <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent hidden md:block" />
 
       {/* ── TOP BAR ── */}
-      <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-5 shrink-0">
+      <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-5 pt-8 md:pt-12 shrink-0">
         <div>
           <p className="text-[10px] text-white/30 font-bold tracking-[0.4em] uppercase mb-0.5">Create Room</p>
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
             Select Game{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-purple-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-girgit-muted to-girgit-accent">
               Version
             </span>
           </h1>
@@ -410,7 +414,7 @@ export default function GameVersionPicker({
           }}
         >
           {/* Panel bg */}
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-950/60 via-slate-950 to-slate-950 transition-all duration-500 group-hover:from-emerald-950/80" />
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-[#05060f] to-[#05060f] transition-all duration-500 group-hover:from-emerald-900" />
 
           {/* Right border (center divider for desktop) */}
           <div className="absolute top-0 right-0 bottom-0 w-px bg-gradient-to-b from-transparent via-emerald-500/20 to-transparent md:block hidden" />
@@ -444,7 +448,7 @@ export default function GameVersionPicker({
           </div>
 
           {/* ── ILLUSTRATION ── */}
-          <div className="relative z-10 flex-1 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto">
+          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto aspect-[5/4]">
             <div
               className="w-full transition-all duration-700 group-hover:scale-[1.06] group-hover:-translate-y-2"
               style={{
@@ -513,6 +517,7 @@ export default function GameVersionPicker({
             PANEL B — MODERN GIRGIT
         ════════════════════════════════════════════ */}
         <button
+          data-theme="girgit"
           onMouseEnter={() => setHovered('girgit')}
           onMouseLeave={() => setHovered(null)}
           onClick={onSelectModernGirgit}
@@ -523,58 +528,59 @@ export default function GameVersionPicker({
           }}
         >
           {/* Panel bg */}
-          <div className="absolute inset-0 bg-gradient-to-bl from-purple-950/60 via-slate-950 to-slate-950 transition-all duration-500 group-hover:from-purple-950/80" />
+          <div className="absolute inset-0 bg-[var(--girgit-bg,#0F1340)] transition-all duration-500" />
+          <div className="absolute inset-0 transition-all duration-500 pointer-events-none" style={{ background: 'radial-gradient(circle at center, var(--girgit-surface-2,#282366) 0%, transparent 70%), radial-gradient(circle at top right, var(--girgit-muted,#594D99) 0%, transparent 60%)' }} />
 
           {/* Bokeh circles */}
-          <div className="absolute top-[8%] right-[10%] w-56 h-56 rounded-full bg-purple-500/8 blur-3xl pointer-events-none group-hover:bg-purple-500/16 transition-all duration-700" />
-          <div className="absolute bottom-[15%] right-[22%] w-36 h-36 rounded-full bg-fuchsia-400/6 blur-2xl pointer-events-none group-hover:bg-fuchsia-400/12 transition-all duration-700" />
-          <div className="absolute top-[45%] left-[5%] w-24 h-24 rounded-full bg-indigo-400/5 blur-xl pointer-events-none" />
+          <div className="absolute top-[8%] right-[10%] w-56 h-56 rounded-full bg-girgit-surface-2 opacity-8 blur-3xl pointer-events-none group-hover:bg-girgit-surface-2 opacity-16 transition-all duration-700" />
+          <div className="absolute bottom-[15%] right-[22%] w-36 h-36 rounded-full bg-girgit-accent-glow opacity-6 blur-2xl pointer-events-none group-hover:bg-girgit-accent-glow opacity-12 transition-all duration-700" />
+          <div className="absolute top-[45%] left-[5%] w-24 h-24 rounded-full bg-girgit-accent-glow blur-xl pointer-events-none" />
 
           {/* Pixel grid bg */}
           <div
             className="absolute inset-0 opacity-[0.03] pointer-events-none"
             style={{
               backgroundImage:
-                'linear-gradient(rgba(168,85,247,1) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,1) 1px, transparent 1px)',
+                'linear-gradient(var(--girgit-muted,#594D99) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted,#594D99) 1px, transparent 1px)',
               backgroundSize: '28px 28px',
             }}
           />
 
           {/* ── EDITION BADGE ── */}
           <div className="relative z-10 flex items-center gap-3 pt-6 px-8 w-full justify-end">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 backdrop-blur-sm">
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-girgit-surface-2 opacity-15 border border-[var(--girgit-border,rgba(89,77,153,0.55))] backdrop-blur-sm">
               {MODERN_GIRGIT_ENABLED ? (
                 <>
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-400" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-girgit-accent opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-girgit-accent" />
                   </span>
-                  <span className="text-[10px] text-purple-300 font-black tracking-[0.3em] uppercase">Live & Ready</span>
+                  <span className="text-[10px] text-girgit-accent font-black tracking-[0.3em] uppercase">Live & Ready</span>
                 </>
               ) : (
                 <>
-                  <svg className="w-3 h-3 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <svg className="w-3 h-3 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <span className="text-[10px] text-purple-300 font-black tracking-[0.3em] uppercase">Coming Soon</span>
+                  <span className="text-[10px] text-girgit-accent font-black tracking-[0.3em] uppercase">Coming Soon</span>
                 </>
               )}
             </div>
           </div>
 
           {/* ── ILLUSTRATION ── */}
-          <div className="relative z-10 flex-1 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto">
+          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto aspect-[5/4]">
             {/* Scan line effect */}
             <div
               className="absolute inset-0 pointer-events-none opacity-5"
               style={{
-                backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(168,85,247,0.5) 2px, rgba(168,85,247,0.5) 3px)',
+                backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, var(--girgit-border,rgba(89,77,153,0.55)) 2px, var(--girgit-border,rgba(89,77,153,0.55)) 3px)',
               }}
             />
             <div
               className="w-full transition-all duration-700 group-hover:scale-[1.06] group-hover:-translate-y-2"
               style={{
-                filter: 'drop-shadow(0 16px 48px rgba(168,85,247,0.5))',
+                filter: 'drop-shadow(0 16px 48px var(--girgit-accent-glow,rgba(188,166,255,0.35)))',
               }}
             >
               <GirgitArt />
@@ -584,11 +590,11 @@ export default function GameVersionPicker({
           {/* ── TEXT CONTENT ── */}
           <div className="relative z-10 px-8 pb-8 w-full">
             <div className="mb-5">
-              <p className="text-[10px] text-purple-400/80 font-black tracking-[0.4em] uppercase mb-2">Modern Edition · 2025</p>
+              <p className="text-[10px] text-[var(--girgit-text-muted,rgba(188,166,255,0.65))] font-black tracking-[0.4em] uppercase mb-2">Modern Edition · 2025</p>
               <h2 className="text-3xl sm:text-4xl font-black text-white leading-none mb-3 tracking-tight">
                 Modern
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-purple-400 to-indigo-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-girgit-muted to-girgit-accent">
                   Girgit
                 </span>
               </h2>
@@ -616,13 +622,13 @@ export default function GameVersionPicker({
 
             {/* CTA */}
             <div className="flex items-center gap-4">
-              <div className="flex-1 h-px bg-gradient-to-l from-purple-500/40 to-transparent" />
+              <div className="flex-1 h-px bg-gradient-to-l from-girgit-accent-glow to-transparent" />
               {MODERN_GIRGIT_ENABLED ? (
                 <div
                   className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-white transition-all duration-300"
                   style={{
-                    background: 'linear-gradient(135deg, #a855f7, #d946ef)',
-                    boxShadow: '0 0 30px rgba(168,85,247,0.5), inset 0 1px 0 rgba(255,255,255,0.15)',
+                    background: 'linear-gradient(135deg, var(--girgit-muted,#594D99), var(--girgit-accent,#BCA6FF))',
+                    boxShadow: '0 0 30px var(--girgit-accent-glow,rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.15)',
                   }}
                 >
                   Create Room
@@ -632,10 +638,10 @@ export default function GameVersionPicker({
                 </div>
               ) : (
                 <div
-                  className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-purple-200 transition-all duration-300 border border-purple-500/40 group-hover:border-purple-400/70"
+                  className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-girgit-text transition-all duration-300 border border-[var(--girgit-border,rgba(89,77,153,0.55))] group-hover:border-[var(--girgit-accent-soft,rgba(188,166,255,0.15))]"
                   style={{
-                    background: 'linear-gradient(135deg, rgba(168,85,247,0.25), rgba(109,40,217,0.35))',
-                    boxShadow: '0 0 24px rgba(168,85,247,0.2), inset 0 1px 0 rgba(255,255,255,0.07)',
+                    background: 'linear-gradient(135deg, var(--girgit-surface-2,#282366), var(--girgit-muted,#594D99))',
+                    boxShadow: '0 0 24px var(--girgit-accent-glow,rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.07)',
                   }}
                 >
                   Preview
@@ -648,7 +654,7 @@ export default function GameVersionPicker({
           </div>
 
           {/* Hover sweep overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--girgit-surface-2,#282366)] opacity-10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
         </button>
       </div>
 
@@ -664,6 +670,7 @@ export default function GameVersionPicker({
         </p>
         <div className="h-px w-12 bg-gradient-to-l from-transparent to-white/10" />
       </footer>
-    </div>
+    </div>,
+    document.body
   );
 }

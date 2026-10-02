@@ -32,15 +32,15 @@ function MyWordChip({ word }: { word?: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-[10px] text-emerald-400/60 font-black tracking-[0.2em] uppercase">
+      <span className="text-[10px] text-girgit-accent/60 font-black tracking-[0.2em] uppercase">
         My Word
       </span>
       <button
         onClick={() => setPeek(true)}
-        className="px-4 py-1.5 rounded-full border bg-black/40 border-emerald-500/30 text-xs font-black tracking-widest uppercase transition-all"
+        className="px-4 py-1.5 rounded-full border bg-black/40 border-girgit-border text-xs font-black tracking-widest uppercase transition-all"
         style={{
-          boxShadow: peek ? '0 0 20px rgba(16,185,129,0.4)' : 'none',
-          color: peek ? '#f0abfc' : 'rgba(255,255,255,0.3)',
+          boxShadow: peek ? '0 0 20px var(--girgit-accent-glow, rgba(188,166,255,0.35))' : 'none',
+          color: peek ? 'var(--girgit-accent, #BCA6FF)' : 'rgba(255,255,255,0.3)',
         }}
       >
         {peek ? word : 'TAP TO PEEK'}
@@ -87,16 +87,13 @@ export default function ModernGirgitGame({ socket, code, user, room }: Props) {
 
   if (!gameState) {
     return (
-      <div className="flex flex-col items-center justify-center h-full gap-3">
+      <div className="flex flex-col items-center justify-center h-full gap-3" data-theme="girgit">
         {/* Background glow */}
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-emerald-600/10 blur-[100px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-girgit-accent-glow blur-[100px]" />
         </div>
-        <div className="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        <p
-          className="text-[10px] font-black tracking-[0.4em] uppercase"
-          style={{ color: '#c084fc' }}
-        >
+        <div className="w-8 h-8 border-4 border-girgit-muted border-t-transparent rounded-full animate-spin" />
+        <p className="text-[10px] font-black tracking-[0.4em] uppercase text-girgit-accent">
           Loading Modern Girgit…
         </p>
       </div>
@@ -108,24 +105,23 @@ export default function ModernGirgitGame({ socket, code, user, room }: Props) {
 
   return (
     <div
-      className="relative flex flex-col h-full min-h-0 gap-4"
-      style={{ color: 'white' }}
+      className="relative flex flex-col h-full min-h-0 gap-4 bg-girgit-bg"
+      data-theme="girgit"
     >
-            {/* ── Background ambiance ── */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl bg-[#020b0e]">
-        {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
-        <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-emerald-500/5 blur-[150px]" />
+      {/* ── Background ambiance ── */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-2xl bg-girgit-bg">
+        <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 blur-[120px] opacity-20" />
+        <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 blur-[120px] opacity-20" />
+        <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 blur-[120px] opacity-20" />
+        <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 blur-[120px] opacity-20" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-accent-glow blur-[150px] opacity-20" />
 
         {/* Pixel grid */}
         <div
-          className="absolute inset-0 opacity-[0.02]"
+          className="absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              'linear-gradient(rgba(16,185,129,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,1) 1px, transparent 1px)',
+              'linear-gradient(var(--girgit-muted, #594D99) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted, #594D99) 1px, transparent 1px)',
             backgroundSize: '40px 40px',
           }}
         />
@@ -133,9 +129,9 @@ export default function ModernGirgitGame({ socket, code, user, room }: Props) {
 
       {/* ── PERSISTENT HEADER ── */}
       {phase !== 'LOBBY' && phase !== 'ROLE_REVEAL' && phase !== 'GAME_OVER' && (
-        <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-3 bg-black/40 border border-emerald-500/20 rounded-xl backdrop-blur-md">
+        <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-3 bg-girgit-surface border border-girgit-border rounded-xl backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-black tracking-widest text-emerald-400 uppercase">
+            <span className="text-[10px] font-black tracking-widest text-girgit-text-muted uppercase">
               Round {gameState.currentRoundNumber}
             </span>
           </div>
@@ -147,14 +143,7 @@ export default function ModernGirgitGame({ socket, code, user, room }: Props) {
       <div className="flex-1 flex flex-col lg:flex-row min-h-0 gap-4 relative z-10">
         
         {/* ── MAIN PHASE AREA ── */}
-        <div
-          className="relative z-10 flex-1 min-h-0 overflow-y-auto rounded-2xl border p-4 sm:p-6"
-          style={{
-            background: 'rgba(5,6,15,0.95)',
-            borderColor: 'rgba(16,185,129,0.15)',
-            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.04)',
-          }}
-        >
+        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto rounded-2xl border bg-girgit-surface border-girgit-border p-4 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
         {/* ── PHASE ROUTER ── */}
         {(phase === 'assigning_roles' || phase === 'ROLE_REVEAL') && (
           <RoleRevealPhase
@@ -230,30 +219,17 @@ export default function ModernGirgitGame({ socket, code, user, room }: Props) {
       </div>
 
       {/* ── SIDEBAR: Scoreboard (desktop) ── */}
-      <div
-        className="hidden lg:flex flex-col w-56 shrink-0 rounded-2xl border p-4 overflow-y-auto"
-        style={{
-          background: 'rgba(5,6,15,0.9)',
-          borderColor: 'rgba(16,185,129,0.12)',
-        }}
-      >
+      <div className="hidden lg:flex flex-col w-56 shrink-0 rounded-2xl border bg-girgit-surface border-girgit-border p-4 overflow-y-auto">
         {/* Round indicator */}
         <div className="mb-4">
-          <p className="text-[9px] text-emerald-400/60 font-black tracking-[0.4em] uppercase mb-1">
+          <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase mb-1">
             Modern Girgit
           </p>
           <div className="flex items-center gap-2">
-            <div
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-black"
-              style={{
-                background: 'rgba(16,185,129,0.1)',
-                borderColor: 'rgba(16,185,129,0.25)',
-                color: '#c084fc',
-              }}
-            >
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-girgit-border text-[10px] font-black bg-girgit-surface-2 text-girgit-text-muted">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-girgit-accent opacity-60" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-girgit-accent" />
               </span>
               Round {gameState.currentRoundNumber}/{gameState.settings?.roundCount ?? totalRounds}
             </div>

@@ -60,10 +60,10 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
       
       {/* Dramatic Intro */}
       <div 
-        className="absolute inset-0 flex items-center justify-center bg-[#020b0e] z-50 transition-opacity duration-1000"
+        className="absolute inset-0 flex items-center justify-center bg-girgit-bg z-50 transition-opacity duration-1000"
         style={{ opacity: introVisible ? 1 : 0, pointerEvents: introVisible ? 'auto' : 'none' }}
       >
-        <h2 className="text-2xl sm:text-4xl font-black tracking-widest text-center text-white/90 uppercase drop-shadow-[0_0_20px_rgba(16,185,129,0.5)]">
+        <h2 className="text-2xl sm:text-4xl font-black tracking-widest text-center text-white/90 uppercase drop-shadow-[0_0_15px_var(--girgit-accent-glow)]">
           The Girgits are among you...
         </h2>
       </div>
@@ -77,7 +77,7 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
         }}
       >
         {/* Eyebrow */}
-        <p className="text-[10px] text-emerald-400 font-black tracking-[0.4em] uppercase mb-8">
+        <p className="text-[10px] text-girgit-accent font-black tracking-[0.4em] uppercase mb-8">
           Category: {state?.category || 'Unknown'}
         </p>
 
@@ -98,8 +98,8 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
               className="absolute inset-0 backface-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/5 to-white/[0.02] flex flex-col items-center justify-center gap-4 shadow-xl"
               style={{ boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.1)' }}
             >
-              <div className="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center animate-pulse">
-                <svg className="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <div className="w-16 h-16 rounded-full bg-girgit-surface-2 opacity-10 border border-girgit-border flex items-center justify-center animate-pulse">
+                <svg className="w-6 h-6 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
@@ -116,13 +116,13 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
                 transform: 'rotateY(180deg)',
                 background: 'linear-gradient(135deg, rgba(20,20,30,1), rgba(10,10,15,1))',
                 borderColor: 'rgba(255,255,255,0.1)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 0 40px rgba(16,185,129,0.1)'
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.05), 0 0 40px var(--girgit-accent-glow, rgba(188,166,255,0.35))'
               }}
             >
               {/* Top tag area - Fixed height to preserve identical layout geometry */}
               <div className="h-6 w-full flex items-center justify-center">
                 {hasRoleBadge && (
-                  <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-black tracking-widest uppercase border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.3)]">
+                  <span className="px-3 py-1 rounded-full bg-girgit-surface-2 opacity-20 text-girgit-text text-[9px] font-black tracking-widest uppercase border border-girgit-border shadow-[0_0_15px_var(--girgit-accent-glow)]">
                     You are the Girgit
                   </span>
                 )}
@@ -141,7 +141,7 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
               {/* Allies area - Fixed height */}
               <div className="h-10 w-full flex items-center justify-center">
                 {isGirgit && reveal?.girgitIds && reveal.girgitIds.length > 1 && (
-                  <p className="text-[10px] text-emerald-400/60 font-bold uppercase tracking-widest text-center">
+                  <p className="text-[10px] text-girgit-accent/60 font-bold uppercase tracking-widest text-center">
                     Allies: {reveal.girgitIds.length - 1}
                   </p>
                 )}
@@ -157,7 +157,7 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
             disabled={hasConfirmed}
             className={`w-full py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all duration-300 ${
               hasConfirmed
-                ? 'bg-green-500/20 text-green-400 border border-green-500/30'
+                ? 'bg-girgit-surface-2 opacity-15 text-girgit-accent border border-girgit-border'
                 : 'bg-white/10 text-white border border-white/20 hover:bg-white/15 active:scale-[0.98]'
             }`}
           >

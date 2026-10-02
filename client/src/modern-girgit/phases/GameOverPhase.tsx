@@ -30,8 +30,8 @@ export default function GameOverPhase({
   useEffect(() => {
     if (!winner) return;
     const colors = amIWinner
-      ? ['#10b981', '#d946ef', '#818cf8', '#e9d5ff', '#fbbf24']
-      : ['#10b981', '#d946ef', '#c084fc'];
+      ? ['var(--girgit-accent)', "var(--girgit-accent)", "var(--girgit-accent)", "var(--girgit-accent)", '#fbbf24']
+      : ['var(--girgit-accent)', "var(--girgit-accent)", "var(--girgit-accent)"];
 
     const burst = () => {
       confetti({
@@ -49,9 +49,9 @@ export default function GameOverPhase({
 
   const medalColor = (rank: number) => {
     if (rank === 0) return { border: '#fbbf24', bg: 'rgba(251,191,36,0.15)', text: '#fde68a' };
-    if (rank === 1) return { border: '#94a3b8', bg: 'rgba(148,163,184,0.1)', text: '#e2e8f0' };
+    if (rank === 1) return { border: 'var(--girgit-text-muted)', bg: 'rgba(148,163,184,0.1)', text: 'var(--girgit-text)' };
     if (rank === 2) return { border: '#d97706', bg: 'rgba(217,119,6,0.12)', text: '#fcd34d' };
-    return { border: 'rgba(16,185,129,0.2)', bg: 'rgba(16,185,129,0.06)', text: 'rgba(255,255,255,0.5)' };
+    return { border: 'var(--girgit-accent-glow, rgba(188,166,255,0.35))', bg: 'var(--girgit-accent-glow, rgba(188,166,255,0.35))', text: 'rgba(255,255,255,0.5)' };
   };
 
   const medals = ['🥇', '🥈', '🥉'];
@@ -60,14 +60,14 @@ export default function GameOverPhase({
     <div className="flex flex-col h-full gap-6 overflow-hidden items-center">
       {/* ── HERO ── */}
       <div className="shrink-0 text-center pt-4">
-        <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase mb-2">
+        <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase mb-2">
           Modern Edition · Final Results
         </p>
         <h2 className="text-3xl font-black text-white tracking-tight">
           Game{' '}
           <span
             className="text-transparent bg-clip-text"
-            style={{ backgroundImage: 'linear-gradient(90deg, #10b981, #06b6d4)' }}
+            style={{ backgroundImage: 'linear-gradient(90deg, var(--girgit-accent), var(--girgit-muted))' }}
           >
             Over
           </span>
@@ -91,7 +91,7 @@ export default function GameOverPhase({
                 src={getAvatarUrl(sorted[1].avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${sorted[1].username}`}
                 alt={sorted[1].username}
                 className="w-10 h-10 rounded-full border-2"
-                style={{ borderColor: '#94a3b8' }}
+                style={{ borderColor: 'var(--girgit-text-muted)' }}
               />
               <span className="text-[10px] font-black text-white/60 truncate max-w-full px-1">{sorted[1].username}</span>
               <div
@@ -161,14 +161,14 @@ export default function GameOverPhase({
                 key={p.id}
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl border"
                 style={{
-                  background: isSelf ? 'rgba(16,185,129,0.1)' : colors.bg,
-                  borderColor: isSelf ? 'rgba(16,185,129,0.4)' : colors.border,
+                  background: isSelf ? 'var(--girgit-accent-glow, rgba(188,166,255,0.35))' : colors.bg,
+                  borderColor: isSelf ? 'var(--girgit-accent-glow, rgba(188,166,255,0.35))' : colors.border,
                 }}
               >
                 <span className="text-sm shrink-0 w-5 text-center">{i < 3 ? medals[i] : `#${i + 1}`}</span>
                 <img src={ava} alt="" className="w-6 h-6 rounded-full shrink-0" />
                 <span className="flex-1 text-xs font-bold text-white/70 truncate">
-                  {p.username}{isSelf && <span className="text-emerald-400 ml-1">(you)</span>}
+                  {p.username}{isSelf && <span className="text-girgit-accent ml-1">(you)</span>}
                 </span>
                 <span className="text-[9px] font-black shrink-0">{isGirgit ? '🦎' : '🕵️'}</span>
                 <span className="text-sm font-black font-mono shrink-0" style={{ color: colors.text }}>
@@ -187,8 +187,8 @@ export default function GameOverPhase({
             onClick={onPlayAgain}
             className="w-full py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase transition-all hover:scale-[1.02] active:scale-[0.98]"
             style={{
-              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-              boxShadow: '0 0 30px rgba(16,185,129,0.4)',
+              background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-accent, #BCA6FF))',
+              boxShadow: '0 0 30px var(--girgit-accent-glow, rgba(188,166,255,0.35))',
               color: 'white',
             }}
           >

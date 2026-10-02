@@ -51,11 +51,11 @@ export default function VotingPhase({
   return (
     <div className="flex flex-col h-full overflow-hidden relative">
       {/* ── TOP COUNTDOWN BAR ── */}
-      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-emerald-500/20 rounded-xl px-4 py-2 mb-4">
+      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-girgit-border rounded-xl px-4 py-2 mb-4">
         <div className="flex items-center gap-3">
           <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={32} strokeWidth={3} />
           <div>
-            <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase">
+            <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">
               {state.isRevote ? 'Tie Revote' : 'Voting'}
             </p>
             <p className="text-xs text-white/80 font-bold truncate">
@@ -65,7 +65,7 @@ export default function VotingPhase({
         </div>
         
         <div className="text-right">
-          <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase">Status</p>
+          <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">Status</p>
           <p className="text-xs text-white font-bold">{votedCount} / {aliveVotersCount} Voted</p>
         </div>
       </div>
@@ -94,7 +94,7 @@ export default function VotingPhase({
                 onClick={() => setSelectedId(p.id)}
                 className={`flex items-start gap-3 p-3 rounded-2xl border text-left transition-all ${
                   isSelected 
-                    ? 'border-emerald-500 bg-emerald-500/20 ring-2 ring-emerald-500/30' 
+                    ? 'border-girgit-accent bg-girgit-surface-2 opacity-20 ring-2 ring-girgit-accent-glow' 
                     : myVote 
                       ? 'border-white/5 bg-white/[0.02] opacity-50' 
                       : 'border-white/10 bg-white/[0.05] hover:bg-white/10 hover:border-white/20'
@@ -111,7 +111,7 @@ export default function VotingPhase({
                 </div>
                 
                 {isSelected && !myVote && (
-                  <div className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500 text-white shadow-[0_0_10px_rgba(16,185,129,0.5)]">
+                  <div className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-girgit-accent text-white shadow-[0_0_15px_var(--girgit-accent-glow)]">
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
                   </div>
                 )}
@@ -129,14 +129,14 @@ export default function VotingPhase({
             disabled={!selectedId || !!myVote}
             className="w-full py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 disabled:opacity-40"
             style={myVote ? {
-              background: 'rgba(34,197,94,0.15)',
-              border: '1px solid rgba(34,197,94,0.3)',
-              color: '#4ade80'
+              background: 'var(--girgit-accent-glow, rgba(188,166,255,0.35))',
+              border: '1px solid var(--girgit-accent-glow, rgba(188,166,255,0.35))',
+              color: "var(--girgit-accent, #BCA6FF)"
             } : selectedId ? {
-              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-              border: '1px solid #c084fc',
+              background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-accent, #BCA6FF))',
+              border: '1px solid var(--girgit-accent, #BCA6FF)',
               color: 'white',
-              boxShadow: '0 0 20px rgba(16,185,129,0.4)'
+              boxShadow: '0 0 20px var(--girgit-accent-glow, rgba(188,166,255,0.35))'
             } : {
               background: 'rgba(255,255,255,0.05)',
               border: '1px solid rgba(255,255,255,0.1)',

@@ -68,14 +68,14 @@ export default function EliminationPhase({
         
         {showBreakdown && (
           <div className="w-full max-w-sm mt-8 p-6 bg-black/40 border border-white/10 rounded-2xl animate-[fadeIn_0.5s_ease-out]">
-            <h3 className="text-xs text-emerald-400 font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
+            <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
             <div className="space-y-3">
               {sortedTally.map(([uid, count]) => {
                 const p = state.players.find(pl => pl.id === uid);
                 return (
                   <div key={uid} className="flex justify-between text-sm font-bold">
                     <span className="text-white/80">{p?.username}</span>
-                    <span className="text-emerald-400">{count} {count === 1 ? 'vote' : 'votes'}</span>
+                    <span className="text-girgit-accent">{count} {count === 1 ? 'vote' : 'votes'}</span>
                   </div>
                 );
               })}
@@ -84,7 +84,7 @@ export default function EliminationPhase({
             {canControlGame && (
               <button 
                 onClick={onNextRound}
-                className="w-full mt-6 py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all bg-gradient-to-r from-emerald-600 to-pink-600 text-white shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+                className="w-full mt-6 py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all bg-gradient-to-r from-girgit-muted to-girgit-accent text-white shadow-[0_0_20px_var(--girgit-accent-glow, rgba(188,166,255,0.35))]"
               >
                 {isGameOver ? 'End Game' : 'Next Round'}
               </button>
@@ -101,7 +101,7 @@ export default function EliminationPhase({
     <div className="flex flex-col items-center justify-center h-full relative px-4">
       {/* Background spotlight */}
       <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[100px] transition-all duration-1000 ${
-        flipped ? (isGirgitEliminated ? 'bg-pink-600/30' : 'bg-red-600/20') : 'bg-emerald-600/10'
+        flipped ? (isGirgitEliminated ? 'bg-pink-600/30' : 'bg-red-600/20') : 'bg-girgit-surface-2 opacity-10'
       }`} />
 
       {/* ── CARD REVEAL ── */}
@@ -109,19 +109,19 @@ export default function EliminationPhase({
         <div className={`w-full h-full transition-transform duration-700 preserve-3d ${flipped ? 'rotate-y-180' : ''}`}>
           
           {/* Card Back (Question mark) */}
-          <div className="absolute inset-0 backface-hidden flex flex-col items-center justify-center rounded-3xl bg-black/80 border-2 border-emerald-500/30 shadow-[0_0_40px_rgba(16,185,129,0.2)]">
+          <div className="absolute inset-0 backface-hidden flex flex-col items-center justify-center rounded-3xl bg-black/80 border-2 border-girgit-border shadow-[0_0_15px_var(--girgit-accent-glow)]">
             <img src={ava} className="w-24 h-24 rounded-full mb-4 opacity-50 grayscale" alt="" />
             <h3 className="text-xl font-black tracking-widest text-white/50">{eliminatedPlayer?.username}</h3>
             <p className="text-xs font-bold text-white/30 uppercase tracking-[0.2em] mt-2">Revealing role...</p>
           </div>
 
           {/* Card Front (Revealed Role) */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 flex flex-col items-center justify-center rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(217,70,239,0.3)]"
+          <div className="absolute inset-0 backface-hidden rotate-y-180 flex flex-col items-center justify-center rounded-3xl overflow-hidden shadow-[0_0_60px_var(--girgit-accent-glow, rgba(188,166,255,0.35))]"
             style={{
               background: isGirgitEliminated 
-                ? 'linear-gradient(135deg, #4c1d95 0%, #be185d 100%)' 
-                : 'linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 100%)',
-              border: isGirgitEliminated ? '2px solid #ec4899' : '2px solid #ef4444'
+                ? 'linear-gradient(135deg, var(--girgit-surface, #1B1B59), var(--girgit-accent, #BCA6FF))' 
+                : 'linear-gradient(135deg, var(--girgit-bg, #0F1340) 0%, #7f1d1d 100%)',
+              border: isGirgitEliminated ? '2px solid var(--girgit-accent, #BCA6FF)' : '2px solid #ef4444'
             }}
           >
             <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay"></div>
@@ -183,14 +183,14 @@ export default function EliminationPhase({
         {/* Breakdown */}
         {showBreakdown && (!isGirgitEliminated || isGameOver) && (
           <div className="p-6 bg-black/40 border border-white/10 rounded-2xl">
-            <h3 className="text-xs text-emerald-400 font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
+            <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
             <div className="space-y-3">
               {sortedTally.map(([uid, count]) => {
                 const p = state.players.find(pl => pl.id === uid);
                 return (
                   <div key={uid} className="flex justify-between text-sm font-bold">
                     <span className="text-white/80">{p?.username}</span>
-                    <span className="text-emerald-400">{count} {count === 1 ? 'vote' : 'votes'}</span>
+                    <span className="text-girgit-accent">{count} {count === 1 ? 'vote' : 'votes'}</span>
                   </div>
                 );
               })}
@@ -199,7 +199,7 @@ export default function EliminationPhase({
             {canControlGame && (
               <button 
                 onClick={onNextRound}
-                className="w-full mt-6 py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all bg-gradient-to-r from-emerald-600 to-pink-600 text-white shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:scale-[1.02]"
+                className="w-full mt-6 py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all bg-gradient-to-r from-girgit-muted to-girgit-accent text-white shadow-[0_0_20px_var(--girgit-accent-glow, rgba(188,166,255,0.35))] hover:scale-[1.02]"
               >
                 {isGameOver ? 'End Game' : 'Continue'}
               </button>

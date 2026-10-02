@@ -43,8 +43,8 @@ export default function GirgitPlayerPill({
         isEliminated
           ? 'border-red-500/30 bg-red-500/10 opacity-60'
           : isSelf
-          ? 'border-emerald-400/50 bg-emerald-500/10 shadow-[0_0_14px_rgba(16,185,129,0.2)]'
-          : 'border-white/8 bg-white/[0.04] hover:border-emerald-500/30 hover:bg-emerald-500/8'
+          ? 'border-girgit-border bg-girgit-surface-2 opacity-10 shadow-[0_0_15px_var(--girgit-accent-glow)]'
+          : 'border-white/8 bg-white/[0.04] hover:border-girgit-border hover:bg-girgit-surface-2 opacity-8'
       } ${onClick ? 'cursor-pointer' : ''}`}
       onClick={onClick}
     >
@@ -54,12 +54,12 @@ export default function GirgitPlayerPill({
           src={avatarSrc}
           alt={player.username}
           className={`w-8 h-8 rounded-full border ${
-            player.isOnline ? 'border-emerald-500/40' : 'border-red-500/30 grayscale opacity-50'
+            player.isOnline ? 'border-girgit-border' : 'border-red-500/30 grayscale opacity-50'
           }`}
         />
         <span
-          className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[#05060f] ${
-            player.isOnline ? 'bg-green-400' : 'bg-red-500'
+          className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 border-[black] ${
+            player.isOnline ? 'bg-girgit-accent' : 'bg-red-500'
           }`}
         />
       </div>
@@ -75,7 +75,7 @@ export default function GirgitPlayerPill({
             {player.username}
           </span>
           {isSelf && (
-            <span className="text-[9px] text-emerald-300 font-black tracking-widest uppercase shrink-0">
+            <span className="text-[9px] text-girgit-text font-black tracking-widest uppercase shrink-0">
               (You)
             </span>
           )}
@@ -84,8 +84,10 @@ export default function GirgitPlayerPill({
         {/* Role badge (only if revealed) */}
         {role && (
           <span
-            className={`text-[9px] font-black tracking-widest uppercase mt-0.5 ${
-              role === 'girgit' ? 'text-teal-400' : 'text-emerald-300'
+            className={`text-[9px] font-black tracking-widest uppercase mt-0.5 px-1.5 py-0.5 rounded-full inline-block ${
+              role === 'girgit' 
+                ? 'bg-girgit-accent text-girgit-on-accent' 
+                : 'border border-girgit-accent text-girgit-accent'
             }`}
           >
             {role === 'girgit' ? '🦎 Girgit' : '🕵️ Agent'}
@@ -95,10 +97,10 @@ export default function GirgitPlayerPill({
 
       {/* Score */}
       <div className="ml-auto shrink-0 flex flex-col items-end">
-        <span className="text-xs font-black text-emerald-300 font-mono">{player.score}</span>
+        <span className="text-xs font-black text-girgit-text font-mono">{player.score}</span>
         {showDelta && scoreDelta !== 0 && (
           <span
-            className={`text-[10px] font-black ${scoreDelta > 0 ? 'text-green-400' : 'text-red-400'}`}
+            className={`text-[10px] font-black ${scoreDelta > 0 ? 'text-girgit-accent' : 'text-red-400'}`}
             style={{ animation: 'fade-up 0.4s ease-out both' }}
           >
             {scoreDelta > 0 ? '+' : ''}

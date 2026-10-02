@@ -34,16 +34,16 @@ export default function GirgitWordBoard({ words, highlightWord, isGirgit = false
             className={`relative flex items-center justify-center px-2 py-2.5 rounded-xl border text-center transition-all duration-200 ${
               isHighlighted
                 ? isGirgit
-                  ? 'bg-teal-500/20 border-teal-400/60 shadow-[0_0_16px_rgba(217,70,239,0.35)]'
-                  : 'bg-emerald-500/20 border-emerald-400/60 shadow-[0_0_16px_rgba(16,185,129,0.35)]'
-                : 'bg-white/[0.03] border-white/8 hover:border-emerald-500/25 hover:bg-emerald-500/8'
+                  ? 'bg-girgit-surface-2 opacity-15 border-girgit-border shadow-[0_0_16px_var(--girgit-accent-glow, rgba(188,166,255,0.35))]'
+                  : 'bg-girgit-surface-2 opacity-20 border-girgit-border shadow-[0_0_15px_var(--girgit-accent-glow)]'
+                : 'bg-white/[0.03] border-white/8 hover:border-girgit-border hover:bg-girgit-surface-2 opacity-8'
             }`}
           >
             {isHighlighted && (
               /* Subtle pulse glow behind highlighted word */
               <div
                 className={`absolute inset-0 rounded-xl blur-xl ${
-                  isGirgit ? 'bg-teal-500/10' : 'bg-emerald-500/10'
+                  isGirgit ? 'bg-girgit-surface-2 opacity-15' : 'bg-girgit-surface-2 opacity-10'
                 } pointer-events-none`}
               />
             )}
@@ -51,8 +51,8 @@ export default function GirgitWordBoard({ words, highlightWord, isGirgit = false
               className={`relative z-10 text-xs font-black tracking-wide uppercase ${
                 isHighlighted
                   ? isGirgit
-                    ? 'text-teal-300'
-                    : 'text-emerald-200'
+                    ? 'text-girgit-accent'
+                    : 'text-girgit-accent'
                   : 'text-white/50'
               }`}
             >
@@ -62,8 +62,8 @@ export default function GirgitWordBoard({ words, highlightWord, isGirgit = false
               <span
                 className={`absolute -top-1.5 -right-1.5 text-[8px] font-black px-1 py-0.5 rounded-full ${
                   isGirgit
-                    ? 'bg-teal-500 text-white'
-                    : 'bg-emerald-500 text-white'
+                    ? 'bg-girgit-accent text-white'
+                    : 'bg-girgit-accent text-white'
                 }`}
               >
                 {isGirgit ? 'DECOY' : 'YOURS'}

@@ -403,6 +403,8 @@ export default function Room() {
                   user={user}
                   onStartGame={handleStartGame}
                   onKickPlayer={handleKickPlayer}
+                  onRemovePlayer={handleRemovePlayer}
+                  onPromoteHost={handlePromoteHost}
                   onEditSettings={() => setIsSettingsModalOpen(true)}
                   onLeaveRoom={handleLeaveRoom}
                 />

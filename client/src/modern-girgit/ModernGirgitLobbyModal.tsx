@@ -229,19 +229,19 @@ export default function ModernGirgitLobbyModal({
   return (
     <div className="fixed inset-0 z-[140] flex flex-col overflow-hidden" role="dialog" aria-modal="true">
             {/* ── BACKGROUND ── */}
-      <div className="absolute inset-0 bg-[#020b0e]/95 backdrop-blur-xl pointer-events-none" />
+      <div className="absolute inset-0 bg-girgit-bg pointer-events-none" />
       {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
-      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
-      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-emerald-500/5 blur-[150px] pointer-events-none" />
+      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
+      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-surface-2 opacity-5 blur-[150px] pointer-events-none" />
 
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(16,185,129,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,1) 1px, transparent 1px)',
+            'linear-gradient(var(--girgit-muted, #594D99) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted, #594D99) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
         }}
       />
@@ -251,21 +251,21 @@ export default function ModernGirgitLobbyModal({
         style={{ opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateY(20px)' }}
       >
         {/* ── HEADER ── */}
-        <header className="shrink-0 px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between border-b border-white/5 bg-black/20">
+        <header className="shrink-0 px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between border-b border-girgit-border bg-girgit-surface/50">
           <div>
-            <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase mb-1">
+            <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase mb-1">
               {isEditMode ? 'Modern Edition · Edit Room' : 'Modern Edition · New Room'}
             </p>
             <h1 className="text-2xl font-black text-white tracking-tight">
               {isEditMode ? 'Update ' : 'Create '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-500">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-girgit-muted to-girgit-accent">
                 Girgit Room
               </span>
             </h1>
           </div>
           <button
             onClick={onClose}
-            className="w-10 h-10 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all"
+            className="w-10 h-10 rounded-2xl bg-girgit-surface hover:bg-girgit-surface-2 border border-girgit-border flex items-center justify-center text-girgit-accent hover:text-white transition-all"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -276,7 +276,7 @@ export default function ModernGirgitLobbyModal({
         {/* ── MAIN TWO-COLUMN LAYOUT ── */}
         <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-y-auto lg:overflow-hidden">
           {/* LEFT: Name & Categories */}
-          <div className="flex-1 p-6 lg:p-10 flex flex-col gap-8 lg:overflow-y-auto">
+          <div className="flex-1 p-6 lg:p-10 flex flex-col gap-8 lg:overflow-y-auto girgit-scroll">
             {/* Error Strip */}
             {error && (
               <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm font-bold shrink-0">
@@ -289,7 +289,7 @@ export default function ModernGirgitLobbyModal({
 
             {/* Room Name */}
             <div className="shrink-0">
-              <label className="block text-[10px] text-emerald-400/80 font-black tracking-[0.35em] uppercase mb-2">
+              <label className="block text-[10px] text-girgit-accent/80 font-black tracking-[0.35em] uppercase mb-2">
                 Room Name
               </label>
               <input
@@ -298,25 +298,25 @@ export default function ModernGirgitLobbyModal({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="My Girgit Room"
                 maxLength={40}
-                className="w-full px-4 py-3.5 rounded-xl font-bold text-base text-white placeholder:text-white/25 focus:outline-none transition-all border border-emerald-500/25 bg-emerald-500/5 focus:border-emerald-500 focus:bg-emerald-500/10 focus:shadow-[0_0_20px_rgba(16,185,129,0.15)]"
+                className="w-full px-4 py-3.5 rounded-xl font-bold text-base text-girgit-text placeholder:text-girgit-text-muted focus:outline-none transition-all border border-girgit-border bg-girgit-surface-2 opacity-5 focus:border-girgit-accent focus:bg-girgit-surface-2 opacity-15 focus:shadow-[0_0_15px_var(--girgit-accent-glow)]"
               />
             </div>
 
             {/* Word Category */}
             <div className="flex flex-col flex-1 min-h-[400px]">
               <div className="flex items-end justify-between mb-3 shrink-0">
-                <label className="block text-[10px] text-emerald-400/80 font-black tracking-[0.35em] uppercase">
+                <label className="block text-[10px] text-girgit-accent/80 font-black tracking-[0.35em] uppercase">
                   Word Categories
                 </label>
                 <div className="flex items-center gap-3">
-                  <span className="text-[10px] font-bold text-white/40 bg-white/5 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-girgit-accent bg-girgit-surface px-2 py-0.5 rounded-full">
                     {enabledCategories.length} selected
                   </span>
                   {enabledCategories.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setEnabledCategories([])}
-                      className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 uppercase tracking-wider"
+                      className="text-[10px] font-bold text-girgit-accent hover:text-girgit-accent uppercase tracking-wider"
                     >
                       Clear
                     </button>
@@ -334,8 +334,8 @@ export default function ModernGirgitLobbyModal({
                   }}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black tracking-widest uppercase transition-all ${
                     enabledCategories.length === categories.length && categories.length > 0
-                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
-                      : 'bg-white/5 border-white/10 text-white/50 hover:bg-white/10'
+                      ? 'bg-girgit-surface-2 border-girgit-accent text-white shadow-[0_0_15px_var(--girgit-accent-glow)]'
+                      : 'bg-girgit-surface border-girgit-border text-girgit-text hover:bg-girgit-surface-2'
                   } border`}
                 >
                   🎲 Mix All
@@ -343,13 +343,13 @@ export default function ModernGirgitLobbyModal({
                 {enabledCategories.map((cat) => (
                   <div
                     key={`sel-${cat}`}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black tracking-widest uppercase bg-emerald-500/20 border border-emerald-500/50 text-emerald-200"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black tracking-widest uppercase bg-girgit-surface-2 border border-girgit-accent text-white shadow-[0_0_15px_var(--girgit-accent-glow)]"
                   >
                     {cat}
                     <button
                       type="button"
                       onClick={() => toggleCategory(cat)}
-                      className="text-emerald-400 hover:text-emerald-200"
+                      className="text-girgit-accent hover:text-girgit-accent"
                     >
                       ×
                     </button>
@@ -368,20 +368,20 @@ export default function ModernGirgitLobbyModal({
                     placeholder="Search categories..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-4 py-2.5 rounded-xl font-bold text-xs text-white placeholder:text-white/25 focus:outline-none transition-all border border-white/10 bg-white/5 focus:border-emerald-500/50 focus:bg-white/10"
+                    className="w-full pl-9 pr-4 py-2.5 rounded-xl font-bold text-xs text-girgit-text placeholder:text-girgit-text-muted focus:outline-none transition-all border border-girgit-border bg-girgit-surface focus:border-girgit-accent focus:bg-girgit-surface-2 focus:shadow-[0_0_15px_var(--girgit-accent-glow)]"
                   />
                 </div>
-                <div className="flex-1 overflow-x-auto no-scrollbar mask-fade-edges pb-1">
+                <div className="flex-1 overflow-x-auto girgit-scroll no-scrollbar mask-fade-edges pb-1 snap-x snap-mandatory">
                   <div className="flex gap-2">
                     {GROUPS.map((g) => (
                       <button
                         key={g}
                         type="button"
                         onClick={() => setActiveTab(g)}
-                        className={`shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest uppercase transition-all ${
+                        className={`shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest uppercase transition-all snap-center ${
                           activeTab === g
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                            : 'bg-transparent text-white/40 hover:text-white/70 hover:bg-white/5 border border-transparent'
+                            ? 'bg-girgit-accent text-[#0F1340] shadow-md border border-transparent'
+                            : 'bg-transparent text-girgit-accent hover:text-white/70 hover:bg-girgit-surface border border-transparent'
                         }`}
                       >
                         {g}
@@ -392,7 +392,7 @@ export default function ModernGirgitLobbyModal({
               </div>
 
               {/* Grid */}
-              <div className="flex-1 overflow-y-auto pr-2 pb-8 rounded-xl border border-white/5 bg-black/20 p-4">
+              <div className="flex-1 overflow-y-auto girgit-scroll pr-2 pb-8 rounded-xl border border-girgit-border bg-girgit-surface/50 p-4">
                 {filteredCategories.length === 0 ? (
                   <div className="h-full flex items-center justify-center text-sm font-bold text-white/20">
                     No categories found.
@@ -408,8 +408,8 @@ export default function ModernGirgitLobbyModal({
                           onClick={() => toggleCategory(cat.name)}
                           className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
                             isActive
-                              ? 'bg-emerald-500/20 border-emerald-500 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
-                              : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:border-white/20'
+                              ? 'bg-girgit-surface-2 border-girgit-accent text-white shadow-[0_0_15px_var(--girgit-accent-glow)]'
+                              : 'bg-girgit-surface border-girgit-border text-girgit-text hover:bg-girgit-surface-2 hover:border-girgit-border'
                           }`}
                         >
                           {cat.name}
@@ -423,7 +423,7 @@ export default function ModernGirgitLobbyModal({
           </div>
 
           {/* RIGHT: Settings */}
-          <div className="w-full lg:w-[500px] p-6 lg:p-10 bg-white/[0.01] border-l border-white/5 flex flex-col gap-8 lg:overflow-y-auto">
+          <div className="w-full lg:w-[500px] p-6 lg:p-10 border-l border-girgit-border flex flex-col min-h-0 gap-8 lg:overflow-y-auto girgit-scroll">
             {/* Game Settings */}
             <SectionCard title="Game Settings">
               <SettingRow label="Rounds" helper="Total number of rounds to play">
@@ -451,7 +451,7 @@ export default function ModernGirgitLobbyModal({
               >
                 <div className="flex items-center gap-3">
                   {girgitCount === recommendedGirgits && (
-                    <span className="text-[9px] font-black text-green-400 uppercase tracking-wider bg-green-400/10 px-1.5 py-0.5 rounded">
+                    <span className="text-[9px] font-black text-girgit-accent uppercase tracking-wider bg-girgit-surface-2 opacity-15 px-1.5 py-0.5 rounded">
                       Rec
                     </span>
                   )}
@@ -520,7 +520,7 @@ export default function ModernGirgitLobbyModal({
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Set a password…"
                     maxLength={20}
-                    className="w-full px-4 py-3 rounded-xl font-bold text-sm text-white placeholder:text-white/25 focus:outline-none transition-all border border-emerald-500/20 bg-white/5 focus:border-emerald-500"
+                    className="w-full px-4 py-3 rounded-xl font-bold text-sm text-girgit-text placeholder:text-girgit-text-muted focus:outline-none transition-all border border-girgit-border bg-girgit-surface focus:border-girgit-accent focus:bg-girgit-surface-2 focus:shadow-[0_0_15px_var(--girgit-accent-glow)]"
                   />
                 </div>
               )}
@@ -532,16 +532,16 @@ export default function ModernGirgitLobbyModal({
         </div>
 
         {/* ── STICKY BOTTOM SUMMARY STRIP ── */}
-        <div className="shrink-0 border-t border-white/5 bg-black/40 px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-white/70">
+        <div className="shrink-0 border-t border-girgit-border bg-girgit-surface-2 px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-white/70">
           <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
             {maxPlayers} max players
           </span>
           <span className="text-white/20">•</span>
           <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 21V10a5 5 0 0110 0v11l-2-2-2 2-2-2-2 2-2-2z" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 10h.01M15 10h.01" />
             </svg>
@@ -549,14 +549,14 @@ export default function ModernGirgitLobbyModal({
           </span>
           <span className="text-white/20">•</span>
           <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             {roundCount} rounds
           </span>
           <span className="text-white/20">•</span>
           <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             ~{estimatedMins} min
@@ -564,11 +564,11 @@ export default function ModernGirgitLobbyModal({
         </div>
 
         {/* ── FOOTER ── */}
-        <footer className="shrink-0 border-t border-white/5 px-6 sm:px-10 py-4 flex items-center justify-between gap-4 bg-black/60">
+        <footer className="shrink-0 border-t border-girgit-border px-6 sm:px-10 py-4 flex items-center justify-between gap-4 bg-girgit-surface-2">
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 text-white/50 hover:text-white text-sm font-bold tracking-wider transition-all"
+            className="flex items-center gap-2 px-5 py-3 rounded-xl border border-girgit-border hover:border-girgit-border hover:bg-girgit-surface text-white/50 hover:text-white text-sm font-bold tracking-wider transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -577,7 +577,7 @@ export default function ModernGirgitLobbyModal({
           </button>
 
           <div className="hidden sm:flex items-center gap-2 text-[9px] text-white/20 font-bold tracking-widest uppercase">
-            <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-white/30">ESC</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-girgit-surface border border-girgit-border font-mono text-white/30">ESC</kbd>
             to close
           </div>
 
@@ -589,12 +589,13 @@ export default function ModernGirgitLobbyModal({
               isLoading ? 'opacity-70 cursor-not-allowed scale-[0.98]' : 'hover:scale-[1.03] active:scale-[0.98]'
             }`}
             style={{
-              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-              boxShadow: isLoading ? 'none' : '0 0 24px rgba(16,185,129,0.45)',
+              background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-accent, #BCA6FF))',
+              boxShadow: isLoading ? 'none' : '0 0 24px var(--girgit-accent-glow, rgba(188,166,255,0.35))',
+              color: 'var(--girgit-on-accent, #0F1340)'
             }}
           >
             {isLoading ? (
-              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <span className="w-4 h-4 border-2 border-[#0F1340]/30 border-t-[#0F1340] rounded-full animate-spin" />
             ) : (
               <>{isEditMode ? 'Save Settings' : 'Create Room'}<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -612,8 +613,8 @@ export default function ModernGirgitLobbyModal({
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="shrink-0 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden backdrop-blur-sm">
-      <div className="px-5 py-4 border-b border-white/5 bg-white/[0.02]">
+    <div className="shrink-0 rounded-2xl border border-girgit-border bg-white/[0.02] overflow-hidden backdrop-blur-sm">
+      <div className="px-5 py-4 border-b border-girgit-border bg-white/[0.02]">
         <h2 className="text-xs text-white/90 font-bold tracking-[0.15em] uppercase">
           {title}
         </h2>
@@ -653,7 +654,7 @@ function SegmentedControl<T extends string | number>({
   format?: (val: T) => string;
 }) {
   return (
-    <div className="flex items-center p-1 rounded-xl bg-black/40 border border-white/5 backdrop-blur-md">
+    <div className="flex items-center p-1 rounded-xl bg-girgit-surface-2 border border-girgit-border backdrop-blur-md">
       {options.map((opt) => {
         const val = typeof opt === 'object' ? opt.value : opt;
         const label = typeof opt === 'object' ? opt.label : format ? format(val) : `${val}${suffix}`;
@@ -665,8 +666,8 @@ function SegmentedControl<T extends string | number>({
             onClick={() => onChange(val)}
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
               active
-                ? 'bg-emerald-600 text-white shadow-[0_2px_10px_rgba(5,150,105,0.3)]'
-                : 'text-white/60 hover:text-white hover:bg-white/5'
+                ? 'bg-girgit-accent text-[#0F1340] shadow-[0_2px_10px_var(--girgit-accent-glow)]'
+                : 'text-white/60 hover:text-white hover:bg-girgit-surface'
             }`}
           >
             {label}
@@ -679,12 +680,12 @@ function SegmentedControl<T extends string | number>({
 
 function Stepper({ min, max, value, step = 1, suffix = '', onChange }: { min: number; max: number; value: number; step?: number; suffix?: string; onChange: (v: number) => void }) {
   return (
-    <div className="flex items-center gap-2 p-1 rounded-xl bg-black/40 border border-white/5 backdrop-blur-md">
+    <div className="flex items-center gap-2 p-1 rounded-xl bg-girgit-surface-2 border border-girgit-border backdrop-blur-md">
       <button
         type="button"
         disabled={value <= min}
         onClick={() => onChange(Math.max(min, value - step))}
-        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+        className="w-8 h-8 rounded-lg bg-girgit-surface hover:bg-girgit-surface-2 flex items-center justify-center text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" /></svg>
       </button>
@@ -695,7 +696,7 @@ function Stepper({ min, max, value, step = 1, suffix = '', onChange }: { min: nu
         type="button"
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + step))}
-        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+        className="w-8 h-8 rounded-lg bg-girgit-surface hover:bg-girgit-surface-2 flex items-center justify-center text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
       >
         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
       </button>
@@ -713,7 +714,7 @@ function Toggle({ checked, onChange, disabled }: { checked: boolean; onChange: (
         disabled ? 'opacity-30 cursor-not-allowed' : ''
       } ${
         checked
-          ? 'bg-emerald-600'
+          ? 'bg-girgit-accent'
           : 'bg-white/10'
       }`}
     >

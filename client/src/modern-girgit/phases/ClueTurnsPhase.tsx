@@ -103,7 +103,7 @@ export default function ClueTurnsPhase({
 
       {/* ── EYEBROW HEADER ── */}
       <div className="flex items-center justify-between shrink-0 relative z-10 px-2">
-        <p className="text-[10px] text-emerald-400 font-black tracking-[0.4em] uppercase">
+        <p className="text-[10px] text-girgit-accent font-black tracking-[0.4em] uppercase">
           ROUND {state.currentRoundNumber} OF {state.totalRounds} · CLUE {doneCount + 1} / {totalCount}
         </p>
       </div>
@@ -115,9 +115,9 @@ export default function ClueTurnsPhase({
             {/* Round Divider */}
             {round.roundNumber < state.currentRoundNumber && (
                <div className="flex items-center gap-4 py-2">
-                 <div className="flex-1 h-px bg-emerald-500/20" />
-                 <span className="text-[9px] text-emerald-400/50 font-black tracking-widest uppercase">Round {round.roundNumber} History</span>
-                 <div className="flex-1 h-px bg-emerald-500/20" />
+                 <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
+                 <span className="text-[9px] text-girgit-accent/50 font-black tracking-widest uppercase">Round {round.roundNumber} History</span>
+                 <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
                </div>
             )}
             
@@ -137,7 +137,7 @@ export default function ClueTurnsPhase({
                       isEliminated 
                         ? 'opacity-40 grayscale border-white/5 bg-white/[0.01]' 
                         : isMe 
-                          ? 'border-emerald-500/30 bg-emerald-500/5' 
+                          ? 'border-girgit-border bg-girgit-surface-2 opacity-5' 
                           : 'border-white/10 bg-white/[0.03]'
                     }`}
                   >
@@ -149,7 +149,7 @@ export default function ClueTurnsPhase({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between mb-1">
-                        <span className={`text-[10px] font-black tracking-widest uppercase ${isMe ? 'text-emerald-400' : 'text-white/60'}`}>
+                        <span className={`text-[10px] font-black tracking-widest uppercase ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
                           {isMe ? 'You' : p?.username || 'Unknown'}
                         </span>
                       </div>
@@ -167,7 +167,7 @@ export default function ClueTurnsPhase({
       </div>
 
       {/* ── ACTIVE TURN BAR ── */}
-      <div className="shrink-0 rounded-2xl bg-black/60 border border-emerald-500/30 p-4 relative z-10 flex flex-col sm:flex-row items-center gap-4 shadow-[0_-10px_40px_rgba(16,185,129,0.1)] backdrop-blur-md">
+      <div className="shrink-0 rounded-2xl bg-black/60 border border-girgit-border p-4 relative z-10 flex flex-col sm:flex-row items-center gap-4 shadow-[0_0_15px_var(--girgit-accent-glow)] backdrop-blur-md">
         
         {/* Active Player Info & Ring */}
         <div className="flex items-center gap-4 w-full sm:w-auto">
@@ -179,7 +179,7 @@ export default function ClueTurnsPhase({
             {isUrgent && <div className="absolute inset-0 rounded-full ring-4 ring-red-500 animate-ping opacity-50 pointer-events-none" />}
           </div>
           <div className="flex-1 min-w-0 flex flex-col">
-            <span className="text-[10px] text-emerald-400 font-black tracking-widest uppercase">
+            <span className="text-[10px] text-girgit-accent font-black tracking-widest uppercase">
               {isMyTurn ? 'Your Turn' : 'Active Speaker'}
             </span>
             <span className="text-sm font-bold text-white truncate">
@@ -192,8 +192,8 @@ export default function ClueTurnsPhase({
         <div className="flex-1 w-full">
           {isMyTurn ? (
             hasSubmittedClue ? (
-              <div className="flex items-center justify-center h-full px-4 py-3 rounded-xl bg-green-500/10 border border-green-500/25">
-                <span className="text-xs text-green-400 font-black tracking-widest uppercase">✅ Clue Submitted</span>
+              <div className="flex items-center justify-center h-full px-4 py-3 rounded-xl bg-girgit-surface-2 opacity-15 border border-girgit-border">
+                <span className="text-xs text-girgit-accent font-black tracking-widest uppercase">✅ Clue Submitted</span>
               </div>
             ) : (
               <div className="flex flex-col gap-1 w-full">
@@ -206,15 +206,15 @@ export default function ClueTurnsPhase({
                     placeholder="Short word or phrase..."
                     maxLength={40}
                     autoFocus
-                    className={`flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border text-white font-bold text-sm focus:outline-none focus:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all ${errorMsg ? 'border-red-500/50' : 'border-emerald-500/30 focus:border-emerald-400'}`}
+                    className={`flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border text-white font-bold text-sm focus:outline-none focus:shadow-[0_0_15px_var(--girgit-accent-glow)] transition-all ${errorMsg ? 'border-red-500/50' : 'border-girgit-border focus:border-girgit-accent'}`}
                   />
                   <button
                     onClick={validateAndSubmit}
                     disabled={!canSubmit}
                     className="px-6 py-3 rounded-xl font-black text-xs tracking-widest uppercase transition-all disabled:opacity-40"
                     style={canSubmit ? {
-                      background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-                      boxShadow: '0 0 20px rgba(16,185,129,0.4)',
+                      background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-accent, #BCA6FF))',
+                      boxShadow: '0 0 20px var(--girgit-accent-glow, rgba(188,166,255,0.35))',
                       color: 'white',
                     } : { background: 'rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.08)' }}
                   >

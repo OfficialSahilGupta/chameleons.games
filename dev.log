@@ -2460,3 +2460,859 @@
 [1] Socket disconnected: -Oo5qrFxEIIq4RgyAABr
 [1] Socket connected: HYok6SGETByGhGNkAABw, User: hehe
 [1] Socket connected: q4ivVfpU5XEiJGznAABx, User: hehe
+[1] Socket disconnected: QCie8G1Pk0ZSF2foAABd
+[1] Socket disconnected: BJMt-zhx-d23ZkbDAABe
+[1] Socket connected: zqliR4_j8us3EusNAAB1, User: hello
+[1] Socket connected: fIKsMKIoNI8ROGPcAAB2, User: hello
+[0] 1:33:57 pm [vite] (client) hmr update /src/index.css, /src/pages/Room.tsx
+[1] Socket disconnected: d1sPRlQPppl3J5iKAABn
+[1] Socket disconnected: poRb_Cr1BKQN22lAAABZ
+[1] Socket disconnected: fIKsMKIoNI8ROGPcAAB2
+[1] Socket disconnected: q4ivVfpU5XEiJGznAABx
+[1] Socket connected: CkMgnn4d8R5w6f-3AAB7, User: hello
+[1] Socket connected: ynBqC1Fgmi5GxGRNAAB8, User: hehe
+[1] Socket connected: _43WvhAqiQqx-PCZAAB9, User: what
+[1] Socket connected: SIHGAykOPmOaFH0wAAB-, User: hello
+[0] 1:34:22 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 1:34:22 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:22 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:22 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:22 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:22 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:34:22 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:34:22 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:34:22 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[1] Socket disconnected: SIHGAykOPmOaFH0wAAB-
+[1] Socket disconnected: zqliR4_j8us3EusNAAB1
+[0] 1:34:45 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0] 1:34:46 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 1:34:46 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790928262732
+[0] 
+[0] 1:34:46 pm [vite] (client) [console.warn] An error occurred in one of your React components.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[0] 1:34:55 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 1:34:55 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:55 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:55 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:34:55 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:34:55 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:34:55 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:34:55 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0] 1:34:55 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:27 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m)[0m[38;5;249m}[0m[38;5;249m}[0m
+[0]  [38;5;240m    │[0m                           │ 
+[0]  [38;5;240m    │[0m                           ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 1:34:56 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790928295064
+[0] 
+[0] 1:34:56 pm [vite] (client) [console.warn] An error occurred in one of your React components.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[0] 1:35:16 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 1:35:16 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mAdjacent JSX elements must be wrapped in an enclosing tag.
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:23 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m<[38;5;249m/[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249m>[0m
+[0]  [38;5;240m    │[0m                       ┬  
+[0]  [38;5;240m    │[0m                       ╰── 
+[0]  [38;5;240m    │[0m 
+[0]  [38;5;240m    │[0m [38;5;115mHelp[0m: Did you want a JSX fragment `<>...</>`?
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 1:35:16 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:35:16 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mAdjacent JSX elements must be wrapped in an enclosing tag.
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:23 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m<[38;5;249m/[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249m>[0m
+[0]  [38;5;240m    │[0m                       ┬  
+[0]  [38;5;240m    │[0m                       ╰── 
+[0]  [38;5;240m    │[0m 
+[0]  [38;5;240m    │[0m [38;5;115mHelp[0m: Did you want a JSX fragment `<>...</>`?
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:35:16 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mAdjacent JSX elements must be wrapped in an enclosing tag.
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:23 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m<[38;5;249m/[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249m>[0m
+[0]  [38;5;240m    │[0m                       ┬  
+[0]  [38;5;240m    │[0m                       ╰── 
+[0]  [38;5;240m    │[0m 
+[0]  [38;5;240m    │[0m [38;5;115mHelp[0m: Did you want a JSX fragment `<>...</>`?
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 1:35:16 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:35:16 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 1:35:16 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mAdjacent JSX elements must be wrapped in an enclosing tag.
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:23 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m<[38;5;249m/[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249m>[0m
+[0]  [38;5;240m    │[0m                       ┬  
+[0]  [38;5;240m    │[0m                       ╰── 
+[0]  [38;5;240m    │[0m 
+[0]  [38;5;240m    │[0m [38;5;115mHelp[0m: Did you want a JSX fragment `<>...</>`?
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0] 1:35:16 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mAdjacent JSX elements must be wrapped in an enclosing tag.
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobby.tsx:236:23 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m236 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m<[38;5;249m/[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249m>[0m
+[0]  [38;5;240m    │[0m                       ┬  
+[0]  [38;5;240m    │[0m                       ╰── 
+[0]  [38;5;240m    │[0m 
+[0]  [38;5;240m    │[0m [38;5;115mHelp[0m: Did you want a JSX fragment `<>...</>`?
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobby.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[1] [Cleanup] Finished 1 inactive rooms.
+[0] 1:35:17 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790928316527
+[0] 
+[0] 1:35:17 pm [vite] (client) [console.warn] An error occurred in one of your React components.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[0] 1:35:41 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[1] Socket connected: FtctDf451Ck48SYaAACC, User: hello
+[1] Socket connected: 9VGs0Az9AKrbtAR9AACD, User: hello
+[1] Socket disconnected: HYok6SGETByGhGNkAABw
+[1] Socket disconnected: ynBqC1Fgmi5GxGRNAAB8
+[1] Socket connected: DT6Xh26s0NLViBWlAACH, User: hehe
+[1] Socket connected: P6Rq4-ld7ftM4TzwAACI, User: hehe
+[1] Socket disconnected: EkfGBupI-CEkNe3BAABm
+[1] Socket disconnected: CkMgnn4d8R5w6f-3AAB7
+[1] Socket connected: 22EmAePD-D5zGpcOAACM, User: hello
+[1] Socket connected: 7aE2E8zky4ib-mnWAACN, User: hello
+[1] Socket disconnected: _43WvhAqiQqx-PCZAAB9
+[1] Socket disconnected: Izebhhh3i-nBkZfBAABY
+[1] Socket connected: kp6m2CCNbM7Fb8_IAACQ, User: what
+[1] Socket connected: 3UD-4Y0-77sbE3Q6AACS, User: what
+[1] Socket disconnected: 9VGs0Az9AKrbtAR9AACD
+[1] Socket connected: uQI_gvXWzCxkzNO-AACV, User: hello
+[1] Socket disconnected: uQI_gvXWzCxkzNO-AACV
+[1] Socket connected: iIQi8gA3nJ7VqAXdAACY, User: hello
+[1] Socket disconnected: iIQi8gA3nJ7VqAXdAACY
+[1] Socket connected: 2uZ0UVs2fyG2ReMgAACb, User: hello
+[1] Socket disconnected: 2uZ0UVs2fyG2ReMgAACb
+[1] Socket connected: K2G7UhOC6VhjUeJiAACe, User: hello
+[1] Socket disconnected: FtctDf451Ck48SYaAACC
+[1] Socket disconnected: K2G7UhOC6VhjUeJiAACe
+[1] [Cleanup] Finished 1 inactive rooms.
+[1] Socket connected: 6NTCL78G92FxK3V0AACg, User: hello
+[1] Socket connected: uIg5DiZGNXf1fVBkAACj, User: hello
+[1] Socket disconnected: kp6m2CCNbM7Fb8_IAACQ
+[1] Socket disconnected: 3UD-4Y0-77sbE3Q6AACS
+[1] Socket disconnected: P6Rq4-ld7ftM4TzwAACI
+[1] Socket disconnected: DT6Xh26s0NLViBWlAACH
+[1] Socket disconnected: 22EmAePD-D5zGpcOAACM
+[1] Socket disconnected: 7aE2E8zky4ib-mnWAACN
+[1] Socket disconnected: 6NTCL78G92FxK3V0AACg
+[1] Socket disconnected: uIg5DiZGNXf1fVBkAACj
+[1] Socket connected: MU4uBwWcg8mvwt6WAACm, User: hello
+[1] Socket connected: 4XxqH1geVkzqqomeAACo, User: hello
+[1] [Cleanup] Finished 1 inactive rooms.
+[1] Socket disconnected: 4XxqH1geVkzqqomeAACo
+[1] Socket connected: 0seJeEauthDH7rP5AACr, User: hello
+[1] Socket disconnected: 0seJeEauthDH7rP5AACr
+[1] Socket connected: hx6zS99COj40ZwkjAACu, User: hello
+[1] Socket disconnected: hx6zS99COj40ZwkjAACu
+[1] Socket connected: _sYGnIMNYtXUHRYqAACx, User: hello
+[1] Socket connected: ZQbH76CZIReYtmhvAAC0, User: what
+[1] Socket connected: AvZwVPAHSjvcL3AGAAC1, User: what
+[1] Socket connected: PeIWjdgU6UySOfkXAAC5, User: what
+[1] Socket connected: bgfxxNkGhytFhDiuAAC6, User: what
+[1] Socket disconnected: _sYGnIMNYtXUHRYqAACx
+[1] Socket connected: vF-PMZM78sWB5BweAAC9, User: hello
+[1] [Cleanup] Finished 1 inactive rooms.
+[1] Socket disconnected: AvZwVPAHSjvcL3AGAAC1
+[1] [Cleanup] Finished 1 inactive rooms.
+[1] Socket disconnected: bgfxxNkGhytFhDiuAAC6
+[1] Socket disconnected: PeIWjdgU6UySOfkXAAC5
+[1] [Cleanup] Finished 1 inactive rooms.
+[1] Socket connected: yR8ztkRySfSVQiZgAADA, User: what
+[0] 3:48:56 pm [vite] (client) hmr update /src/index.css
+[1] Socket disconnected: ZQbH76CZIReYtmhvAAC0
+[1] Socket disconnected: yR8ztkRySfSVQiZgAADA
+[1] Socket connected: peZSY9dKiIbMo40EAADE, User: what
+[1] Socket connected: eoXwZpmwHkVKHOT2AADF, User: what
+[0] 3:49:35 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitGame.tsx
+[1] Socket disconnected: peZSY9dKiIbMo40EAADE
+[1] Socket connected: BJBDDWHEBMM5nWCuAADI, User: what
+[1] Socket disconnected: eoXwZpmwHkVKHOT2AADF
+[1] Socket disconnected: BJBDDWHEBMM5nWCuAADI
+[1] Socket connected: MiZh6BHe9rlC3zZAAADM, User: what
+[1] Socket connected: gXLI5gkj4wZBFCF8AADN, User: what
+[1] Socket disconnected: MiZh6BHe9rlC3zZAAADM
+[1] Socket disconnected: gXLI5gkj4wZBFCF8AADN
+[1] Socket connected: s8S2I7oxovsXldALAADR, User: what
+[1] Socket connected: c70h9hr3qHcWD7wnAADS, User: what
+[1] Socket disconnected: c70h9hr3qHcWD7wnAADS
+[1] Socket disconnected: s8S2I7oxovsXldALAADR
+[1] Socket connected: BWsGUcT5mHFeZqTaAADW, User: what
+[1] Socket connected: 8Wj9bzd64nRPbJjWAADX, User: what
+[1] Socket disconnected: 8Wj9bzd64nRPbJjWAADX
+[1] Socket disconnected: BWsGUcT5mHFeZqTaAADW
+[1] Socket connected: -HyjI8Z6tKMZLLa5AADb, User: what
+[1] Socket connected: n7kQ_cZz-lxb6YBtAADc, User: what
+[1] Socket disconnected: n7kQ_cZz-lxb6YBtAADc
+[1] Socket disconnected: -HyjI8Z6tKMZLLa5AADb
+[1] Socket connected: BL7FMuVzQ2B594WFAADg, User: what
+[1] Socket connected: Gbv746sSsr4J0WJOAADh, User: what
+[1] Socket disconnected: BL7FMuVzQ2B594WFAADg
+[1] Socket disconnected: Gbv746sSsr4J0WJOAADh
+[1] Socket connected: VButLii049eqSCkhAADl, User: what
+[1] Socket connected: PZ7hYBVbpOqaKwnlAADm, User: what
+[1] Socket disconnected: VButLii049eqSCkhAADl
+[1] Socket disconnected: PZ7hYBVbpOqaKwnlAADm
+[1] Socket connected: c5fq7F_4e2lvRJmPAADq, User: what
+[1] Socket connected: 5H3mX3ePQw8aNitXAADr, User: what
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitGame.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitScoreboard.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitWordBoard.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/ClueTurnsPhase.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/DiscussionPhase.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/EliminationPhase.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/RoleRevealPhase.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/VotingPhase.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 3:50:03 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[1] Socket disconnected: 5H3mX3ePQw8aNitXAADr
+[1] Socket connected: puimkUApnUKn6eorAADu, User: what
+[0] 3:50:13 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[1] Socket disconnected: c5fq7F_4e2lvRJmPAADq
+[1] Socket disconnected: puimkUApnUKn6eorAADu
+[1] Socket connected: _g4PjMA50DzCzwFeAADy, User: what
+[1] Socket connected: 5wp8rzWJ4OBE2K6tAADz, User: what
+[1] Socket disconnected: 5wp8rzWJ4OBE2K6tAADz
+[1] Socket connected: jY-QA9Dv6VFYfJkQAAD2, User: what
+[0] 3:50:25 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 3:50:43 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[0] 3:50:57 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 3:51:05 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[1] Socket disconnected: jY-QA9Dv6VFYfJkQAAD2
+[1] Socket connected: PRzBBpa2anxOX2zGAAD5, User: what
+[1] Socket disconnected: _g4PjMA50DzCzwFeAADy
+[1] Socket disconnected: PRzBBpa2anxOX2zGAAD5
+[1] Socket connected: ZggzJfRkeH1JsdVfAAD9, User: what
+[1] Socket connected: a6xHvntLXBeego1vAAD-, User: what
+[0] 3:52:41 pm [vite] (client) hmr update /src/index.css, /src/components/ChatPanel.tsx
+[0] 3:52:42 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 3:52:42 pm [vite] (client) [console.error] [vite] Failed to reload /src/components/ChatPanel.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[1] Socket disconnected: ZggzJfRkeH1JsdVfAAD9
+[1] Socket disconnected: a6xHvntLXBeego1vAAD-
+[1] Socket connected: 02fTNm673f02xbOoAAEC, User: what
+[1] Socket connected: 2tpytyD6pgH46ltdAAED, User: what
+[0] 3:52:59 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/DiscussionPhase.tsx
+[0] 3:52:59 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/phases/DiscussionPhase.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 3:52:59 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0] 3:53:04 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 3:53:04 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 3:53:04 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0] 3:53:09 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0] 3:53:09 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[1] Socket disconnected: 2tpytyD6pgH46ltdAAED
+[0] 3:53:09 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790936561944
+[0] 
+[0] 3:53:09 pm [vite] (client) [console.warn] An error occurred in the <Route> component.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[0] 3:53:17 pm [vite] (client) hmr update /src/index.css
+[1] Socket disconnected: 02fTNm673f02xbOoAAEC
+[1] Socket connected: 24Am2Rlb2ED-he_8AAEH, User: what
+[1] Socket connected: etSTthL48L0zNEhpAAEI, User: what
+[0] 3:53:25 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 3:53:25 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790936584694
+[0] 
+[0] 3:53:25 pm [vite] (client) [console.warn] An error occurred in the <Route> component.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[1] Socket disconnected: etSTthL48L0zNEhpAAEI
+[0] 3:53:43 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[1] Socket disconnected: 24Am2Rlb2ED-he_8AAEH
+[0] 3:53:43 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 3:53:43 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790936623269
+[0] 
+[0] 3:53:43 pm [vite] (client) [console.warn] An error occurred in one of your React components.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[1] Socket connected: bRuffJAdTJvFn50PAAEM, User: what
+[1] Socket connected: ffFGFmFoLKMDLdTOAAEN, User: what
+[0] 3:54:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 3:54:24 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 3:54:48 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 3:54:48 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobby.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 3:54:48 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[1] [Cleanup] Finished 1 inactive rooms.
+[0] 3:55:17 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 3:55:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/VotingPhase.tsx
+[0] 3:55:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitGame.tsx
+[0] 3:55:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/EliminationPhase.tsx
+[0] 3:55:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitCountdownRing.tsx
+[0] 3:55:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 3:55:17 pm [vite] (client) Pre-transform error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0] 3:55:17 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitGame.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 3:55:27 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 3:55:45 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 3:55:45 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790936623269
+[0] 
+[0] 3:55:45 pm [vite] (client) [console.warn] An error occurred in the <Route> component.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[1] Socket disconnected: ffFGFmFoLKMDLdTOAAEN
+[0] 3:55:51 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 3:55:51 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790936623269
+[0] 
+[0] 3:55:51 pm [vite] (client) [console.warn] An error occurred in the <Route> component.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[1] Socket disconnected: bRuffJAdTJvFn50PAAEM
+[1] Socket connected: 9UaNRhl1O-_EI8y4AAER, User: what
+[1] Socket connected: zgGpx5Hxsnq3utrKAAES, User: what
+[0] 3:56:36 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[1] [Cleanup] Finished 1 inactive rooms.
+[0] 3:56:47 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[0] 3:58:14 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/components/ChatPanel.tsx:256:98 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m256 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249m-[0m[38;5;249m8[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249mu[0m[38;5;249mn[0m[38;5;249md[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m-[0m[38;5;249mx[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249m$[0m[38;5;249m{[0m[38;5;249mi[0m[38;5;249ms[0m[38;5;249mG[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m [0m[38;5;249m?[0m[38;5;249m [0m[38;5;249m"[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249mu[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m2[0m" : "[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mk[0m[38;5;249m:[0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249mb[0m[38;5;249mg[0m[38;5;249m-[0m[38;5;249ms[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m7[0m[38;5;249m0[0m[38;5;249m0[0m[38;5;249m"[0m[38;5;249m}[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249ms[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mj[0m[38;5;249mu[0m[38;5;249ms[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mf[0m[38;5;249my[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249ml[0m[38;5;249mg[0m[38;5;249m [0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249ma[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mo[0m[38;5;249mn[0m[38;5;249m-[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mh[0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m1[0m[38;5;249m2[0m[38;5;249m5[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mc[0m[38;5;249mt[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249m:[0m[38;5;249ms[0m[38;5;249mc[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m-[0m[38;5;249m9[0m[38;5;249m0[0m[38;5;249m"[0m
+[0]  [38;5;240m    │[0m                                                                                                  ──┬──  
+[0]  [38;5;240m    │[0m                                                                                                    ╰──── 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/components/ChatPanel.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 3:58:14 pm [vite] (client) [Unhandled error] TypeError: Failed to fetch dynamically imported module: http://localhost:3001/src/pages/Room.tsx?t=1790936727797
+[0] 
+[0] 3:58:14 pm [vite] (client) [console.warn] An error occurred in the <Route> component.
+[0] 
+[0] Consider adding an error boundary to your tree to customize error handling behavior.
+[0] Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+[0] 
+[1] Socket disconnected: 9UaNRhl1O-_EI8y4AAER
+[1] [Cleanup] Finished 1 inactive rooms.
+[0] 4:00:16 pm [vite] (client) hmr update /src/index.css, /src/components/ChatPanel.tsx
+[0] 4:00:21 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/DiscussionPhase.tsx
+[0] 4:00:21 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:01:26 pm [vite] (client) hmr update /src/index.css, /src/components/ChatPanel.tsx
+[0] 4:02:15 pm [vite] (client) hmr update /src/index.css, /src/components/ChatPanel.tsx
+[1] Socket disconnected: zgGpx5Hxsnq3utrKAAES
+[1] Socket connected: Wnic09dzeJfb6DulAAEW, User: what
+[1] Socket connected: h9pohHBw9KAsLdoRAAEX, User: what
+[0] 4:03:25 pm [vite] (client) hmr update /src/index.css
+[1] Socket disconnected: h9pohHBw9KAsLdoRAAEX
+[1] Socket connected: BFi728oZKRPoZZlmAAEa, User: what
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitGame.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitCountdownRing.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/ClueTurnsPhase.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/DiscussionPhase.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/EliminationPhase.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/VotingPhase.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:05:26 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[0] 4:05:42 pm [vite] (client) hmr update /src/index.css
+[0] 4:06:11 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:06:11 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:06:11 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[0] 4:07:10 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:08:14 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:08:14 pm [vite] (client) [console.error] [vite] SyntaxError: Identifier 'ClassicChameleonArt' has already been declared
+[0] 4:08:14 pm [vite] (client) [console.error] [vite] Failed to reload /src/components/GameVersionPicker.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 4:08:14 pm [vite] (client) [console.error] [vite] SyntaxError: Identifier 'ClassicChameleonArt' has already been declared
+[0] 4:08:14 pm [vite] (client) [console.error] [vite] Failed to reload /src/components/GameVersionPicker.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 4:09:01 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:09:41 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:10:13 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:12:19 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:13:07 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[1] Socket disconnected: vF-PMZM78sWB5BweAAC9
+[1] Socket connected: hsL2McBMo77kl_DqAAEd, User: hello
+[0] 4:13:14 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:13:20 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:13:20 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[0] 4:13:38 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:13:53 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:14:07 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[0] 4:14:26 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[1] Socket disconnected: hsL2McBMo77kl_DqAAEd
+[1] Socket connected: l1wMdURH78-NcchfAAEg, User: hello
+[0] 4:15:35 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:15:35 pm [vite] (client) hmr update /src/index.css, /src/components/ModernGirgitPreview.tsx
+[0] 4:15:35 pm [vite] (client) hmr update /src/index.css, /src/components/GameVersionPicker.tsx
+[1] Socket disconnected: l1wMdURH78-NcchfAAEg
+[1] Socket connected: JuZ8wDIjvFOaeb3-AAEj, User: hello
+[1] Socket disconnected: MU4uBwWcg8mvwt6WAACm
+[1] Socket disconnected: JuZ8wDIjvFOaeb3-AAEj
+[1] Socket connected: otgWTFbiA3aBUhM_AAEn, User: hello
+[1] Socket connected: k-KszjgWcqIAvizgAAEo, User: hello
+[1] Socket disconnected: k-KszjgWcqIAvizgAAEo
+[1] Socket connected: aQ_EfeGtrdYOaRBHAAEr, User: hello
+[0] 4:16:17 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[1] Socket disconnected: aQ_EfeGtrdYOaRBHAAEr
+[1] Socket connected: XtxrxVZN6EbENeJ4AAEu, User: hello
+[1] Socket disconnected: BFi728oZKRPoZZlmAAEa
+[1] Socket disconnected: Wnic09dzeJfb6DulAAEW
+[0] 4:18:19 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:18:19 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mAdjacent JSX elements must be wrapped in an enclosing tag.
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobbyModal.tsx:249:5 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m249 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m<[38;5;249md[0m[38;5;249mi[0m[38;5;249mv[0m[38;5;249m [0m[38;5;249md[0m[38;5;249ma[0m[38;5;249mt[0m[38;5;249ma[0m[38;5;249m-[0m[38;5;249mt[0m[38;5;249mh[0m[38;5;249me[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mr[0m[38;5;249mg[0m[38;5;249mi[0m[38;5;249mt[0m[38;5;249m"[0m[38;5;249m [0m[38;5;249mc[0m[38;5;249ml[0m[38;5;249ma[0m[38;5;249ms[0m[38;5;249ms[0m[38;5;249mN[0m[38;5;249ma[0m[38;5;249mm[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mf[0m[38;5;249mi[0m[38;5;249mx[0m[38;5;249me[0m[38;5;249md[0m[38;5;249m [0m[38;5;249mi[0m[38;5;249mn[0m[38;5;249ms[0m[38;5;249me[0m[38;5;249mt[0m[38;5;249m-[0m[38;5;249m0[0m[38;5;249m [0m[38;5;249mz[0m[38;5;249m-[0m[38;5;249m[[0m[38;5;249m1[0m[38;5;249m4[0m[38;5;249m0[0m[38;5;249m][0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m [0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249mx[0m[38;5;249m-[0m[38;5;249mc[0m[38;5;249mo[0m[38;5;249ml[0m[38;5;249m [0m[38;5;249mo[0m[38;5;249mv[0m[38;5;249me[0m[38;5;249mr[0m[38;5;249mf[0m[38;5;249ml[0m[38;5;249mo[0m[38;5;249mw[0m[38;5;249m-[0m[38;5;249mh[0m[38;5;249mi[0m[38;5;249md[0m[38;5;249md[0m[38;5;249me[0m[38;5;249mn[0m[38;5;249m"[0m[38;5;249m [0m[38;5;249mr[0m[38;5;249mo[0m[38;5;249ml[0m[38;5;249me[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249md[0m[38;5;249mi[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249mo[0m[38;5;249mg[0m[38;5;249m"[0m[38;5;249m [0m[38;5;249ma[0m[38;5;249mr[0m[38;5;249mi[0m[38;5;249ma[0m[38;5;249m-[0m[38;5;249mm[0m[38;5;249mo[0m[38;5;249md[0m[38;5;249ma[0m[38;5;249ml[0m[38;5;249m=[0m[38;5;249m"[0m[38;5;249mt[0m[38;5;249mr[0m[38;5;249mu[0m[38;5;249me[0m[38;5;249m"[0m[38;5;249m>[0m
+[0]  [38;5;240m    │[0m     ┬  
+[0]  [38;5;240m    │[0m     ╰── 
+[0]  [38;5;240m    │[0m 
+[0]  [38;5;240m    │[0m [38;5;115mHelp[0m: Did you want a JSX fragment `<>...</>`?
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 4:18:19 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobbyModal.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 4:18:33 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:18:33 pm [vite] Internal server error: Transform failed with 1 error:
+[0] 
+[0] [31m[PARSE_ERROR] [0mUnexpected token. Did you mean `{'}'}` or `&rbrace;`?
+[0]      [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/modern-girgit/ModernGirgitLobbyModal.tsx:626:1 [38;5;246m][0m
+[0]      [38;5;246m│[0m
+[0]  [38;5;246m626 │[0m [38;5;249m}[0m
+[0]  [38;5;240m    │[0m │ 
+[0]  [38;5;240m    │[0m ╰─ 
+[0] [38;5;246m─────╯[0m
+[0] 
+[0]   Plugin: vite:oxc
+[0]   File: /Volumes/Sahil's Space/Trinetra/chameleons/client/src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0]       at transformWithOxc (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4033:19)
+[0]       at TransformPluginContext.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:4104:26)
+[0]       at EnvironmentPluginContainer.transform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:30201:51)
+[0]       at async loadAndTransform (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:20124:26)
+[0]       at async viteTransformMiddleware (file:///Volumes/Sahil's%20Space/Trinetra/chameleons/node_modules/vite/dist/node/chunks/node.js:24604:20)
+[0] 4:18:33 pm [vite] (client) [console.error] [vite] Failed to reload /src/modern-girgit/ModernGirgitLobbyModal.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)
+[0] 4:18:44 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:18:49 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:18:49 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[1] [Cleanup] Finished 1 inactive rooms.
+[0] 4:19:25 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[1] Socket disconnected: XtxrxVZN6EbENeJ4AAEu
+[1] Socket connected: t7kK5k4lBrmVgRAWAAEx, User: hello
+[0] 4:19:46 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[1] Socket disconnected: t7kK5k4lBrmVgRAWAAEx
+[1] Socket connected: Mui21tSVDIGwJoc7AAE0, User: hello
+[1] Socket disconnected: Mui21tSVDIGwJoc7AAE0
+[1] Socket connected: H1AJpLDk3TUAImhcAAE3, User: hello
+[0] 4:20:00 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:23:27 pm [vite] (client) hmr update /src/index.css
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitGame.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitCountdownRing.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitScoreboard.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitWordBoard.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/ClueTurnsPhase.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/DiscussionPhase.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/EliminationPhase.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/RoleRevealPhase.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/VotingPhase.tsx
+[0] 4:24:29 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitGame.tsx
+[0] 4:24:48 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:26:17 pm [vite] (client) hmr update /src/index.css, /src/components/PageLayout.tsx
+[0] 4:26:32 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobbyModal.tsx
+[0] 4:29:24 pm [vite] (client) hmr update /src/index.css, /src/components/PageLayout.tsx
+[0] 4:29:24 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitCountdownRing.tsx
+[0] 4:29:24 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 4:29:24 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:29:24 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/DiscussionPhase.tsx
+[0] 4:29:37 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:29:37 pm [vite] (client) hmr update /src/index.css
+[0] 4:29:37 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/EliminationPhase.tsx
+[0] 4:29:37 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 4:29:37 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitCountdownRing.tsx
+[0] 4:30:02 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/GameOverPhase.tsx
+[0] 4:30:13 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/phases/EliminationPhase.tsx
+[0] 4:30:24 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/components/GirgitCountdownRing.tsx
+[0] 4:30:31 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[0] 4:30:31 pm [vite] (client) hmr update /src/index.css
+[1] Socket disconnected: otgWTFbiA3aBUhM_AAEn
+[1] Socket disconnected: H1AJpLDk3TUAImhcAAE3
+[1] Socket connected: p6EJln8HEdEV-WgEAAE7, User: hello
+[1] Socket connected: LclzAEiTccA2kiwPAAE8, User: hello
+[1] Socket disconnected: LclzAEiTccA2kiwPAAE8
+[1] Socket connected: k80-iysVEpBDEF7dAAE_, User: hello
+[1] Socket disconnected: p6EJln8HEdEV-WgEAAE7
+[1] Socket disconnected: k80-iysVEpBDEF7dAAE_
+[1] Socket connected: xW9366oTOuvIXVOfAAFD, User: hello
+[1] Socket connected: -Zb4ZMfgPSn6Q1j5AAFE, User: hello
+[1] Socket disconnected: xW9366oTOuvIXVOfAAFD
+[1] Socket disconnected: -Zb4ZMfgPSn6Q1j5AAFE
+[1] Socket connected: SUiEBFOaeoM7rsswAAFI, User: hello
+[1] Socket connected: nNTuJ9_Lzs4CzLX1AAFJ, User: hello
+[0] 7:10:48 pm [vite] (client) hmr update /src/index.css, /src/modern-girgit/ModernGirgitLobby.tsx
+[1] Socket connected: nQByjWaQ2MYKdJXKAAFN, User: hehe
+[1] Socket connected: N1yXMBOCFbf1Y3P5AAFO, User: hehe
+[1] Socket connected: mSScvbY6_Fkg8fa8AAFR, User: what
+[1] Socket connected: DZk-JvDnYvShmD8yAAFS, User: what
+[1] Socket connected: dg_KxGzvjBHfuTvYAAFW, User: hello
+[1] Socket connected: M1NM98SG5lIw13nmAAFX, User: hello
+[1] Socket disconnected: DZk-JvDnYvShmD8yAAFS
+[1] Socket connected: mGjtM--FU-GM7irfAAFa, User: what
+[1] Socket disconnected: mGjtM--FU-GM7irfAAFa
+[1] Socket connected: djHP8Smbe_eeZDMfAAFd, User: what

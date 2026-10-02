@@ -26,7 +26,7 @@ export default function GirgitCountdownRing({
   const isUrgent = seconds <= 10 && seconds > 0;
 
   // Colour based on urgency
-  const trackColor = 'rgba(16,185,129,0.15)';
+  const trackColor = 'var(--girgit-accent-glow, rgba(188,166,255,0.35))';
   const fillColor = isUrgent
     ? 'url(#mg-ring-urgent)'
     : 'url(#mg-ring-normal)';
@@ -41,8 +41,8 @@ export default function GirgitCountdownRing({
     >
       <defs>
         <linearGradient id="mg-ring-normal" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#10b981" />
-          <stop offset="100%" stopColor="#d946ef" />
+          <stop offset="0%" stopColor="var(--girgit-accent)" />
+          <stop offset="100%" stopColor="var(--girgit-accent, #BCA6FF)" />
         </linearGradient>
         <linearGradient id="mg-ring-urgent" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#ef4444" />
@@ -89,7 +89,7 @@ export default function GirgitCountdownRing({
         fontSize={size * 0.28}
         fontWeight="900"
         fontFamily="monospace"
-        fill={isUrgent ? '#f97316' : '#e9d5ff'}
+        fill={isUrgent ? '#f97316' : 'var(--girgit-accent, #BCA6FF)'}
         style={{ transform: `rotate(90deg)`, transformOrigin: `${size / 2}px ${size / 2}px` }}
       >
         {seconds}

@@ -4,12 +4,13 @@ import SidebarMenu from './SidebarMenu';
 import MainNavbar from './MainNavbar';
 
 interface PageLayoutProps {
+  theme?: 'classic' | 'girgit';
   children: ReactNode;
   title?: string;
   fullWidth?: boolean;
 }
 
-export default function PageLayout({ children, title, fullWidth = false }: PageLayoutProps) {
+export default function PageLayout({ children, title, fullWidth = false, theme = 'classic' }: PageLayoutProps) {
   const navigate = useNavigate();
   return (
     <div className="flex w-full h-[100dvh] bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white overflow-hidden relative font-sans pb-16 md:pb-0 md:pl-20 flex-col">
@@ -39,8 +40,18 @@ export default function PageLayout({ children, title, fullWidth = false }: PageL
       `}</style>
       
       {/* ambient blobs */}
-      <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] bg-green-900/10 rounded-full blur-[60px] md:blur-[150px] mix-blend-screen md:animate-camouflage pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-teal-900/10 rounded-full blur-[40px] md:blur-[120px] mix-blend-screen pointer-events-none" />
+      {theme === 'classic' ? (
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] bg-green-900/10 rounded-full blur-[60px] md:blur-[150px] mix-blend-screen md:animate-camouflage" />
+          <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-teal-900/10 rounded-full blur-[40px] md:blur-[120px] mix-blend-screen" />
+        </div>
+      ) : (
+        <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#0F1340]">
+          <div className="absolute -top-1/4 -left-1/4 w-[60vw] h-[60vw] bg-[#282366] opacity-15 rounded-full blur-[120px]" />
+          <div className="absolute -bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-[#594D99] opacity-10 rounded-full blur-[120px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-[#1B1B59] opacity-10 rounded-full blur-[150px]" />
+        </div>
+      )}
 
       <MainNavbar title={title} />
 

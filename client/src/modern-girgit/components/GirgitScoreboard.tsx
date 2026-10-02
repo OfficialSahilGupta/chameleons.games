@@ -35,7 +35,7 @@ export default function GirgitScoreboard({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-[9px] text-emerald-400/70 font-black tracking-[0.35em] uppercase mb-1">
+      <div className="text-[9px] text-girgit-accent/70 font-black tracking-[0.35em] uppercase mb-1">
         Scoreboard
       </div>
       {sorted.map((p, idx) => {
@@ -51,7 +51,7 @@ export default function GirgitScoreboard({
             key={p.id}
             className={`relative flex items-center gap-2 px-2.5 py-2 rounded-xl border transition-all duration-300 ${
               isSelf
-                ? 'border-emerald-400/40 bg-emerald-500/10'
+                ? 'border-girgit-border bg-girgit-surface-2 opacity-10'
                 : 'border-white/5 bg-white/[0.03]'
             } ${!p.isOnline ? 'opacity-50' : ''}`}
           >
@@ -74,7 +74,7 @@ export default function GirgitScoreboard({
               }`}
             >
               {p.username}
-              {isSelf && <span className="text-emerald-400 ml-1">(you)</span>}
+              {isSelf && <span className="text-girgit-accent ml-1">(you)</span>}
             </span>
 
             {/* Role badge — only after reveal */}
@@ -86,12 +86,12 @@ export default function GirgitScoreboard({
 
             {/* Score + delta */}
             <div className="flex flex-col items-end shrink-0 min-w-[2rem]">
-              <span className="text-xs font-black text-emerald-300 font-mono">
+              <span className="text-xs font-black text-girgit-text font-mono">
                 {p.score}
               </span>
               {showDeltas && delta !== 0 && (
                 <span
-                  className={`text-[9px] font-black ${delta > 0 ? 'text-green-400' : 'text-red-400'}`}
+                  className={`text-[9px] font-black ${delta > 0 ? 'text-girgit-accent' : 'text-red-400'}`}
                   style={{ animation: 'fade-up 0.4s ease-out' }}
                 >
                   {delta > 0 ? '+' : ''}

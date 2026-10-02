@@ -14,10 +14,17 @@ interface Props {
   onLeaveRoom: () => void;
 }
 
-export default function ModernGirgitLobby({ room, socket, user, onStartGame, onKickPlayer, onEditSettings, onLeaveRoom }: Props) {
+export default function ModernGirgitLobby({ room, socket, user, onStartGame, onKickPlayer, onRemovePlayer, onPromoteHost, onEditSettings, onLeaveRoom }: Props) {
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const handleClick = () => setOpenMenuId(null);
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
   const currentUserId = (user as any)?._id || user?.id;
-  const isHost = String(room.hostId._id || room.hostId) === String(currentUserId);
+  const isHost = String(room.hostId._id || room.hostId) === String(currentUserId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(currentUserId)));
   const players = room.players || [];
   const activePlayers = players.filter((p: any) => !p.isSpectator);
   const spectators = players.filter((p: any) => p.isSpectator);
@@ -45,28 +52,28 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
   else if (activePlayers.length < 4) disabledReason = `Need ${4 - activePlayers.length} more players`;
 
   const copyLink = () => {
-    const url = `${window.location.origin}/join/${room.code}`;
+    const url = `${window.location.origin}/room/${room.code}`;
     navigator.clipboard.writeText(url);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="flex flex-col h-full overflow-y-auto lg:overflow-hidden text-white font-sans bg-[#020b0e] relative p-6 sm:p-8 lg:p-10">
+    <div data-theme="girgit" className="flex flex-col h-full overflow-y-auto lg:overflow-hidden text-white font-sans bg-girgit-bg relative p-6 sm:p-8 lg:p-10">
             {/* Background Ambience */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#020b0e]">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden bg-girgit-bg">
         {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
-        <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
-        <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px]" />
+        <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px]" />
+        <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px]" />
+        <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px]" />
+        <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px]" />
         {/* Center fill to make it completely smooth and unified */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-emerald-500/5 blur-[150px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-surface-2 opacity-5 blur-[150px]" />
 
         <div
           className="absolute inset-0 opacity-[0.02]"
           style={{
-            backgroundImage: 'linear-gradient(rgba(16,185,129,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,1) 1px, transparent 1px)',
+            backgroundImage: 'linear-gradient(var(--girgit-muted, #594D99) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted, #594D99) 1px, transparent 1px)',
             backgroundSize: '40px 40px',
           }}
         />
@@ -84,7 +91,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
             <div className="flex flex-wrap items-center p-1.5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-xl shadow-lg">
               <div className="flex items-center px-4 py-2 border-r border-white/10">
                 <span className="text-[10px] text-white/40 font-black uppercase tracking-widest mr-3">Code</span>
-                <span className="text-sm font-mono font-black text-emerald-300 tracking-widest">{room.code}</span>
+                <span className="text-sm font-mono font-black text-girgit-text tracking-widest">{room.code}</span>
               </div>
               <div className="flex items-center px-3 py-1.5 mx-2 rounded-xl bg-black/40 border border-white/5">
                 <span className="text-xs font-mono text-white/40 truncate max-w-[140px] sm:max-w-[220px] mr-4">
@@ -93,7 +100,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                 <button
                   onClick={copyLink}
                   className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${
-                    copied ? 'bg-emerald-500 text-white' : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300'
+                    copied ? 'bg-girgit-accent text-white' : 'bg-girgit-surface-2 opacity-20 hover:bg-girgit-surface-2 opacity-30 text-girgit-text'
                   }`}
                 >
                   {copied ? 'Copied' : 'Copy'}
@@ -122,8 +129,8 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                       : 'bg-white/5 text-white/30 border border-white/10 cursor-not-allowed'
                   }`}
                   style={canStart ? {
-                    background: 'linear-gradient(135deg, #10b981, #06b6d4)',
-                    boxShadow: '0 8px 32px rgba(16,185,129,0.4), inset 0 2px 0 rgba(255,255,255,0.2)',
+                    background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-accent, #BCA6FF))',
+                    boxShadow: '0 8px 32px var(--girgit-accent-glow, rgba(188,166,255,0.35)), inset 0 2px 0 rgba(255,255,255,0.2)',
                   } : {}}
                 >
                   Start Game
@@ -149,18 +156,18 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
           {/* LEFT: Players & Spectators */}
           <div className="flex-1 flex flex-col gap-6 lg:overflow-y-auto no-scrollbar mask-fade-edges pb-4">
             <div>
-              <h2 className="text-[10px] text-emerald-400 font-black tracking-[0.3em] uppercase mb-4 flex items-center justify-between">
+              <h2 className="text-[10px] text-girgit-accent font-black tracking-[0.3em] uppercase mb-4 flex items-center justify-between">
                 <span>Agents in Lobby</span>
                 <span className="text-white/40">{activePlayers.length} / {maxPlayers}</span>
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
                 {activePlayers.map((p: any) => {
-                  const isPlayerHost = String(p.userId._id) === String(room.hostId._id || room.hostId);
+                  const isPlayerHost = String(p.userId._id) === String(room.hostId._id || room.hostId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(p.userId._id)));
                   return (
                     <div key={p.userId._id} className="relative flex flex-col items-center gap-3 p-4 rounded-2xl bg-white/[0.02] border border-white/5 backdrop-blur-md shadow-xl hover:bg-white/[0.04] hover:border-white/10 transition-all group">
                       <div className="relative">
-                        <div className={`relative p-[2px] rounded-full ${p.isConnected ? 'bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-400' : 'bg-red-500/30'} shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-transform duration-300 group-hover:scale-110`}>
-                          <div className="bg-[#020b0e] rounded-full p-0.5">
+                        <div className={`relative p-[2px] rounded-full ${p.isConnected ? 'bg-gradient-to-br from-girgit-muted to-girgit-accent' : 'bg-red-500/30'} shadow-[0_0_15px_var(--girgit-accent-glow)] transition-transform duration-300 group-hover:scale-110`}>
+                          <div className="bg-girgit-bg rounded-full p-0.5">
                             <img
                               src={getAvatarUrl(p.userId.avatarUrl) || `https://api.dicebear.com/7.x/micah/svg?seed=${p.userId.username}&backgroundColor=transparent`}
                               alt="avatar"
@@ -179,27 +186,52 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                           </div>
                         )}
                         {!p.isConnected && (
-                          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-red-500 border-2 border-[#05060f] flex items-center justify-center shadow-lg">
+                          <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-red-500 border-2 border-[black] flex items-center justify-center shadow-lg">
                             <span className="block w-2.5 h-0.5 bg-white rounded" />
                           </div>
                         )}
                         
                         {isHost && !isPlayerHost && (
-                          <div className="absolute inset-0 bg-black/80 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 backdrop-blur-sm z-20">
+                          <div className="absolute top-0 right-0 z-30" onClick={(e) => e.stopPropagation()}>
                             <button
-                              onClick={() => onKickPlayer(p.userId._id)}
-                              className="px-2 py-1 rounded bg-red-500/20 text-red-400 hover:bg-red-500 hover:text-white text-[9px] font-black uppercase tracking-wider transition-all w-3/4"
-                              title="Kick Player"
+                              onClick={() => setOpenMenuId(openMenuId === p.userId._id ? null : p.userId._id)}
+                              className="w-7 h-7 rounded-full bg-black/60 border border-white/10 hover:bg-black/80 flex items-center justify-center text-white/70 hover:text-white transition-colors shadow-lg backdrop-blur-md"
+                              title="Manage Player"
                             >
-                              Kick
+                              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" /></svg>
                             </button>
-                            <button
-                              onClick={() => {/* No-op for now */}}
-                              className="px-2 py-1 rounded bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-white text-[9px] font-black uppercase tracking-wider transition-all w-3/4"
-                              title="Make Co-Host"
-                            >
-                              Co-Host
-                            </button>
+                            
+                            {openMenuId === p.userId._id && (
+                              <div className="absolute top-full right-0 mt-2 w-32 bg-girgit-bg border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden fade-up py-1 flex flex-col z-[100] backdrop-blur-xl">
+                                <button
+                                  onClick={() => {
+                                    onPromoteHost?.(p.userId._id);
+                                    setOpenMenuId(null);
+                                  }}
+                                  className="px-4 py-2.5 text-[10px] font-bold text-left text-girgit-text hover:bg-girgit-surface-2 opacity-10 uppercase tracking-wider transition-colors"
+                                >
+                                  Make Co-Host
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    onRemovePlayer?.(p.userId._id);
+                                    setOpenMenuId(null);
+                                  }}
+                                  className="px-4 py-2.5 text-[10px] font-bold text-left text-orange-300 hover:bg-orange-500/10 uppercase tracking-wider transition-colors"
+                                >
+                                  Remove
+                                </button>
+                                <button
+                                  onClick={() => {
+                                    onKickPlayer(p.userId._id);
+                                    setOpenMenuId(null);
+                                  }}
+                                  className="px-4 py-2.5 text-[10px] font-bold text-left text-red-400 hover:bg-red-500/10 uppercase tracking-wider border-t border-white/5 transition-colors"
+                                >
+                                  Kick (Ban)
+                                </button>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
@@ -251,11 +283,11 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
             >
               <div className="px-5 py-4 border-b border-white/5 bg-white/[0.02] flex items-center justify-between relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                <h2 className="text-xs font-bold tracking-widest text-emerald-400 uppercase drop-shadow-sm">Game Settings</h2>
+                <h2 className="text-xs font-bold tracking-widest text-girgit-accent uppercase drop-shadow-sm">Game Settings</h2>
                 {isHost && (
                   <button 
                     onClick={onEditSettings} 
-                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#010608] text-[10px] font-black uppercase tracking-widest shadow-[0_0_15px_rgba(16,185,129,0.4)] transition-all transform hover:scale-105 active:scale-95"
+                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-girgit-accent hover:bg-girgit-accent text-[#010608] text-[10px] font-black uppercase tracking-widest shadow-[0_0_15px_var(--girgit-accent-glow, rgba(188,166,255,0.35))] transition-all transform hover:scale-105 active:scale-95"
                   >
                     Edit
                   </button>
@@ -268,8 +300,8 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                     Girgits
                   </span>
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-base font-bold text-emerald-300 drop-shadow-sm">{room.settings?.girgitCount || 1}</span>
-                    <span className="text-[10px] font-semibold text-emerald-400/80 uppercase tracking-wide">{room.settings?.girgitAwareness === 'blind' ? 'Blind' : 'Aware'}</span>
+                    <span className="text-base font-bold text-girgit-text drop-shadow-sm">{room.settings?.girgitCount || 1}</span>
+                    <span className="text-[10px] font-semibold text-girgit-accent/80 uppercase tracking-wide">{room.settings?.girgitAwareness === 'blind' ? 'Blind' : 'Aware'}</span>
                   </div>
                 </div>
 
@@ -278,7 +310,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                     <svg className="w-3.5 h-3.5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
                     Rounds
                   </span>
-                  <span className="text-base font-bold text-emerald-300 drop-shadow-sm">{room.settings?.roundCount || 5}</span>
+                  <span className="text-base font-bold text-girgit-text drop-shadow-sm">{room.settings?.roundCount || 5}</span>
                 </div>
 
                 <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-white/[0.03] border border-white/5 backdrop-blur-sm">
@@ -286,7 +318,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                     <svg className="w-3.5 h-3.5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                     Turn Timer
                   </span>
-                  <span className="text-base font-bold text-emerald-300 drop-shadow-sm">{room.settings?.timerSeconds || 30}s</span>
+                  <span className="text-base font-bold text-girgit-text drop-shadow-sm">{room.settings?.timerSeconds || 30}s</span>
                 </div>
 
                 <div className="flex flex-col gap-1.5 p-3 rounded-xl bg-white/[0.03] border border-white/5 backdrop-blur-sm">
@@ -294,7 +326,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                     <svg className="w-3.5 h-3.5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" /></svg>
                     Discussion
                   </span>
-                  <span className="text-base font-bold text-emerald-300 drop-shadow-sm">{room.settings?.discussionSeconds || 120}s</span>
+                  <span className="text-base font-bold text-girgit-text drop-shadow-sm">{room.settings?.discussionSeconds || 120}s</span>
                 </div>
 
                 <div className="col-span-2 flex flex-col gap-1.5 p-3 rounded-xl bg-white/[0.03] border border-white/5 backdrop-blur-sm">
@@ -302,7 +334,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                     <svg className="w-3.5 h-3.5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" /></svg>
                     Categories
                   </span>
-                  <span className="text-sm font-bold text-emerald-300 drop-shadow-sm truncate" title={room.settings?.enabledCategories?.join(', ')}>
+                  <span className="text-sm font-bold text-girgit-text drop-shadow-sm truncate" title={room.settings?.enabledCategories?.join(', ')}>
                     {room.settings?.enabledCategories?.length === 1 ? room.settings.enabledCategories[0] : `${room.settings?.enabledCategories?.length || 0} selected`}
                   </span>
                 </div>
@@ -316,7 +348,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
       {/* Floating Chat FAB */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
         {isChatOpen && (
-          <div className="w-[340px] h-[450px] rounded-2xl border border-emerald-500/30 bg-[#020b0e]/95 backdrop-blur-xl overflow-hidden shadow-2xl flex flex-col animate-in slide-in-from-bottom-5">
+          <div className="w-[340px] h-[450px] rounded-2xl border border-girgit-border bg-girgit-bg/95 backdrop-blur-xl overflow-hidden shadow-2xl flex flex-col animate-in slide-in-from-bottom-5">
               <div className="flex-1 flex flex-col h-full w-full relative">
                 <div className="absolute top-2 right-2 z-10">
                   <button onClick={() => setIsChatOpen(false)} className="w-8 h-8 rounded-lg bg-black/40 flex items-center justify-center text-white/50 hover:text-white transition-colors border border-white/10 hover:border-white/20">
@@ -324,6 +356,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                   </button>
                 </div>
                 <ChatPanel
+                  
                   socket={socket}
                   code={room.code}
                   players={players.map((p: any) => p.userId.username)}
@@ -336,7 +369,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
         )}
         <button
           onClick={() => setIsChatOpen(!isChatOpen)}
-          className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-[0_0_20px_rgba(16,185,129,0.4)] ${isChatOpen ? 'bg-white/10 text-white/50 hover:bg-white/20 hover:text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white hover:scale-110 active:scale-95'}`}
+          className={`w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 shadow-[0_0_20px_var(--girgit-accent-glow, rgba(188,166,255,0.35))] ${isChatOpen ? 'bg-white/10 text-white/50 hover:bg-white/20 hover:text-white' : 'bg-girgit-accent hover:bg-girgit-accent-glow text-girgit-on-accent hover:scale-110 active:scale-95'}`}
         >
           {isChatOpen ? (
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" /></svg>
