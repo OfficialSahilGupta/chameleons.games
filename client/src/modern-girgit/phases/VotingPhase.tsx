@@ -94,7 +94,7 @@ export default function VotingPhase({
                 onClick={() => setSelectedId(p.id)}
                 className={`flex items-start gap-3 p-3 rounded-2xl border text-left transition-all ${
                   isSelected 
-                    ? 'border-girgit-accent bg-girgit-surface-2 opacity-20 ring-2 ring-girgit-accent-glow' 
+                    ? 'border-girgit-accent bg-girgit-surface-2/40 ring-2 ring-girgit-accent-glow' 
                     : myVote 
                       ? 'border-white/5 bg-white/[0.02] opacity-50' 
                       : 'border-white/10 bg-white/[0.05] hover:bg-white/10 hover:border-white/20'

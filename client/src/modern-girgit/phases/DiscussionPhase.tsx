@@ -37,7 +37,7 @@ export default function DiscussionPhase({
   const isUrgent = timeLeft <= 30 && timeLeft > 0;
   
   // Ghost tab toggle
-  const [activeTab, setActiveTab] = useState<'chat' | 'ghost'>('chat');
+  const [activeTab, setActiveTab] = useState<'chat' | 'girgit_chat'>('chat');
   
   // Mobile clue board toggle
   const [showMobileClueBoard, setShowMobileClueBoard] = useState(false);
@@ -80,12 +80,12 @@ export default function DiscussionPhase({
   };
 
   const ClueBoardContent = () => (
-    <div className="flex-1 overflow-y-auto px-1 pb-4 space-y-6">
+    <div className="absolute inset-0 overflow-y-auto px-4 pb-4 space-y-6">
       {history.map((round, rIdx) => (
         <div key={`round-${round.roundNumber}`} className="space-y-3">
           <div className="flex items-center gap-3 py-1">
             <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
-            <span className="text-[9px] text-girgit-accent/50 font-black tracking-widest uppercase">
+            <span className="text-sm font-semibold text-girgit-accent/80 uppercase tracking-wide">
               Round {round.roundNumber} Clues
             </span>
             <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
@@ -110,7 +110,7 @@ export default function DiscussionPhase({
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-baseline justify-between mb-1">
-                      <span className={`text-[10px] font-black tracking-widest uppercase ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
+                      <span className={`text-xs font-semibold ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
                         {isMe ? 'You' : p?.username || 'Unknown'}
                       </span>
                     </div>
@@ -132,7 +132,7 @@ export default function DiscussionPhase({
                               onClick={() => submitClueReaction(clue.userId, rType)}
                               className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-all ${
                                 myReact 
-                                  ? 'bg-girgit-surface-2 opacity-20 border-girgit-border text-girgit-accent' 
+                                  ? 'bg-girgit-surface-2/40 border-girgit-accent text-girgit-accent shadow-[0_0_10px_var(--girgit-accent-glow)]' 
                                   : 'bg-black/40 border-white/10 text-white/40 hover:bg-white/10'
                               } ${!allowReact && 'cursor-default opacity-80'}`}
                             >
@@ -171,7 +171,7 @@ export default function DiscussionPhase({
         
         {/* Mobile View Clues Toggle */}
         <button 
-          className="lg:hidden px-3 py-1.5 rounded-lg border border-girgit-border bg-girgit-surface-2 opacity-10 text-girgit-text text-[10px] font-black tracking-widest uppercase"
+          className="lg:hidden px-3 py-1.5 rounded-lg border border-girgit-border bg-girgit-surface-2/50 text-girgit-text text-xs font-semibold"
           onClick={() => setShowMobileClueBoard(true)}
         >
           View Clues
@@ -201,27 +201,33 @@ export default function DiscussionPhase({
           <div className="flex-1 flex flex-col min-h-0 rounded-2xl border border-girgit-border bg-black/40 overflow-hidden relative">
             
             {/* Tabs */}
-            {amIEliminated && (
+            {reveal?.isGirgit && (
               <div className="flex shrink-0 border-b border-girgit-border bg-black/60">
                 <button
                   onClick={() => setActiveTab('chat')}
-                  className={`flex-1 py-3 text-[10px] font-black tracking-widest uppercase transition-all ${
+                  className={`flex-1 py-3 text-xs font-semibold transition-all ${
                     activeTab === 'chat' 
-                      ? 'text-girgit-accent border-b-2 border-girgit-accent bg-girgit-surface-2 opacity-5' 
+                      ? 'text-girgit-accent border-b-2 border-girgit-accent bg-girgit-surface-2/20' 
                       : 'text-white/40 hover:text-white/60'
                   }`}
                 >
                   Main Chat (Read-only)
                 </button>
                 <button
-                  onClick={() => setActiveTab('ghost')}
-                  className={`flex-1 py-3 text-[10px] font-black tracking-widest uppercase transition-all ${
-                    activeTab === 'ghost' 
-                      ? 'text-girgit-accent border-b-2 border-girgit-accent bg-girgit-surface-2 opacity-5' 
+                  onClick={() => setActiveTab('girgit_chat')}
+                  className={`flex-1 py-3 text-xs font-semibold transition-all ${
+                    activeTab === 'girgit_chat' 
+                      ? 'text-girgit-accent border-b-2 border-girgit-accent bg-girgit-surface-2/20' 
                       : 'text-white/40 hover:text-white/60'
                   }`}
                 >
-                  👻 Ghost Chat
+                  <div className="flex items-center justify-center gap-2">
+                    <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 2C8.5 2 5 4.5 4 8c-1 3.5 1 7 4 9v3l4-2 4 2v-3c3-2 5-5.5 4-9-1-3.5-4.5-6-8-6z"/>
+                      <circle cx="12" cy="10" r="2" fill="currentColor"/>
+                    </svg>
+                    Girgit Chat
+                  </div>
                 </button>
               </div>
             )}
@@ -248,7 +254,7 @@ export default function DiscussionPhase({
                     players={state.players.map(p => p.username)}
                     currentUsername={user?.username}
                     currentUserId={currentUserId}
-                    disabled={!amIEliminated} // technically only ghosts can see this tab anyway
+                    disabled={false} // girgits can always type in girgit chat
                     eventNamePrefix="ghost"
                   />
                 )}

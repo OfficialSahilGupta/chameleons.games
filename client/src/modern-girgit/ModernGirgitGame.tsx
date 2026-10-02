@@ -19,33 +19,49 @@ import GameOverPhase from './phases/GameOverPhase';
 import GirgitScoreboard from './components/GirgitScoreboard';
 import UserMenu from '../components/UserMenu';
 
-function MyWordChip({ word }: { word?: string }) {
-  const [peek, setPeek] = useState(false);
-
-  useEffect(() => {
-    if (peek) {
-      const t = setTimeout(() => setPeek(false), 3000);
-      return () => clearTimeout(t);
-    }
-  }, [peek]);
-
+function MyWordChip({ word, isGirgit }: { word?: string, isGirgit?: boolean }) {
   if (!word) return null;
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-[10px] text-girgit-accent/60 font-black tracking-[0.2em] uppercase">
-        My Word
+    <div className={`flex items-center gap-5 px-6 py-3 rounded-2xl border backdrop-blur-md shadow-lg ${
+      isGirgit 
+        ? 'bg-girgit-surface-2/40 border-girgit-accent shadow-[0_0_20px_var(--girgit-accent-glow)]' 
+        : 'bg-white/5 border-white/20'
+    }`}>
+      {/* Role Badge */}
+      <div className={`flex items-center gap-2.5 px-4 py-1.5 rounded-xl ${
+        isGirgit 
+          ? 'bg-girgit-accent text-girgit-bg' 
+          : 'bg-white/20 text-white'
+      }`}>
+        <div className="w-6 h-6 shrink-0 flex items-center justify-center">
+          {isGirgit ? (
+            <svg viewBox="0 0 24 24" fill="none" className="w-full h-full text-girgit-bg" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2C8.5 2 5 4.5 4 8c-1 3.5 1 7 4 9v3l4-2 4 2v-3c3-2 5-5.5 4-9-1-3.5-4.5-6-8-6z"/>
+              <circle cx="12" cy="10" r="2" fill="currentColor"/>
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" className="w-full h-full text-white" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="10" cy="10" r="6"/>
+              <path d="M21 21l-6-6"/>
+              <path d="M10 7v3h3"/>
+            </svg>
+          )}
+        </div>
+        <span className="text-base font-black tracking-widest uppercase">
+          {isGirgit ? 'Girgit' : 'Agent'}
+        </span>
+      </div>
+      
+      {/* Divider */}
+      <div className={`w-px h-6 ${isGirgit ? 'bg-girgit-accent/30' : 'bg-white/20'}`}></div>
+
+      {/* Word */}
+      <span className={`text-2xl font-black tracking-widest uppercase ${
+        isGirgit ? 'text-girgit-accent' : 'text-white'
+      } drop-shadow-md`}>
+        {word}
       </span>
-      <button
-        onClick={() => setPeek(true)}
-        className="px-4 py-1.5 rounded-full border bg-black/40 border-girgit-border text-xs font-black tracking-widest uppercase transition-all"
-        style={{
-          boxShadow: peek ? '0 0 20px var(--girgit-accent-glow, rgba(188,166,255,0.35))' : 'none',
-          color: peek ? 'var(--girgit-accent, #BCA6FF)' : 'rgba(255,255,255,0.3)',
-        }}
-      >
-        {peek ? word : 'TAP TO PEEK'}
-      </button>
     </div>
   );
 }
@@ -132,12 +148,12 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
       {/* ── PERSISTENT HEADER ── */}
       <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-3 bg-girgit-surface border border-girgit-border rounded-xl backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-black tracking-widest text-girgit-text-muted uppercase">
+            <span className="text-base font-bold tracking-wider text-girgit-text-muted uppercase">
               Round {gameState.currentRoundNumber}
             </span>
           </div>
           <div className="flex items-center gap-3">
-            <MyWordChip word={myReveal?.word || undefined} />
+            <MyWordChip word={myReveal?.word || undefined} isGirgit={myReveal?.isGirgit} />
             <div className="w-px h-6 bg-girgit-border hidden sm:block"></div>
             <button 
               onClick={onLeaveRoom} 
@@ -168,7 +184,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
       <div className="flex-1 flex flex-col lg:flex-row min-h-0 gap-4 relative z-10">
         
         {/* ── MAIN PHASE AREA ── */}
-        <div className="relative z-10 flex-1 min-h-0 overflow-y-auto rounded-2xl border bg-girgit-surface border-girgit-border p-4 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+        <div className="relative z-10 flex-1 min-h-0 overflow-hidden flex flex-col rounded-2xl border bg-girgit-surface border-girgit-border p-4 sm:p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
         {/* ── PHASE ROUTER ── */}
         {(phase === 'assigning_roles' || phase === 'ROLE_REVEAL') && (
           <RoleRevealPhase

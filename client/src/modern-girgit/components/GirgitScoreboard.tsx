@@ -35,7 +35,7 @@ export default function GirgitScoreboard({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-[9px] text-girgit-accent/70 font-black tracking-[0.35em] uppercase mb-1">
+      <div className="text-xs text-girgit-accent font-bold uppercase mb-2 tracking-wider">
         Scoreboard
       </div>
       {sorted.map((p, idx) => {
@@ -49,14 +49,14 @@ export default function GirgitScoreboard({
         return (
           <div
             key={p.id}
-            className={`relative flex items-center gap-2 px-2.5 py-2 rounded-xl border transition-all duration-300 ${
+            className={`relative flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all duration-300 ${
               isSelf
-                ? 'border-girgit-border bg-girgit-surface-2 opacity-10'
+                ? 'border-girgit-accent/50 bg-girgit-surface-2'
                 : 'border-white/5 bg-white/[0.03]'
             } ${!p.isOnline ? 'opacity-50' : ''}`}
           >
             {/* Rank */}
-            <span className="text-[10px] font-black text-white/30 w-4 shrink-0">
+            <span className="text-xs font-bold text-white/40 w-5 shrink-0">
               #{idx + 1}
             </span>
 
@@ -64,12 +64,12 @@ export default function GirgitScoreboard({
             <img
               src={avatarSrc}
               alt={p.username}
-              className="w-6 h-6 rounded-full border border-white/10 shrink-0"
+              className="w-8 h-8 rounded-full border border-white/10 shrink-0"
             />
 
             {/* Name */}
             <span
-              className={`flex-1 text-xs font-bold truncate ${
+              className={`flex-1 text-sm font-semibold truncate ${
                 p.isOnline ? 'text-white/80' : 'text-white/30 line-through'
               }`}
             >
@@ -86,7 +86,7 @@ export default function GirgitScoreboard({
 
             {/* Score + delta */}
             <div className="flex flex-col items-end shrink-0 min-w-[2rem]">
-              <span className="text-xs font-black text-girgit-text font-mono">
+              <span className="text-sm font-bold text-white">
                 {p.score}
               </span>
               {showDeltas && delta !== 0 && (

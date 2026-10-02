@@ -103,7 +103,7 @@ export default function ClueTurnsPhase({
 
       {/* ── EYEBROW HEADER ── */}
       <div className="flex items-center justify-between shrink-0 relative z-10 px-2">
-        <p className="text-[10px] text-girgit-accent font-black tracking-[0.4em] uppercase">
+        <p className="text-sm font-semibold text-girgit-accent/90 uppercase tracking-wider">
           ROUND {state.currentRoundNumber} OF {state.totalRounds} · CLUE {doneCount + 1} / {totalCount}
         </p>
       </div>
@@ -116,7 +116,7 @@ export default function ClueTurnsPhase({
             {round.roundNumber < state.currentRoundNumber && (
                <div className="flex items-center gap-4 py-2">
                  <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
-                 <span className="text-[9px] text-girgit-accent/50 font-black tracking-widest uppercase">Round {round.roundNumber} History</span>
+                 <span className="text-sm font-semibold text-girgit-accent/80 uppercase tracking-wide">Round {round.roundNumber} History</span>
                  <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
                </div>
             )}
@@ -137,7 +137,7 @@ export default function ClueTurnsPhase({
                       isEliminated 
                         ? 'opacity-40 grayscale border-white/5 bg-white/[0.01]' 
                         : isMe 
-                          ? 'border-girgit-border bg-girgit-surface-2 opacity-5' 
+                          ? 'border-girgit-accent bg-girgit-surface-2/40' 
                           : 'border-white/10 bg-white/[0.03]'
                     }`}
                   >
@@ -149,7 +149,7 @@ export default function ClueTurnsPhase({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between mb-1">
-                        <span className={`text-[10px] font-black tracking-widest uppercase ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
+                        <span className={`text-xs font-semibold ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
                           {isMe ? 'You' : p?.username || 'Unknown'}
                         </span>
                       </div>
@@ -192,7 +192,7 @@ export default function ClueTurnsPhase({
         <div className="flex-1 w-full">
           {isMyTurn ? (
             hasSubmittedClue ? (
-              <div className="flex items-center justify-center h-full px-4 py-3 rounded-xl bg-girgit-surface-2 opacity-15 border border-girgit-border">
+              <div className="flex items-center justify-center h-full px-4 py-3 rounded-xl bg-girgit-surface-2/30 border border-girgit-border">
                 <span className="text-xs text-girgit-accent font-black tracking-widest uppercase">✅ Clue Submitted</span>
               </div>
             ) : (

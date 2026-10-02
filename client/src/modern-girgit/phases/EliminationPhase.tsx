@@ -101,7 +101,7 @@ export default function EliminationPhase({
     <div className="flex flex-col items-center justify-center h-full relative px-4">
       {/* Background spotlight */}
       <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[100px] transition-all duration-1000 ${
-        flipped ? (isGirgitEliminated ? 'bg-pink-600/30' : 'bg-red-600/20') : 'bg-girgit-surface-2 opacity-10'
+        flipped ? (isGirgitEliminated ? 'bg-pink-600/30' : 'bg-red-600/20') : 'bg-girgit-surface-2/50'
       }`} />
 
       {/* ── CARD REVEAL ── */}
