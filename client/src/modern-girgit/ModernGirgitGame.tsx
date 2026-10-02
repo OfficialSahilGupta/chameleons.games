@@ -276,7 +276,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
 
           <GirgitScoreboard
             players={gameState.players}
-            girgitIds={reveal?.girgitIds?.length ? reveal.girgitIds : gameState.girgitIds}
+            girgitIds={myReveal?.girgitIds?.length ? myReveal.girgitIds : gameState.girgitIds || []}
             currentUserId={currentUserId}
             scoreDeltas={scoreDeltas}
             showDeltas={showDeltas}
@@ -287,7 +287,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
     </div>
 
     {/* ── GIRGIT CHAT ── */}
-    {reveal?.girgitIds && reveal.girgitIds.length > 1 && reveal.girgitIds.includes(currentUserId) && (
+    {myReveal?.girgitIds && myReveal.girgitIds.length > 1 && myReveal.girgitIds.includes(currentUserId) && (
       <FloatingChat
         socket={socket}
         code={code}
