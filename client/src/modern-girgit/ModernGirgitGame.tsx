@@ -260,13 +260,10 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
       </div>
 
       {/* ── SIDEBAR: Scoreboard (desktop) ── */}
-      <div className="hidden lg:flex flex-col w-56 shrink-0 rounded-2xl border bg-girgit-surface border-girgit-border p-4 overflow-y-auto">
-        {/* Round indicator */}
-        <div className="mb-4">
-          <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase mb-1">
-            Modern Girgit
-          </p>
-          <div className="flex items-center gap-2">
+      {phase !== 'GAME_OVER' && (
+        <div className="hidden lg:flex flex-col w-56 shrink-0 rounded-2xl border bg-girgit-surface border-girgit-border p-4 overflow-y-auto">
+          {/* Round indicator */}
+          <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-girgit-border text-[10px] font-black bg-girgit-surface-2 text-girgit-text-muted">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-girgit-accent opacity-60" />
@@ -275,17 +272,17 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
               Round {gameState.currentRoundNumber}/{gameState.settings?.roundCount ?? totalRounds}
             </div>
           </div>
-        </div>
 
-        <GirgitScoreboard
-          players={gameState.players}
-          girgitIds={gameState.girgitIds}
-          currentUserId={currentUserId}
-          scoreDeltas={scoreDeltas}
-          showDeltas={showDeltas}
-          phase={phase}
-        />
-      </div>
+          <GirgitScoreboard
+            players={gameState.players}
+            girgitIds={gameState.girgitIds}
+            currentUserId={currentUserId}
+            scoreDeltas={scoreDeltas}
+            showDeltas={showDeltas}
+            phase={phase}
+          />
+        </div>
+      )}
     </div>
   </div>
   );

@@ -1,7 +1,6 @@
 import ModernGirgitIllustration from '../modern-girgit/components/ModernGirgitIllustration';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { MODERN_GIRGIT_ENABLED } from '../config/features';
 
 
 interface GameVersionPickerProps {
@@ -376,12 +375,12 @@ export default function GameVersionPicker({
       <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent hidden md:block" />
 
       {/* ── TOP BAR ── */}
-      <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-5 pt-8 md:pt-12 shrink-0">
+      <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-6 shrink-0">
         <div>
           <p className="text-[10px] text-white/30 font-bold tracking-[0.4em] uppercase mb-0.5">Create Room</p>
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
             Select Game{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-girgit-muted to-girgit-accent">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">
               Version
             </span>
           </h1>
@@ -437,19 +436,8 @@ export default function GameVersionPicker({
             }}
           />
 
-          {/* ── EDITION BADGE ── */}
-          <div className="relative z-10 flex items-center gap-3 pt-6 px-8 w-full">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 backdrop-blur-sm">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              <span className="text-[10px] text-emerald-300 font-black tracking-[0.3em] uppercase">Live & Ready</span>
-            </div>
-          </div>
-
           {/* ── ILLUSTRATION ── */}
-          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto aspect-[5/4]">
+          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto aspect-[5/4] mt-2 md:mt-6">
             <div
               className="w-full transition-all duration-700 group-hover:scale-[1.06] group-hover:-translate-y-2"
               style={{
@@ -472,22 +460,36 @@ export default function GameVersionPicker({
                   Chameleons
                 </span>
               </h2>
-              <p className="text-sm text-white/45 leading-relaxed max-w-xs">
+              <p className="text-[13.5px] text-white/60 leading-relaxed max-w-xs font-medium">
                 The original word-bluffing party game. One player is the secret chameleon — can they hide, or will the herd sniff them out?
               </p>
             </div>
 
             {/* Feature rows */}
-            <div className="flex flex-col gap-2 mb-6">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-3 mb-6">
               {[
-                { icon: '🃏', label: 'Word Clue Rounds' },
-                { icon: '🗳️', label: 'Group Accusation Vote' },
-                { icon: '🦎', label: 'Bluffing & Deduction' },
-                { icon: '👥', label: '3 – 15 Players' },
+                { 
+                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>, 
+                  label: '3 – 15 Players' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><rect x="4" y="4" width="16" height="16" rx="2" /><path strokeLinecap="round" strokeLinejoin="round" d="M9 8h6M9 12h6" /></svg>, 
+                  label: 'Word Clues' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>, 
+                  label: 'Group Voting' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>, 
+                  label: 'Bluffing' 
+                },
               ].map(({ icon, label }) => (
-                <div key={label} className="flex items-center gap-3">
-                  <span className="text-base">{icon}</span>
-                  <span className="text-xs text-white/60 font-semibold tracking-wide">{label}</span>
+                <div key={label} className="flex items-center gap-2.5">
+                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                    {icon}
+                  </div>
+                  <span className="text-[12px] font-semibold tracking-wide text-white/75 leading-tight">{label}</span>
                 </div>
               ))}
             </div>
@@ -547,30 +549,8 @@ export default function GameVersionPicker({
             }}
           />
 
-          {/* ── EDITION BADGE ── */}
-          <div className="relative z-10 flex items-center gap-3 pt-6 px-8 w-full justify-end">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-girgit-surface-2 opacity-15 border border-[var(--girgit-border,rgba(89,77,153,0.55))] backdrop-blur-sm">
-              {MODERN_GIRGIT_ENABLED ? (
-                <>
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-girgit-accent opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-girgit-accent" />
-                  </span>
-                  <span className="text-[10px] text-girgit-accent font-black tracking-[0.3em] uppercase">Live & Ready</span>
-                </>
-              ) : (
-                <>
-                  <svg className="w-3 h-3 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  <span className="text-[10px] text-girgit-accent font-black tracking-[0.3em] uppercase">Coming Soon</span>
-                </>
-              )}
-            </div>
-          </div>
-
           {/* ── ILLUSTRATION ── */}
-          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto aspect-[5/4]">
+          <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-8 py-2 w-full max-w-md mx-auto aspect-[5/4] mt-2 md:mt-6">
             {/* Scan line effect */}
             <div
               className="absolute inset-0 pointer-events-none opacity-5"
@@ -599,23 +579,45 @@ export default function GameVersionPicker({
                   Girgit
                 </span>
               </h2>
-              <p className="text-sm text-white/45 leading-relaxed max-w-xs">
-                A bold reimagining with dynamic roles, evolved mechanics, and surprises that'll keep everyone on the edge of their seat.
+              <p className="text-[13.5px] text-white/60 leading-relaxed max-w-xs font-medium">
+                The definitive evolution of deception. Experience chaotic new map systems, hyper-dynamic evolving roles, and spectator missions in a high-stakes cyberpunk atmosphere.
               </p>
             </div>
 
-            {/* Feature rows — partially obscured / teased */}
-            <div className="flex flex-col gap-2 mb-6">
+            {/* Feature rows */}
+            <div className="grid grid-cols-2 gap-x-4 gap-y-3 mb-6">
               {[
-                { icon: '⚡', label: 'Dynamic Evolving Roles' },
-                { icon: '🗺️', label: 'New Map System' },
-                { icon: '🎭', label: 'Spectator Missions' },
-                { icon: '🔒', label: '??? Secret Mechanics' },
-              ].map(({ icon, label }, i) => (
-                <div key={label} className="flex items-center gap-3" style={{ opacity: i < 2 ? 1 : 0.4 }}>
-                  <span className="text-base" style={{ filter: i >= 2 ? 'grayscale(1)' : 'none' }}>{icon}</span>
-                  <span className={`text-xs font-semibold tracking-wide ${i >= 2 ? 'text-white/25' : 'text-white/60'}`}>
-                    {i >= 2 ? '●●●●●●●●●●●●●' : label}
+                { 
+                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>, 
+                  label: 'Up to 30 Players' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>, 
+                  label: 'Evolving Roles' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>, 
+                  label: 'Faction Comms' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>, 
+                  label: 'Interactive Maps' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>, 
+                  label: 'Spectator Missions' 
+                },
+                { 
+                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>, 
+                  label: 'Sabotage Tools' 
+                },
+              ].map(({ icon, label }) => (
+                <div key={label} className="flex items-center gap-2.5">
+                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-girgit-accent/10 border border-girgit-accent/20 shrink-0">
+                    {icon}
+                  </div>
+                  <span className="text-[12px] font-semibold tracking-wide text-white/75 leading-tight">
+                    {label}
                   </span>
                 </div>
               ))}
@@ -624,33 +626,18 @@ export default function GameVersionPicker({
             {/* CTA */}
             <div className="flex items-center gap-4">
               <div className="flex-1 h-px bg-gradient-to-l from-girgit-accent-glow to-transparent" />
-              {MODERN_GIRGIT_ENABLED ? (
-                <div
-                  className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-white transition-all duration-300"
-                  style={{
-                    background: 'linear-gradient(135deg, var(--girgit-muted,#594D99), var(--girgit-accent,#BCA6FF))',
-                    boxShadow: '0 0 30px var(--girgit-accent-glow,rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.15)',
-                  }}
-                >
-                  Create Room
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              ) : (
-                <div
-                  className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-girgit-text transition-all duration-300 border border-[var(--girgit-border,rgba(89,77,153,0.55))] group-hover:border-[var(--girgit-accent-soft,rgba(188,166,255,0.15))]"
-                  style={{
-                    background: 'linear-gradient(135deg, var(--girgit-surface-2,#282366), var(--girgit-muted,#594D99))',
-                    boxShadow: '0 0 24px var(--girgit-accent-glow,rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.07)',
-                  }}
-                >
-                  Preview
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </div>
-              )}
+              <div
+                className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-white transition-all duration-300"
+                style={{
+                  background: 'linear-gradient(135deg, var(--girgit-muted,#594D99), var(--girgit-accent,#BCA6FF))',
+                  boxShadow: '0 0 30px var(--girgit-accent-glow,rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.15)',
+                }}
+              >
+                Play Now
+                <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
             </div>
           </div>
 

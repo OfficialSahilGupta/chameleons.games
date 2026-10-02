@@ -4,6 +4,18 @@
  */
 import { getAvatarUrl } from '../../utils/avatar';
 
+const RoleIcon = ({ isGirgit }: { isGirgit: boolean }) => (
+  isGirgit ? (
+    <svg className="w-3.5 h-3.5 text-girgit-accent opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} title="Girgit">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+    </svg>
+  ) : (
+    <svg className="w-3.5 h-3.5 text-white/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} title="Agent">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+    </svg>
+  )
+);
+
 interface Player {
   id: string;
   username: string;
@@ -35,7 +47,7 @@ export default function GirgitScoreboard({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="text-xs text-girgit-accent font-bold uppercase mb-2 tracking-wider">
+      <div className="text-[10px] text-girgit-accent/50 font-black tracking-[0.3em] uppercase mb-1">
         Scoreboard
       </div>
       {sorted.map((p, idx) => {
@@ -64,23 +76,23 @@ export default function GirgitScoreboard({
             <img
               src={avatarSrc}
               alt={p.username}
-              className="w-8 h-8 rounded-full border border-white/10 shrink-0"
+              className="w-7 h-7 rounded-full border border-white/10 shrink-0"
             />
 
             {/* Name */}
             <span
-              className={`flex-1 text-sm font-semibold truncate ${
-                p.isOnline ? 'text-white/80' : 'text-white/30 line-through'
+              className={`flex-1 text-xs font-black tracking-wide truncate ${
+                p.isOnline ? 'text-white/90' : 'text-white/30 line-through'
               }`}
             >
               {p.username}
-              {isSelf && <span className="text-girgit-accent ml-1">(you)</span>}
+              {isSelf && <span className="text-girgit-accent ml-1.5 text-[9px] tracking-widest uppercase opacity-80">(you)</span>}
             </span>
 
             {/* Role badge — only after reveal */}
             {revealed && (
-              <span className="text-[8px] font-black shrink-0">
-                {isGirgit ? '🦎' : '🕵️'}
+              <span className="shrink-0 pl-1 pr-0.5 flex items-center justify-center">
+                <RoleIcon isGirgit={isGirgit} />
               </span>
             )}
 

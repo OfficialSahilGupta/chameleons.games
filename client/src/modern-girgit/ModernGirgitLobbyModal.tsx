@@ -70,7 +70,7 @@ export default function ModernGirgitLobbyModal({
   const [maxPlayers, setMaxPlayers] = useState(baseSet.maxPlayers || 12);
   const [roundCount, setRoundCount] = useState(baseSet.roundCount || 5);
   const [timerSeconds, setTimerSeconds] = useState(baseSet.timerSeconds || 30);
-  const [discussionSeconds, setDiscussionSeconds] = useState(baseSet.discussionSeconds || 120);
+  const [discussionSeconds, setDiscussionSeconds] = useState(baseSet.discussionSeconds || 60);
   const [votingSeconds, setVotingSeconds] = useState(baseSet.votingSeconds || 30);
   const [enabledCategories, setEnabledCategories] = useState<string[]>(baseSet.enabledCategories || []);
   const [isPrivate, setIsPrivate] = useState(baseSet.isPrivate || false);
@@ -80,8 +80,8 @@ export default function ModernGirgitLobbyModal({
   // Girgit Rules
   const [girgitCount, setGirgitCount] = useState(baseSet.girgitCount || 2);
   const [girgitAwareness, setGirgitAwareness] = useState<'blind' | 'aware'>(baseSet.girgitAwareness || 'aware');
-  const [girgitsKnowEachOther, setGirgitsKnowEachOther] = useState(baseSet.girgitsKnowEachOther || false);
-  const [wordCloseness, setWordCloseness] = useState<'easy' | 'medium' | 'hard'>(baseSet.wordCloseness || 'medium');
+  const [girgitsKnowEachOther, setGirgitsKnowEachOther] = useState(baseSet.girgitsKnowEachOther ?? true);
+  const [wordCloseness, setWordCloseness] = useState<'easy' | 'medium' | 'hard'>(baseSet.wordCloseness || 'easy');
   const [girgitWordAssignment, setGirgitWordAssignment] = useState<'same' | 'different'>(baseSet.girgitWordAssignment || 'same');
   const [tieVote, setTieVote] = useState<'no_elimination' | 'revote'>(baseSet.tieVote || 'no_elimination');
   const [lastChanceGuess, setLastChanceGuess] = useState(baseSet.lastChanceGuess || false);
@@ -140,9 +140,8 @@ export default function ModernGirgitLobbyModal({
       .then((data) => {
         setCategories(data);
         if (data.length > 0 && enabledCategories.length === 0) {
-          // Pre-select a random category on first load
-          const randomCat = data[Math.floor(Math.random() * data.length)].name;
-          setEnabledCategories([randomCat]);
+          // Pre-select ALL categories on first load (Mix All)
+          setEnabledCategories(data.map((c: any) => c.name));
         }
       })
       .catch(() => setError('Failed to load categories.'));
@@ -338,7 +337,9 @@ export default function ModernGirgitLobbyModal({
                       : 'bg-girgit-surface border-girgit-border text-girgit-text hover:bg-girgit-surface-2'
                   } border`}
                 >
-                  🎲 Mix All
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                  </svg> Mix All
                 </button>
                 {enabledCategories.map((cat) => (
                   <div
@@ -461,7 +462,16 @@ export default function ModernGirgitLobbyModal({
 
               <SettingRow label="Girgit Awareness" helper="Do Girgits know they are the Girgit?">
                 <SegmentedControl
-                  options={[{ label: 'Blind 🕶', value: 'blind' }, { label: 'Aware 👁', value: 'aware' }]}
+                  options={[
+                    { 
+                      label: <div className="flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" /></svg> Blind</div>, 
+                      value: 'blind' 
+                    }, 
+                    { 
+                      label: <div className="flex items-center gap-2"><svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg> Aware</div>, 
+                      value: 'aware' 
+                    }
+                  ]}
                   value={girgitAwareness}
                   onChange={setGirgitAwareness as any}
                 />
@@ -502,9 +512,6 @@ export default function ModernGirgitLobbyModal({
                 />
               </SettingRow>
 
-              <SettingRow label="Caught Girgit Guess" helper="Can a caught girgit guess the secret word to steal the win?">
-                <Toggle checked={lastChanceGuess} onChange={setLastChanceGuess} />
-              </SettingRow>
             </SectionCard>
 
             {/* Access */}
@@ -647,7 +654,7 @@ function SegmentedControl<T extends string | number>({
   suffix = '',
   format,
 }: {
-  options: (T | { label: string; value: T })[];
+  options: (T | { label: React.ReactNode; value: T })[];
   value: T;
   onChange: (val: T) => void;
   suffix?: string;
