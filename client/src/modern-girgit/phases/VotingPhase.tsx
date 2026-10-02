@@ -1,0 +1,152 @@
+import React, { useState, useMemo } from 'react';
+import GirgitCountdownRing from '../components/GirgitCountdownRing';
+import { getAvatarUrl } from '../../utils/avatar';
+import type { GirgitPublicState } from '../../../shared/girgit';
+
+interface Props {
+  state: GirgitPublicState;
+  currentUserId: string;
+  myVote: string | null;
+  timeLeft: number;
+  onVote: (userId: string) => void;
+  votingSeconds: number;
+}
+
+export default function VotingPhase({
+  state,
+  currentUserId,
+  myVote,
+  timeLeft,
+  onVote,
+  votingSeconds,
+}: Props) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const eliminatedUserIds = useMemo(() => {
+    const set = new Set<string>();
+    state.pastRounds?.forEach((pr: any) => {
+      if (pr.eliminatedId) set.add(pr.eliminatedId);
+    });
+    return set;
+  }, [state.pastRounds]);
+
+  const amIEliminated = eliminatedUserIds.has(currentUserId) || state.players.find(p => p.id === currentUserId)?.isSpectator;
+
+  // Only alive non-spectator players can be voted for, excluding self
+  const votablePlayers = useMemo(() => {
+    return state.players.filter(p => !p.isSpectator && !eliminatedUserIds.has(p.id) && p.id !== currentUserId);
+  }, [state.players, eliminatedUserIds, currentUserId]);
+
+  const aliveVotersCount = state.players.filter(p => !p.isSpectator && !eliminatedUserIds.has(p.id)).length;
+  const votedCount = state.votes.length;
+
+  const isUrgent = timeLeft <= 10 && timeLeft > 0;
+
+  const handleConfirm = () => {
+    if (selectedId && !myVote && !amIEliminated) {
+      onVote(selectedId);
+    }
+  };
+
+  return (
+    <div className="flex flex-col h-full overflow-hidden relative">
+      {/* ── TOP COUNTDOWN BAR ── */}
+      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-emerald-500/20 rounded-xl px-4 py-2 mb-4">
+        <div className="flex items-center gap-3">
+          <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={32} strokeWidth={3} />
+          <div>
+            <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase">
+              {state.isRevote ? 'Tie Revote' : 'Voting'}
+            </p>
+            <p className="text-xs text-white/80 font-bold truncate">
+              Whose clue was the vaguest?
+            </p>
+          </div>
+        </div>
+        
+        <div className="text-right">
+          <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase">Status</p>
+          <p className="text-xs text-white font-bold">{votedCount} / {aliveVotersCount} Voted</p>
+        </div>
+      </div>
+
+      {/* ── VOTING GRID ── */}
+      <div className="flex-1 overflow-y-auto px-1 pb-4">
+        {amIEliminated && (
+          <div className="mb-4 p-3 rounded-xl bg-white/5 border border-white/10 text-center">
+            <span className="text-[10px] text-white/40 font-black tracking-widest uppercase">
+              You are eliminated. Spectating vote.
+            </span>
+          </div>
+        )}
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {votablePlayers.map(p => {
+            const isSelected = selectedId === p.id;
+            const clue = state.clues.find(c => c.userId === p.id);
+            const ava = getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`;
+            const isSystemClue = !clue || clue.text === '*time ran out*' || clue.text === '*offline*';
+            
+            return (
+              <button
+                key={p.id}
+                disabled={!!myVote || amIEliminated}
+                onClick={() => setSelectedId(p.id)}
+                className={`flex items-start gap-3 p-3 rounded-2xl border text-left transition-all ${
+                  isSelected 
+                    ? 'border-emerald-500 bg-emerald-500/20 ring-2 ring-emerald-500/30' 
+                    : myVote 
+                      ? 'border-white/5 bg-white/[0.02] opacity-50' 
+                      : 'border-white/10 bg-white/[0.05] hover:bg-white/10 hover:border-white/20'
+                }`}
+              >
+                <img src={ava} className="w-10 h-10 rounded-full shrink-0" alt="" />
+                <div className="flex-1 min-w-0">
+                  <div className="text-[10px] font-black tracking-widest uppercase text-white/60 mb-1">
+                    {p.username}
+                  </div>
+                  <div className={`text-sm font-bold break-words ${isSystemClue ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
+                    {isSystemClue ? (clue?.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') : clue.text}
+                  </div>
+                </div>
+                
+                {isSelected && !myVote && (
+                  <div className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-emerald-500 text-white shadow-[0_0_10px_rgba(16,185,129,0.5)]">
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                  </div>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ── ACTION FOOTER ── */}
+      {!amIEliminated && (
+        <div className="shrink-0 pt-4">
+          <button
+            onClick={handleConfirm}
+            disabled={!selectedId || !!myVote}
+            className="w-full py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 disabled:opacity-40"
+            style={myVote ? {
+              background: 'rgba(34,197,94,0.15)',
+              border: '1px solid rgba(34,197,94,0.3)',
+              color: '#4ade80'
+            } : selectedId ? {
+              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+              border: '1px solid #c084fc',
+              color: 'white',
+              boxShadow: '0 0 20px rgba(16,185,129,0.4)'
+            } : {
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid rgba(255,255,255,0.1)',
+              color: 'rgba(255,255,255,0.3)'
+            }}
+          >
+            {myVote ? '✅ Vote Locked' : selectedId ? 'Confirm Vote' : 'Select a player'}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

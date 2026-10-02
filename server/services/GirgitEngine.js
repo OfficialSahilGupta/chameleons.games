@@ -1,97 +1,62 @@
-/**
- * GirgitEngine.js — Game engine for "Modern Girgit" mode
- *
- * Rules:
- *   - Agents (majority) all get the same secret word
- *   - Girgits (1-2) get a different word from the same board (their "decoy")
- *   - Girgits know each other's identity
- *   - Clues are given SEQUENTIALLY (one player at a time, ordered randomly each round)
- *   - Discussion → Voting → Reveal
- *   - If a Girgit is eliminated → Agents win (+50 each correct voter)
- *   - If an Agent is eliminated → Girgits win (+100 each Girgit)
- *   - No chameleon-guess phase
- *
- * Socket events emitted:
- *   girgit:state        — sanitized game state (room broadcast)
- *   girgit:word_reveal  — private per-player role/word reveal
- *   girgit:clue_turn    — whose turn it is to give a clue (room broadcast)
- *   girgit:clue_submitted — a player submitted their clue (room broadcast)
- *   girgit:vote_submitted — a player voted (room broadcast)
- */
-
 const Room = require('../models/Room');
 const Round = require('../models/Round');
 const wordBankService = require('./WordBankService');
 const chatService = require('./ChatService');
+const wordPairEngine = require('./WordPairEngine');
 
 const GIRGIT_GAMES = new Map(); // roomCode -> GirgitState
-
-// How many Girgits to assign based on active player count
-function getGirgitCount(playerCount) {
-  if (playerCount >= 9) return 2;
-  return 1;
-}
 
 class GirgitEngine {
   constructor(io) {
     this.io = io;
   }
 
-  // ── PUBLIC API ────────────────────────────────────────────────────────
-
   async initializeGame(roomCode) {
     const room = await Room.findOne({ code: roomCode }).populate('players.userId');
     if (!room) throw new Error('Room not found');
     if (GIRGIT_GAMES.has(roomCode)) return;
 
-    const activePlayers = room.players
-      .filter(p => !p.isSpectator)
-      .map(p => ({
-        id: p.userId._id.toString(),
-        username: p.userId.username,
-        avatarUrl: p.userId.avatarUrl,
-        score: 0,
-        isOnline: p.isConnected !== false,
-        isSpectator: false,
-      }));
-
-    const spectators = room.players
-      .filter(p => p.isSpectator)
-      .map(p => ({
-        id: p.userId._id.toString(),
-        username: p.userId.username,
-        avatarUrl: p.userId.avatarUrl,
-        score: 0,
-        isOnline: p.isConnected !== false,
-        isSpectator: true,
-      }));
+    const players = room.players.map(p => ({
+      id: p.userId._id.toString(),
+      username: p.userId.username,
+      avatarUrl: p.userId.avatarUrl,
+      isSpectator: p.isSpectator,
+      isOnline: p.isConnected !== false,
+      score: 0,
+    }));
 
     const gameState = {
-      code: roomCode,
-      roomId: room._id,
-      players: [...activePlayers, ...spectators],
-      settings: room.settings,
+      roomId: room._id.toString(),
       currentRoundNumber: 1,
-      // Role arrays
+      settings: room.settings,
+      players,
+      category: null,
+      secretWord: null,
+      girgitWord: null,
+      assignedGirgitWords: [],
+      boardWords: [],
       girgitIds: [],
       agentIds: [],
-      // Per-round data
-      secretWord: null,       // agents' word
-      girgitWord: null,       // girgits' decoy word
-      boardWords: [],
-      category: null,
-      // Sequential clue phase
-      clueOrder: [],          // [userId, ...] — randomised each round
-      currentClueIndex: 0,    // pointer into clueOrder
-      clues: [],              // [{ userId, text, submittedAt }]
+      usedWords: [],
+      
+      pastRounds: [],
+      readyPlayers: new Set(),
+      lastEliminatedId: null,
+      winner: null,
+      isRevote: false,
+      
+      clueOrder: [],
+      currentClueIndex: 0,
+      clues: [],
       votes: [],
       timerTimeout: null,
-      phase: 'assigning_roles',
+      phase: 'ROLE_REVEAL',
       currentRoundDbId: null,
+      deadlineTs: null,
     };
 
     GIRGIT_GAMES.set(roomCode, gameState);
-    await chatService.addSystemMessage(roomCode, `🦎 Modern Girgit — Round ${gameState.currentRoundNumber} begins!`);
+    await chatService.addSystemMessage(roomCode, `🦎 Modern Girgit — The game begins!`);
     await this.startRound(roomCode);
   }
 
@@ -106,94 +71,129 @@ class GirgitEngine {
     return GIRGIT_GAMES.has(roomCode);
   }
 
-  // ── ROUND LIFECYCLE ───────────────────────────────────────────────────
-
   async startRound(roomCode) {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    game.phase = 'assigning_roles';
+    game.phase = 'ROLE_REVEAL';
+    game.readyPlayers = new Set();
+    
+    // Save history of the PREVIOUS round if clues exist
+    if (game.clues && game.clues.length > 0) {
+      game.pastRounds.push({
+        roundNumber: game.currentRoundNumber - 1,
+        category: game.category,
+        secretWord: game.secretWord,
+        girgitWord: game.girgitWord,
+        girgitIds: game.girgitIds,
+        eliminatedId: game.lastEliminatedId || null,
+        clues: [...game.clues],
+      });
+    }
+
     game.clues = [];
     game.votes = [];
     game.clueOrder = [];
     game.currentClueIndex = 0;
-    this.broadcastState(roomCode, game);
+    
+    if (game.currentRoundNumber === 1) {
+      const enabledCategories = game.settings.enabledCategories;
+      if (!enabledCategories || !enabledCategories.length) throw new Error('No categories enabled');
+      game.category = enabledCategories[Math.floor(Math.random() * enabledCategories.length)];
 
-    // 1. Pick category & words
-    const enabledCategories = game.settings.enabledCategories;
-    if (!enabledCategories.length) throw new Error('No categories enabled');
-    game.category = enabledCategories[Math.floor(Math.random() * enabledCategories.length)];
+      const { boardWords, secretWord } = await wordBankService.getRoundBoard(game.category, 9);
+      game.secretWord = secretWord;
+      game.boardWords = boardWords;
 
-    const { boardWords, secretWord } = await wordBankService.getRoundBoard(game.category, 9);
-    game.secretWord = secretWord;
-    game.boardWords = boardWords;
+      const eligibleForRoles = game.players.filter(p => !p.isSpectator);
+      const maxGirgitsLimit = Math.max(1, Math.floor((eligibleForRoles.length - 1) / 2));
+      const girgitCountLimit = Math.min(game.settings.girgitCount || 1, maxGirgitsLimit);
+      const difficulty = game.settings.wordCloseness || 'medium';
+      const sameWord = game.settings.girgitWordAssignment !== 'different';
+      
+      const assignedGirgitWords = wordPairEngine.getGirgitWords(
+        game.category,
+        secretWord,
+        boardWords,
+        difficulty,
+        girgitCountLimit,
+        sameWord,
+        game.usedWords
+      );
 
-    // Pick girgit decoy — a different word from same board
-    const otherWords = boardWords.filter(w => w !== secretWord);
-    game.girgitWord = otherWords[Math.floor(Math.random() * otherWords.length)];
+      game.usedWords.push(secretWord);
+      assignedGirgitWords.forEach(w => game.usedWords.push(w));
 
-    // 2. Assign roles — avoid repeating Girgits if possible
-    const eligible = game.players.filter(p => !p.isSpectator);
-    const girgitCount = getGirgitCount(eligible.length);
+      game.girgitWord = assignedGirgitWords[0];
+      game.assignedGirgitWords = assignedGirgitWords;
 
-    // Shuffle
-    const shuffled = [...eligible].sort(() => 0.5 - Math.random());
-    const girgits = shuffled.slice(0, girgitCount);
-    const agents = shuffled.slice(girgitCount);
+      const shuffled = [...eligibleForRoles].sort(() => 0.5 - Math.random());
+      const girgits = shuffled.slice(0, girgitCountLimit);
+      const agents = shuffled.slice(girgitCountLimit);
 
-    game.girgitIds = girgits.map(p => p.id);
-    game.agentIds = agents.map(p => p.id);
+      game.girgitIds = girgits.map(p => p.id);
+      game.agentIds = agents.map(p => p.id);
+    }
 
-    // 3. Determine sequential clue order (all non-spectators)
-    game.clueOrder = [...eligible].sort(() => 0.5 - Math.random()).map(p => p.id);
+    const eliminatedSet = new Set(game.pastRounds.map(r => r.eliminatedId).filter(Boolean));
+    const activeEligible = game.players.filter(p => !p.isSpectator && !eliminatedSet.has(p.id));
+    game.clueOrder = [...activeEligible].sort(() => 0.5 - Math.random()).map(p => p.id);
 
-    // 4. Save round to DB
     const round = new Round({
       roomId: game.roomId,
       roundNumber: game.currentRoundNumber,
       category: game.category,
       secretWord: game.secretWord,
-      chameleonUserId: game.girgitIds[0], // reuse field for first girgit
+      chameleonUserId: game.girgitIds[0],
     });
     const savedRound = await round.save();
     game.currentRoundDbId = savedRound._id;
 
-    // 5. Dramatic pause, then reveal roles
-    setTimeout(() => {
-      // Send private role reveals
-      game.players.forEach(p => {
-        const isGirgit = game.girgitIds.includes(p.id);
-        this.io.to(`user:${p.id}`).emit('girgit:word_reveal', {
-          category: game.category,
-          boardWords: game.boardWords,
-          isGirgit,
-          word: isGirgit ? game.girgitWord : (p.isSpectator ? null : game.secretWord),
-          girgitIds: isGirgit ? game.girgitIds : [],  // Girgits see ally IDs
-        });
-      });
-
+    const duration = 15000;
+    game.deadlineTs = Date.now() + duration;
+    
+    this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
+    
+    if (game.timerTimeout) clearTimeout(game.timerTimeout);
+    game.timerTimeout = setTimeout(() => {
       this.startCluePhase(roomCode);
-    }, 3000);
+    }, duration);
+  }
+
+  handlePlayerReady(roomCode, userId) {
+    const game = GIRGIT_GAMES.get(roomCode);
+    if (!game || game.phase !== 'ROLE_REVEAL') return;
+
+    const isSpectator = game.players.find(p => p.id === userId)?.isSpectator;
+    if (isSpectator) return;
+
+    game.readyPlayers.add(userId);
+    this.broadcastState(roomCode, game);
+
+    const eliminatedSet = new Set(game.pastRounds.map(r => r.eliminatedId).filter(Boolean));
+    const eligible = game.players.filter(p => !p.isSpectator && !eliminatedSet.has(p.id));
+    
+    if (game.readyPlayers.size >= eligible.length) {
+      if (game.timerTimeout) clearTimeout(game.timerTimeout);
+      this.startCluePhase(roomCode);
+    }
   }
 
   startCluePhase(roomCode) {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    game.phase = 'clue_writing';
+    game.phase = 'CLUE_TURNS';
     game.currentClueIndex = 0;
-    chatService.addSystemMessage(roomCode, '🎤 Clue phase started — players give clues one by one!');
-    this.broadcastState(roomCode, game);
     this._advanceClue(roomCode);
   }
 
   _advanceClue(roomCode) {
     const game = GIRGIT_GAMES.get(roomCode);
-    if (!game || game.phase !== 'clue_writing') return;
+    if (!game || game.phase !== 'CLUE_TURNS') return;
 
     if (game.timerTimeout) clearTimeout(game.timerTimeout);
 
-    // Skip offline players
     while (
       game.currentClueIndex < game.clueOrder.length &&
       game.players.find(p => p.id === game.clueOrder[game.currentClueIndex])?.isOnline === false
@@ -207,53 +207,47 @@ class GirgitEngine {
     }
 
     if (game.currentClueIndex >= game.clueOrder.length) {
-      // All players have given clues
       this._endCluePhase(roomCode);
       return;
     }
 
     const currentUserId = game.clueOrder[game.currentClueIndex];
-    const endsAt = Date.now() + game.settings.timerSeconds * 1000;
+    const endsAt = Date.now() + (game.settings.timerSeconds || 30) * 1000;
+    game.deadlineTs = endsAt;
 
-    // Broadcast whose turn it is
     this.io.to(`room:${roomCode}`).emit('girgit:clue_turn', { currentUserId });
     this.broadcastState(roomCode, game, { endsAt, currentClueTurnUserId: currentUserId });
 
     game.timerTimeout = setTimeout(() => {
-      // Auto-fill if they didn't submit
       if (!game.clues.find(c => c.userId === currentUserId)) {
         game.clues.push({ userId: currentUserId, text: '*time ran out*', submittedAt: new Date() });
       }
       game.currentClueIndex++;
       this._advanceClue(roomCode);
-    }, game.settings.timerSeconds * 1000);
+    }, (game.settings.timerSeconds || 30) * 1000);
   }
 
   handleClueSubmit(roomCode, userId, text) {
     const game = GIRGIT_GAMES.get(roomCode);
-    if (!game || game.phase !== 'clue_writing') return;
+    if (!game || game.phase !== 'CLUE_TURNS') return;
 
-    // Only the current turn player can submit
-    const currentTurnId = game.clueOrder[game.currentClueIndex];
-    if (userId !== currentTurnId) return;
-
-    // Don't double-submit
+    const currentUserId = game.clueOrder[game.currentClueIndex];
+    if (currentUserId !== userId) return;
     if (game.clues.find(c => c.userId === userId)) return;
 
-    if (game.timerTimeout) clearTimeout(game.timerTimeout);
-
     game.clues.push({ userId, text, submittedAt: new Date() });
+    
     this.io.to(`room:${roomCode}`).emit('girgit:clue_submitted', { userId, text });
-
+    
+    if (game.timerTimeout) clearTimeout(game.timerTimeout);
     game.currentClueIndex++;
+    this.broadcastState(roomCode, game);
     this._advanceClue(roomCode);
   }
 
   _endCluePhase(roomCode) {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
-
-    // Persist clues
     Round.findByIdAndUpdate(game.currentRoundDbId, { clues: game.clues }).catch(() => {});
     this.startDiscussion(roomCode);
   }
@@ -262,19 +256,61 @@ class GirgitEngine {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    game.phase = 'discussion';
-    chatService.addSystemMessage(roomCode, '💬 Discussion phase — debate and find the Girgit!');
+    game.phase = 'DISCUSSION';
+    game.readyPlayers = new Set();
+    chatService.addSystemMessage(roomCode, '💬 The Clue Phase has ended. Discuss!');
     const duration = (game.settings.discussionSeconds || 180) * 1000;
-    const endsAt = Date.now() + duration;
+    game.deadlineTs = Date.now() + duration;
 
-    this.broadcastState(roomCode, game, { endsAt });
+    this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
 
+    if (game.timerTimeout) clearTimeout(game.timerTimeout);
     game.timerTimeout = setTimeout(() => this.startVoting(roomCode), duration);
+  }
+
+  handleDiscussionReady(roomCode, userId) {
+    const game = GIRGIT_GAMES.get(roomCode);
+    if (!game || game.phase !== 'DISCUSSION') return;
+
+    const isSpectator = game.players.find(p => p.id === userId)?.isSpectator;
+    if (isSpectator) return;
+
+    game.readyPlayers.add(userId);
+    this.broadcastState(roomCode, game);
+
+    const eliminatedSet = new Set(game.pastRounds.map(r => r.eliminatedId).filter(Boolean));
+    const eligible = game.players.filter(p => !p.isSpectator && !eliminatedSet.has(p.id));
+    if (game.readyPlayers.size >= eligible.length) {
+      if (game.timerTimeout) clearTimeout(game.timerTimeout);
+      this.startVoting(roomCode);
+    }
+  }
+
+  handleClueReaction(roomCode, userId, clueUserId, reactionType) {
+    const game = GIRGIT_GAMES.get(roomCode);
+    if (!game || game.phase !== 'DISCUSSION') return;
+
+    const clue = game.clues.find(c => c.userId === clueUserId);
+    if (!clue) return;
+
+    if (!clue.reactions) clue.reactions = [];
+    const existing = clue.reactions.find(r => r.userId === userId);
+    if (existing) {
+      if (existing.type === reactionType) {
+        clue.reactions = clue.reactions.filter(r => r.userId !== userId);
+      } else {
+        existing.type = reactionType;
+      }
+    } else {
+      clue.reactions.push({ userId, type: reactionType });
+    }
+
+    this.broadcastState(roomCode, game);
   }
 
   callVote(roomCode) {
     const game = GIRGIT_GAMES.get(roomCode);
-    if (!game || game.phase !== 'discussion') return;
+    if (!game || game.phase !== 'DISCUSSION') return;
     if (game.timerTimeout) clearTimeout(game.timerTimeout);
     chatService.addSystemMessage(roomCode, '🗳️ Early vote called!');
     this.startVoting(roomCode);
@@ -284,20 +320,21 @@ class GirgitEngine {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    game.phase = 'voting';
+    game.phase = 'VOTING';
     game.votes = [];
     chatService.addSystemMessage(roomCode, '🗳️ Voting phase — who is the Girgit?');
     const duration = (game.settings.votingSeconds || 30) * 1000;
-    const endsAt = Date.now() + duration;
+    game.deadlineTs = Date.now() + duration;
 
-    this.broadcastState(roomCode, game, { endsAt });
+    this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
 
+    if (game.timerTimeout) clearTimeout(game.timerTimeout);
     game.timerTimeout = setTimeout(() => this.endVoting(roomCode), duration);
   }
 
   handleVote(roomCode, voterId, votedForId) {
     const game = GIRGIT_GAMES.get(roomCode);
-    if (!game || game.phase !== 'voting') return;
+    if (!game || game.phase !== 'VOTING') return;
 
     const existing = game.votes.find(v => v.voterId === voterId);
     if (existing) {
@@ -307,9 +344,10 @@ class GirgitEngine {
     }
 
     this.io.to(`room:${roomCode}`).emit('girgit:vote_submitted', { userId: voterId, votes: game.votes });
-    this.broadcastState(roomCode, game, { votes: game.votes });
+    this.broadcastState(roomCode, game);
 
-    const online = game.players.filter(p => p.isOnline !== false && !p.isSpectator);
+    const eliminatedSet = new Set(game.pastRounds.map(r => r.eliminatedId).filter(Boolean));
+    const online = game.players.filter(p => p.isOnline !== false && !p.isSpectator && !eliminatedSet.has(p.id));
     if (online.length > 0 && game.votes.length >= online.length) {
       if (game.timerTimeout) clearTimeout(game.timerTimeout);
       this.endVoting(roomCode);
@@ -320,7 +358,6 @@ class GirgitEngine {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    // Tally votes
     const voteCounts = {};
     game.votes.forEach(v => {
       voteCounts[v.votedForId] = (voteCounts[v.votedForId] || 0) + 1;
@@ -341,11 +378,24 @@ class GirgitEngine {
     });
 
     if (isTie || !eliminatedId) {
-      chatService.addSystemMessage(roomCode, `🤝 The vote was a tie! The Girgit escapes this round!`);
-      this.endRound(roomCode, null);
-      return;
+      if (game.settings.tieVote === 'revote' && !game.isRevote) {
+        game.isRevote = true;
+        game.votes = [];
+        chatService.addSystemMessage(roomCode, `⚖️ The vote was a tie! 15 second revote starting now!`);
+        const duration = 15000;
+        game.deadlineTs = Date.now() + duration;
+        this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
+        game.timerTimeout = setTimeout(() => this.endVoting(roomCode), duration);
+        return;
+      } else {
+        game.isRevote = false;
+        chatService.addSystemMessage(roomCode, `🤝 The vote ended in a tie! No one is eliminated this round.`);
+        this.endRound(roomCode, null);
+        return;
+      }
     }
 
+    game.isRevote = false;
     const isGirgitEliminated = game.girgitIds.includes(eliminatedId);
     const eliminatedPlayer = game.players.find(p => p.id === eliminatedId);
     const eliminatedUsername = eliminatedPlayer?.username || 'Someone';
@@ -362,48 +412,74 @@ class GirgitEngine {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    // Scoring
     if (isGirgitEliminated) {
-      // Agents win — correct voters get +50
       game.players.forEach(p => {
-        if (game.girgitIds.includes(p.id)) return; // Girgits don't score on their own elimination
+        if (game.girgitIds.includes(p.id)) return;
         const vote = game.votes.find(v => v.voterId === p.id);
         if (vote && game.girgitIds.includes(vote.votedForId)) {
           p.score += 50;
         }
       });
     } else if (eliminatedId !== null) {
-      // Girgit wins — all Girgits get +100
       game.players.forEach(p => {
         if (game.girgitIds.includes(p.id)) p.score += 100;
       });
     }
-    // Tie: no scoring
 
-    game.phase = 'reveal';
+    game.phase = 'ELIMINATION';
+    game.lastEliminatedId = eliminatedId;
 
-    // Persist
     await Round.findByIdAndUpdate(game.currentRoundDbId, {
       votes: game.votes,
       eliminatedUserId: eliminatedId,
       eliminatedWasChameleon: isGirgitEliminated ?? false,
-      outcome: isGirgitEliminated
-        ? 'chameleon_caught'
-        : eliminatedId
-        ? 'chameleon_escaped'
-        : 'tie',
+      outcome: isGirgitEliminated ? 'chameleon_caught' : eliminatedId ? 'chameleon_escaped' : 'tie',
       endedAt: new Date(),
     }).catch(() => {});
 
     this.broadcastState(roomCode, game, { eliminatedId, isGirgitEliminated });
-    // Host manually calls nextRound
+  }
+
+  handleGirgitGuess(roomCode, userId, guessedWord) {
+    const game = GIRGIT_GAMES.get(roomCode);
+    if (!game || game.phase !== 'ELIMINATION') return;
+    
+    if (game.lastEliminatedId !== userId) return;
+    
+    const isCorrect = guessedWord.toLowerCase().trim() === game.secretWord.toLowerCase().trim();
+    if (isCorrect) {
+      game.winner = 'girgits';
+      chatService.addSystemMessage(roomCode, `🎯 The Girgit guessed the secret word correctly! Girgits win!`);
+      this.endGame(roomCode);
+    } else {
+      if (guessedWord === '__SKIP__') {
+        chatService.addSystemMessage(roomCode, `🏃‍♂️ The Girgit couldn't figure out the word!`);
+      } else {
+        chatService.addSystemMessage(roomCode, `❌ The Girgit guessed incorrectly (${guessedWord})!`);
+      }
+      this.nextRound(roomCode);
+    }
   }
 
   nextRound(roomCode) {
     const game = GIRGIT_GAMES.get(roomCode);
-    if (!game || game.phase !== 'reveal') return;
+    if (!game || game.phase !== 'ELIMINATION') return;
 
-    if (game.currentRoundNumber >= game.settings.roundCount) {
+    const eliminatedSet = new Set(game.pastRounds.map(r => r.eliminatedId).filter(Boolean));
+    if (game.lastEliminatedId) eliminatedSet.add(game.lastEliminatedId);
+    
+    const alivePlayers = game.players.filter(p => !p.isSpectator && !eliminatedSet.has(p.id));
+    const aliveGirgits = alivePlayers.filter(p => game.girgitIds.includes(p.id)).length;
+    const aliveAgents = alivePlayers.length - aliveGirgits;
+
+    if (aliveGirgits === 0) {
+      game.winner = 'agents';
+      this.endGame(roomCode);
+    } else if (aliveGirgits >= aliveAgents) {
+      game.winner = 'girgits';
+      this.endGame(roomCode);
+    } else if (game.currentRoundNumber >= game.settings.roundCount) {
+      game.winner = 'girgits';
       this.endGame(roomCode);
     } else {
       game.currentRoundNumber++;
@@ -422,12 +498,10 @@ class GirgitEngine {
       await room.save();
     }
 
-    game.phase = 'game_over';
+    game.phase = 'GAME_OVER';
     this.broadcastState(roomCode, game);
     await this._saveLeaderboardScores(game);
   }
-
-  // ── DISCONNECT / RECONNECT ─────────────────────────────────────────────
 
   handleDisconnect(roomCode, userId) {
     const game = GIRGIT_GAMES.get(roomCode);
@@ -467,18 +541,20 @@ class GirgitEngine {
         player.isOnline = true;
         this.broadcastState(roomCode, game);
       }
+      
+      const isBlind = game.settings.girgitAwareness === 'blind';
       const isGirgit = game.girgitIds.includes(userId);
+      const renderAsGirgit = isBlind ? false : isGirgit;
+      
       this.io.to(socketId).emit('girgit:word_reveal', {
         category: game.category,
         boardWords: game.boardWords,
-        isGirgit,
+        isGirgit: renderAsGirgit,
         word: isGirgit ? game.girgitWord : (player.isSpectator ? null : game.secretWord),
-        girgitIds: isGirgit ? game.girgitIds : [],
+        girgitIds: renderAsGirgit ? game.girgitIds : [],
       });
     }
   }
-
-  // ── BROADCAST ─────────────────────────────────────────────────────────
 
   broadcastState(roomCode, game, extra = {}) {
     const sanitized = { ...this._sanitize(game), ...extra };
@@ -486,7 +562,7 @@ class GirgitEngine {
   }
 
   _sanitize(game) {
-    const reveal = ['reveal', 'game_over'].includes(game.phase);
+    const reveal = ['ELIMINATION', 'GAME_OVER'].includes(game.phase);
     return {
       phase: game.phase,
       currentRoundNumber: game.currentRoundNumber,
@@ -499,14 +575,17 @@ class GirgitEngine {
       clueOrder: game.clueOrder,
       currentClueIndex: game.currentClueIndex,
       currentClueTurnUserId: game.clueOrder?.[game.currentClueIndex] ?? null,
-      // Only reveal secret info at reveal/game_over
+      
+      pastRounds: game.pastRounds,
+      readyPlayers: Array.from(game.readyPlayers || []),
+      winner: game.winner,
+      isRevote: game.isRevote,
+      
       girgitIds: reveal ? game.girgitIds : [],
       secretWord: reveal ? game.secretWord : null,
       girgitWord: reveal ? game.girgitWord : null,
     };
   }
-
-  // ── LEADERBOARD ────────────────────────────────────────────────────────
 
   async _saveLeaderboardScores(game) {
     const User = require('../models/User');
@@ -521,7 +600,6 @@ class GirgitEngine {
         if (!user.leaderboard) user.leaderboard = {};
         user.leaderboard.totalScore = (user.leaderboard.totalScore || 0) + playerScore;
 
-        // Reuse 'asChameleon' for Girgit, 'asAgent' for Agent
         if (isGirgit) {
           if (!user.leaderboard.asChameleon) user.leaderboard.asChameleon = { score: 0, wins: 0, gamesPlayed: 0 };
           user.leaderboard.asChameleon.score += playerScore;

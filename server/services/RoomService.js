@@ -72,12 +72,23 @@ class RoomService {
         minPlayers: roomData.minPlayers || 3,
         roundCount: roomData.roundCount || 3,
         timerSeconds: roomData.timerSeconds || 30,
+        discussionSeconds: roomData.discussionSeconds || 180,
+        votingSeconds: roomData.votingSeconds || 30,
         enabledCategories: roomData.enabledCategories || [],
         isPrivate: roomData.isPrivate || false,
         password: roomData.password || '',
         turnMode: roomData.turnMode || 'simultaneous',
-        allowSpectators: roomData.allowSpectators || false
+        allowSpectators: roomData.allowSpectators || false,
+        gameMode: roomData.gameMode || 'classic',
+        girgitCount: roomData.girgitCount || 1,
+        girgitAwareness: roomData.girgitAwareness || 'aware',
+        girgitsKnowEachOther: roomData.girgitsKnowEachOther || false,
+        wordCloseness: roomData.wordCloseness || 'medium',
+        girgitWordAssignment: roomData.girgitWordAssignment || 'same',
+        tieVote: roomData.tieVote || 'no_elimination',
+        lastChanceGuess: roomData.lastChanceGuess || false
       },
+
       players: [{
         userId: hostId,
         isReady: false,

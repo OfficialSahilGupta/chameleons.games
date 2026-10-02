@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { MODERN_GIRGIT_ENABLED } from '../config/features';
+
 
 interface GameVersionPickerProps {
   isOpen: boolean;
@@ -541,10 +543,22 @@ export default function GameVersionPicker({
           {/* ── EDITION BADGE ── */}
           <div className="relative z-10 flex items-center gap-3 pt-6 px-8 w-full justify-end">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/30 backdrop-blur-sm">
-              <svg className="w-3 h-3 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className="text-[10px] text-purple-300 font-black tracking-[0.3em] uppercase">Coming Soon</span>
+              {MODERN_GIRGIT_ENABLED ? (
+                <>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-400" />
+                  </span>
+                  <span className="text-[10px] text-purple-300 font-black tracking-[0.3em] uppercase">Live & Ready</span>
+                </>
+              ) : (
+                <>
+                  <svg className="w-3 h-3 text-purple-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span className="text-[10px] text-purple-300 font-black tracking-[0.3em] uppercase">Coming Soon</span>
+                </>
+              )}
             </div>
           </div>
 
@@ -603,18 +617,33 @@ export default function GameVersionPicker({
             {/* CTA */}
             <div className="flex items-center gap-4">
               <div className="flex-1 h-px bg-gradient-to-l from-purple-500/40 to-transparent" />
-              <div
-                className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-purple-200 transition-all duration-300 border border-purple-500/40 group-hover:border-purple-400/70"
-                style={{
-                  background: 'linear-gradient(135deg, rgba(168,85,247,0.25), rgba(109,40,217,0.35))',
-                  boxShadow: '0 0 24px rgba(168,85,247,0.2), inset 0 1px 0 rgba(255,255,255,0.07)',
-                }}
-              >
-                Preview
-                <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
+              {MODERN_GIRGIT_ENABLED ? (
+                <div
+                  className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-white transition-all duration-300"
+                  style={{
+                    background: 'linear-gradient(135deg, #a855f7, #d946ef)',
+                    boxShadow: '0 0 30px rgba(168,85,247,0.5), inset 0 1px 0 rgba(255,255,255,0.15)',
+                  }}
+                >
+                  Create Room
+                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              ) : (
+                <div
+                  className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-purple-200 transition-all duration-300 border border-purple-500/40 group-hover:border-purple-400/70"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(168,85,247,0.25), rgba(109,40,217,0.35))',
+                    boxShadow: '0 0 24px rgba(168,85,247,0.2), inset 0 1px 0 rgba(255,255,255,0.07)',
+                  }}
+                >
+                  Preview
+                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </div>
+              )}
             </div>
           </div>
 

@@ -258,14 +258,26 @@ io.on('connection', (socket) => {
 
       // Send current game state if in progress
       if (room.status === 'in_progress' || room.status === 'finished') {
-        if (!engine.isGameActive(code)) {
-          // The in-memory game state was lost (e.g., server restart). Gracefully recover by resetting to lobby.
-          room.status = 'lobby';
-          room.currentRound = 0;
-          await room.save();
-          emitRoomState(code);
+        const isGirgitMode = room?.settings?.gameMode === 'girgit';
+        if (isGirgitMode) {
+          if (!girgit.isGameActive(code)) {
+            room.status = 'lobby';
+            room.currentRound = 0;
+            await room.save();
+            emitRoomState(code);
+          } else {
+            girgit.sendStateToUser(code, socket.id, socket.user.id);
+          }
         } else {
-          engine.sendStateToUser(code, socket.id, socket.user.id);
+          if (!engine.isGameActive(code)) {
+            // The in-memory game state was lost (e.g., server restart). Gracefully recover by resetting to lobby.
+            room.status = 'lobby';
+            room.currentRound = 0;
+            await room.save();
+            emitRoomState(code);
+          } else {
+            engine.sendStateToUser(code, socket.id, socket.user.id);
+          }
         }
       }
     } catch (err) {
@@ -500,6 +512,22 @@ io.on('connection', (socket) => {
     girgit.callVote(code);
   });
 
+  socket.on('girgit:ready', ({ code }) => {
+    girgit.handlePlayerReady(code, socket.user.id);
+  });
+
+  socket.on('girgit:clue_reaction', ({ code, clueUserId, reactionType }) => {
+    girgit.handleClueReaction(code, socket.user.id, clueUserId, reactionType);
+  });
+
+  socket.on('girgit:discussion_ready', ({ code }) => {
+    girgit.handleDiscussionReady(code, socket.user.id);
+  });
+
+  socket.on('girgit:guess_word', ({ code, word }) => {
+    girgit.handleGirgitGuess(code, socket.user.id, word);
+  });
+
   // CHAT EVENTS
   socket.on('chat:history', async ({ code }, callback) => {
     try {
@@ -520,6 +548,36 @@ io.on('connection', (socket) => {
   });
 
   socket.on('chat:react', async ({ code, messageId, emoji }, callback) => {
+    try {
+      await chatService.toggleReaction(code, messageId, socket.user.id, emoji);
+      if (callback) callback({ success: true });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  
+  // GHOST CHAT EVENTS
+  socket.on('ghost:history', async ({ code }, callback) => {
+    try {
+      const history = await chatService.getHistory(code, true);
+      if (callback) callback({ success: true, history: history.reverse() });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  socket.on('ghost:send', async ({ code, text, replyTo }, callback) => {
+    try {
+      // For ghost chat, ensure we emit it only to ghost listeners by using ghost as type
+      await chatService.addMessage(code, socket.user.id, socket.user.username, text, 'ghost', replyTo);
+      if (callback) callback({ success: true });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  socket.on('ghost:react', async ({ code, messageId, emoji }, callback) => {
     try {
       await chatService.toggleReaction(code, messageId, socket.user.id, emoji);
       if (callback) callback({ success: true });
@@ -674,6 +732,7 @@ io.on('connection', (socket) => {
     const code = socketRooms.get(socket.id);
     if (code && socket.user) {
       engine.handleDisconnect(code, socket.user.id);
+      girgit.handleDisconnect(code, socket.user.id);
       socketRooms.delete(socket.id);
       await roomService.setConnected(code, socket.user.id, false);
       emitRoomState(code);

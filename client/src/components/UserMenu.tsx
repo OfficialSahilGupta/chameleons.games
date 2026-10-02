@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useAuthStore } from '../store/authStore';
 import UserProfileModal from './UserProfileModal';
+import AvatarSelectionModal from './AvatarSelectionModal';
 import { useNavigate } from 'react-router-dom';
 
 export default function UserMenu() {
@@ -11,6 +12,7 @@ export default function UserMenu() {
   const [isEditNameOpen, setIsEditNameOpen] = useState(false);
   const [newName, setNewName] = useState('');
   const [isSavingName, setIsSavingName] = useState(false);
+  const [isAvatarPickerOpen, setIsAvatarPickerOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -31,6 +33,33 @@ export default function UserMenu() {
   if (displayAvatar && !displayAvatar.startsWith('http')) {
     displayAvatar = (import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + displayAvatar;
   }
+
+
+  
+  const handleAvatarSelect = async (url: string) => {
+    setIsAvatarPickerOpen(false);
+    try {
+      const imageRes = await fetch(url);
+      if (!imageRes.ok) throw new Error('Failed to fetch avatar image');
+      const blob = await imageRes.blob();
+      
+      const formData = new FormData();
+      formData.append('avatar', blob, 'avatar.svg');
+
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
+        credentials: 'include',
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: formData
+      });
+      if (!res.ok) throw new Error('Update failed');
+      const data = await res.json();
+      setAuth(data.avatarUrl ? { ...user, avatarUrl: data.avatarUrl } : user, token);
+    } catch (err) {
+      console.error('Avatar update error', err);
+      alert('Failed to update avatar');
+    }
+  };
 
   const handleLogout = () => {
     logout();
@@ -116,6 +145,7 @@ export default function UserMenu() {
                 Profile & Stats
               </button>
             )}
+            
             {user.isGuest && (
               <button 
                 role="menuitem"
@@ -128,6 +158,17 @@ export default function UserMenu() {
                 Change Name
               </button>
             )}
+            <button 
+              role="menuitem"
+              onClick={() => { setIsDropdownOpen(false); setIsAvatarPickerOpen(true); }}
+              className="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-slate-700 dark:text-gray-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors text-left"
+            >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Change Avatar
+            </button>
+
             {!user.isGuest ? (
               <button 
                 role="menuitem"
@@ -216,6 +257,7 @@ export default function UserMenu() {
       , document.body)}
 
       <UserProfileModal isOpen={isProfileModalOpen} onClose={() => setIsProfileModalOpen(false)} />
+      <AvatarSelectionModal isOpen={isAvatarPickerOpen} onClose={() => setIsAvatarPickerOpen(false)} onSelect={handleAvatarSelect} currentUrl={displayAvatar} />
     </>
   );
 }

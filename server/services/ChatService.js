@@ -18,11 +18,18 @@ class ChatService {
     return text.replace(PROFANITY_REGEX, '***');
   }
 
-  async getHistory(roomCode) {
+  async getHistory(roomCode, isGhost = false) {
     const room = await Room.findOne({ code: roomCode });
     if (!room) return [];
     
-    return ChatMessage.find({ roomId: room._id })
+    const query = { roomId: room._id };
+    if (isGhost) {
+      query.type = 'ghost';
+    } else {
+      query.type = { $ne: 'ghost' };
+    }
+    
+    return ChatMessage.find(query)
       .sort({ createdAt: -1 })
       .limit(100)
       .lean();
@@ -63,7 +70,7 @@ class ChatService {
     
     // Broadcast message to room
     if (this.io) {
-      this.io.to(`room:${roomCode}`).emit('chat:message', {
+      this.io.to(`room:${roomCode}`).emit(type === 'ghost' ? 'ghost:message' : 'chat:message', {
         _id: msg._id,
         roomCode,
         userId,
@@ -110,7 +117,7 @@ class ChatService {
     await msg.save();
 
     if (this.io) {
-      this.io.to(`room:${roomCode}`).emit('chat:reactionUpdated', {
+      this.io.to(`room:${roomCode}`).emit(msg.type === 'ghost' ? 'ghost:reactionUpdated' : 'chat:reactionUpdated', {
         _id: msg._id,
         messageId: msg._id,
         roomCode,

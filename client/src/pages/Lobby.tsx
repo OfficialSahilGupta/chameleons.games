@@ -5,9 +5,12 @@ import { useAuthStore } from '../store/authStore';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import GameVersionPicker from '../components/GameVersionPicker';
 import ModernGirgitPreview from '../components/ModernGirgitPreview';
+import ModernGirgitLobbyModal from '../modern-girgit/ModernGirgitLobbyModal';
 import SidebarMenu from '../components/SidebarMenu';
 import { getAvatarUrl } from '../utils/avatar';
 import UserMenu from '../components/UserMenu';
+import { MODERN_GIRGIT_ENABLED } from '../config/features';
+
 
 export default function Lobby() {
   const { user, token, logout } = useAuthStore();
@@ -61,7 +64,9 @@ export default function Lobby() {
   const [isVersionPickerOpen, setIsVersionPickerOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isGirgitPreviewOpen, setIsGirgitPreviewOpen] = useState(false);
+  const [isGirgitLobbyOpen, setIsGirgitLobbyOpen] = useState(false);
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
+
 
   const createRoom = (settings: any) => {
     if (!socket) return;
@@ -430,7 +435,11 @@ export default function Lobby() {
         }}
         onSelectModernGirgit={() => {
           setIsVersionPickerOpen(false);
-          setIsGirgitPreviewOpen(true);
+          if (MODERN_GIRGIT_ENABLED) {
+            setIsGirgitLobbyOpen(true);
+          } else {
+            setIsGirgitPreviewOpen(true);
+          }
         }}
       />
 
@@ -440,7 +449,25 @@ export default function Lobby() {
           setIsGirgitPreviewOpen(false);
           setIsVersionPickerOpen(true);
         }}
+        onCreateRoom={MODERN_GIRGIT_ENABLED ? () => {
+          setIsGirgitPreviewOpen(false);
+          setIsGirgitLobbyOpen(true);
+        } : undefined}
       />
+
+      {/* Modern Girgit lobby create modal — only mounted when flag is on */}
+      {MODERN_GIRGIT_ENABLED && (
+        <ModernGirgitLobbyModal
+          isOpen={isGirgitLobbyOpen}
+          onClose={() => {
+            setIsGirgitLobbyOpen(false);
+            setIsVersionPickerOpen(true);
+          }}
+          onCreateRoom={createRoom}
+          defaultName={user ? `${user.username}'s Girgit Room` : 'Girgit Room'}
+        />
+      )}
     </div>
   );
 }
+

@@ -27,11 +27,12 @@ interface ChatPanelProps {
   players?: string[]; // Array of player usernames
   currentUsername?: string;
   currentUserId?: string;
+  eventNamePrefix?: string;
 }
 
 const COMMON_EMOJIS = ['👍', '😂', '🔥', '👀', '💯'];
 
-export default function ChatPanel({ socket, code, disabled = false, players = [], currentUsername = '', currentUserId = '' }: ChatPanelProps) {
+export default function ChatPanel({ socket, code, disabled = false, players = [], currentUsername = '', currentUserId = '' , eventNamePrefix = 'chat'}: ChatPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
@@ -50,7 +51,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
     setReplyTo(null);
 
     // Fetch history for the current room
-    socket.emit('chat:history', { code }, (response: any) => {
+    socket.emit(`${eventNamePrefix}:history`, { code }, (response: any) => {
       if (response && response.success) {
         setMessages(response.history);
         scrollToBottom();
@@ -73,12 +74,12 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
       ));
     };
 
-    socket.on('chat:message', handleMessage);
-    socket.on('chat:reactionUpdated', handleReactionUpdated);
+    socket.on(`${eventNamePrefix}:message`, handleMessage);
+    socket.on(`${eventNamePrefix}:reactionUpdated`, handleReactionUpdated);
 
     return () => {
-      socket.off('chat:message', handleMessage);
-      socket.off('chat:reactionUpdated', handleReactionUpdated);
+      socket.off(`${eventNamePrefix}:message`, handleMessage);
+      socket.off(`${eventNamePrefix}:reactionUpdated`, handleReactionUpdated);
     };
   }, [socket, code]);
 
@@ -131,7 +132,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
       payload.replyTo = replyTo._id;  // server destructures { code, text, replyTo }
     }
 
-    socket.emit('chat:send', payload);
+    socket.emit(`${eventNamePrefix}:send`, payload);
     setInputText('');
     setReplyTo(null);
     setMentionSearch(null);
@@ -144,7 +145,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
 
   const handleReact = (msgId: string, emoji: string) => {
     if (!socket || disabled) return;
-    socket.emit('chat:react', { code, messageId: msgId, emoji });
+    socket.emit(`${eventNamePrefix}:react`, { code, messageId: msgId, emoji });
   };
 
   // Robust exact-match mention rendering for all players
@@ -327,7 +328,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
             type="text" 
             value={inputText}
             onChange={handleInputChange}
-            placeholder={disabled ? "Spectators cannot chat" : "Type message or @player..."}
+            placeholder={disabled ? "Chat is read-only for you" : "Type message or @player..."}
             disabled={disabled}
             maxLength={200}
             className="w-full bg-white dark:bg-slate-900/80 border border-slate-300 dark:border-slate-700/50 rounded-xl pl-5 pr-14 py-4 text-[15px] focus:outline-none focus:border-indigo-500/50 focus:bg-slate-50 dark:focus:bg-slate-800 transition-all disabled:opacity-50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 shadow-inner font-medium"

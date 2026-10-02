@@ -4,10 +4,14 @@ import { io, Socket } from 'socket.io-client';
 import { useAuthStore } from '../store/authStore';
 import { getAvatarUrl } from '../utils/avatar';
 import GameUI from '../components/GameUI';
+import ModernGirgitGame from '../modern-girgit/ModernGirgitGame';
+import ModernGirgitLobby from '../modern-girgit/ModernGirgitLobby';
+import ModernGirgitLobbyModal from '../modern-girgit/ModernGirgitLobbyModal';
 import RoomSettingsModal from '../components/RoomSettingsModal';
 import FloatingChat from '../components/FloatingChat';
 import UserMenu from '../components/UserMenu';
 import SidebarMenu from '../components/SidebarMenu';
+
 
 export default function Room() {
   const { code } = useParams();
@@ -281,7 +285,7 @@ export default function Room() {
   };
 
   const canStart = room.players.length >= room.settings.minPlayers;
-
+  const isModernEdition = room?.settings?.gameMode === 'girgit';
   return (
     <div className="h-[100dvh] bg-gradient-to-br from-slate-50 to-slate-200 dark:from-slate-900 dark:to-slate-900 text-slate-900 dark:text-white relative overflow-hidden font-sans flex flex-col pb-16 md:pb-0 md:pl-20">
       <SidebarMenu />
@@ -313,6 +317,7 @@ export default function Room() {
       </div>
 
       {/* ── STUNNING ROOM HEADER ── */}
+      {room.settings?.gameMode !== 'girgit' && (
       <header className="relative flex-none px-4 sm:px-6 md:px-12 py-3 sm:py-4 flex justify-between items-center z-50 border-b border-white/5 bg-white/90 dark:bg-[#050505]/80 backdrop-blur-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
         {/* Subtle Ambient Glow based on status */}
         <div className={`absolute inset-0 pointer-events-none transition-colors duration-1000 ${room.status === 'lobby' ? 'bg-gradient-to-r from-green-500/5 via-emerald-500/5 to-teal-500/5' : 'bg-gradient-to-r from-amber-500/5 via-orange-500/5 to-red-500/5'}`} />
@@ -382,14 +387,34 @@ export default function Room() {
           </div>
         </div>
       </header>
+      )}
 
       {/* MAIN LAYOUT */}
-      <div className="flex-1 overflow-hidden p-2 sm:p-4 md:p-6 lg:p-8 z-10 flex flex-col">
-        <div className="max-w-7xl mx-auto w-full h-full flex flex-col gap-2 sm:gap-3 lg:gap-8 min-h-0">
+      <div className={`flex-1 overflow-hidden z-10 flex flex-col ${!isModernEdition ? 'p-2 sm:p-4 md:p-6 lg:p-8' : ''}`}>
+        <div className={`${!isModernEdition ? 'max-w-7xl mx-auto gap-2 sm:gap-3 lg:gap-8' : ''} w-full h-full flex flex-col min-h-0`}>
           
           {/* Main Content Area */}
           <div className="flex flex-col flex-1 h-full min-h-0 relative">
-            {room.status !== 'lobby' ? (
+            {room.settings?.gameMode === 'girgit' ? (
+              room.status === 'lobby' ? (
+                <ModernGirgitLobby
+                  room={room}
+                  socket={socket}
+                  user={user}
+                  onStartGame={handleStartGame}
+                  onKickPlayer={handleKickPlayer}
+                  onEditSettings={() => setIsSettingsModalOpen(true)}
+                  onLeaveRoom={handleLeaveRoom}
+                />
+              ) : (
+                <ModernGirgitGame
+                  socket={socket}
+                  code={code as string}
+                  user={user}
+                  room={room}
+                />
+              )
+            ) : room.status !== 'lobby' ? (
               <GameUI 
                 socket={socket} 
                 code={code as string} 
@@ -568,23 +593,35 @@ export default function Room() {
         </div>
       </div>
 
-      <FloatingChat 
-        socket={socket} 
-        code={code as string} 
-        players={room.players.map((p: any) => p.userId.username)}
-        currentUsername={user?.username}
-        currentUserId={currentUserId}
-        disabled={room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId))?.isSpectator}
-      />
+      {!(room.settings?.gameMode === 'girgit') && (
+        <FloatingChat 
+          socket={socket} 
+          code={code as string} 
+          players={room.players.map((p: any) => p.userId.username)}
+          currentUsername={user?.username}
+          currentUserId={currentUserId}
+          disabled={room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId))?.isSpectator}
+        />
+      )}
 
       {isHost && (
-        <RoomSettingsModal 
-          isOpen={isSettingsModalOpen}
-          onClose={() => setIsSettingsModalOpen(false)}
-          onSave={handleUpdateSettings}
-          initialSettings={room}
-          isCreateMode={false}
-        />
+        room.settings?.gameMode === 'girgit' ? (
+          <ModernGirgitLobbyModal
+            isOpen={isSettingsModalOpen}
+            onClose={() => setIsSettingsModalOpen(false)}
+            onCreateRoom={(settings) => handleUpdateSettings(settings)}
+            isEditMode={true}
+            initialSettings={room}
+          />
+        ) : (
+          <RoomSettingsModal 
+            isOpen={isSettingsModalOpen}
+            onClose={() => setIsSettingsModalOpen(false)}
+            onSave={handleUpdateSettings}
+            initialSettings={room}
+            isCreateMode={false}
+          />
+        )
       )}
 
       {/* Floating popup for kick/promote — rendered outside card grid to avoid overflow clipping */}

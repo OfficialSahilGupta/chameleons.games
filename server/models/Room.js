@@ -17,8 +17,16 @@ const RoomSchema = new mongoose.Schema({
     password: { type: String },
     turnMode: { type: String, enum: ['simultaneous', 'sequential'], default: 'simultaneous' },
     allowSpectators: { type: Boolean, default: false },
-    gameMode: { type: String, enum: ['classic', 'girgit'], default: 'classic' }
+    gameMode: { type: String, enum: ['classic', 'girgit'], default: 'classic' },
+    girgitCount: { type: Number, default: 1 },
+    girgitAwareness: { type: String, enum: ['blind', 'aware'], default: 'aware' },
+    girgitsKnowEachOther: { type: Boolean, default: false },
+    wordCloseness: { type: String, enum: ['easy', 'medium', 'hard'], default: 'medium' },
+    girgitWordAssignment: { type: String, enum: ['same', 'different'], default: 'same' },
+    tieVote: { type: String, enum: ['no_elimination', 'revote'], default: 'no_elimination' },
+    lastChanceGuess: { type: Boolean, default: false }
   },
+
   status: {
     type: String,
     enum: ['lobby', 'in_progress', 'voting', 'reveal', 'finished'],

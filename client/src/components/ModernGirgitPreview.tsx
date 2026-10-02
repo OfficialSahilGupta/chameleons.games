@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
+import { MODERN_GIRGIT_ENABLED } from '../config/features';
+
 
 interface ModernGirgitPreviewProps {
   isOpen: boolean;
   onClose: () => void;
+  onCreateRoom?: () => void;
 }
+
 
 const TEASERS = [
   {
@@ -46,23 +50,23 @@ const TEASERS = [
     emoji: '🔮',
     title: 'Omen Cards',
     desc: 'Draw a card that secretly changes your win condition mid-accusation.',
-    color: 'from-purple-500/20 to-indigo-500/10',
-    border: 'border-purple-500/20',
+    color: 'from-emerald-500/20 to-cyan-500/10',
+    border: 'border-emerald-500/20',
     glow: 'rgba(168,85,247,0.15)',
-    textColor: 'text-purple-300',
+    textColor: 'text-emerald-300',
   },
   {
     emoji: '🌀',
     title: 'Chaos Mode',
     desc: 'An optional mode where the word category shifts every 90 seconds.',
-    color: 'from-fuchsia-500/20 to-pink-500/10',
-    border: 'border-fuchsia-500/20',
+    color: 'from-teal-500/20 to-pink-500/10',
+    border: 'border-teal-500/20',
     glow: 'rgba(217,70,239,0.15)',
-    textColor: 'text-fuchsia-300',
+    textColor: 'text-teal-300',
   },
 ];
 
-export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPreviewProps) {
+export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: ModernGirgitPreviewProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -88,20 +92,23 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
       aria-label="Modern Girgit Preview"
     >
       {/* ── CINEMATIC BACKGROUND ── */}
-      <div className="absolute inset-0 bg-[#050208]" />
-
-      {/* Animated gradient orbs */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-purple-600/12 blur-[120px] pointer-events-none animate-[pulse_8s_ease-in-out_infinite]" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-fuchsia-600/10 blur-[100px] pointer-events-none animate-[pulse_10s_ease-in-out_2s_infinite]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-indigo-600/8 blur-[80px] pointer-events-none" />
+            {/* ── BACKGROUND ── */}
+      <div className="absolute inset-0 bg-[#020b0e]" />
+      
+      {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
+      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none animate-[pulse_8s_ease-in-out_infinite]" />
+      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none animate-[pulse_10s_ease-in-out_2s_infinite]" />
+      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none animate-[pulse_9s_ease-in-out_1s_infinite]" />
+      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none animate-[pulse_11s_ease-in-out_3s_infinite]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-emerald-500/5 blur-[150px] pointer-events-none" />
 
       {/* Pixel grid */}
       <div
-        className="absolute inset-0 opacity-[0.028] pointer-events-none"
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(168,85,247,1) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,1) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
+            'linear-gradient(rgba(16,185,129,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,1) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
         }}
       />
 
@@ -146,18 +153,18 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
 
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[9px] text-purple-400 font-black tracking-[0.4em] uppercase">Modern Edition · 2025</span>
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/25">
+                <span className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase">Modern Edition · 2025</span>
+                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/25">
                   <span className="flex h-1.5 w-1.5 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-60" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-purple-400" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
                   </span>
-                  <span className="text-[9px] text-purple-300 font-bold tracking-widest uppercase">In Dev</span>
+                  <span className="text-[9px] text-emerald-300 font-bold tracking-widest uppercase">In Dev</span>
                 </div>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-none">
                 Modern{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-fuchsia-400 via-purple-300 to-indigo-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-300 to-cyan-400">
                   Girgit
                 </span>
               </h1>
@@ -182,7 +189,7 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
             {/* ── HERO TAGLINE ── */}
             <div className="text-center">
               <p className="text-base sm:text-lg text-white/50 leading-relaxed max-w-2xl mx-auto">
-                A <span className="text-purple-300 font-bold">complete reimagining</span> of Classic Chameleons — more deception,
+                A <span className="text-emerald-300 font-bold">complete reimagining</span> of Classic Chameleons — more deception,
                 more strategy, more chaos. A whole new beast is being born.
               </p>
             </div>
@@ -190,9 +197,9 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
             {/* ── FEATURE GRID ── */}
             <div>
               <div className="flex items-center gap-4 mb-6">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-purple-500/30" />
-                <h2 className="text-[11px] text-purple-400 font-black tracking-[0.4em] uppercase">What's Coming</h2>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-purple-500/30" />
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-500/30" />
+                <h2 className="text-[11px] text-emerald-400 font-black tracking-[0.4em] uppercase">What's Coming</h2>
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-500/30" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -220,7 +227,7 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
             </div>
 
             {/* ── PROGRESS SECTION ── */}
-            <div className="rounded-2xl border border-purple-500/15 bg-white/[0.02] p-6">
+            <div className="rounded-2xl border border-emerald-500/15 bg-white/[0.02] p-6">
               <div className="flex items-start justify-between mb-4 flex-wrap gap-2">
                 <div>
                   <h3 className="text-sm font-black text-white tracking-wide mb-0.5">Development Progress</h3>
@@ -268,13 +275,13 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
 
             {/* ── NOTIFY BAND (placeholder) ── */}
             <div
-              className="rounded-2xl p-5 flex items-center gap-4 border border-purple-500/20"
+              className="rounded-2xl p-5 flex items-center gap-4 border border-emerald-500/20"
               style={{
                 background: 'linear-gradient(135deg, rgba(168,85,247,0.08), rgba(109,40,217,0.05))',
                 boxShadow: '0 0 40px rgba(168,85,247,0.08)',
               }}
             >
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center shrink-0 text-xl">🔔</div>
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0 text-xl">🔔</div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-white/70 leading-snug">Want to be notified when Modern Girgit launches?</p>
                 <p className="text-xs text-white/30 mt-0.5">Early access & beta testing invites will go out first.</p>
@@ -302,11 +309,27 @@ export default function ModernGirgitPreview({ isOpen, onClose }: ModernGirgitPre
           </button>
 
           <div className="flex items-center gap-3">
-            <div
-              className="px-5 py-3 rounded-xl text-sm font-black tracking-widest uppercase text-purple-300/50 border border-purple-500/20 cursor-not-allowed"
-            >
-              🔒 Not Available Yet
-            </div>
+            {MODERN_GIRGIT_ENABLED ? (
+              <button
+                onClick={() => { onClose(); onCreateRoom?.(); }}
+                className="flex items-center gap-2.5 px-5 py-3 rounded-xl font-black text-sm tracking-widest uppercase text-white transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                style={{
+                  background: 'linear-gradient(135deg, #a855f7, #d946ef)',
+                  boxShadow: '0 0 24px rgba(168,85,247,0.5)',
+                }}
+              >
+                Create Room
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
+            ) : (
+              <div
+                className="px-5 py-3 rounded-xl text-sm font-black tracking-widest uppercase text-emerald-300/50 border border-emerald-500/20 cursor-not-allowed"
+              >
+                🔒 Not Available Yet
+              </div>
+            )}
           </div>
         </footer>
       </div>

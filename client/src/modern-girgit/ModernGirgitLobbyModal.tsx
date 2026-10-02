@@ -1,0 +1,727 @@
+import { useState, useEffect, useMemo, useRef } from 'react';
+
+interface Props {
+  isOpen: boolean;
+  onClose: () => void;
+  onCreateRoom: (settings: any) => void;
+  defaultName?: string;
+  isEditMode?: boolean;
+  initialSettings?: any;
+}
+
+
+
+const GROUPS = [
+  'All',
+  'Animals & Nature',
+  'Food',
+  'Geography',
+  'Entertainment',
+  'Music',
+  'Sports',
+  'Tech',
+  'People',
+  'Objects',
+  'Science',
+  'Misc',
+];
+
+const CATEGORY_MAPPINGS: Record<string, string[]> = {
+  'Animals & Nature': ['bird', 'pet', 'animal', 'marine', 'insect', 'reptile', 'nature', 'weather', 'flower', 'tree', 'dinosaur', 'dog', 'cat', 'fish'],
+  'Food': ['food', 'fruit', 'vegetable', 'dessert', 'beverage', 'spice', 'cuisine', 'snack', 'breakfast', 'candy', 'cheese', 'ice cream', 'meat', 'dish'],
+  'Geography': ['country', 'countries', 'state', 'city', 'cities', 'capital', 'landmark', 'ocean', 'mountain', 'river', 'geography', 'place'],
+  'Entertainment': ['bollywood', 'hollywood', 'movie', 'tv show', 'anime', 'game', 'cartoon', 'superhero', 'disney', 'harry potter', 'star wars', 'marvel', 'dc', 'entertainment', 'actor'],
+  'Music': ['music', 'instrument', 'singer', 'band', 'genre', 'composer', 'k-pop', 'hip hop', 'rock', 'pop', 'song'],
+  'Sports': ['sport', 'athlete', 'olympic', 'football', 'basketball', 'soccer', 'tennis', 'cricket', 'baseball', 'hockey', 'team'],
+  'Tech': ['tech', 'software', 'hardware', 'coding', 'internet', 'app', 'programming', 'website', 'social media', 'gadget', 'brand', 'computer'],
+  'People': ['poet', 'actor', 'figure', 'profession', 'celebrity', 'politician', 'author', 'scientist', 'artist', 'musician', 'people', 'job'],
+  'Objects': ['vehicle', 'furniture', 'tool', 'clothe', 'stationery', 'toy', 'kitchen', 'weapon', 'jewelry', 'car', 'object', 'item'],
+  'Science': ['science', 'element', 'space', 'physics', 'biology', 'chemistry', 'anatomy', 'disease', 'medicine', 'math', 'planet'],
+};
+
+function getGroupForCategory(cat: string) {
+  const lower = cat.toLowerCase();
+  for (const [group, keywords] of Object.entries(CATEGORY_MAPPINGS)) {
+    if (keywords.some((kw) => lower.includes(kw))) {
+      return group;
+    }
+  }
+  return 'Misc';
+}
+
+export default function ModernGirgitLobbyModal({
+  isOpen,
+  onClose,
+  onCreateRoom,
+  defaultName = '',
+  isEditMode = false,
+  initialSettings = null,
+}: Props) {
+  const [visible, setVisible] = useState(false);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Settings
+  const baseSet = isEditMode && initialSettings ? initialSettings.settings : {};
+  const [name, setName] = useState(
+    isEditMode && initialSettings?.name ? initialSettings.name : (defaultName || (isEditMode ? 'Settings' : 'Girgit Room'))
+  );
+  const [maxPlayers, setMaxPlayers] = useState(baseSet.maxPlayers || 12);
+  const [roundCount, setRoundCount] = useState(baseSet.roundCount || 5);
+  const [timerSeconds, setTimerSeconds] = useState(baseSet.timerSeconds || 30);
+  const [discussionSeconds, setDiscussionSeconds] = useState(baseSet.discussionSeconds || 120);
+  const [votingSeconds, setVotingSeconds] = useState(baseSet.votingSeconds || 30);
+  const [enabledCategories, setEnabledCategories] = useState<string[]>(baseSet.enabledCategories || []);
+  const [isPrivate, setIsPrivate] = useState(baseSet.isPrivate || false);
+  const [password, setPassword] = useState('');
+  const [allowSpectators, setAllowSpectators] = useState(baseSet.allowSpectators || false);
+
+  // Girgit Rules
+  const [girgitCount, setGirgitCount] = useState(baseSet.girgitCount || 2);
+  const [girgitAwareness, setGirgitAwareness] = useState<'blind' | 'aware'>(baseSet.girgitAwareness || 'aware');
+  const [girgitsKnowEachOther, setGirgitsKnowEachOther] = useState(baseSet.girgitsKnowEachOther || false);
+  const [wordCloseness, setWordCloseness] = useState<'easy' | 'medium' | 'hard'>(baseSet.wordCloseness || 'medium');
+  const [girgitWordAssignment, setGirgitWordAssignment] = useState<'same' | 'different'>(baseSet.girgitWordAssignment || 'same');
+  const [tieVote, setTieVote] = useState<'no_elimination' | 'revote'>(baseSet.tieVote || 'no_elimination');
+  const [lastChanceGuess, setLastChanceGuess] = useState(baseSet.lastChanceGuess || false);
+
+  // Category UI State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [activeTab, setActiveTab] = useState('All');
+
+  useEffect(() => {
+    if (!isOpen) {
+      setVisible(false);
+      return;
+    }
+    
+    // Sync default name when opening, in case user profile loaded after mount
+    if (!isEditMode && defaultName && name === 'Girgit Room') {
+      setName(defaultName);
+    }
+    
+    const t = setTimeout(() => setVisible(true), 20);
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', handleKey);
+
+    // Load persisted settings
+    const saved = localStorage.getItem('girgit_room_settings');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.maxPlayers) setMaxPlayers(parsed.maxPlayers);
+        if (parsed.roundCount) setRoundCount(parsed.roundCount);
+        if (parsed.timerSeconds) setTimerSeconds(parsed.timerSeconds);
+        if (parsed.discussionSeconds) setDiscussionSeconds(parsed.discussionSeconds);
+        if (parsed.votingSeconds) setVotingSeconds(parsed.votingSeconds);
+        if (parsed.girgitCount) setGirgitCount(parsed.girgitCount);
+        if (parsed.girgitAwareness) setGirgitAwareness(parsed.girgitAwareness);
+        if (parsed.girgitsKnowEachOther !== undefined) setGirgitsKnowEachOther(parsed.girgitsKnowEachOther);
+        if (parsed.wordCloseness) setWordCloseness(parsed.wordCloseness);
+        if (parsed.girgitWordAssignment) setGirgitWordAssignment(parsed.girgitWordAssignment);
+        if (parsed.tieVote) setTieVote(parsed.tieVote);
+        if (parsed.lastChanceGuess !== undefined) setLastChanceGuess(parsed.lastChanceGuess);
+        if (parsed.allowSpectators !== undefined) setAllowSpectators(parsed.allowSpectators);
+      } catch (e) {}
+    }
+
+    return () => {
+      clearTimeout(t);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/categories')
+      .then((r) => r.json())
+      .then((data) => {
+        setCategories(data);
+        if (data.length > 0 && enabledCategories.length === 0) {
+          // Pre-select a random category on first load
+          const randomCat = data[Math.floor(Math.random() * data.length)].name;
+          setEnabledCategories([randomCat]);
+        }
+      })
+      .catch(() => setError('Failed to load categories.'));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Sync girgit count constraints
+  useEffect(() => {
+    const maxAllowed = Math.max(1, Math.floor((maxPlayers - 1) / 2));
+    if (girgitCount > maxAllowed) setGirgitCount(maxAllowed);
+  }, [maxPlayers, girgitCount]);
+
+  // Sync girgitsKnowEachOther rules
+  useEffect(() => {
+    if (girgitAwareness === 'blind' || girgitCount === 1) {
+      setGirgitsKnowEachOther(false);
+    }
+  }, [girgitAwareness, girgitCount]);
+
+  const toggleCategory = (cat: string) => {
+    setEnabledCategories((prev) =>
+      prev.includes(cat) ? prev.filter((c) => c !== cat) : [...prev, cat]
+    );
+  };
+
+  const handleCreate = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) {
+      setError('Room name is required.');
+      return;
+    }
+    if (enabledCategories.length === 0) {
+      setError('Select at least one category.');
+      return;
+    }
+    setError(null);
+    setIsLoading(true);
+
+    const settings = {
+      maxPlayers,
+      minPlayers: 3,
+      roundCount,
+      timerSeconds,
+      discussionSeconds,
+      votingSeconds,
+      enabledCategories,
+      isPrivate,
+      password: isPrivate ? password : undefined,
+      allowSpectators,
+      turnMode: 'sequential',
+      gameMode: 'girgit',
+      girgitCount,
+      girgitAwareness,
+      girgitsKnowEachOther,
+      wordCloseness,
+      girgitWordAssignment,
+      tieVote,
+      lastChanceGuess,
+    };
+
+    localStorage.setItem('girgit_room_settings', JSON.stringify({
+      maxPlayers, roundCount, timerSeconds, discussionSeconds, votingSeconds,
+      girgitCount, girgitAwareness, girgitsKnowEachOther, wordCloseness,
+      girgitWordAssignment, tieVote, lastChanceGuess, allowSpectators
+    }));
+
+    onCreateRoom({ name: name.trim(), ...settings });
+  };
+
+  const filteredCategories = useMemo(() => {
+    return categories.filter((c) => {
+      const matchesSearch = c.name.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesTab = activeTab === 'All' || getGroupForCategory(c.name) === activeTab;
+      return matchesSearch && matchesTab;
+    });
+  }, [categories, searchQuery, activeTab]);
+
+  const maxAllowedGirgits = Math.max(1, Math.floor((maxPlayers - 1) / 2));
+  const recommendedGirgits = Math.max(1, Math.round(maxPlayers / 4.5));
+  const estimatedMins = Math.ceil((roundCount * (maxPlayers * timerSeconds + discussionSeconds + votingSeconds + 20)) / 60);
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[140] flex flex-col overflow-hidden" role="dialog" aria-modal="true">
+            {/* ── BACKGROUND ── */}
+      <div className="absolute inset-0 bg-[#020b0e]/95 backdrop-blur-xl pointer-events-none" />
+      {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
+      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
+      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-emerald-500/15 blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-emerald-500/5 blur-[150px] pointer-events-none" />
+
+      <div
+        className="absolute inset-0 opacity-[0.02] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(16,185,129,1) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,1) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+        }}
+      />
+
+      <div
+        className="relative z-10 flex flex-col h-full transition-all duration-400"
+        style={{ opacity: visible ? 1 : 0, transform: visible ? 'none' : 'translateY(20px)' }}
+      >
+        {/* ── HEADER ── */}
+        <header className="shrink-0 px-6 sm:px-10 pt-6 pb-4 flex items-center justify-between border-b border-white/5 bg-black/20">
+          <div>
+            <p className="text-[9px] text-emerald-400 font-black tracking-[0.4em] uppercase mb-1">
+              {isEditMode ? 'Modern Edition · Edit Room' : 'Modern Edition · New Room'}
+            </p>
+            <h1 className="text-2xl font-black text-white tracking-tight">
+              {isEditMode ? 'Update ' : 'Create '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-500">
+                Girgit Room
+              </span>
+            </h1>
+          </div>
+          <button
+            onClick={onClose}
+            className="w-10 h-10 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/40 hover:text-white transition-all"
+          >
+            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </header>
+
+        {/* ── MAIN TWO-COLUMN LAYOUT ── */}
+        <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-y-auto lg:overflow-hidden">
+          {/* LEFT: Name & Categories */}
+          <div className="flex-1 p-6 lg:p-10 flex flex-col gap-8 lg:overflow-y-auto">
+            {/* Error Strip */}
+            {error && (
+              <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm font-bold shrink-0">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                {error}
+              </div>
+            )}
+
+            {/* Room Name */}
+            <div className="shrink-0">
+              <label className="block text-[10px] text-emerald-400/80 font-black tracking-[0.35em] uppercase mb-2">
+                Room Name
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="My Girgit Room"
+                maxLength={40}
+                className="w-full px-4 py-3.5 rounded-xl font-bold text-base text-white placeholder:text-white/25 focus:outline-none transition-all border border-emerald-500/25 bg-emerald-500/5 focus:border-emerald-500 focus:bg-emerald-500/10 focus:shadow-[0_0_20px_rgba(16,185,129,0.15)]"
+              />
+            </div>
+
+            {/* Word Category */}
+            <div className="flex flex-col flex-1 min-h-[400px]">
+              <div className="flex items-end justify-between mb-3 shrink-0">
+                <label className="block text-[10px] text-emerald-400/80 font-black tracking-[0.35em] uppercase">
+                  Word Categories
+                </label>
+                <div className="flex items-center gap-3">
+                  <span className="text-[10px] font-bold text-white/40 bg-white/5 px-2 py-0.5 rounded-full">
+                    {enabledCategories.length} selected
+                  </span>
+                  {enabledCategories.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setEnabledCategories([])}
+                      className="text-[10px] font-bold text-emerald-400 hover:text-emerald-300 uppercase tracking-wider"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Selected Chips */}
+              <div className="flex flex-wrap gap-2 mb-4 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const allCatNames = categories.map((c) => c.name);
+                    setEnabledCategories(enabledCategories.length === allCatNames.length ? [] : allCatNames);
+                  }}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black tracking-widest uppercase transition-all ${
+                    enabledCategories.length === categories.length && categories.length > 0
+                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]'
+                      : 'bg-white/5 border-white/10 text-white/50 hover:bg-white/10'
+                  } border`}
+                >
+                  🎲 Mix All
+                </button>
+                {enabledCategories.map((cat) => (
+                  <div
+                    key={`sel-${cat}`}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-black tracking-widest uppercase bg-emerald-500/20 border border-emerald-500/50 text-emerald-200"
+                  >
+                    {cat}
+                    <button
+                      type="button"
+                      onClick={() => toggleCategory(cat)}
+                      className="text-emerald-400 hover:text-emerald-200"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Toolbar */}
+              <div className="flex flex-col sm:flex-row gap-3 mb-4 shrink-0">
+                <div className="relative w-full sm:w-64 shrink-0">
+                  <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <input
+                    type="text"
+                    placeholder="Search categories..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-9 pr-4 py-2.5 rounded-xl font-bold text-xs text-white placeholder:text-white/25 focus:outline-none transition-all border border-white/10 bg-white/5 focus:border-emerald-500/50 focus:bg-white/10"
+                  />
+                </div>
+                <div className="flex-1 overflow-x-auto no-scrollbar mask-fade-edges pb-1">
+                  <div className="flex gap-2">
+                    {GROUPS.map((g) => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => setActiveTab(g)}
+                        className={`shrink-0 px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest uppercase transition-all ${
+                          activeTab === g
+                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                            : 'bg-transparent text-white/40 hover:text-white/70 hover:bg-white/5 border border-transparent'
+                        }`}
+                      >
+                        {g}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Grid */}
+              <div className="flex-1 overflow-y-auto pr-2 pb-8 rounded-xl border border-white/5 bg-black/20 p-4">
+                {filteredCategories.length === 0 ? (
+                  <div className="h-full flex items-center justify-center text-sm font-bold text-white/20">
+                    No categories found.
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {filteredCategories.map((cat) => {
+                      const isActive = enabledCategories.includes(cat.name);
+                      return (
+                        <button
+                          key={cat.name}
+                          type="button"
+                          onClick={() => toggleCategory(cat.name)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
+                            isActive
+                              ? 'bg-emerald-500/20 border-emerald-500 text-emerald-200 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
+                              : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:border-white/20'
+                          }`}
+                        >
+                          {cat.name}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT: Settings */}
+          <div className="w-full lg:w-[500px] p-6 lg:p-10 bg-white/[0.01] border-l border-white/5 flex flex-col gap-8 lg:overflow-y-auto">
+            {/* Game Settings */}
+            <SectionCard title="Game Settings">
+              <SettingRow label="Rounds" helper="Total number of rounds to play">
+                <Stepper min={1} max={20} value={roundCount} onChange={setRoundCount} />
+              </SettingRow>
+              <SettingRow label="Clue Timer" helper="Seconds each player has to give a clue">
+                <Stepper min={10} max={120} step={5} value={timerSeconds} suffix="s" onChange={setTimerSeconds} />
+              </SettingRow>
+              <SettingRow label="Discussion" helper="Time to debate before voting">
+                <Stepper min={30} max={300} step={15} value={discussionSeconds} suffix="s" onChange={setDiscussionSeconds} />
+              </SettingRow>
+              <SettingRow label="Voting" helper="Time allowed to cast a vote">
+                <Stepper min={10} max={120} step={5} value={votingSeconds} suffix="s" onChange={setVotingSeconds} />
+              </SettingRow>
+              <SettingRow label="Max Players" helper="Lobby size limit">
+                <Stepper min={3} max={30} value={maxPlayers} onChange={setMaxPlayers} />
+              </SettingRow>
+            </SectionCard>
+
+            {/* Girgit Rules */}
+            <SectionCard title="Girgit Rules">
+              <SettingRow
+                label="Number of Girgits"
+                helper={girgitCount === recommendedGirgits ? 'Recommended for this lobby size' : girgitCount > recommendedGirgits + 1 ? 'Warning: Hard for agents to win' : ''}
+              >
+                <div className="flex items-center gap-3">
+                  {girgitCount === recommendedGirgits && (
+                    <span className="text-[9px] font-black text-green-400 uppercase tracking-wider bg-green-400/10 px-1.5 py-0.5 rounded">
+                      Rec
+                    </span>
+                  )}
+                  <Stepper min={1} max={maxAllowedGirgits} value={girgitCount} onChange={setGirgitCount} />
+                </div>
+              </SettingRow>
+
+              <SettingRow label="Girgit Awareness" helper="Do Girgits know they are the Girgit?">
+                <SegmentedControl
+                  options={[{ label: 'Blind 🕶', value: 'blind' }, { label: 'Aware 👁', value: 'aware' }]}
+                  value={girgitAwareness}
+                  onChange={setGirgitAwareness as any}
+                />
+              </SettingRow>
+
+              <SettingRow label="Girgits Know Each Other" helper="Can multiple girgits see who their allies are?">
+                <Toggle
+                  checked={girgitsKnowEachOther}
+                  onChange={setGirgitsKnowEachOther}
+                  disabled={girgitAwareness === 'blind' || girgitCount === 1}
+                />
+              </SettingRow>
+
+              <SettingRow label="Word Closeness" helper={wordCloseness === 'easy' ? 'Very distinct (Sparrow vs Eagle)' : wordCloseness === 'hard' ? 'Extremely similar (Sparrow vs Finch)' : 'Balanced difficulty'}>
+                <SegmentedControl
+                  options={['easy', 'medium', 'hard']}
+                  value={wordCloseness}
+                  onChange={setWordCloseness as any}
+                  format={(v) => String(v).charAt(0).toUpperCase() + String(v).slice(1)}
+                />
+              </SettingRow>
+
+              {girgitCount > 1 && (
+                <SettingRow label="Multiple Girgits Get" helper="Do they get the same decoy word?">
+                  <SegmentedControl
+                    options={[{ label: 'Same', value: 'same' }, { label: 'Different', value: 'different' }]}
+                    value={girgitWordAssignment}
+                    onChange={setGirgitWordAssignment as any}
+                  />
+                </SettingRow>
+              )}
+
+              <SettingRow label="Tie Vote" helper="What happens on a tied vote?">
+                <SegmentedControl
+                  options={[{ label: 'Revote', value: 'revote' }, { label: 'No elimination', value: 'no_elimination' }]}
+                  value={tieVote}
+                  onChange={setTieVote as any}
+                />
+              </SettingRow>
+
+              <SettingRow label="Caught Girgit Guess" helper="Can a caught girgit guess the secret word to steal the win?">
+                <Toggle checked={lastChanceGuess} onChange={setLastChanceGuess} />
+              </SettingRow>
+            </SectionCard>
+
+            {/* Access */}
+            <SectionCard title="Access">
+              <SettingRow label="Private Room" helper="Requires password to join">
+                <Toggle checked={isPrivate} onChange={setIsPrivate} />
+              </SettingRow>
+              {isPrivate && (
+                <div className="pt-1 pb-4 px-5">
+                  <input
+                    type="text"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Set a password…"
+                    maxLength={20}
+                    className="w-full px-4 py-3 rounded-xl font-bold text-sm text-white placeholder:text-white/25 focus:outline-none transition-all border border-emerald-500/20 bg-white/5 focus:border-emerald-500"
+                  />
+                </div>
+              )}
+              <SettingRow label="Allow Spectators" helper="Spectators and eliminated players share ghost chat">
+                <Toggle checked={allowSpectators} onChange={setAllowSpectators} />
+              </SettingRow>
+            </SectionCard>
+          </div>
+        </div>
+
+        {/* ── STICKY BOTTOM SUMMARY STRIP ── */}
+        <div className="shrink-0 border-t border-white/5 bg-black/40 px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-white/70">
+          <span className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            {maxPlayers} max players
+          </span>
+          <span className="text-white/20">•</span>
+          <span className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 21V10a5 5 0 0110 0v11l-2-2-2 2-2-2-2 2-2-2z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 10h.01M15 10h.01" />
+            </svg>
+            {girgitCount} girgit{girgitCount > 1 ? 's' : ''}
+          </span>
+          <span className="text-white/20">•</span>
+          <span className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            {roundCount} rounds
+          </span>
+          <span className="text-white/20">•</span>
+          <span className="flex items-center gap-2">
+            <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            ~{estimatedMins} min
+          </span>
+        </div>
+
+        {/* ── FOOTER ── */}
+        <footer className="shrink-0 border-t border-white/5 px-6 sm:px-10 py-4 flex items-center justify-between gap-4 bg-black/60">
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 hover:border-white/20 hover:bg-white/5 text-white/50 hover:text-white text-sm font-bold tracking-wider transition-all"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            Back
+          </button>
+
+          <div className="hidden sm:flex items-center gap-2 text-[9px] text-white/20 font-bold tracking-widest uppercase">
+            <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-white/30">ESC</kbd>
+            to close
+          </div>
+
+          <button
+            type="submit"
+            onClick={handleCreate}
+            disabled={isLoading}
+            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-black text-sm tracking-widest uppercase text-white transition-all duration-200 ${
+              isLoading ? 'opacity-70 cursor-not-allowed scale-[0.98]' : 'hover:scale-[1.03] active:scale-[0.98]'
+            }`}
+            style={{
+              background: 'linear-gradient(135deg, #10b981, #06b6d4)',
+              boxShadow: isLoading ? 'none' : '0 0 24px rgba(16,185,129,0.45)',
+            }}
+          >
+            {isLoading ? (
+              <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            ) : (
+              <>{isEditMode ? 'Save Settings' : 'Create Room'}<svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </>
+            )}
+          </button>
+        </footer>
+      </div>
+    </div>
+  );
+}
+
+// ── REUSABLE UI COMPONENTS ──
+
+function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="shrink-0 rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden backdrop-blur-sm">
+      <div className="px-5 py-4 border-b border-white/5 bg-white/[0.02]">
+        <h2 className="text-xs text-white/90 font-bold tracking-[0.15em] uppercase">
+          {title}
+        </h2>
+      </div>
+      <div className="flex flex-col divide-y divide-white/5 p-1">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function SettingRow({ label, helper, children }: { label: string; helper?: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 hover:bg-white/[0.02] transition-colors rounded-xl">
+      <div className="flex flex-col gap-1.5 pr-4 flex-1">
+        <span className="text-sm text-white/90 font-semibold">{label}</span>
+        {helper && <span className="text-xs text-white/50 font-medium leading-relaxed">{helper}</span>}
+      </div>
+      <div className="shrink-0 flex items-center justify-end">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function SegmentedControl<T extends string | number>({
+  options,
+  value,
+  onChange,
+  suffix = '',
+  format,
+}: {
+  options: (T | { label: string; value: T })[];
+  value: T;
+  onChange: (val: T) => void;
+  suffix?: string;
+  format?: (val: T) => string;
+}) {
+  return (
+    <div className="flex items-center p-1 rounded-xl bg-black/40 border border-white/5 backdrop-blur-md">
+      {options.map((opt) => {
+        const val = typeof opt === 'object' ? opt.value : opt;
+        const label = typeof opt === 'object' ? opt.label : format ? format(val) : `${val}${suffix}`;
+        const active = value === val;
+        return (
+          <button
+            key={String(val)}
+            type="button"
+            onClick={() => onChange(val)}
+            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
+              active
+                ? 'bg-emerald-600 text-white shadow-[0_2px_10px_rgba(5,150,105,0.3)]'
+                : 'text-white/60 hover:text-white hover:bg-white/5'
+            }`}
+          >
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function Stepper({ min, max, value, step = 1, suffix = '', onChange }: { min: number; max: number; value: number; step?: number; suffix?: string; onChange: (v: number) => void }) {
+  return (
+    <div className="flex items-center gap-2 p-1 rounded-xl bg-black/40 border border-white/5 backdrop-blur-md">
+      <button
+        type="button"
+        disabled={value <= min}
+        onClick={() => onChange(Math.max(min, value - step))}
+        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+      >
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M20 12H4" /></svg>
+      </button>
+      <div className="flex items-center justify-center min-w-[2.5rem] px-1">
+        <span className="text-sm font-bold text-white whitespace-nowrap">{value}{suffix}</span>
+      </div>
+      <button
+        type="button"
+        disabled={value >= max}
+        onClick={() => onChange(Math.min(max, value + step))}
+        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-white/70 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+      >
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+      </button>
+    </div>
+  );
+}
+
+function Toggle({ checked, onChange, disabled }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
+      className={`relative w-12 h-6 rounded-full transition-all duration-300 ${
+        disabled ? 'opacity-30 cursor-not-allowed' : ''
+      } ${
+        checked
+          ? 'bg-emerald-600'
+          : 'bg-white/10'
+      }`}
+    >
+      <div
+        className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all duration-300 ${
+          checked ? 'left-7 shadow-sm' : 'left-1'
+        }`}
+      />
+    </button>
+  );
+}
