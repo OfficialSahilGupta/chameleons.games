@@ -268,7 +268,7 @@ export default function DiscussionPhase({
                     currentUsername={user?.username}
                     currentUserId={currentUserId}
                     disabled={false} // girgits can always type in girgit chat
-                    eventNamePrefix="ghost"
+                    eventNamePrefix="girgit"
                   />
                 )}
               </div>

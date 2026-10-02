@@ -350,7 +350,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
       {/* Floating Chat FAB */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4">
         {isChatOpen && (
-          <div className="w-[340px] h-[450px] rounded-2xl border border-girgit-border bg-girgit-bg/95 backdrop-blur-xl overflow-hidden shadow-2xl flex flex-col animate-in slide-in-from-bottom-5">
+          <div className="w-[95vw] md:w-[480px] h-[80vh] md:h-[700px] max-h-[85vh] rounded-3xl border border-girgit-border bg-girgit-bg/95 backdrop-blur-xl overflow-hidden shadow-2xl flex flex-col animate-in slide-in-from-bottom-5 origin-bottom-right">
               <div className="flex-1 flex flex-col h-full w-full relative">
                 <div className="absolute top-2 right-2 z-10">
                   <button onClick={() => setIsChatOpen(false)} className="w-8 h-8 rounded-lg bg-black/40 flex items-center justify-center text-white/50 hover:text-white transition-colors border border-white/10 hover:border-white/20">

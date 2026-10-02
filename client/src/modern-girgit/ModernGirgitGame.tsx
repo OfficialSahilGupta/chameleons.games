@@ -18,6 +18,7 @@ import EliminationPhase from './phases/EliminationPhase';
 import GameOverPhase from './phases/GameOverPhase';
 import GirgitScoreboard from './components/GirgitScoreboard';
 import UserMenu from '../components/UserMenu';
+import FloatingChat from '../components/FloatingChat';
 
 function MyWordChip({ word, isGirgit }: { word?: string, isGirgit?: boolean }) {
   if (!word) return null;
@@ -275,7 +276,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
 
           <GirgitScoreboard
             players={gameState.players}
-            girgitIds={gameState.girgitIds}
+            girgitIds={reveal?.girgitIds?.length ? reveal.girgitIds : gameState.girgitIds}
             currentUserId={currentUserId}
             scoreDeltas={scoreDeltas}
             showDeltas={showDeltas}
@@ -284,6 +285,28 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
         </div>
       )}
     </div>
+
+    {/* ── GIRGIT CHAT ── */}
+    {reveal?.girgitIds && reveal.girgitIds.length > 1 && reveal.girgitIds.includes(currentUserId) && (
+      <FloatingChat
+        socket={socket}
+        code={code}
+        currentUserId={currentUserId}
+        currentUsername={user?.username}
+        players={gameState.players.map((p: any) => p.username)}
+        eventNamePrefix="girgit"
+        title="Girgit Comms"
+        className="bottom-[88px] right-4 md:bottom-[104px] md:right-8"
+        buttonClassName="bg-girgit-accent hover:bg-[#A68CFF] shadow-[0_0_20px_var(--girgit-accent-glow)]"
+        badgeClassName="bg-red-500 border-girgit-bg"
+        icon={
+          <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-girgit-bg" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2C8.5 2 5 4.5 4 8c-1 3.5 1 7 4 9v3l4-2 4 2v-3c3-2 5-5.5 4-9-1-3.5-4.5-6-8-6z"/>
+            <circle cx="12" cy="10" r="2" fill="currentColor"/>
+          </svg>
+        }
+      />
+    )}
   </div>
   );
 }

@@ -560,7 +560,7 @@ io.on('connection', (socket) => {
   // GHOST CHAT EVENTS
   socket.on('ghost:history', async ({ code }, callback) => {
     try {
-      const history = await chatService.getHistory(code, true);
+      const history = await chatService.getHistory(code, 'ghost');
       if (callback) callback({ success: true, history: history.reverse() });
     } catch (err) {
       if (callback) callback({ success: false, message: err.message });
@@ -578,6 +578,34 @@ io.on('connection', (socket) => {
   });
 
   socket.on('ghost:react', async ({ code, messageId, emoji }, callback) => {
+    try {
+      await chatService.toggleReaction(code, messageId, socket.user.id, emoji);
+      if (callback) callback({ success: true });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  // GIRGIT CHAT EVENTS
+  socket.on('girgit:history', async ({ code }, callback) => {
+    try {
+      const history = await chatService.getHistory(code, 'girgit');
+      if (callback) callback({ success: true, history: history.reverse() });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  socket.on('girgit:send', async ({ code, text, replyTo }, callback) => {
+    try {
+      await chatService.addMessage(code, socket.user.id, socket.user.username, text, 'girgit', replyTo);
+      if (callback) callback({ success: true });
+    } catch (err) {
+      if (callback) callback({ success: false, message: err.message });
+    }
+  });
+
+  socket.on('girgit:react', async ({ code, messageId, emoji }, callback) => {
     try {
       await chatService.toggleReaction(code, messageId, socket.user.id, emoji);
       if (callback) callback({ success: true });

@@ -75,9 +75,16 @@ export default function ClueTurnsPhase({
       });
     }
     
+    // Build the current round board
+    const currentRoundClues = state.clueOrder.map((userId: string) => {
+      const submittedClue = state.clues?.find((c: any) => c.userId === userId);
+      if (submittedClue) return submittedClue;
+      return { userId, text: null }; // null means not submitted yet
+    });
+
     rounds.push({
       roundNumber: state.currentRoundNumber,
-      clues: state.clues || [],
+      clues: currentRoundClues,
       eliminatedId: null
     });
     
@@ -130,6 +137,8 @@ export default function ClueTurnsPhase({
                 const ava = getAvatarUrl(p?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p?.username ?? cIdx}`;
                 const isSystemClue = clue.text === '*time ran out*' || clue.text === '*offline*';
                 
+                const isOtherGirgit = reveal?.isGirgit && reveal.girgitIds?.includes(clue.userId);
+                
                 return (
                   <div 
                     key={`clue-${rIdx}-${cIdx}`} 
@@ -138,23 +147,38 @@ export default function ClueTurnsPhase({
                         ? 'opacity-40 grayscale border-white/5 bg-white/[0.01]' 
                         : isMe 
                           ? 'border-girgit-accent bg-girgit-surface-2/40' 
-                          : 'border-white/10 bg-white/[0.03]'
+                          : isOtherGirgit
+                            ? 'border-girgit-accent/30 bg-girgit-accent/5'
+                            : 'border-white/10 bg-white/[0.03]'
                     }`}
                   >
                     <div className="relative shrink-0">
-                      <img src={ava} className="w-10 h-10 rounded-full" alt="" />
+                      <img src={ava} className={`w-10 h-10 rounded-full ${isOtherGirgit ? 'ring-2 ring-girgit-accent/50' : ''}`} alt="" />
                       {isEliminated && (
                         <div className="absolute -bottom-1 -right-1 bg-black rounded-full p-0.5 text-xs">👻</div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-baseline justify-between mb-1">
-                        <span className={`text-xs font-semibold ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
+                      <div className="flex items-center gap-1.5 mb-1">
+                        <span className={`text-xs font-semibold ${isMe ? 'text-girgit-accent' : isOtherGirgit ? 'text-girgit-accent/80' : 'text-white/60'}`}>
                           {isMe ? 'You' : p?.username || 'Unknown'}
                         </span>
+                        {(isMe || isOtherGirgit) && (
+                          <svg className="w-3 h-3 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                          </svg>
+                        )}
                       </div>
-                      <div className={`text-sm sm:text-base font-bold break-words ${isSystemClue ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
-                        {isSystemClue ? (clue.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') : clue.text}
+                      <div className={`text-sm sm:text-base font-bold break-words ${isSystemClue || clue.text === null ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
+                        {isSystemClue 
+                          ? (clue.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') 
+                          : clue.text === null
+                            ? (state.currentClueTurnUserId === clue.userId ? (
+                                <span className="flex items-center gap-1 animate-pulse">
+                                  Thinking<span className="flex space-x-0.5"><span className="w-1 h-1 bg-white/30 rounded-full"></span><span className="w-1 h-1 bg-white/30 rounded-full"></span><span className="w-1 h-1 bg-white/30 rounded-full"></span></span>
+                                </span>
+                              ) : 'Waiting...')
+                            : clue.text}
                       </div>
                     </div>
                   </div>

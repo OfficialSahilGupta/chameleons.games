@@ -28,11 +28,12 @@ interface ChatPanelProps {
   currentUsername?: string;
   currentUserId?: string;
   eventNamePrefix?: string;
+  title?: string;
 }
 
 const COMMON_EMOJIS = ['👍', '😂', '🔥', '👀', '💯'];
 
-export default function ChatPanel({ socket, code, disabled = false, players = [], currentUsername = '', currentUserId = '' , eventNamePrefix = 'chat'}: ChatPanelProps) {
+export default function ChatPanel({ socket, code, disabled = false, players = [], currentUsername = '', currentUserId = '' , eventNamePrefix = 'chat', title}: ChatPanelProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [inputText, setInputText] = useState('');
   const [replyTo, setReplyTo] = useState<ChatMessage | null>(null);
@@ -187,7 +188,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
       <div className="bg-[var(--chat-input-bg-light,theme(colors.slate.100))] dark:bg-[var(--chat-input-bg-dark,rgba(15,23,42,0.8))] p-3 md:p-4 border-b border-[var(--chat-border,theme(colors.slate.200))] dark:border-[var(--chat-border,theme(colors.slate.700))] shrink-0 flex items-center justify-between shadow-md z-20">
         <h3 className="font-black text-[var(--chat-text,theme(colors.slate.700))] dark:text-[var(--chat-text,theme(colors.gray.300))] text-sm tracking-widest uppercase flex items-center gap-2">
           <svg className="w-4 h-4 text-[var(--chat-accent,theme(colors.indigo.400))]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-          Room Comms
+          {title || 'Room Comms'}
         </h3>
       </div>
       

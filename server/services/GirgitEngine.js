@@ -542,9 +542,14 @@ class GirgitEngine {
         this.broadcastState(roomCode, game);
       }
       
-      const isBlind = game.settings.girgitAwareness === 'blind';
       const isGirgit = game.girgitIds.includes(userId);
-      const renderAsGirgit = isBlind ? false : isGirgit;
+      let renderAsGirgit = isGirgit;
+      if (game.settings.girgitsKnowEachOther !== undefined) {
+        renderAsGirgit = isGirgit && game.settings.girgitsKnowEachOther;
+      } else {
+        const isBlind = game.settings.girgitAwareness === 'blind';
+        renderAsGirgit = isBlind ? false : isGirgit;
+      }
       
       this.io.to(socketId).emit('girgit:word_reveal', {
         category: game.category,

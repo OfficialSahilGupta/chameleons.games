@@ -18,15 +18,18 @@ class ChatService {
     return text.replace(PROFANITY_REGEX, '***');
   }
 
-  async getHistory(roomCode, isGhost = false) {
+  async getHistory(roomCode, chatType = 'chat') {
     const room = await Room.findOne({ code: roomCode });
     if (!room) return [];
     
     const query = { roomId: room._id };
-    if (isGhost) {
+    if (chatType === 'ghost') {
       query.type = 'ghost';
+    } else if (chatType === 'girgit') {
+      query.type = 'girgit';
     } else {
-      query.type = { $ne: 'ghost' };
+      // Normal chat excludes ghost and girgit messages
+      query.type = { $nin: ['ghost', 'girgit'] };
     }
     
     return ChatMessage.find(query)
@@ -70,7 +73,11 @@ class ChatService {
     
     // Broadcast message to room
     if (this.io) {
-      this.io.to(`room:${roomCode}`).emit(type === 'ghost' ? 'ghost:message' : 'chat:message', {
+      let eventName = 'chat:message';
+      if (type === 'ghost') eventName = 'ghost:message';
+      if (type === 'girgit') eventName = 'girgit:message';
+
+      this.io.to(`room:${roomCode}`).emit(eventName, {
         _id: msg._id,
         roomCode,
         userId,
@@ -117,7 +124,11 @@ class ChatService {
     await msg.save();
 
     if (this.io) {
-      this.io.to(`room:${roomCode}`).emit(msg.type === 'ghost' ? 'ghost:reactionUpdated' : 'chat:reactionUpdated', {
+      let eventName = 'chat:reactionUpdated';
+      if (msg.type === 'ghost') eventName = 'ghost:reactionUpdated';
+      if (msg.type === 'girgit') eventName = 'girgit:reactionUpdated';
+
+      this.io.to(`room:${roomCode}`).emit(eventName, {
         _id: msg._id,
         messageId: msg._id,
         roomCode,
