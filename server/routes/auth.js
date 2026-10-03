@@ -4,6 +4,13 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 
+const getRandomAvatar = () => {
+    const gender = Math.random() > 0.5 ? 'male' : 'female';
+    const num = Math.floor(Math.random() * 20) + 1;
+    return `/avatars/${gender}/${num}.webp`;
+};
+
+
 const generateToken = (user) => {
   return jwt.sign(
     { id: user._id, username: user.username, isGuest: user.isGuest },
@@ -24,7 +31,7 @@ router.post('/guest', async (req, res) => {
 
     const guestUser = new User({
       username,
-      avatarUrl: avatarUrl || `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`,
+      avatarUrl: avatarUrl || getRandomAvatar(),
       isGuest: true,
       cookieConsent: cookieConsent || { necessary: true, analytics: false, timestamp: new Date() }
     });
@@ -72,7 +79,7 @@ router.post('/register', async (req, res) => {
       username,
       passwordHash,
       isGuest: false,
-      avatarUrl: `https://api.dicebear.com/7.x/avataaars/svg?seed=${username}`,
+      avatarUrl: getRandomAvatar(),
       cookieConsent: cookieConsent || { necessary: true, analytics: false, timestamp: new Date() }
     });
 

@@ -87,7 +87,7 @@ export default function Lobby() {
     const seed = Math.random().toString(36).substring(7);
     socket.emit('user:updateAvatar', { seed }, (response: any) => {
       if (response.success) {
-        useAuthStore.getState().setAuth(token, { ...user, avatarUrl: response.avatarUrl });
+        useAuthStore.getState().updateUser({ avatarUrl: response.avatarUrl });
       }
     });
   };

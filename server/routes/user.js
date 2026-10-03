@@ -120,9 +120,6 @@ router.put('/username', authMiddleware, async (req, res) => {
     if (!user) return res.status(404).json({ message: 'User not found' });
 
     user.username = newUsername;
-    if (user.isGuest) {
-      user.avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${newUsername}`;
-    }
     await user.save();
 
     const jwt = require('jsonwebtoken');

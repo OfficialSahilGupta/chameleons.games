@@ -725,7 +725,9 @@ io.on('connection', (socket) => {
       const User = require('./models/User');
       const user = await User.findById(socket.user.id);
       if (user) {
-        user.avatarUrl = `https://api.dicebear.com/7.x/avataaars/svg?seed=${seed}`;
+        const gender = Math.random() > 0.5 ? 'male' : 'female';
+        const num = Math.floor(Math.random() * 20) + 1;
+        user.avatarUrl = `/avatars/${gender}/${num}.webp`;
         await user.save();
         
         // Update room state if they are in a room
