@@ -203,13 +203,26 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
           ═══════════════════════════════════ */}
           <div className="flex-1 flex flex-col items-center justify-start px-6 sm:px-10 py-10 gap-7">
 
-            {/* Eyebrow */}
-            <p className="text-[10px] font-black tracking-[0.55em] uppercase" style={{ color: `${V.c2}80`, animation: 'go-sub 0.5s 0.1s both' }}>
-              Modern Girgit · Game Over
-            </p>
+            {/* ── GIRGIT SPOTLIGHT (center stage) ── */}
+            {girgitsWon && spotlightPlayers.length > 0 && (
+              <div
+                className="flex flex-wrap items-end justify-center gap-8 mt-2"
+                style={{ animation: 'go-sub 0.5s 0.2s both' }}
+              >
+                {spotlightPlayers.map((p, i) => (
+                  <SpotlightAvatar
+                    key={p.id}
+                    p={p}
+                    delay={0.2 + i * 0.15}
+                    // First winner (clue guess) gets the large spotlight; others get smaller
+                    size={isClueGuessWin ? (p.id === state.winnerClueUserId ? 'lg' : 'sm') : (spotlightPlayers.length === 1 ? 'lg' : 'sm')}
+                  />
+                ))}
+              </div>
+            )}
 
             {/* Win title */}
-            <div className="text-center" style={{ animation: 'go-title 0.8s 0.3s cubic-bezier(0.16,1,0.3,1) both' }}>
+            <div className="text-center" style={{ animation: 'go-title 0.8s 0.4s cubic-bezier(0.16,1,0.3,1) both' }}>
               <h1
                 className="font-black tracking-tight leading-none"
                 style={{
@@ -260,24 +273,6 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
                 Secret word: <span className="font-black" style={{ color: V.c2 }}>"{state.secretWord}"</span>
               </p>
             ) : null}
-
-            {/* ── GIRGIT SPOTLIGHT (center stage) ── */}
-            {girgitsWon && spotlightPlayers.length > 0 && (
-              <div
-                className="flex flex-wrap items-end justify-center gap-8 mt-2"
-                style={{ animation: 'go-sub 0.5s 1s both' }}
-              >
-                {spotlightPlayers.map((p, i) => (
-                  <SpotlightAvatar
-                    key={p.id}
-                    p={p}
-                    delay={0.8 + i * 0.15}
-                    // First winner (clue guess) gets the large spotlight; others get smaller
-                    size={isClueGuessWin ? (p.id === state.winnerClueUserId ? 'lg' : 'sm') : (spotlightPlayers.length === 1 ? 'lg' : 'sm')}
-                  />
-                ))}
-              </div>
-            )}
 
             {/* Play Again */}
             {canControlGame && (
