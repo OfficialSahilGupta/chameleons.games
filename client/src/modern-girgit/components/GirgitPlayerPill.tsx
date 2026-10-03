@@ -2,7 +2,7 @@
  * GirgitPlayerPill.tsx — Compact avatar + name pill used across all Girgit phases.
  * Shows online status, role badge (if revealed), and score.
  */
-import { getAvatarUrl } from '../../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
 
 interface Props {
   player: {
@@ -35,7 +35,7 @@ export default function GirgitPlayerPill({
 }: Props) {
   const avatarSrc =
     getAvatarUrl(player.avatarUrl) ||
-    `https://api.dicebear.com/7.x/avataaars/svg?seed=${player.username}`;
+    getDefaultAvatarUrl(player.username);
 
   return (
     <div

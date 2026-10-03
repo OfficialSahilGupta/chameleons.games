@@ -137,22 +137,32 @@ export function useGirgitGame(
       setMyReveal(reveal);
     };
 
-    const handleVoteSubmitted = ({ userId, votes }: { userId: string; votes: GirgitVote[] }) => {
-      if (userId === userId) {
+    const handleVoteSubmitted = ({ userId: payloadUserId, votes }: { userId: string; votes: GirgitVote[] }) => {
+      setGameState(prev => {
+        if (!prev) return prev;
+        return { ...prev, votes };
+      });
+      if (payloadUserId === userId) {
         // Update myVote if server echoes our own vote
         const myVoteData = votes.find((v) => v.voterId === userId);
         if (myVoteData) setMyVote(myVoteData.votedForId);
       }
     };
 
+    const handleRefreshRoles = () => {
+      socket.emit('game:requestState', { code });
+    };
+
     socket.on('girgit:state', handleState);
     socket.on('girgit:word_reveal', handleWordReveal);
     socket.on('girgit:vote_submitted', handleVoteSubmitted);
+    socket.on('girgit:refresh_roles', handleRefreshRoles);
 
     return () => {
       socket.off('girgit:state', handleState);
       socket.off('girgit:word_reveal', handleWordReveal);
       socket.off('girgit:vote_submitted', handleVoteSubmitted);
+      socket.off('girgit:refresh_roles', handleRefreshRoles);
     };
   }, [socket, code, startTimer, resetRoundState, userId]);
 

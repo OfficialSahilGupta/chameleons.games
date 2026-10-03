@@ -153,6 +153,7 @@ class GirgitEngine {
     game.deadlineTs = Date.now() + duration;
     
     this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
+    this.io.to(`room:${roomCode}`).emit('girgit:refresh_roles');
     
     if (game.timerTimeout) clearTimeout(game.timerTimeout);
     game.timerTimeout = setTimeout(() => {
@@ -360,7 +361,9 @@ class GirgitEngine {
 
     const voteCounts = {};
     game.votes.forEach(v => {
-      voteCounts[v.votedForId] = (voteCounts[v.votedForId] || 0) + 1;
+      if (v.votedForId !== 'skip') {
+        voteCounts[v.votedForId] = (voteCounts[v.votedForId] || 0) + 1;
+      }
     });
 
     let maxVotes = 0;
@@ -523,6 +526,18 @@ class GirgitEngine {
         if (p.username !== rp.userId.username) { p.username = rp.userId.username; changed = true; }
         if (p.avatarUrl !== rp.userId.avatarUrl) { p.avatarUrl = rp.userId.avatarUrl; changed = true; }
         if (rp.isConnected !== undefined && p.isOnline !== rp.isConnected) { p.isOnline = rp.isConnected; changed = true; }
+        if (rp.isSpectator !== undefined && p.isSpectator !== rp.isSpectator) { p.isSpectator = rp.isSpectator; changed = true; }
+      } else if (rp.isSpectator) {
+        // New spectator joined mid-game
+        game.players.push({
+          id: rp.userId._id.toString(),
+          username: rp.userId.username,
+          avatarUrl: rp.userId.avatarUrl,
+          score: 0,
+          isOnline: rp.isConnected !== false,
+          isSpectator: true,
+        });
+        changed = true;
       }
     });
     if (changed) this.broadcastState(roomCode, game);
@@ -554,9 +569,9 @@ class GirgitEngine {
       this.io.to(socketId).emit('girgit:word_reveal', {
         category: game.category,
         boardWords: game.boardWords,
-        isGirgit: renderAsGirgit,
+        isGirgit: isGirgit,
         word: isGirgit ? game.girgitWord : (player.isSpectator ? null : game.secretWord),
-        girgitIds: renderAsGirgit ? game.girgitIds : [],
+        girgitIds: renderAsGirgit ? game.girgitIds : (isGirgit ? [userId] : []),
       });
     }
   }

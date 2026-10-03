@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PageLayout from '../components/PageLayout';
 import { useAuthStore } from '../store/authStore';
-import { getAvatarUrl } from '../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../utils/avatar';
 
 export default function Profile() {
   const { user, token, updateUser } = useAuthStore();
@@ -59,7 +59,7 @@ export default function Profile() {
       const blob = await compressImage(rawFile, 400, 400, 0.6);
 
       const formData = new FormData();
-      formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".jpg");
+      formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".webp");
       
       const base = import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`;
       const res = await fetch(`${base}/api/user/avatar`, { credentials: 'include', 
@@ -211,7 +211,7 @@ export default function Profile() {
                     onClick={() => !isGuest && fileInputRef.current?.click()}
                   >
                     <div className="w-full h-full rounded-full overflow-hidden relative">
-                      <img src={getAvatarUrl(user.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${user.username}&backgroundColor=e2e8f0`} alt={user.username} className="w-full h-full object-cover" />
+                      <img src={getAvatarUrl(user.avatarUrl) || getDefaultAvatarUrl(user.username)} alt={user.username} className="w-full h-full object-cover" />
                       {!isGuest && (
                         <div className="absolute inset-0 bg-slate-200/80 dark:bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
                           <span className="text-xs font-bold text-slate-900 dark:text-white uppercase">Change</span>
@@ -347,7 +347,7 @@ export default function Profile() {
                         {requests.map((req, i) => (
                           <div key={i} className="flex items-center justify-between p-2.5 rounded-xl bg-white/60 dark:bg-slate-800 border border-indigo-500/20">
                             <div className="flex items-center gap-3">
-                              <img src={getAvatarUrl(req.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${req.username}`} className="w-8 h-8 rounded-full" alt={req.username} />
+                              <img src={getAvatarUrl(req.avatarUrl) || getDefaultAvatarUrl(req.username)} className="w-8 h-8 rounded-full" alt={req.username} />
                               <div className="font-bold text-sm text-slate-900 dark:text-white truncate max-w-[80px]">{req.username}</div>
                             </div>
                             <div className="flex gap-1.5 shrink-0">
@@ -373,7 +373,7 @@ export default function Profile() {
                       ) : (
                         friends.map((friend, i) => (
                           <div key={i} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-white/5 hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors group">
-                            <img src={getAvatarUrl(friend.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${friend.username}`} className="w-8 h-8 rounded-full" alt={friend.username} />
+                            <img src={getAvatarUrl(friend.avatarUrl) || getDefaultAvatarUrl(friend.username)} className="w-8 h-8 rounded-full" alt={friend.username} />
                             <div className="font-bold text-sm text-slate-900 dark:text-white truncate flex-1">{friend.username}</div>
                             <button
                               onClick={() => setFriendToRemove(friend)}

@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { getDefaultAvatarUrl } from "../utils/avatar";
+
 import { useAuthStore } from '../store/authStore';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
@@ -332,7 +334,7 @@ export default function Login() {
             <p className="text-slate-500 text-[10px] font-bold tracking-widest uppercase mb-4">Trusted by 10,000+ Agents</p>
             <div className="flex -space-x-3 mb-6">
               {[1, 2, 3, 4, 5].map((i) => (
-                <img key={i} src={`https://api.dicebear.com/7.x/avataaars/svg?seed=agent${i}&backgroundColor=1e293b`} alt="player" className="w-10 h-10 rounded-full border-2 border-slate-900 bg-slate-800" />
+                <img key={i} src={`${getDefaultAvatarUrl("agent" + i)}`} alt="player" className="w-10 h-10 rounded-full border-2 border-slate-900 bg-slate-800" />
               ))}
             </div>
             

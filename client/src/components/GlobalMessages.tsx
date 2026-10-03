@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { useUIStore } from '../store/uiStore';
 import { getDMSocket } from '../store/socketStore';
-import { getAvatarUrl } from '../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../utils/avatar';
 
 interface Friend { _id: string; username: string; avatarUrl?: string; }
 interface Reaction { emoji: string; userId: string; }
@@ -254,7 +254,7 @@ export default function GlobalMessages() {
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
               </button>
               <div className="relative">
-                <img src={getAvatarUrl(activeFriend.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${activeFriend.username}`} className="w-9 h-9 rounded-full ring-2 ring-green-500/30" alt="" />
+                <img src={getAvatarUrl(activeFriend.avatarUrl) || getDefaultAvatarUrl(activeFriend.username)} className="w-9 h-9 rounded-full ring-2 ring-green-500/30" alt="" />
                 <span className={`absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-white dark:ring-slate-900 ${isFriendOnline ? 'bg-green-400' : 'bg-slate-400'}`} />
               </div>
               <div className="flex-1 min-w-0">
@@ -300,7 +300,7 @@ export default function GlobalMessages() {
                     return (
                       <button key={f._id} onClick={() => setActiveFriend(f)} className="w-full flex items-center gap-3 p-3 rounded-2xl hover:bg-indigo-50 dark:hover:bg-indigo-500/5 active:scale-[0.98] transition-all text-left group">
                         <div className="relative shrink-0">
-                          <img src={getAvatarUrl(f.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${f.username}`} className="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800" alt={f.username} />
+                          <img src={getAvatarUrl(f.avatarUrl) || getDefaultAvatarUrl(f.username)} className="w-11 h-11 rounded-full bg-slate-100 dark:bg-slate-800" alt={f.username} />
                           <span className={`absolute bottom-0 right-0 w-3 h-3 rounded-full ring-2 ring-white dark:ring-slate-900 ${isOnline ? 'bg-green-400' : 'bg-slate-400 dark:bg-slate-600'}`} />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -318,7 +318,7 @@ export default function GlobalMessages() {
             <div className="flex flex-col px-3 py-4 gap-1 min-h-full justify-end">
               {messages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-3 my-auto">
-                  <img src={getAvatarUrl(activeFriend.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${activeFriend.username}`} className="w-16 h-16 rounded-full ring-4 ring-indigo-500/20" alt="" />
+                  <img src={getAvatarUrl(activeFriend.avatarUrl) || getDefaultAvatarUrl(activeFriend.username)} className="w-16 h-16 rounded-full ring-4 ring-indigo-500/20" alt="" />
                   <div className="text-center">
                     <p className="font-bold text-slate-800 dark:text-white">{activeFriend.username}</p>
                     <p className="text-xs text-slate-400 mt-1">Say hello to start the conversation 👋</p>
@@ -346,7 +346,7 @@ export default function GlobalMessages() {
                           {!isMine && (
                             <div className="w-6 h-6 shrink-0 mb-0.5">
                               {isLast && (
-                                <img src={getAvatarUrl(activeFriend.avatarUrl) || `https://api.dicebear.com/7.x/notionists/svg?seed=${activeFriend.username}`} className="w-6 h-6 rounded-full" alt="" />
+                                <img src={getAvatarUrl(activeFriend.avatarUrl) || getDefaultAvatarUrl(activeFriend.username)} className="w-6 h-6 rounded-full" alt="" />
                               )}
                             </div>
                           )}

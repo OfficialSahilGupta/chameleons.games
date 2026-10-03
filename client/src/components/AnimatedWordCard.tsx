@@ -1,5 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { getDefaultAvatarUrl } from "../utils/avatar";
+
 import confetti from 'canvas-confetti';
 import { getWordAsset } from '../utils/assetMap';
 
@@ -83,7 +85,7 @@ const fetchImageForWord = async (word: string, category: string): Promise<string
 
   // If Wikipedia absolutely fails to find any picture, use a beautiful abstract generative mesh based on the word
   // This guarantees NO repeated placeholder icons (like the grey bird) ever appear.
-  const fallback = `https://api.dicebear.com/7.x/shapes/svg?seed=${encodeURIComponent(word + category)}&backgroundColor=0a5b83,1c799f,69d2e7,f1f4f8`;
+  const fallback = getDefaultAvatarUrl(encodeURIComponent(word + category));
   imageCache[word] = fallback;
   return fallback;
 };

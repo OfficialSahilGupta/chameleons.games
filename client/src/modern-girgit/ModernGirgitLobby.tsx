@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Socket } from 'socket.io-client';
-import { getAvatarUrl } from '../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../utils/avatar';
 import ChatPanel from '../components/ChatPanel';
 import UserMenu from '../components/UserMenu';
 
@@ -169,7 +169,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                         <div className={`relative p-[2px] rounded-full ${p.isConnected ? 'bg-gradient-to-br from-girgit-muted to-girgit-accent' : 'bg-red-500/30'} shadow-[0_0_15px_var(--girgit-accent-glow)] transition-transform duration-300 group-hover:scale-110`}>
                           <div className="bg-girgit-bg rounded-full p-0.5">
                             <img
-                              src={getAvatarUrl(p.userId.avatarUrl) || `https://api.dicebear.com/7.x/micah/svg?seed=${p.userId.username}&backgroundColor=transparent`}
+                              src={getAvatarUrl(p.userId.avatarUrl) || getDefaultAvatarUrl(p.userId.username)}
                               alt="avatar"
                               className={`w-16 h-16 rounded-full object-cover ${!p.isConnected && 'grayscale opacity-50'}`}
                             />
@@ -262,7 +262,7 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
                   {spectators.map((p: any) => (
                     <div key={p.userId._id} className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/10 backdrop-blur-sm shadow-sm hover:bg-white/[0.06] transition-colors">
                       <div className="bg-black/50 rounded-full p-[1px]">
-                        <img src={getAvatarUrl(p.userId.avatarUrl) || `https://api.dicebear.com/7.x/micah/svg?seed=${p.userId.username}&backgroundColor=transparent`} alt="avatar" className="w-6 h-6 rounded-full opacity-80" />
+                        <img src={getAvatarUrl(p.userId.avatarUrl) || getDefaultAvatarUrl(p.userId.username)} alt="avatar" className="w-6 h-6 rounded-full opacity-80" />
                       </div>
                       <span className="text-[10px] font-black tracking-widest uppercase text-white/70">{p.userId.username}</span>
                       {isHost && (

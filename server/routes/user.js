@@ -54,7 +54,7 @@ router.put('/avatar-url', authMiddleware, async (req, res) => {
     }
     
     // basic validation to ensure it's a dicebear url or something safe
-    if (!avatarUrl.startsWith('https://api.dicebear.com/')) {
+    if (!avatarUrl.startsWith('https://api.dicebear.com/') && !avatarUrl.startsWith('/avatars/')) {
       return res.status(400).json({ message: 'Invalid avatar URL' });
     }
     

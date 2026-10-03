@@ -1,12 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { getAvatarUrl, getDefaultAvatarUrl } from "../utils/avatar";
+
 import { useAuthStore } from '../store/authStore';
 import UserProfileModal from './UserProfileModal';
 import AvatarSelectionModal from './AvatarSelectionModal';
 import { useNavigate } from 'react-router-dom';
 
 export default function UserMenu() {
-  const { user, token, setAuth, logout } = useAuthStore();
+  const { user, token, setAuth, updateUser, logout } = useAuthStore();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isEditNameOpen, setIsEditNameOpen] = useState(false);
@@ -29,32 +31,25 @@ export default function UserMenu() {
 
   if (!user) return null;
 
-  let displayAvatar = user.avatarUrl;
-  if (displayAvatar && !displayAvatar.startsWith('http')) {
-    displayAvatar = (import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + displayAvatar;
-  }
+  const displayAvatar = getAvatarUrl(user.avatarUrl) || getDefaultAvatarUrl(user.username);
 
 
   
   const handleAvatarSelect = async (url: string) => {
     setIsAvatarPickerOpen(false);
     try {
-      const imageRes = await fetch(url);
-      if (!imageRes.ok) throw new Error('Failed to fetch avatar image');
-      const blob = await imageRes.blob();
-      
-      const formData = new FormData();
-      formData.append('avatar', blob, 'avatar.svg');
-
-      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', {
+      const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar-url', {
         credentials: 'include',
-        method: 'POST',
-        headers: { 'Authorization': `Bearer ${token}` },
-        body: formData
+        method: 'PUT',
+        headers: { 
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ avatarUrl: url })
       });
       if (!res.ok) throw new Error('Update failed');
       const data = await res.json();
-      setAuth(data.avatarUrl ? { ...user, avatarUrl: data.avatarUrl } : user, token);
+      if (data.avatarUrl) updateUser({ avatarUrl: data.avatarUrl });
     } catch (err) {
       console.error('Avatar update error', err);
       alert('Failed to update avatar');

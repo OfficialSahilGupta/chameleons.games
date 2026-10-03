@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { getAvatarUrl } from '../../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
 import GirgitCountdownRing from '../components/GirgitCountdownRing';
 import type { GirgitPublicState, GirgitWordReveal } from '../../../shared/girgit';
 
@@ -30,7 +30,7 @@ export default function ClueTurnsPhase({
   const currentPlayer = state.players.find((p) => p.id === currentTurnId);
   const avatarSrc =
     getAvatarUrl(currentPlayer?.avatarUrl) ||
-    `https://api.dicebear.com/7.x/avataaars/svg?seed=${currentPlayer?.username ?? 'unknown'}`;
+    getDefaultAvatarUrl(currentPlayer?.username ?? 'unknown');
 
   const doneCount = state.clues.length;
   const totalCount = state.clueOrder.length;
@@ -134,33 +134,42 @@ export default function ClueTurnsPhase({
                 const isMe = clue.userId === currentUserId;
                 const isEliminated = eliminatedUserIds.has(clue.userId);
                 
-                const ava = getAvatarUrl(p?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p?.username ?? cIdx}`;
+                const ava = getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username ?? cIdx);
                 const isSystemClue = clue.text === '*time ran out*' || clue.text === '*offline*';
                 
                 const isOtherGirgit = reveal?.isGirgit && reveal.girgitIds?.includes(clue.userId);
                 
+                const isCurrentTurn = state.currentClueTurnUserId === clue.userId && round.roundNumber === state.currentRoundNumber;
+                
                 return (
                   <div 
                     key={`clue-${rIdx}-${cIdx}`} 
-                    className={`flex items-start gap-4 p-4 rounded-3xl border transition-all shadow-md hover:shadow-lg ${
+                    className={`flex items-start gap-4 p-4 rounded-3xl border transition-all shadow-md relative overflow-hidden ${
                       isEliminated 
                         ? 'opacity-40 grayscale border-white/5 bg-white/[0.01]' 
-                        : isMe 
-                          ? 'border-girgit-accent bg-girgit-surface-2/40' 
-                          : isOtherGirgit
-                            ? 'border-girgit-accent/30 bg-girgit-accent/5'
-                            : 'border-white/10 bg-white/[0.03]'
+                        : isCurrentTurn
+                          ? 'border-white bg-white/10 shadow-[0_0_30px_rgba(255,255,255,0.15)] ring-2 ring-white/50 scale-[1.02] z-10'
+                          : clue.text === null
+                            ? 'border-white/5 bg-white/[0.01] opacity-60'
+                            : isMe 
+                              ? 'border-girgit-accent bg-girgit-surface-2/40 hover:shadow-lg' 
+                              : isOtherGirgit
+                                ? 'border-girgit-accent/30 bg-girgit-accent/5 hover:shadow-lg'
+                                : 'border-white/10 bg-white/[0.03] hover:shadow-lg'
                     }`}
                   >
-                    <div className="relative shrink-0">
-                      <img src={ava} className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ${isOtherGirgit ? 'ring-2 ring-girgit-accent/50' : ''}`} alt="" />
+                    {isCurrentTurn && (
+                      <div className="absolute inset-0 bg-white/5 animate-pulse" />
+                    )}
+                    <div className="relative shrink-0 z-10">
+                      <img src={ava} className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ${isOtherGirgit ? 'ring-2 ring-girgit-accent/50' : ''} ${isCurrentTurn ? 'ring-2 ring-white shadow-[0_0_15px_rgba(255,255,255,0.5)]' : ''}`} alt="" />
                       {isEliminated && (
                         <div className="absolute -bottom-1 -right-1 bg-black rounded-full p-0.5 text-sm">👻</div>
                       )}
                     </div>
-                    <div className="flex-1 min-w-0 flex flex-col justify-center">
+                    <div className="flex-1 min-w-0 flex flex-col justify-center z-10">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className={`text-sm font-bold tracking-wide ${isMe ? 'text-girgit-accent' : isOtherGirgit ? 'text-girgit-accent/80' : 'text-white/60'}`}>
+                        <span className={`text-sm font-bold tracking-wide ${isMe ? 'text-girgit-accent' : isOtherGirgit ? 'text-girgit-accent/80' : isCurrentTurn ? 'text-white' : 'text-white/60'}`}>
                           {isMe ? 'You' : p?.username || 'Unknown'}
                         </span>
                         {(isMe || isOtherGirgit) && (
@@ -169,15 +178,23 @@ export default function ClueTurnsPhase({
                           </svg>
                         )}
                       </div>
-                      <div className={`text-base sm:text-lg font-black break-words leading-tight ${isSystemClue || clue.text === null ? 'italic text-white/30 text-sm' : 'text-white'}`}>
+                      <div className={`text-base sm:text-lg font-black break-words leading-tight ${isSystemClue || (clue.text === null && !isCurrentTurn) ? 'text-white/30 text-sm' : 'text-white'}`}>
                         {isSystemClue 
-                          ? (clue.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') 
+                          ? <span className="italic">{clue.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline'}</span>
                           : clue.text === null
-                            ? (state.currentClueTurnUserId === clue.userId ? (
-                                <span className="flex items-center gap-1 animate-pulse text-white/50">
-                                  Thinking<span className="flex space-x-0.5"><span className="w-1.5 h-1.5 bg-white/40 rounded-full"></span><span className="w-1.5 h-1.5 bg-white/40 rounded-full"></span><span className="w-1.5 h-1.5 bg-white/40 rounded-full"></span></span>
+                            ? (isCurrentTurn ? (
+                                <div className="flex items-center gap-2 mt-0.5">
+                                  <span className="flex items-center justify-center bg-white text-black px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-widest shadow-[0_0_10px_rgba(255,255,255,0.4)]">
+                                    <svg className="w-3 h-3 mr-1.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                    Writing
+                                  </span>
+                                </div>
+                              ) : (
+                                <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest italic opacity-60">
+                                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                  Waiting Turn
                                 </span>
-                              ) : 'Waiting...')
+                              ))
                             : clue.text}
                       </div>
                     </div>

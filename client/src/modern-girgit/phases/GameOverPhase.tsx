@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { getAvatarUrl } from '../../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
 import type { GirgitPublicState } from '../../../shared/girgit';
 
 interface Props {
@@ -123,7 +123,7 @@ export default function GameOverPhase({
               {sorted[1] && (
                 <div className="flex flex-col items-center gap-3 w-1/3 animate-[fade-up_0.6s_ease-out_0.2s_both]">
                   <img
-                    src={getAvatarUrl(sorted[1].avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${sorted[1].username}`}
+                    src={getAvatarUrl(sorted[1].avatarUrl) || getDefaultAvatarUrl(sorted[1].username)}
                     alt={sorted[1].username}
                     className="w-14 h-14 lg:w-16 lg:h-16 rounded-full border-4 shadow-lg ring-4 ring-black/20"
                     style={{ borderColor: 'var(--girgit-text-muted)' }}
@@ -145,7 +145,7 @@ export default function GameOverPhase({
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full animate-ping opacity-30" style={{ background: '#fbbf24' }}></div>
                   <img
-                    src={getAvatarUrl(winner?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${winner?.username}`}
+                    src={getAvatarUrl(winner?.avatarUrl) || getDefaultAvatarUrl(winner?.username)}
                     alt={winner?.username}
                     className="w-20 h-20 lg:w-24 lg:h-24 rounded-full border-4 relative z-10"
                     style={{ borderColor: '#fbbf24', boxShadow: '0 0 40px rgba(251,191,36,0.6)' }}
@@ -169,7 +169,7 @@ export default function GameOverPhase({
               {sorted[2] && (
                 <div className="flex flex-col items-center gap-3 w-1/3 animate-[fade-up_0.6s_ease-out_0.4s_both]">
                   <img
-                    src={getAvatarUrl(sorted[2].avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${sorted[2].username}`}
+                    src={getAvatarUrl(sorted[2].avatarUrl) || getDefaultAvatarUrl(sorted[2].username)}
                     alt={sorted[2].username}
                     className="w-12 h-12 lg:w-14 lg:h-14 rounded-full border-4 shadow-lg ring-4 ring-black/20"
                     style={{ borderColor: '#d97706' }}
@@ -211,7 +211,7 @@ export default function GameOverPhase({
                 const isSelf = p.id === currentUserId;
                 const isGirgit = state.girgitIds.includes(p.id);
                 const colors = medalColor(globalRank);
-                const ava = getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`;
+                const ava = getAvatarUrl(p.avatarUrl) || getDefaultAvatarUrl(p.username);
                 return (
                   <div
                     key={p.id}

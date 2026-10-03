@@ -46,7 +46,7 @@ export default function ProfileDashboard() {
       const blob = await compressImage(rawFile, 400, 400, 0.6); // Compress to max 400x400 with 60% quality
 
       const formData = new FormData();
-      formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".jpg");
+      formData.append('avatar', blob, rawFile.name.replace(/\.[^/.]+$/, "") + ".webp");
       const res = await fetch((import.meta.env.PROD ? '' : `http://${window.location.hostname}:4001`) + '/api/user/avatar', { credentials: 'include', 
         method: 'POST',
         headers: { 'Authorization': `Bearer ${token}` },

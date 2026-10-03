@@ -18,6 +18,7 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
   const readyPlayersCount = state?.readyPlayers?.length || 0;
   const totalEligible = state?.players.filter(p => !p.isSpectator).length || 0;
   
+  const isSpectator = state?.players.find(p => p.id === currentUserId)?.isSpectator ?? false;
   const isGirgit = reveal?.isGirgit ?? false;
   const word = reveal?.word || '???';
 
@@ -58,14 +59,16 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
           <p className="text-[10px] text-girgit-accent font-black tracking-[0.4em] uppercase mb-2">
             Category: {state?.category || 'Unknown'}
           </p>
-          <h1 className={`text-2xl sm:text-3xl font-black tracking-widest uppercase text-center drop-shadow-[0_0_15px_var(--girgit-accent-glow)] ${isGirgit ? 'text-girgit-accent' : 'text-white'}`}>
-            {isGirgit ? 'You are the Girgit' : 'You are an Agent'}
+          <h1 className={`text-2xl sm:text-3xl font-black tracking-widest uppercase text-center drop-shadow-[0_0_15px_var(--girgit-accent-glow)] ${isSpectator ? 'text-white/50' : isGirgit ? 'text-girgit-accent' : 'text-white'}`}>
+            {isSpectator ? 'You are Spectating' : isGirgit ? 'You are the Girgit' : 'You are an Agent'}
           </h1>
         </div>
 
         {/* Dynamic Illustration Container */}
         <div className="flex-1 w-full max-h-[300px] flex items-center justify-center my-6 relative drop-shadow-[0_10px_20px_rgba(0,0,0,0.5)]">
-          {isGirgit ? (
+          {isSpectator ? (
+            <ModernAgentIllustration className="w-full h-full max-w-[280px] opacity-40 grayscale" />
+          ) : isGirgit ? (
             <ModernGirgitIllustration className="w-full h-full max-w-[280px]" />
           ) : (
             <ModernAgentIllustration className="w-full h-full max-w-[280px]" />
@@ -73,32 +76,36 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
         </div>
 
         {/* Secret Word Display */}
-        <div className="flex flex-col items-center justify-center w-full bg-girgit-surface-2/20 border border-girgit-border rounded-2xl p-6 mb-8 backdrop-blur-md shadow-inner">
-          <p className="text-[10px] text-white/40 font-bold tracking-[0.3em] uppercase mb-2">
-            {isGirgit ? 'Your Word' : 'Secret Word'}
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight break-words text-center leading-tight">
-            {word}
-          </h2>
-          {isGirgit && reveal?.girgitIds && reveal.girgitIds.length > 1 && (
-            <p className="text-[10px] text-girgit-accent/80 font-bold uppercase tracking-widest text-center mt-4 border-t border-girgit-border pt-4 w-full">
-              Allies: {reveal.girgitIds.length - 1}
+        {!isSpectator && (
+          <div className="flex flex-col items-center justify-center w-full bg-girgit-surface-2/20 border border-girgit-border rounded-2xl p-6 mb-8 backdrop-blur-md shadow-inner">
+            <p className="text-[10px] text-white/40 font-bold tracking-[0.3em] uppercase mb-2">
+              {isGirgit ? 'Your Word' : 'Secret Word'}
             </p>
-          )}
-        </div>
+            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight break-words text-center leading-tight">
+              {word}
+            </h2>
+            {isGirgit && reveal?.girgitIds && reveal.girgitIds.length > 1 && (
+              <p className="text-[10px] text-girgit-accent/80 font-bold uppercase tracking-widest text-center mt-4 border-t border-girgit-border pt-4 w-full">
+                Allies: {reveal.girgitIds.length - 1}
+              </p>
+            )}
+          </div>
+        )}
 
         {/* Action Area */}
         <div className="flex flex-col items-center gap-4 w-full shrink-0">
           <button
             onClick={handleConfirm}
-            disabled={hasConfirmed}
+            disabled={hasConfirmed || isSpectator}
             className={`w-full py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all duration-300 ${
-              hasConfirmed
-                ? 'bg-girgit-surface-2 opacity-15 text-girgit-accent border border-girgit-border'
-                : 'bg-girgit-surface-2 text-white border border-girgit-accent hover:bg-girgit-accent hover:text-girgit-bg shadow-[0_0_15px_var(--girgit-accent-glow)] active:scale-[0.98]'
+              isSpectator
+                ? 'bg-transparent border border-white/10 text-white/30 cursor-not-allowed'
+                : hasConfirmed
+                  ? 'bg-girgit-surface-2 opacity-15 text-girgit-accent border border-girgit-border'
+                  : 'bg-girgit-surface-2 text-white border border-girgit-accent hover:bg-girgit-accent hover:text-girgit-bg shadow-[0_0_15px_var(--girgit-accent-glow)] active:scale-[0.98]'
             }`}
           >
-            {hasConfirmed ? 'Ready!' : 'Got it'}
+            {isSpectator ? 'Waiting for round to start...' : hasConfirmed ? 'Ready!' : 'Got it'}
           </button>
           
           <div className="flex items-center justify-between w-full px-2">

@@ -2,7 +2,7 @@
  * GirgitScoreboard.tsx — Live score sidebar for Modern Girgit.
  * Shows all players sorted by score, with delta animations on reveal.
  */
-import { getAvatarUrl } from '../../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
 
 const RoleIcon = ({ isGirgit }: { isGirgit: boolean }) => (
   isGirgit ? (
@@ -42,7 +42,10 @@ export default function GirgitScoreboard({
   showDeltas,
   phase,
 }: Props) {
-  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const activePlayers = players.filter(p => !p.isSpectator);
+  const spectators = players.filter(p => p.isSpectator);
+  
+  const sorted = [...activePlayers].sort((a, b) => b.score - a.score);
   const revealed = ['ELIMINATION', 'GAME_OVER'].includes(phase);
 
   return (
@@ -56,7 +59,7 @@ export default function GirgitScoreboard({
         const delta = scoreDeltas[p.id] ?? 0;
         const avatarSrc =
           getAvatarUrl(p.avatarUrl) ||
-          `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`;
+          getDefaultAvatarUrl(p.username);
 
         return (
           <div
@@ -114,6 +117,48 @@ export default function GirgitScoreboard({
           </div>
         );
       })}
+
+      {spectators.length > 0 && (
+        <>
+          <div className="text-[10px] text-white/30 font-black tracking-[0.3em] uppercase mt-3 mb-1">
+            Spectators
+          </div>
+          {spectators.map((p) => {
+            const isSelf = p.id === currentUserId;
+            const avatarSrc =
+              getAvatarUrl(p.avatarUrl) ||
+              getDefaultAvatarUrl(p.username);
+
+            return (
+              <div
+                key={p.id}
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl border border-dashed transition-all duration-300 ${
+                  isSelf
+                    ? 'border-white/20 bg-white/5'
+                    : 'border-white/5 bg-transparent opacity-60'
+                } ${!p.isOnline ? 'opacity-30' : ''}`}
+              >
+                <img
+                  src={avatarSrc}
+                  alt={p.username}
+                  className="w-5 h-5 rounded-full grayscale opacity-70 shrink-0 object-cover"
+                />
+                <span
+                  className={`flex-1 text-xs font-bold tracking-wide truncate ${
+                    p.isOnline ? 'text-white/60' : 'text-white/30 line-through'
+                  }`}
+                >
+                  {p.username}
+                  {isSelf && <span className="text-white/50 ml-1.5 text-[9px] tracking-widest uppercase">(you)</span>}
+                </span>
+                <span className="text-[9px] font-black tracking-widest uppercase text-white/30">
+                  Watching
+                </span>
+              </div>
+            );
+          })}
+        </>
+      )}
     </div>
   );
 }

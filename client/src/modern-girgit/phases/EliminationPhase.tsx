@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { getAvatarUrl } from '../../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
 import type { GirgitPublicState, GirgitWordReveal } from '../../../shared/girgit';
 
 interface Props {
@@ -85,7 +85,7 @@ export default function EliminationPhase({
     );
   }
 
-  const ava = getAvatarUrl(eliminatedPlayer?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${eliminatedPlayer?.username}`;
+  const ava = getAvatarUrl(eliminatedPlayer?.avatarUrl) || getDefaultAvatarUrl(eliminatedPlayer?.username);
 
   return (
     <div className="flex flex-col items-center justify-center h-full relative px-4">

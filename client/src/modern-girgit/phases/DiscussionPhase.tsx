@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import GirgitCountdownRing from '../components/GirgitCountdownRing';
 import ChatPanel from '../../components/ChatPanel';
-import { getAvatarUrl } from '../../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
 import { Socket } from 'socket.io-client';
 import type { GirgitPublicState, GirgitWordReveal } from '../../../shared/girgit';
 
@@ -110,7 +110,7 @@ export default function DiscussionPhase({
               const isMe = clue.userId === currentUserId;
               const isEliminated = eliminatedUserIds.has(clue.userId);
               const isSystemClue = clue.text === '*time ran out*' || clue.text === '*offline*';
-              const ava = getAvatarUrl(p?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p?.username ?? cIdx}`;
+              const ava = getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username ?? cIdx);
               
               // Only current round allows reactions for now, to keep it relevant (or all, up to choice)
               const allowReact = round.roundNumber === state.currentRoundNumber && isAlive && !isSystemClue;

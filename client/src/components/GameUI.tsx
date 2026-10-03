@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Socket } from 'socket.io-client';
 import confetti from 'canvas-confetti';
 import { playTick, playDing, playSting, playWin } from '../utils/soundFx';
-import { getAvatarUrl } from '../utils/avatar';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../utils/avatar';
 import AnimatedWordCard from './AnimatedWordCard';
 
 interface GameUIProps {
@@ -414,7 +414,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
                   return (
                     <div key={p.id} className={`flex items-center gap-3 p-3 rounded-2xl transition-all border ${hasSubmitted ? 'bg-emerald-900/20 border-emerald-500/30' : 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800/80 shadow-sm'}`}>
                       <img 
-                        src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                        src={getAvatarUrl(p.avatarUrl) || getDefaultAvatarUrl(p.username)} 
                         className={`w-10 h-10 rounded-full bg-slate-900 ring-2 ring-slate-800 transition-opacity ${hasSubmitted ? 'opacity-80 ring-emerald-500/50' : ''}`}
                         alt={p.username}
                       />
@@ -446,7 +446,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
                   <div key={p.id} className="relative flex flex-col items-center">
                     <div className={`relative rounded-full p-0.5 border-2 transition-colors ${hasSubmitted ? 'border-emerald-500' : 'border-slate-700'}`}>
                       <img 
-                        src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                        src={getAvatarUrl(p.avatarUrl) || getDefaultAvatarUrl(p.username)} 
                         alt="avatar" 
                         onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }}
                         className={`w-8 h-8 rounded-full bg-slate-900 transition cursor-pointer hover:opacity-80 ${hasSubmitted ? 'opacity-80' : ''}`}
@@ -581,7 +581,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
                         className="font-bold text-blue-400 mb-2 text-[10px] uppercase tracking-wider cursor-pointer hover:text-amber-400 transition-colors flex items-center gap-2"
                       >
                         <img 
-                          src={getAvatarUrl(p?.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p?.username}`} 
+                          src={getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username)} 
                           className="w-6 h-6 rounded-full bg-slate-900 ring-1 ring-slate-700" alt="avatar"
                         />
                         {p?.username}
@@ -635,7 +635,7 @@ export default function GameUI({ socket, code, user, room, onPlayerClick }: Game
                     >
                       <div className="relative">
                         <img 
-                          src={getAvatarUrl(p.avatarUrl) || `https://api.dicebear.com/7.x/avataaars/svg?seed=${p.username}`} 
+                          src={getAvatarUrl(p.avatarUrl) || getDefaultAvatarUrl(p.username)} 
                           alt="avatar" 
                           onClick={(e) => { e.stopPropagation(); onPlayerClick?.(p.id, e); }}
                           className={`w-12 h-12 rounded-full bg-slate-900 ring-2 ring-slate-800 cursor-pointer hover:opacity-80 transition-opacity ${hasVoted ? 'ring-emerald-500/50' : ''} ${p.isOnline === false ? 'opacity-30 grayscale' : ''}`}
