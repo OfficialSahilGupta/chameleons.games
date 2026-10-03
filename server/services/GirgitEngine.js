@@ -558,20 +558,18 @@ class GirgitEngine {
       }
       
       const isGirgit = game.girgitIds.includes(userId);
-      let renderAsGirgit = isGirgit;
-      if (game.settings.girgitsKnowEachOther !== undefined) {
-        renderAsGirgit = isGirgit && game.settings.girgitsKnowEachOther;
-      } else {
-        const isBlind = game.settings.girgitAwareness === 'blind';
-        renderAsGirgit = isBlind ? false : isGirgit;
-      }
-      
+      // Girgits always know each other when there are multiple girgits in the game.
+      // The blind setting still prevents them knowing but otherwise ally awareness is unconditional.
+      const isBlind = game.settings.girgitAwareness === 'blind';
+      const multipleGirgits = game.girgitIds.length > 1;
+      const showAllies = isGirgit && !isBlind && multipleGirgits;
+
       this.io.to(socketId).emit('girgit:word_reveal', {
         category: game.category,
         boardWords: game.boardWords,
         isGirgit: isGirgit,
         word: isGirgit ? game.girgitWord : (player.isSpectator ? null : game.secretWord),
-        girgitIds: renderAsGirgit ? game.girgitIds : (isGirgit ? [userId] : []),
+        girgitIds: showAllies ? game.girgitIds : (isGirgit ? [userId] : []),
       });
     }
   }

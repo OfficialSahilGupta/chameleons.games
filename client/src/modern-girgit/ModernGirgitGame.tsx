@@ -18,9 +18,10 @@ import EliminationPhase from './phases/EliminationPhase';
 import GameOverPhase from './phases/GameOverPhase';
 import GirgitScoreboard from './components/GirgitScoreboard';
 import UserMenu from '../components/UserMenu';
+import { getAvatarUrl, getDefaultAvatarUrl } from '../utils/avatar';
 import FloatingChat from '../components/FloatingChat';
 
-function MyWordChip({ word, isGirgit }: { word?: string, isGirgit?: boolean }) {
+function MyWordChip({ word, isGirgit, allies }: { word?: string, isGirgit?: boolean, allies?: { username: string, avatarUrl: string | null }[] }) {
   if (!word) return null;
 
   return (
@@ -53,6 +54,27 @@ function MyWordChip({ word, isGirgit }: { word?: string, isGirgit?: boolean }) {
           {isGirgit ? 'Girgit' : 'Agent'}
         </span>
       </div>
+      
+      {/* Word / Allies divider */}
+      <div className={`w-px h-8 ${isGirgit ? 'bg-girgit-accent/30' : 'bg-white/20'}`} />
+      
+      {/* Allies Group — show names with Girgit badge */}
+      {isGirgit && allies && allies.length > 0 && (
+        <>
+          <div className="flex items-center gap-2">
+            {allies.map((ally, i) => (
+              <div key={i} className="flex items-center gap-1.5 bg-girgit-accent/10 border border-girgit-accent/30 rounded-lg px-2 py-1">
+                <svg viewBox="0 0 24 24" fill="none" className="w-3 h-3 text-girgit-accent shrink-0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2C8.5 2 5 4.5 4 8c-1 3.5 1 7 4 9v3l4-2 4 2v-3c3-2 5-5.5 4-9-1-3.5-4.5-6-8-6z"/>
+                  <circle cx="12" cy="10" r="2" fill="currentColor"/>
+                </svg>
+                <span className="text-[11px] font-black text-girgit-accent uppercase tracking-wider whitespace-nowrap">{ally.username}</span>
+              </div>
+            ))}
+          </div>
+          <div className="w-px h-8 bg-girgit-accent/30" />
+        </>
+      )}
       
       {/* Divider */}
       <div className={`w-px h-6 ${isGirgit ? 'bg-girgit-accent/30' : 'bg-white/20'}`}></div>
@@ -152,9 +174,41 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             <span className="text-base font-bold tracking-wider text-girgit-text-muted uppercase">
               Round {gameState.currentRoundNumber}
             </span>
+            {phase === 'DISCUSSION' && (
+              <>
+                <div className="w-px h-5 bg-girgit-border hidden sm:block mx-1"></div>
+                <div className="flex items-center gap-2 bg-girgit-surface-2 px-2 py-1 rounded-lg border border-girgit-border">
+                  <GirgitCountdownRing seconds={timeLeft} totalSeconds={discussionSeconds} size={20} strokeWidth={2.5} />
+                  <span className="text-[10px] font-black text-girgit-accent tracking-[0.2em] uppercase">Discussion</span>
+                </div>
+              </>
+            )}
+            {phase === 'VOTING' && (
+              <>
+                <div className="w-px h-5 bg-girgit-border hidden sm:block mx-1"></div>
+                <div className="flex items-center gap-2 bg-girgit-surface-2 px-2 py-1 rounded-lg border border-girgit-border">
+                  <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={20} strokeWidth={2.5} />
+                  <span className="text-[10px] font-black text-girgit-accent tracking-[0.2em] uppercase">{gameState.isRevote ? 'Revote' : 'Voting'}</span>
+                </div>
+              </>
+            )}
           </div>
           <div className="flex items-center gap-3">
-            <MyWordChip word={myReveal?.word || undefined} isGirgit={myReveal?.isGirgit} />
+            <MyWordChip 
+              word={myReveal?.word || undefined} 
+              isGirgit={myReveal?.isGirgit} 
+              allies={
+                myReveal?.isGirgit && myReveal.girgitIds && gameState.players
+                  ? myReveal.girgitIds
+                      .filter(id => id !== currentUserId)
+                      .map(id => {
+                        const p = gameState.players.find(pl => pl.id === id);
+                        return p ? { username: p.username, avatarUrl: p.avatarUrl } : null;
+                      })
+                      .filter(Boolean) as { username: string, avatarUrl: string | null }[]
+                  : undefined
+              }
+            />
             <div className="w-px h-6 bg-girgit-border hidden sm:block"></div>
             <button 
               onClick={onLeaveRoom} 
@@ -230,6 +284,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
         {phase === 'VOTING' && (
           <VotingPhase
             state={gameState}
+            reveal={myReveal}
             currentUserId={currentUserId}
             myVote={myVote}
             timeLeft={timeLeft}

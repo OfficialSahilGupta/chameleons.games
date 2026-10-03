@@ -122,10 +122,15 @@ export default function DiscussionPhase({
                     {isEliminated && <div className="absolute -bottom-1 -right-1 bg-black rounded-full p-0.5 text-[10px]">👻</div>}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-baseline justify-between mb-1">
-                      <span className={`text-xs font-semibold ${isMe ? 'text-girgit-accent' : 'text-white/60'}`}>
+                    <div className="flex items-center gap-1.5 mb-1">
+                      <span className={`text-xs font-bold tracking-wide ${isMe ? 'text-girgit-accent' : (reveal?.isGirgit && reveal.girgitIds?.includes(clue.userId) && !isMe) ? 'text-girgit-accent' : 'text-white/60'}`}>
                         {isMe ? 'You' : p?.username || 'Unknown'}
                       </span>
+                      {(reveal?.isGirgit && reveal.girgitIds?.includes(clue.userId) && !isMe) && (
+                        <span className="px-1 py-0.5 rounded-sm bg-girgit-accent/20 border border-girgit-accent/30 text-[8px] font-black uppercase tracking-widest text-girgit-accent">
+                          Girgit
+                        </span>
+                      )}
                     </div>
                     <div className={`text-sm sm:text-base font-bold break-words ${isSystemClue ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
                       {isSystemClue ? (clue.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') : clue.text}
@@ -203,7 +208,7 @@ export default function DiscussionPhase({
             </h3>
           </div>
           <div className="flex-1 overflow-hidden relative pt-2">
-            <ClueBoardContent />
+            {ClueBoardContent()}
           </div>
         </div>
 
@@ -224,7 +229,7 @@ export default function DiscussionPhase({
                       : 'text-white/40 hover:text-white/60'
                   }`}
                 >
-                  Main Chat (Read-only)
+                  Main Chat
                 </button>
                 <button
                   onClick={() => setActiveTab('girgit_chat')}
@@ -325,7 +330,7 @@ export default function DiscussionPhase({
               </button>
             </div>
             <div className="flex-1 overflow-hidden pt-2">
-              <ClueBoardContent />
+              {ClueBoardContent()}
             </div>
           </div>
         </div>

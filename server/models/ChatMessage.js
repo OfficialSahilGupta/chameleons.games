@@ -8,7 +8,7 @@ const ChatMessageSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
   type: {
     type: String,
-    enum: ['chat', 'system', 'ghost'],
+    enum: ['chat', 'system', 'ghost', 'girgit'],
     default: 'chat'
   },
   replyTo: {

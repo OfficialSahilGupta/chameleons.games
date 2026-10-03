@@ -104,7 +104,7 @@ export default function FloatingChat({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="mb-4 w-[95vw] md:w-[480px] h-[80vh] md:h-[700px] max-h-[85vh] shadow-2xl rounded-3xl overflow-hidden origin-bottom-right"
+            className="mb-4 w-[95vw] md:w-[400px] h-[60vh] md:h-[450px] max-h-[calc(100vh-160px)] shadow-2xl rounded-3xl overflow-hidden origin-bottom-right flex flex-col bg-slate-900 border border-white/10"
           >
             {/* We reuse the ChatPanel component but let it take full height of this container */}
             <ChatPanel 

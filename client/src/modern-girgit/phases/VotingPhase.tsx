@@ -1,10 +1,11 @@
 import React, { useState, useMemo } from 'react';
 import GirgitCountdownRing from '../components/GirgitCountdownRing';
 import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
-import type { GirgitPublicState } from '../../../shared/girgit';
+import type { GirgitPublicState, GirgitWordReveal } from '../../../shared/girgit';
 
 interface Props {
   state: GirgitPublicState;
+  reveal: GirgitWordReveal | null;
   currentUserId: string;
   myVote: string | null;
   timeLeft: number;
@@ -14,6 +15,7 @@ interface Props {
 
 export default function VotingPhase({
   state,
+  reveal,
   currentUserId,
   myVote,
   timeLeft,
@@ -106,8 +108,15 @@ export default function VotingPhase({
               >
                 <img src={ava} className="w-10 h-10 rounded-full shrink-0 object-cover" alt="" />
                 <div className="flex-1 min-w-0">
-                  <div className="text-[10px] font-black tracking-widest uppercase text-white/60 mb-1">
-                    {p.username}
+                  <div className="flex items-center gap-1.5 mb-1">
+                    <div className="text-[10px] font-black tracking-widest uppercase text-white/60">
+                      {p.username}
+                    </div>
+                    {(reveal?.isGirgit && reveal.girgitIds?.includes(p.id)) && (
+                      <span className="px-1 py-0.5 rounded-sm bg-girgit-accent/20 border border-girgit-accent/30 text-[8px] font-black uppercase tracking-widest text-girgit-accent">
+                        Girgit
+                      </span>
+                    )}
                   </div>
                   <div className={`text-sm font-bold break-words ${isSystemClue ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
                     {isSystemClue ? (clue?.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') : clue.text}

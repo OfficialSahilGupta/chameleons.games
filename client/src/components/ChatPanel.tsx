@@ -327,6 +327,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
             id="chat-input"
             ref={inputRef}
             type="text" 
+            autoComplete="off" spellCheck="false" autoCorrect="off"
             value={inputText}
             onChange={handleInputChange}
             placeholder={disabled ? "Chat is read-only for you" : "Type message or @player..."}

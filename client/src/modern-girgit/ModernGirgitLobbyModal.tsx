@@ -83,10 +83,10 @@ export default function ModernGirgitLobbyModal({
   const [enabledCategories, setEnabledCategories] = useState<string[]>(baseSet.enabledCategories || []);
   const [isPrivate, setIsPrivate] = useState(baseSet.isPrivate || false);
   const [password, setPassword] = useState('');
-  const [allowSpectators, setAllowSpectators] = useState(baseSet.allowSpectators || false);
+  const [allowSpectators, setAllowSpectators] = useState(baseSet.allowSpectators ?? true);
 
   // Girgit Rules
-  const [girgitCount, setGirgitCount] = useState(baseSet.girgitCount || 2);
+  const [girgitCount, setGirgitCount] = useState(baseSet.girgitCount || 1);
   const [girgitAwareness, setGirgitAwareness] = useState<'blind' | 'aware'>(baseSet.girgitAwareness || 'aware');
   const [girgitsKnowEachOther, setGirgitsKnowEachOther] = useState(baseSet.girgitsKnowEachOther ?? true);
   const [wordCloseness, setWordCloseness] = useState<'easy' | 'medium' | 'hard'>(baseSet.wordCloseness || 'easy');
@@ -162,10 +162,12 @@ export default function ModernGirgitLobbyModal({
     if (girgitCount > maxAllowed) setGirgitCount(maxAllowed);
   }, [maxPlayers, girgitCount]);
 
-  // Sync girgitsKnowEachOther rules
+  // Sync girgitsKnowEachOther rules — always ON when multiple girgits + aware mode
   useEffect(() => {
     if (girgitAwareness === 'blind' || girgitCount === 1) {
       setGirgitsKnowEachOther(false);
+    } else if (girgitCount > 1 && girgitAwareness !== 'blind') {
+      setGirgitsKnowEachOther(true);
     }
   }, [girgitAwareness, girgitCount]);
 
