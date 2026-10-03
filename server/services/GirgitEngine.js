@@ -1,3 +1,4 @@
+const chatService = require("./ChatService");
 const Room = require('../models/Room');
 const Round = require('../models/Round');
 const wordBankService = require('./WordBankService');
@@ -248,6 +249,7 @@ class GirgitEngine {
     
     if (isGirgit && isSecretWordMatch) {
       game.winner = 'girgits';
+      game.winnerClueUserId = userId; // track who won by clue guess
       
       chatService.addSystemMessage(roomCode, `🎯 🤯 WOW! The Girgit guessed the exact secret word ("${game.secretWord}") directly as their clue! The Girgits instantly win!`);
       
@@ -611,6 +613,7 @@ class GirgitEngine {
       pastRounds: game.pastRounds,
       readyPlayers: Array.from(game.readyPlayers || []),
       winner: game.winner,
+      winnerClueUserId: game.winnerClueUserId ?? null,
       isRevote: game.isRevote,
       
       girgitIds: reveal ? game.girgitIds : [],

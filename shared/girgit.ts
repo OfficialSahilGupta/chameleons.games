@@ -96,6 +96,10 @@ export interface GirgitPublicState {
   eliminatedId?: string | null;
   isGirgitEliminated?: boolean | null;
 
+  // Win state
+  winner?: 'girgits' | 'agents' | null;
+  winnerClueUserId?: string | null; // set when a Girgit wins by submitting the exact secret word as their clue
+
   // Legacy compat fields (may be present from GirgitEngine.js)
   endsAt?: number;
 }
