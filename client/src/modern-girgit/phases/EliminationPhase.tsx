@@ -21,10 +21,12 @@ export default function EliminationPhase({
 }: Props) {
   const [flipped, setFlipped] = useState(false);
   const [showBreakdown, setShowBreakdown] = useState(false);
+  const [guess, setGuess] = useState('');
+  const [hasGuessed, setHasGuessed] = useState(false);
 
   const eliminatedId = state.eliminatedId;
   const isGirgitEliminated = state.isGirgitEliminated;
-  const eliminatedPlayer = state.players.find(p => p.id === eliminatedId);
+  const eliminatedPlayer = state.players.find(p => p?.id === eliminatedId);
 
   const isTie = !eliminatedId;
   
@@ -61,7 +63,7 @@ export default function EliminationPhase({
             <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
             <div className="space-y-3">
               {sortedTally.map(([uid, count]) => {
-                const p = state.players.find(pl => pl.id === uid);
+                const p = state.players.find(pl => pl?.id === uid);
                 return (
                   <div key={uid} className="flex justify-between text-sm font-bold">
                     <span className="text-white/80">{p?.username}</span>
@@ -137,7 +139,7 @@ export default function EliminationPhase({
             <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
             <div className="space-y-3">
               {sortedTally.map(([uid, count]) => {
-                const p = state.players.find(pl => pl.id === uid);
+                const p = state.players.find(pl => pl?.id === uid);
                 return (
                   <div key={uid} className="flex justify-between text-sm font-bold">
                     <span className="text-white/80">{p?.username}</span>
@@ -147,14 +149,48 @@ export default function EliminationPhase({
               })}
             </div>
             
-            {canControlGame && (
+            {isGirgitEliminated && !isGameOver && currentUserId === eliminatedId ? (
+              <div className="mt-6 border-t border-white/10 pt-6">
+                <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Last Chance: Guess the Word!</h3>
+                <input 
+                  type="text" 
+                  value={guess} 
+                  onChange={e => setGuess(e.target.value)} 
+                  disabled={hasGuessed}
+                  className="w-full px-4 py-3 rounded-xl bg-black/40 border border-girgit-border text-white text-center font-bold focus:outline-none focus:border-girgit-accent focus:shadow-[0_0_15px_var(--girgit-accent-glow)] mb-3"
+                  placeholder="Secret Word..."
+                />
+                <div className="flex gap-2">
+                  <button 
+                    onClick={() => { setHasGuessed(true); submitGirgitGuess(guess); }}
+                    disabled={hasGuessed || !guess.trim()}
+                    className="flex-1 py-3 rounded-xl bg-girgit-accent text-white font-black text-xs uppercase disabled:opacity-50"
+                  >
+                    Guess
+                  </button>
+                  <button 
+                    onClick={() => { setHasGuessed(true); submitGirgitGuess('__SKIP__'); }}
+                    disabled={hasGuessed}
+                    className="flex-1 py-3 rounded-xl bg-white/10 text-white/50 font-black text-xs uppercase hover:bg-white/20 disabled:opacity-50"
+                  >
+                    Skip
+                  </button>
+                </div>
+              </div>
+            ) : isGirgitEliminated && !isGameOver ? (
+              <div className="mt-6 border-t border-white/10 pt-6 text-center">
+                <p className="text-white/60 font-bold uppercase tracking-widest text-xs animate-pulse">
+                  Waiting for Girgit's final guess...
+                </p>
+              </div>
+            ) : canControlGame ? (
               <button 
                 onClick={onNextRound}
                 className="w-full mt-6 py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all bg-gradient-to-r from-girgit-muted to-girgit-accent text-white shadow-[0_0_20px_var(--girgit-accent-glow, rgba(188,166,255,0.35))] hover:scale-[1.02]"
               >
                 {isGameOver ? 'End Game' : 'Continue'}
               </button>
-            )}
+            ) : null}
           </div>
         )}
       </div>

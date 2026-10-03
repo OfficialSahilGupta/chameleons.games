@@ -17,15 +17,15 @@ export default function RoleRevealPhase({ state, reveal, currentUserId, onReady,
   const [hasConfirmed, setHasConfirmed] = useState(false);
 
   const readyPlayersCount = state?.readyPlayers?.length || 0;
-  const totalEligible = state?.players.filter(p => !p.isSpectator).length || 0;
+  const totalEligible = state?.players.filter(p => !p?.isSpectator).length || 0;
   
-  const isSpectator = state?.players.find(p => p.id === currentUserId)?.isSpectator ?? false;
+  const isSpectator = state?.players.find(p => p?.id === currentUserId)?.isSpectator ?? false;
   const isGirgit = reveal?.isGirgit ?? false;
   const word = reveal?.word || '???';
   const allies = isGirgit && reveal?.girgitIds
     ? reveal.girgitIds
         .filter(id => id !== currentUserId)
-        .map(id => state.players.find(p => p.id === id))
+        .map(id => state.players.find(p => p?.id === id))
         .filter(Boolean) as typeof state.players
     : [];
   const hasAllies = allies.length > 0;

@@ -211,7 +211,7 @@ export default function GameOverPhase({
                 const isSelf = p.id === currentUserId;
                 const isGirgit = state.girgitIds.includes(p.id);
                 const colors = medalColor(globalRank);
-                const ava = getAvatarUrl(p.avatarUrl) || getDefaultAvatarUrl(p.username);
+                const ava = getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username);
                 return (
                   <div
                     key={p.id}
@@ -227,7 +227,7 @@ export default function GameOverPhase({
                     </span>
                     <img src={ava} alt="" className="w-10 h-10 rounded-full shrink-0 ring-2 ring-white/10 group-hover:ring-white/20 transition-all" />
                     <span className="flex-1 text-sm font-black text-white/90 truncate tracking-wider drop-shadow-md">
-                      {p.username}{isSelf && <span className="text-girgit-accent ml-2 text-[10px] tracking-widest uppercase opacity-80">(you)</span>}
+                      {p?.username}{isSelf && <span className="text-girgit-accent ml-2 text-[10px] tracking-widest uppercase opacity-80">(you)</span>}
                     </span>
                     <span className="shrink-0 opacity-80 w-5 h-5 flex items-center justify-center" title={isGirgit ? "Girgit" : "Agent"}>
                       <RoleIcon isGirgit={isGirgit} />

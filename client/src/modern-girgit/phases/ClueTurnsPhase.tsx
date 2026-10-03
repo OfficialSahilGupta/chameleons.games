@@ -29,12 +29,12 @@ export default function ClueTurnsPhase({
   const currentTurnId = state.currentClueTurnUserId;
   const isMyTurn = currentTurnId === currentUserId;
 
-  const currentPlayer = state.players.find((p) => p.id === currentTurnId);
+  const currentPlayer = (state.players || []).find((p) => p.id === currentTurnId);
   const avatarSrc =
     getAvatarUrl(currentPlayer?.avatarUrl) ||
     getDefaultAvatarUrl(currentPlayer?.username ?? 'unknown');
 
-  const doneCount = state.clues.length;
+  const doneCount = (state.clues || []).length;
   const totalCount = state.clueOrder.length;
   
   // Validation
@@ -42,6 +42,12 @@ export default function ClueTurnsPhase({
     const trimmed = input.trim();
     if (trimmed.length === 0) return;
     
+    // Check for multiple words
+    if (trimmed.split(/\s+/).length > 1) {
+      setErrorMsg("Your clue must be exactly one word!");
+      return;
+    }
+
     // Check if it's the exact secret word (case insensitive)
     if (reveal?.word && trimmed.toLowerCase() === reveal.word.toLowerCase()) {
       setErrorMsg("You cannot use the exact secret word!");
@@ -61,7 +67,7 @@ export default function ClueTurnsPhase({
     if (boardEndRef.current) {
       boardEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [state.clues.length]);
+  }, [(state.clues || []).length]);
 
   // Aggregate past rounds + current round
   const history = useMemo(() => {
@@ -79,7 +85,7 @@ export default function ClueTurnsPhase({
     
     // Build the current round board
     const currentRoundClues = state.clueOrder.map((userId: string) => {
-      const submittedClue = state.clues?.find((c: any) => c.userId === userId);
+      const submittedClue = state.clues?.find((c: any) => c?.userId === userId);
       if (submittedClue) return submittedClue;
       return { userId, text: null }; // null means not submitted yet
     });
@@ -132,7 +138,8 @@ export default function ClueTurnsPhase({
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {round.clues.map((clue: any, cIdx: number) => {
-                const p = state.players.find(pl => pl.id === clue.userId);
+                if (!clue) return null;
+                const p = (state.players || []).find(pl => pl?.id === clue.userId);
                 const isMe = clue.userId === currentUserId;
                 const isEliminated = eliminatedUserIds.has(clue.userId);
                 
@@ -248,7 +255,7 @@ export default function ClueTurnsPhase({
                     value={input}
                     onChange={(e) => { setInput(e.target.value); setErrorMsg(''); }}
                     onKeyDown={(e) => { if (e.key === 'Enter' && canSubmit) validateAndSubmit(); }}
-                    placeholder="Short word or phrase..."
+                    placeholder="One single word..."
                     maxLength={40}
                     autoFocus
                     className={`flex-1 px-4 py-3 rounded-xl bg-white/[0.05] border text-white font-bold text-sm focus:outline-none focus:shadow-[0_0_15px_var(--girgit-accent-glow)] transition-all ${errorMsg ? 'border-red-500/50' : 'border-girgit-border focus:border-girgit-accent'}`}

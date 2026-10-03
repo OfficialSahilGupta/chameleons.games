@@ -177,8 +177,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             {phase === 'DISCUSSION' && (
               <>
                 <div className="w-px h-5 bg-girgit-border hidden sm:block mx-1"></div>
-                <div className="flex items-center gap-2 bg-girgit-surface-2 px-2 py-1 rounded-lg border border-girgit-border">
-                  <GirgitCountdownRing seconds={timeLeft} totalSeconds={discussionSeconds} size={20} strokeWidth={2.5} />
+                <div className="flex items-center gap-2 px-2 py-1">
                   <span className="text-[10px] font-black text-girgit-accent tracking-[0.2em] uppercase">Discussion</span>
                 </div>
               </>
@@ -186,8 +185,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             {phase === 'VOTING' && (
               <>
                 <div className="w-px h-5 bg-girgit-border hidden sm:block mx-1"></div>
-                <div className="flex items-center gap-2 bg-girgit-surface-2 px-2 py-1 rounded-lg border border-girgit-border">
-                  <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={20} strokeWidth={2.5} />
+                <div className="flex items-center gap-2 px-2 py-1">
                   <span className="text-[10px] font-black text-girgit-accent tracking-[0.2em] uppercase">{gameState.isRevote ? 'Revote' : 'Voting'}</span>
                 </div>
               </>
@@ -202,7 +200,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
                   ? myReveal.girgitIds
                       .filter(id => id !== currentUserId)
                       .map(id => {
-                        const p = gameState.players.find(pl => pl.id === id);
+                        const p = gameState.players.find(pl => pl?.id === id);
                         return p ? { username: p.username, avatarUrl: p.avatarUrl } : null;
                       })
                       .filter(Boolean) as { username: string, avatarUrl: string | null }[]
@@ -299,10 +297,8 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             reveal={myReveal}
             currentUserId={currentUserId}
             canControlGame={canControlGame}
-            scoreDeltas={scoreDeltas}
-            showDeltas={showDeltas}
             onNextRound={nextRound}
-            isLastRound={isLastRound}
+            submitGirgitGuess={submitGirgitGuess}
           />
         )}
 
@@ -328,7 +324,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
         code={code}
         currentUserId={currentUserId}
         currentUsername={user?.username}
-        players={gameState.players.map((p: any) => p.username)}
+        players={(gameState.players || []).map((p: any) => p?.username)}
         eventNamePrefix="girgit"
         title="Girgit Comms"
         className="bottom-[88px] right-4 md:bottom-[104px] md:right-8"

@@ -149,11 +149,11 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
     socket.emit(`${eventNamePrefix}:react`, { code, messageId: msgId, emoji });
   };
 
-  // Robust exact-match mention rendering for all players
   const renderTextWithMentions = (text: string) => {
     if (!players || players.length === 0) return <span>{text}</span>;
 
     const escapedPlayers = [...players]
+      .filter(Boolean)
       .sort((a, b) => b.length - a.length) // Match longer names first
       .map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
       
@@ -180,7 +180,7 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
   
   // Filter for autocomplete
   const mentionCandidates = mentionSearch !== null 
-    ? players.filter(p => p.toLowerCase().includes(mentionSearch)).slice(0, 5)
+    ? players.filter(p => p && p.toLowerCase().includes(mentionSearch)).slice(0, 5)
     : [];
 
   return (

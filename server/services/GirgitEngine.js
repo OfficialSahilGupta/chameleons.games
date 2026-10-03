@@ -1,7 +1,6 @@
 const Room = require('../models/Room');
 const Round = require('../models/Round');
 const wordBankService = require('./WordBankService');
-const chatService = require('./ChatService');
 const wordPairEngine = require('./WordPairEngine');
 
 const GIRGIT_GAMES = new Map(); // roomCode -> GirgitState
@@ -242,6 +241,21 @@ class GirgitEngine {
     
     if (game.timerTimeout) clearTimeout(game.timerTimeout);
     game.currentClueIndex++;
+
+    // NEW MECHANIC: If the Girgit submits the exact secret word as their clue, they immediately win!
+    const isGirgit = game.girgitIds && game.girgitIds.includes(userId);
+    const isSecretWordMatch = text.trim().toLowerCase() === game.secretWord.trim().toLowerCase();
+    
+    if (isGirgit && isSecretWordMatch) {
+      game.winner = 'girgits';
+      
+      chatService.addSystemMessage(roomCode, `🎯 🤯 WOW! The Girgit guessed the exact secret word ("${game.secretWord}") directly as their clue! The Girgits instantly win!`);
+      
+      this.broadcastState(roomCode, game);
+      this.endGame(roomCode);
+      return;
+    }
+
     this.broadcastState(roomCode, game);
     this._advanceClue(roomCode);
   }

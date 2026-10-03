@@ -2,7 +2,7 @@
  * GirgitCountdownRing.tsx — Animated SVG arc countdown timer.
  * Matches the Modern Girgit violet accent palette.
  */
-import { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface Props {
   seconds: number;

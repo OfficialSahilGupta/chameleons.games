@@ -26,8 +26,8 @@ export default function ModernGirgitLobby({ room, socket, user, onStartGame, onK
   const currentUserId = (user as any)?._id || user?.id;
   const isHost = String(room.hostId._id || room.hostId) === String(currentUserId) || (room.coHosts && room.coHosts.some((h: any) => String(h._id || h) === String(currentUserId)));
   const players = room.players || [];
-  const activePlayers = players.filter((p: any) => !p.isSpectator);
-  const spectators = players.filter((p: any) => p.isSpectator);
+  const activePlayers = players.filter((p: any) => !p?.isSpectator);
+  const spectators = players.filter((p: any) => p?.isSpectator);
   const maxPlayers = room.settings?.maxPlayers || 8;
 
   const [copied, setCopied] = useState(false);

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import GirgitCountdownRing from '../components/GirgitCountdownRing';
 import { getAvatarUrl, getDefaultAvatarUrl } from '../../utils/avatar';
+import GirgitCountdownRing from '../components/GirgitCountdownRing';
 import type { GirgitPublicState, GirgitWordReveal } from '../../../shared/girgit';
 
 interface Props {
@@ -32,15 +32,15 @@ export default function VotingPhase({
     return set;
   }, [state.pastRounds]);
 
-  const amIEliminated = eliminatedUserIds.has(currentUserId) || state.players.find(p => p.id === currentUserId)?.isSpectator;
+  const amIEliminated = eliminatedUserIds.has(currentUserId) || (state.players || []).find(p => p?.id === currentUserId)?.isSpectator;
 
   // Only alive non-spectator players can be voted for, excluding self
   const votablePlayers = useMemo(() => {
-    return state.players.filter(p => !p.isSpectator && !eliminatedUserIds.has(p.id) && p.id !== currentUserId);
+    return (state.players || []).filter(p => !p?.isSpectator && !eliminatedUserIds.has(p.id) && p.id !== currentUserId);
   }, [state.players, eliminatedUserIds, currentUserId]);
 
-  const aliveVotersCount = state.players.filter(p => !p.isSpectator && !eliminatedUserIds.has(p.id)).length;
-  const votedCount = state.votes.length;
+  const aliveVotersCount = (state.players || []).filter(p => !p?.isSpectator && !eliminatedUserIds.has(p.id)).length;
+  const votedCount = (state.votes || []).length;
 
   const isUrgent = timeLeft <= 10 && timeLeft > 0;
 
@@ -52,23 +52,28 @@ export default function VotingPhase({
 
   return (
     <div className="flex flex-col h-full overflow-hidden relative">
-      {/* ── TOP COUNTDOWN BAR ── */}
-      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-girgit-border rounded-xl px-4 py-2 mb-4">
-        <div className="flex items-center gap-3">
-          <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={32} strokeWidth={3} />
+      {/* ── HIGHLIGHTED TIMER & VOTING STATUS ── */}
+      <div className="shrink-0 relative overflow-hidden rounded-2xl border border-girgit-accent/30 bg-gradient-to-r from-girgit-surface-2 to-girgit-surface p-4 mb-4 shadow-[0_0_20px_var(--girgit-accent-glow)] flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Glow backdrop */}
+        <div className="absolute inset-0 bg-girgit-accent/10 animate-pulse mix-blend-overlay pointer-events-none"></div>
+        
+        <div className="relative z-10 flex items-center gap-4 w-full sm:w-auto">
+          <div className="relative shadow-[0_0_15px_var(--girgit-accent-glow)] rounded-full shrink-0">
+            <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={64} strokeWidth={4} />
+          </div>
           <div>
-            <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">
+            <p className="text-xs sm:text-sm text-girgit-accent font-black tracking-[0.3em] uppercase drop-shadow-md">
               {state.isRevote ? 'Tie Revote' : 'Voting'}
             </p>
-            <p className="text-xs text-white/80 font-bold truncate">
+            <p className="text-sm sm:text-base text-white font-bold mt-0.5 drop-shadow-md">
               Whose clue was the vaguest?
             </p>
           </div>
         </div>
         
-        <div className="text-right">
-          <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">Status</p>
-          <p className="text-xs text-white font-bold">{votedCount} / {aliveVotersCount} Voted</p>
+        <div className="relative z-10 sm:text-right shrink-0 bg-black/40 px-4 py-2 rounded-xl border border-white/10 w-full sm:w-auto flex justify-between sm:block">
+          <p className="text-[9px] sm:text-[10px] text-girgit-accent font-black tracking-[0.4em] uppercase">Status</p>
+          <p className="text-sm sm:text-base text-white font-black">{votedCount} / {aliveVotersCount} Voted</p>
         </div>
       </div>
 
@@ -85,12 +90,12 @@ export default function VotingPhase({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {votablePlayers.map(p => {
             const isSelected = selectedId === p.id;
-            const clue = state.clues.find(c => c.userId === p.id);
-            const ava = getAvatarUrl(p.avatarUrl) || getDefaultAvatarUrl(p.username);
+            const clue = (state.clues || []).find(c => c?.userId === p.id);
+            const ava = getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username);
             const isSystemClue = !clue || clue.text === '*time ran out*' || clue.text === '*offline*';
             
-            const votersForThisPlayer = state.votes.filter(v => v.votedForId === p.id).map(v => 
-              state.players.find(pl => pl.id === v.voterId)
+            const votersForThisPlayer = (state.votes || []).filter(v => v.votedForId === p.id).map(v => 
+              (state.players || []).find(pl => pl?.id === v.voterId)
             ).filter(Boolean);
 
             return (
@@ -110,7 +115,7 @@ export default function VotingPhase({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5 mb-1">
                     <div className="text-[10px] font-black tracking-widest uppercase text-white/60">
-                      {p.username}
+                      {p?.username}
                     </div>
                     {(reveal?.isGirgit && reveal.girgitIds?.includes(p.id)) && (
                       <span className="px-1 py-0.5 rounded-sm bg-girgit-accent/20 border border-girgit-accent/30 text-[8px] font-black uppercase tracking-widest text-girgit-accent">
@@ -129,7 +134,7 @@ export default function VotingPhase({
                           key={`voter-${voter.id}`}
                           src={getAvatarUrl(voter.avatarUrl) || getDefaultAvatarUrl(voter.username)}
                           className="w-5 h-5 rounded-full border-2 border-girgit-bg object-cover"
-                          title={`${voter.username} voted for ${p.username}`}
+                          title={`${voter.username} voted for ${p?.username}`}
                           alt={voter.username}
                         />
                       ))}

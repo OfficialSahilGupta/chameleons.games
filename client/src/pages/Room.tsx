@@ -600,7 +600,7 @@ export default function Room() {
         <FloatingChat 
           socket={socket} 
           code={code as string} 
-          players={room.players.map((p: any) => p.userId.username)}
+          players={room.players.map((p: any) => p?.userId?.username)}
           currentUsername={user?.username}
           currentUserId={currentUserId}
           disabled={room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId))?.isSpectator}

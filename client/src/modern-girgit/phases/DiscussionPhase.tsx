@@ -43,7 +43,7 @@ export default function DiscussionPhase({
   const [showMobileClueBoard, setShowMobileClueBoard] = useState(false);
 
   // Am I eliminated/spectator?
-  const me = state.players.find(p => p.id === currentUserId);
+  const me = (state.players || []).find(p => p?.id === currentUserId);
   const isSpectator = me?.isSpectator;
   const amIEliminated = useMemo(() => {
     return state.pastRounds?.some((pr: any) => pr.eliminatedId === currentUserId) || isSpectator;
@@ -105,8 +105,9 @@ export default function DiscussionPhase({
           </div>
           
           <div className="flex flex-col gap-3">
-            {round.clues.map((clue: any, cIdx: number) => {
-              const p = state.players.find(pl => pl.id === clue.userId);
+            {(round.clues || []).map((clue: any, cIdx: number) => {
+              if (!clue) return null;
+              const p = (state.players || []).find(pl => pl?.id === clue.userId);
               const isMe = clue.userId === currentUserId;
               const isEliminated = eliminatedUserIds.has(clue.userId);
               const isSystemClue = clue.text === '*time ran out*' || clue.text === '*offline*';
@@ -140,8 +141,8 @@ export default function DiscussionPhase({
                     {(!isSystemClue && (clue.reactions?.length > 0 || allowReact)) && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {(['sus', 'vague', 'agree'] as const).map(rType => {
-                          const count = clue.reactions?.filter((r: any) => r.type === rType).length || 0;
-                          const myReact = clue.reactions?.find((r: any) => r.type === rType && r.userId === currentUserId);
+                          const count = clue.reactions ? clue.reactions.filter((r: any) => r.type === rType).length : 0;
+                          const myReact = clue.reactions ? clue.reactions.find((r: any) => r.type === rType && r.userId === currentUserId) : undefined;
                           if (count === 0 && !allowReact) return null; // hide 0-count if can't react
                           return (
                             <button
@@ -173,27 +174,34 @@ export default function DiscussionPhase({
 
   return (
     <div className="flex flex-col h-full overflow-hidden relative">
-      {/* ── TOP COUNTDOWN BAR ── */}
-      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-girgit-border rounded-xl px-4 py-2 mb-4">
-        <div className="flex items-center gap-3">
-          <GirgitCountdownRing seconds={timeLeft} totalSeconds={discussionSeconds} size={32} strokeWidth={3} />
-          <div>
-            <p className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">
-              Discussion
-            </p>
-            <p className="text-xs text-white/80 font-bold truncate">
-              {isUrgent ? <span className="text-orange-400 animate-pulse">Voting soon!</span> : 'Debate and find the Girgit'}
-            </p>
-          </div>
-        </div>
+      {/* ── HIGHLIGHTED TIMER & ACTIONS ── */}
+      <div className="shrink-0 relative overflow-hidden rounded-2xl border border-girgit-accent/30 bg-gradient-to-r from-girgit-surface-2 to-girgit-surface p-4 mb-4 shadow-[0_0_20px_var(--girgit-accent-glow)]">
+        {/* Glow backdrop */}
+        <div className="absolute inset-0 bg-girgit-accent/10 animate-pulse mix-blend-overlay"></div>
         
-        {/* Mobile View Clues Toggle */}
-        <button 
-          className="lg:hidden px-3 py-1.5 rounded-lg border border-girgit-border bg-girgit-surface-2/50 text-girgit-text text-xs font-semibold"
-          onClick={() => setShowMobileClueBoard(true)}
-        >
-          View Clues
-        </button>
+        <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="relative shadow-[0_0_15px_var(--girgit-accent-glow)] rounded-full">
+              <GirgitCountdownRing seconds={timeLeft} totalSeconds={discussionSeconds} size={64} strokeWidth={4} />
+            </div>
+            <div>
+              <p className="text-xs sm:text-sm text-girgit-accent font-black tracking-[0.3em] uppercase drop-shadow-md">
+                Discussion
+              </p>
+              <p className="text-sm sm:text-base text-white font-bold mt-0.5 drop-shadow-md">
+                {isUrgent ? <span className="text-orange-400 animate-pulse font-black">Voting starts soon! Wrap it up!</span> : 'Debate and find the Girgit'}
+              </p>
+            </div>
+          </div>
+          
+          {/* Mobile View Clues Toggle */}
+          <button 
+            className="lg:hidden shrink-0 px-4 py-2 rounded-xl border-2 border-girgit-accent bg-girgit-bg shadow-md text-girgit-text text-sm font-black tracking-widest uppercase transition-transform active:scale-95"
+            onClick={() => setShowMobileClueBoard(true)}
+          >
+            View Clues
+          </button>
+        </div>
       </div>
 
       {/* ── MAIN LAYOUT (Columns on Desktop) ── */}
@@ -258,7 +266,7 @@ export default function DiscussionPhase({
                     
                     socket={socket}
                     code={code}
-                    players={state.players.map(p => p.username)}
+                    players={(state.players || []).map(p => p?.username)}
                     currentUsername={user?.username}
                     currentUserId={currentUserId}
                     disabled={amIEliminated} // living chat is read-only for ghosts
@@ -269,7 +277,7 @@ export default function DiscussionPhase({
                     
                     socket={socket}
                     code={code}
-                    players={state.players.map(p => p.username)}
+                    players={(state.players || []).map(p => p?.username)}
                     currentUsername={user?.username}
                     currentUserId={currentUserId}
                     disabled={false} // girgits can always type in girgit chat

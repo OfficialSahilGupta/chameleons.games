@@ -42,8 +42,8 @@ export default function GirgitScoreboard({
   showDeltas,
   phase,
 }: Props) {
-  const activePlayers = players.filter(p => !p.isSpectator);
-  const spectators = players.filter(p => p.isSpectator);
+  const activePlayers = players.filter(p => !p?.isSpectator);
+  const spectators = players.filter(p => p?.isSpectator);
   
   const sorted = [...activePlayers].sort((a, b) => b.score - a.score);
   const revealed = ['ELIMINATION', 'GAME_OVER'].includes(phase);
@@ -58,8 +58,8 @@ export default function GirgitScoreboard({
         const isGirgit = girgitIds.includes(p.id);
         const delta = scoreDeltas[p.id] ?? 0;
         const avatarSrc =
-          getAvatarUrl(p.avatarUrl) ||
-          getDefaultAvatarUrl(p.username);
+          getAvatarUrl(p?.avatarUrl) ||
+          getDefaultAvatarUrl(p?.username);
 
         return (
           <div
@@ -78,7 +78,7 @@ export default function GirgitScoreboard({
             {/* Avatar */}
             <img
               src={avatarSrc}
-              alt={p.username}
+              alt={p?.username}
               className="w-7 h-7 rounded-full border border-white/10 shrink-0"
             />
 
@@ -88,7 +88,7 @@ export default function GirgitScoreboard({
                 p.isOnline ? 'text-white/90' : 'text-white/30 line-through'
               }`}
             >
-              {p.username}
+              {p?.username}
               {isSelf && <span className="text-girgit-accent ml-1.5 text-[9px] tracking-widest uppercase opacity-80">(you)</span>}
             </span>
 
@@ -126,8 +126,8 @@ export default function GirgitScoreboard({
           {spectators.map((p) => {
             const isSelf = p.id === currentUserId;
             const avatarSrc =
-              getAvatarUrl(p.avatarUrl) ||
-              getDefaultAvatarUrl(p.username);
+              getAvatarUrl(p?.avatarUrl) ||
+              getDefaultAvatarUrl(p?.username);
 
             return (
               <div
@@ -140,7 +140,7 @@ export default function GirgitScoreboard({
               >
                 <img
                   src={avatarSrc}
-                  alt={p.username}
+                  alt={p?.username}
                   className="w-5 h-5 rounded-full grayscale opacity-70 shrink-0 object-cover"
                 />
                 <span
@@ -148,7 +148,7 @@ export default function GirgitScoreboard({
                     p.isOnline ? 'text-white/60' : 'text-white/30 line-through'
                   }`}
                 >
-                  {p.username}
+                  {p?.username}
                   {isSelf && <span className="text-white/50 ml-1.5 text-[9px] tracking-widest uppercase">(you)</span>}
                 </span>
                 <span className="text-[9px] font-black tracking-widest uppercase text-white/30">
