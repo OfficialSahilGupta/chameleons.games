@@ -128,13 +128,17 @@ export default function ClueTurnsPhase({
         {history.map((round, rIdx) => (
           <div key={`round-${round.roundNumber}`} className="space-y-4">
             {/* Round Divider */}
-            {round.roundNumber < state.currentRoundNumber && (
-               <div className="flex items-center gap-4 py-2">
-                 <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
-                 <span className="text-sm font-semibold text-girgit-accent/80 uppercase tracking-wide">Round {round.roundNumber} History</span>
-                 <div className="flex-1 h-px bg-girgit-surface-2 opacity-20" />
-               </div>
-            )}
+            <div className="flex items-center gap-4 py-2 mt-2">
+              <div className={`flex-1 h-px ${round.roundNumber === state.currentRoundNumber ? 'bg-white/40' : 'bg-girgit-surface-2 opacity-20'}`} />
+              <span className={`text-sm font-semibold uppercase tracking-wide ${
+                round.roundNumber === state.currentRoundNumber 
+                  ? 'text-white px-3 py-1 rounded-full bg-white/10 border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.2)]' 
+                  : 'text-girgit-accent/80'
+              }`}>
+                {round.roundNumber === state.currentRoundNumber ? `Current Round · ${round.roundNumber}` : `Round ${round.roundNumber} History`}
+              </span>
+              <div className={`flex-1 h-px ${round.roundNumber === state.currentRoundNumber ? 'bg-white/40' : 'bg-girgit-surface-2 opacity-20'}`} />
+            </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {round.clues.map((clue: any, cIdx: number) => {

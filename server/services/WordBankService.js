@@ -6,8 +6,9 @@ class WordBankService {
     const category = await Category.findOne({ name: categoryName, isActive: true });
     if (!category) throw new Error('Category not found or inactive');
     
-    const activeWords = category.words.filter(w => w.isActive);
-    if (activeWords.length === 0) throw new Error('No active words in category');
+    // Only allow single-word active words
+    const activeWords = category.words.filter(w => w.isActive && !/\s/.test(w.text.trim()));
+    if (activeWords.length === 0) throw new Error('No active single words in category');
     
     const randomIndex = Math.floor(Math.random() * activeWords.length);
     return activeWords[randomIndex].text;
@@ -17,8 +18,9 @@ class WordBankService {
     const category = await Category.findOne({ name: categoryName, isActive: true });
     if (!category) throw new Error('Category not found or inactive');
     
-    const activeWords = category.words.filter(w => w.isActive);
-    if (activeWords.length === 0) throw new Error('No active words in category');
+    // Only allow single-word active words for the board
+    const activeWords = category.words.filter(w => w.isActive && !/\s/.test(w.text.trim()));
+    if (activeWords.length === 0) throw new Error('No active single words in category');
     
     // Shuffle and pick `count` words (or less if not enough)
     const shuffled = activeWords.sort(() => 0.5 - Math.random());

@@ -26,11 +26,10 @@ export default function EliminationPhase({
 
   const eliminatedId = state.eliminatedId;
   const isGirgitEliminated = state.isGirgitEliminated;
-  const eliminatedPlayer = state.players.find(p => p?.id === eliminatedId);
+  const eliminatedPlayer = (state.players || []).find(p => p?.id === eliminatedId);
 
   const isTie = !eliminatedId;
   
-  // Game over check
   const isGameOver = state.winner !== undefined && state.winner !== null;
 
   useEffect(() => {
@@ -42,41 +41,89 @@ export default function EliminationPhase({
     };
   }, []);
 
-  const tally = state.votes.reduce((acc, v) => {
-    acc[v.votedForId] = (acc[v.votedForId] || 0) + 1;
-    return acc;
-  }, {} as Record<string, number>);
+  const eliminatedUserIds = new Set<string>();
+  state.pastRounds?.forEach((pr: any) => {
+    if (pr.eliminatedId) eliminatedUserIds.add(pr.eliminatedId);
+  });
 
-  const sortedTally = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+  const eligibleVoters = (state.players || []).filter(p => !p.isSpectator && !eliminatedUserIds.has(p.id));
+  
+  const breakdown: Record<string, typeof state.players> = {};
+  const skippedVoters: typeof state.players = [];
+
+  eligibleVoters.forEach(voter => {
+    const vote = (state.votes || []).find(v => v.voterId === voter.id);
+    if (!vote || vote.votedForId === 'skip') {
+      skippedVoters.push(voter);
+    } else {
+      if (!breakdown[vote.votedForId]) breakdown[vote.votedForId] = [];
+      breakdown[vote.votedForId].push(voter);
+    }
+  });
+
+  const sortedBreakdown = Object.entries(breakdown).sort((a, b) => b[1].length - a[1].length);
+
+  const BreakdownUI = () => (
+    <div className="space-y-4 max-h-[45vh] overflow-y-auto px-2 -mx-2">
+      {sortedBreakdown.map(([targetId, voters]) => {
+        const targetPlayer = (state.players || []).find(pl => pl?.id === targetId);
+        return (
+          <div key={targetId} className="bg-white/5 rounded-2xl p-4 border border-white/10 text-left shadow-lg">
+            <div className="flex justify-between items-center mb-3">
+              <span className="font-black text-white text-base">{targetPlayer?.username || 'Unknown'}</span>
+              <span className="text-xs font-black px-3 py-1 bg-girgit-accent/20 text-girgit-accent rounded-md border border-girgit-accent/30">
+                {voters.length} {voters.length === 1 ? 'vote' : 'votes'}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {voters.map(v => (
+                <span key={v.id} className="text-xs font-bold px-3 py-1.5 bg-black/40 text-white/90 rounded-md border border-white/5 shadow-sm">
+                  {v.username}
+                </span>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+      
+      {skippedVoters.length > 0 && (
+        <div className="bg-white/5 rounded-2xl p-4 border border-white/10 opacity-75 text-left mt-3">
+          <div className="flex justify-between items-center mb-3">
+            <span className="font-black text-white/70 text-base">Skipped / No Vote</span>
+            <span className="text-xs font-black px-3 py-1 bg-white/10 text-white/60 rounded-md border border-white/10">
+              {skippedVoters.length}
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {skippedVoters.map(v => (
+              <span key={v.id} className="text-xs font-bold px-3 py-1.5 bg-black/40 text-white/60 rounded-md border border-white/5 shadow-sm">
+                {v.username}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 
   if (isTie) {
     return (
-      <div className="flex flex-col items-center justify-center h-full gap-6">
+      <div className="flex flex-col items-center justify-center h-full gap-6 px-4">
         <div className="text-6xl animate-bounce">🤝</div>
-        <h2 className="text-3xl font-black text-white uppercase tracking-widest text-center">Tie Vote</h2>
-        <p className="text-white/60 font-bold text-center">
+        <h2 className="text-4xl font-black text-white uppercase tracking-widest text-center">Tie Vote</h2>
+        <p className="text-white/60 font-bold text-center text-lg">
           No one was eliminated this round.
         </p>
         
         {showBreakdown && (
-          <div className="w-full max-w-sm mt-8 p-6 bg-black/40 border border-white/10 rounded-2xl animate-[fadeIn_0.5s_ease-out]">
-            <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
-            <div className="space-y-3">
-              {sortedTally.map(([uid, count]) => {
-                const p = state.players.find(pl => pl?.id === uid);
-                return (
-                  <div key={uid} className="flex justify-between text-sm font-bold">
-                    <span className="text-white/80">{p?.username}</span>
-                    <span className="text-girgit-accent">{count} {count === 1 ? 'vote' : 'votes'}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="w-full max-w-md mt-4 p-8 bg-black/40 border border-white/10 rounded-3xl animate-[fadeIn_0.5s_ease-out]">
+            <h3 className="text-sm text-girgit-accent font-black uppercase tracking-widest mb-5">Vote Breakdown</h3>
+            <BreakdownUI />
             
             {canControlGame && (
               <button 
                 onClick={onNextRound}
-                className="w-full mt-6 py-4 rounded-xl font-black text-xs tracking-widest uppercase transition-all bg-gradient-to-r from-girgit-muted to-girgit-accent text-white shadow-[0_0_20px_var(--girgit-accent-glow, rgba(188,166,255,0.35))]"
+                className="w-full mt-8 py-4 rounded-xl font-black text-sm tracking-widest uppercase transition-all bg-gradient-to-r from-girgit-muted to-girgit-accent text-white shadow-[0_0_20px_var(--girgit-accent-glow, rgba(188,166,255,0.35))]"
               >
                 {isGameOver ? 'End Game' : 'Next Round'}
               </button>
@@ -90,14 +137,14 @@ export default function EliminationPhase({
   const ava = getAvatarUrl(eliminatedPlayer?.avatarUrl) || getDefaultAvatarUrl(eliminatedPlayer?.username);
 
   return (
-    <div className="flex flex-col items-center justify-center h-full relative px-4">
+    <div className="flex flex-col items-center justify-center h-full relative px-4 pt-10">
       {/* Background spotlight */}
       <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[100px] transition-all duration-1000 ${
         flipped ? (isGirgitEliminated ? 'bg-pink-600/30' : 'bg-red-600/20') : 'bg-girgit-surface-2/50'
       }`} />
 
       {/* ── CARD REVEAL ── */}
-      <div className="relative w-64 h-80 perspective-1000 mb-8 z-10">
+      <div className="relative w-64 h-80 perspective-1000 mb-8 z-10 shrink-0">
         <div className={`w-full h-full transition-transform duration-700 preserve-3d ${flipped ? 'rotate-y-180' : ''}`}>
           
           {/* Card Back (Question mark) */}
@@ -131,23 +178,13 @@ export default function EliminationPhase({
       </div>
 
       {/* ── AFTERMATH INFO ── */}
-      <div className={`w-full max-w-sm transition-all duration-700 text-center ${showBreakdown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+      <div className={`w-full max-w-md transition-all duration-700 text-center flex-1 overflow-y-auto ${showBreakdown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
         
         {/* Breakdown */}
         {showBreakdown && (
-          <div className="p-6 bg-black/40 border border-white/10 rounded-2xl">
-            <h3 className="text-xs text-girgit-accent font-black uppercase tracking-widest mb-4">Vote Breakdown</h3>
-            <div className="space-y-3">
-              {sortedTally.map(([uid, count]) => {
-                const p = state.players.find(pl => pl?.id === uid);
-                return (
-                  <div key={uid} className="flex justify-between text-sm font-bold">
-                    <span className="text-white/80">{p?.username}</span>
-                    <span className="text-girgit-accent">{count} {count === 1 ? 'vote' : 'votes'}</span>
-                  </div>
-                );
-              })}
-            </div>
+          <div className="p-8 bg-black/40 border border-white/10 rounded-3xl mb-8">
+            <h3 className="text-sm text-girgit-accent font-black uppercase tracking-widest mb-5">Vote Breakdown</h3>
+            <BreakdownUI />
             
             {isGirgitEliminated && !isGameOver && currentUserId === eliminatedId ? (
               <div className="mt-6 border-t border-white/10 pt-6">
