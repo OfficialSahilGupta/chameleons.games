@@ -64,9 +64,17 @@ export default function ModernGirgitLobbyModal({
 
   // Settings
   const baseSet = isEditMode && initialSettings ? initialSettings.settings : {};
+  
   const [name, setName] = useState(
     isEditMode && initialSettings?.name ? initialSettings.name : (defaultName || (isEditMode ? 'Settings' : 'Girgit Room'))
   );
+
+  // Sync default name if user changes their username
+  useEffect(() => {
+    if (!isEditMode && defaultName) {
+      setName(defaultName);
+    }
+  }, [defaultName, isEditMode, isOpen]);
   const [maxPlayers, setMaxPlayers] = useState(baseSet.maxPlayers || 12);
   const [roundCount, setRoundCount] = useState(baseSet.roundCount || 5);
   const [timerSeconds, setTimerSeconds] = useState(baseSet.timerSeconds || 30);
@@ -230,11 +238,11 @@ export default function ModernGirgitLobbyModal({
             {/* ── BACKGROUND ── */}
       <div className="absolute inset-0 bg-girgit-bg pointer-events-none" />
       {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
-      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
-      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
-      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-surface-2 opacity-5 blur-[150px] pointer-events-none" />
+      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2  blur-[120px] pointer-events-none" />
+      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2  blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2  blur-[120px] pointer-events-none" />
+      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2  blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-surface-2/50 blur-[150px] pointer-events-none" />
 
       <div
         className="absolute inset-0 opacity-[0.02] pointer-events-none"
@@ -297,7 +305,7 @@ export default function ModernGirgitLobbyModal({
                 onChange={(e) => setName(e.target.value)}
                 placeholder="My Girgit Room"
                 maxLength={40}
-                className="w-full px-4 py-3.5 rounded-xl font-bold text-base text-girgit-text placeholder:text-girgit-text-muted focus:outline-none transition-all border border-girgit-border bg-girgit-surface-2 opacity-5 focus:border-girgit-accent focus:bg-girgit-surface-2 opacity-15 focus:shadow-[0_0_15px_var(--girgit-accent-glow)]"
+                className="w-full px-4 py-3.5 rounded-xl font-bold text-base text-girgit-text placeholder:text-girgit-text-muted focus:outline-none transition-all border border-girgit-border bg-girgit-surface-2  focus:border-girgit-accent focus:bg-girgit-surface-2  focus:shadow-[0_0_15px_var(--girgit-accent-glow)]"
               />
             </div>
 
@@ -452,7 +460,7 @@ export default function ModernGirgitLobbyModal({
               >
                 <div className="flex items-center gap-3">
                   {girgitCount === recommendedGirgits && (
-                    <span className="text-[9px] font-black text-girgit-accent uppercase tracking-wider bg-girgit-surface-2 opacity-15 px-1.5 py-0.5 rounded">
+                    <span className="text-[9px] font-black text-girgit-accent uppercase tracking-wider bg-girgit-surface-2  px-1.5 py-0.5 rounded">
                       Rec
                     </span>
                   )}

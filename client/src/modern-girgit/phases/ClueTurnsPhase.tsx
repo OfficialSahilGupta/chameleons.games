@@ -11,6 +11,7 @@ interface Props {
   hasSubmittedClue: boolean;
   onSubmitClue: (text: string) => void;
   timerSeconds: number;
+  totalRounds: number;
 }
 
 export default function ClueTurnsPhase({
@@ -21,6 +22,7 @@ export default function ClueTurnsPhase({
   hasSubmittedClue,
   onSubmitClue,
   timerSeconds,
+  totalRounds,
 }: Props) {
   const [input, setInput] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -111,12 +113,12 @@ export default function ClueTurnsPhase({
       {/* ── EYEBROW HEADER ── */}
       <div className="flex items-center justify-between shrink-0 relative z-10 px-2">
         <p className="text-sm font-semibold text-girgit-accent/90 uppercase tracking-wider">
-          ROUND {state.currentRoundNumber} OF {state.totalRounds} · CLUE {doneCount + 1} / {totalCount}
+          ROUND {state.currentRoundNumber} OF {totalRounds} · CLUE {doneCount + 1} / {totalCount}
         </p>
       </div>
 
       {/* ── CLUE BOARD (Scrollable Area) ── */}
-      <div className="flex-1 overflow-y-auto px-2 pb-4 space-y-8 relative z-10">
+      <div className="flex-1 overflow-y-auto px-4 lg:px-6 pb-6 space-y-8 relative z-10">
         {history.map((round, rIdx) => (
           <div key={`round-${round.roundNumber}`} className="space-y-4">
             {/* Round Divider */}
@@ -148,7 +150,7 @@ export default function ClueTurnsPhase({
                       isEliminated 
                         ? 'opacity-40 grayscale border-white/5 bg-white/[0.01]' 
                         : isCurrentTurn
-                          ? 'border-white bg-white/10 shadow-[0_0_30px_rgba(255,255,255,0.15)] ring-2 ring-white/50 scale-[1.02] z-10'
+                          ? 'border-white bg-white/10 shadow-[0_0_30px_rgba(255,255,255,0.15)] ring-2 ring-white/50 z-10'
                           : clue.text === null
                             ? 'border-white/5 bg-white/[0.01] opacity-60'
                             : isMe 
