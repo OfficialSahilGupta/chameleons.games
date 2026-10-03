@@ -135,7 +135,7 @@ export default function GameOverPhase({
                   >
                     <div className="w-8 h-8 drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]"><MedalIcon color={medalColor(1).fill} /></div>
                     <span className="text-[10px] font-black mt-2 tracking-widest drop-shadow-md" style={{ color: medalColor(1).text }}>
-                      {sorted[1].score} pts
+                      {/* {sorted[1].score} pts */}
                     </span>
                   </div>
                 </div>
@@ -161,7 +161,7 @@ export default function GameOverPhase({
                 >
                   <div className="w-10 h-10 drop-shadow-[0_0_20px_rgba(251,191,36,0.8)]"><MedalIcon color={medalColor(0).fill} /></div>
                   <span className="text-xs font-black mt-2 tracking-widest drop-shadow-md" style={{ color: medalColor(0).text }}>
-                    {winner?.score} pts
+                    {/* {winner?.score} pts */}
                   </span>
                 </div>
               </div>
@@ -181,7 +181,7 @@ export default function GameOverPhase({
                   >
                     <div className="w-7 h-7 drop-shadow-[0_0_10px_rgba(217,119,6,0.4)]"><MedalIcon color={medalColor(2).fill} /></div>
                     <span className="text-[10px] font-black mt-2 tracking-widest drop-shadow-md" style={{ color: medalColor(2).text }}>
-                      {sorted[2].score} pts
+                      {/* {sorted[2].score} pts */}
                     </span>
                   </div>
                 </div>
@@ -233,7 +233,7 @@ export default function GameOverPhase({
                       <RoleIcon isGirgit={isGirgit} />
                     </span>
                     <span className="text-base font-black font-mono shrink-0 ml-4 tracking-widest" style={{ color: isSelf ? 'var(--girgit-accent)' : colors.text }}>
-                      {p.score}
+                      {/* {p.score} */}
                     </span>
                   </div>
                 );

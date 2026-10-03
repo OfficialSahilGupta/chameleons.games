@@ -274,14 +274,14 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             </div>
           </div>
 
-          <GirgitScoreboard
+          {/* <GirgitScoreboard
             players={gameState.players}
             girgitIds={myReveal?.girgitIds?.length ? myReveal.girgitIds : gameState.girgitIds || []}
             currentUserId={currentUserId}
             scoreDeltas={scoreDeltas}
             showDeltas={showDeltas}
             phase={phase}
-          />
+          /> */}
         </div>
       )}
     </div>
