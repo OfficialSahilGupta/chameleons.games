@@ -75,9 +75,6 @@ class GirgitEngine {
     const game = GIRGIT_GAMES.get(roomCode);
     if (!game) return;
 
-    game.phase = 'ROLE_REVEAL';
-    game.readyPlayers = new Set();
-    
     // Save history of the PREVIOUS round if clues exist
     if (game.clues && game.clues.length > 0) {
       game.pastRounds.push({
@@ -97,6 +94,9 @@ class GirgitEngine {
     game.currentClueIndex = 0;
     
     if (game.currentRoundNumber === 1) {
+      game.phase = 'ROLE_REVEAL';
+      game.readyPlayers = new Set();
+      
       const enabledCategories = game.settings.enabledCategories;
       if (!enabledCategories || !enabledCategories.length) throw new Error('No categories enabled');
       game.category = enabledCategories[Math.floor(Math.random() * enabledCategories.length)];
@@ -149,16 +149,21 @@ class GirgitEngine {
     const savedRound = await round.save();
     game.currentRoundDbId = savedRound._id;
 
-    const duration = 15000;
-    game.deadlineTs = Date.now() + duration;
-    
-    this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
-    this.io.to(`room:${roomCode}`).emit('girgit:refresh_roles');
-    
-    if (game.timerTimeout) clearTimeout(game.timerTimeout);
-    game.timerTimeout = setTimeout(() => {
+    if (game.currentRoundNumber === 1) {
+      const duration = 15000;
+      game.deadlineTs = Date.now() + duration;
+      
+      this.broadcastState(roomCode, game, { deadlineTs: game.deadlineTs });
+      this.io.to(`room:${roomCode}`).emit('girgit:refresh_roles');
+      
+      if (game.timerTimeout) clearTimeout(game.timerTimeout);
+      game.timerTimeout = setTimeout(() => {
+        this.startCluePhase(roomCode);
+      }, duration);
+    } else {
+      // For subsequent rounds, skip the role reveal screen and go straight to clue phase
       this.startCluePhase(roomCode);
-    }, duration);
+    }
   }
 
   handlePlayerReady(roomCode, userId) {

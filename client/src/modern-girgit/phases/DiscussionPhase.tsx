@@ -119,7 +119,13 @@ export default function DiscussionPhase({
                 <div key={`clue-${rIdx}-${cIdx}`} className={`flex items-start gap-3 p-3 rounded-2xl border transition-all ${isEliminated ? 'opacity-40 grayscale border-white/5 bg-white/[0.01]' : 'border-white/10 bg-white/[0.03]'}`}>
                   <div className="relative shrink-0">
                     <img src={ava} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full" alt="" />
-                    {isEliminated && <div className="absolute -bottom-1 -right-1 bg-black rounded-full p-0.5 text-[10px]">👻</div>}
+                    {isEliminated && (
+                      <div className="absolute -bottom-1 -right-1 bg-black/80 rounded-full p-1 border border-white/20 shadow-md">
+                        <svg viewBox="0 0 512 512" fill="currentColor" className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white/70">
+                          <path d="M416 208c0-45.9-14.9-88.3-40-122.7C343.8 41.7 296 16 242.6 16 131 16 40 107 40 218.6c0 51.5 19.3 98.4 51 133.7l-42 61.2c-4 5.9-4.2 13.5-.5 19.5 3.6 6 10 9.7 17 9.7h46.6c4.6 31 31.6 55.3 64.1 55.3h160c32.5 0 59.5-24.3 64.1-55.3H448c7 0 13.4-3.7 17-9.7 3.6-6 3.5-13.6-.5-19.5l-42-61.2C454.2 316.9 472 264.4 472 208H416zM176 256c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm160 0c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48z"/>
+                        </svg>
+                      </div>
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 mb-1">

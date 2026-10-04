@@ -170,7 +170,7 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
       </div>
 
       {/* ── PERSISTENT HEADER ── */}
-      <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-2 sm:py-3 bg-girgit-surface border border-girgit-border rounded-xl backdrop-blur-md shadow-lg">
+      <div className="relative z-10 w-full flex items-center justify-between px-3 sm:px-6 py-2 sm:py-3 bg-girgit-surface border border-girgit-border rounded-xl backdrop-blur-md shadow-lg mb-4">
           <div className="flex items-center gap-3 sm:gap-4">
             <span className="text-sm sm:text-base font-bold tracking-wider text-girgit-text-muted uppercase">
               Round {gameState.currentRoundNumber}
@@ -179,10 +179,12 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             {phase === 'DISCUSSION' && (
               <>
                 <div className="w-px h-6 bg-girgit-border hidden sm:block mx-1"></div>
-                <div className="flex items-center gap-3 bg-girgit-surface-2 px-3 py-1.5 rounded-full border border-girgit-accent/50 shadow-[0_0_15px_var(--girgit-accent-glow)] relative overflow-hidden">
-                  <div className="absolute inset-0 bg-girgit-accent/20 animate-pulse mix-blend-overlay"></div>
-                  <GirgitCountdownRing seconds={timeLeft} totalSeconds={discussionSeconds} size={36} strokeWidth={4} />
-                  <span className="text-xs sm:text-sm font-black text-girgit-accent tracking-[0.2em] uppercase drop-shadow-md z-10">Discussion</span>
+                <div className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 rounded-full border shadow-lg relative overflow-hidden transition-all duration-500 ${timeLeft <= 30 && timeLeft > 0 ? 'border-red-500/50 bg-red-950/40 shadow-[0_0_20px_rgba(239,68,68,0.3)]' : 'border-girgit-accent/40 bg-black/40 shadow-[0_0_15px_var(--girgit-accent-glow)]'}`}>
+                  <div className={`absolute top-0 left-0 bottom-0 transition-all duration-1000 ease-linear ${timeLeft <= 30 && timeLeft > 0 ? 'bg-red-500/30' : 'bg-girgit-accent/20'}`} style={{ width: `${Math.max(0, Math.min(100, (timeLeft / discussionSeconds) * 100))}%` }} />
+                  <span className="relative z-10 text-[10px] font-black text-white/70 tracking-[0.2em] uppercase hidden sm:inline">Discussion</span>
+                  <span className={`relative z-10 text-xs sm:text-sm font-black tracking-widest tabular-nums ${timeLeft <= 30 && timeLeft > 0 ? 'text-red-400 animate-pulse' : 'text-girgit-accent'}`}>
+                    {Math.floor(timeLeft / 60).toString().padStart(2, '0')}:{(timeLeft % 60).toString().padStart(2, '0')}
+                  </span>
                 </div>
               </>
             )}
@@ -190,10 +192,12 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
             {phase === 'VOTING' && (
               <>
                 <div className="w-px h-6 bg-girgit-border hidden sm:block mx-1"></div>
-                <div className="flex items-center gap-3 bg-girgit-surface-2 px-3 py-1.5 rounded-full border border-girgit-accent/50 shadow-[0_0_15px_var(--girgit-accent-glow)] relative overflow-hidden">
-                  <div className="absolute inset-0 bg-girgit-accent/20 animate-pulse mix-blend-overlay"></div>
-                  <GirgitCountdownRing seconds={timeLeft} totalSeconds={votingSeconds} size={36} strokeWidth={4} />
-                  <span className="text-xs sm:text-sm font-black text-girgit-accent tracking-[0.2em] uppercase drop-shadow-md z-10">{gameState.isRevote ? 'Revote' : 'Voting'}</span>
+                <div className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 rounded-full border shadow-lg relative overflow-hidden transition-all duration-500 ${timeLeft <= 10 && timeLeft > 0 ? 'border-red-500/50 bg-red-950/40 shadow-[0_0_20px_rgba(239,68,68,0.3)]' : 'border-girgit-accent/40 bg-black/40 shadow-[0_0_15px_var(--girgit-accent-glow)]'}`}>
+                  <div className={`absolute top-0 left-0 bottom-0 transition-all duration-1000 ease-linear ${timeLeft <= 10 && timeLeft > 0 ? 'bg-red-500/30' : 'bg-girgit-accent/20'}`} style={{ width: `${Math.max(0, Math.min(100, (timeLeft / votingSeconds) * 100))}%` }} />
+                  <span className="relative z-10 text-[10px] font-black text-white/70 tracking-[0.2em] uppercase hidden sm:inline">{gameState.isRevote ? 'Revote' : 'Voting'}</span>
+                  <span className={`relative z-10 text-xs sm:text-sm font-black tracking-widest tabular-nums ${timeLeft <= 10 && timeLeft > 0 ? 'text-red-400 animate-pulse' : 'text-girgit-accent'}`}>
+                    {Math.floor(timeLeft / 60).toString().padStart(2, '0')}:{(timeLeft % 60).toString().padStart(2, '0')}
+                  </span>
                 </div>
               </>
             )}

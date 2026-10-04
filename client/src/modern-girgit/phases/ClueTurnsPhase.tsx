@@ -177,7 +177,11 @@ export default function ClueTurnsPhase({
                     <div className="relative shrink-0 z-10">
                       <img src={ava} className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ${isOtherGirgit ? 'ring-2 ring-girgit-accent/50' : ''} ${isCurrentTurn ? 'ring-2 ring-white shadow-[0_0_15px_rgba(255,255,255,0.5)]' : ''}`} alt="" />
                       {isEliminated && (
-                        <div className="absolute -bottom-1 -right-1 bg-black rounded-full p-0.5 text-sm">👻</div>
+                        <div className="absolute -bottom-1 -right-1 bg-black/80 rounded-full p-1 sm:p-1.5 border border-white/20 shadow-md">
+                          <svg viewBox="0 0 512 512" fill="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white/70">
+                            <path d="M416 208c0-45.9-14.9-88.3-40-122.7C343.8 41.7 296 16 242.6 16 131 16 40 107 40 218.6c0 51.5 19.3 98.4 51 133.7l-42 61.2c-4 5.9-4.2 13.5-.5 19.5 3.6 6 10 9.7 17 9.7h46.6c4.6 31 31.6 55.3 64.1 55.3h160c32.5 0 59.5-24.3 64.1-55.3H448c7 0 13.4-3.7 17-9.7 3.6-6 3.5-13.6-.5-19.5l-42-61.2C454.2 316.9 472 264.4 472 208H416zM176 256c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48zm160 0c-26.5 0-48-21.5-48-48s21.5-48 48-48 48 21.5 48 48-21.5 48-48 48z"/>
+                          </svg>
+                        </div>
                       )}
                     </div>
                     <div className="flex-1 min-w-0 flex flex-col justify-center z-10">

@@ -64,20 +64,22 @@ export default function EliminationPhase({
   const sortedBreakdown = Object.entries(breakdown).sort((a, b) => b[1].length - a[1].length);
 
   const BreakdownUI = () => (
-    <div className="space-y-4 max-h-[45vh] overflow-y-auto px-2 -mx-2">
+    <div className="w-full flex flex-col gap-2">
       {sortedBreakdown.map(([targetId, voters]) => {
         const targetPlayer = (state.players || []).find(pl => pl?.id === targetId);
         return (
-          <div key={targetId} className="bg-white/5 rounded-2xl p-4 border border-white/10 text-left shadow-lg">
-            <div className="flex justify-between items-center mb-3">
-              <span className="font-black text-white text-base">{targetPlayer?.username || 'Unknown'}</span>
-              <span className="text-xs font-black px-3 py-1 bg-girgit-accent/20 text-girgit-accent rounded-md border border-girgit-accent/30">
-                {voters.length} {voters.length === 1 ? 'vote' : 'votes'}
+          <div key={targetId} className="flex flex-col sm:flex-row sm:items-center justify-between bg-black/20 rounded-xl p-2.5 sm:p-3 border border-white/5 gap-2">
+            
+            <div className="flex items-center gap-3 min-w-0 shrink-0">
+              <span className="shrink-0 text-xs font-black px-2.5 py-0.5 bg-girgit-accent/20 text-girgit-accent rounded-md border border-girgit-accent/30">
+                {voters.length}
               </span>
+              <span className="font-black text-white/90 text-sm truncate">{targetPlayer?.username || 'Unknown'}</span>
             </div>
-            <div className="flex flex-wrap gap-2">
+
+            <div className="flex flex-wrap gap-1.5 sm:justify-end">
               {voters.map(v => (
-                <span key={v.id} className="text-xs font-bold px-3 py-1.5 bg-black/40 text-white/90 rounded-md border border-white/5 shadow-sm">
+                <span key={v.id} className="text-[10px] font-bold px-2 py-0.5 bg-white/10 text-white/70 rounded border border-white/5">
                   {v.username}
                 </span>
               ))}
@@ -87,20 +89,20 @@ export default function EliminationPhase({
       })}
       
       {skippedVoters.length > 0 && (
-        <div className="bg-white/5 rounded-2xl p-4 border border-white/10 opacity-75 text-left mt-3">
-          <div className="flex justify-between items-center mb-3">
-            <span className="font-black text-white/70 text-base">Skipped / No Vote</span>
-            <span className="text-xs font-black px-3 py-1 bg-white/10 text-white/60 rounded-md border border-white/10">
-              {skippedVoters.length}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {skippedVoters.map(v => (
-              <span key={v.id} className="text-xs font-bold px-3 py-1.5 bg-black/40 text-white/60 rounded-md border border-white/5 shadow-sm">
-                {v.username}
-              </span>
-            ))}
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between bg-black/20 rounded-xl p-2.5 sm:p-3 border border-white/5 gap-2 opacity-60 mt-1">
+           <div className="flex items-center gap-3 min-w-0 shrink-0">
+             <span className="shrink-0 text-xs font-black px-2.5 py-0.5 bg-white/10 text-white/60 rounded-md border border-white/10">
+               {skippedVoters.length}
+             </span>
+             <span className="font-black text-white/70 text-sm truncate">Skipped</span>
+           </div>
+           <div className="flex flex-wrap gap-1.5 sm:justify-end">
+             {skippedVoters.map(v => (
+               <span key={v.id} className="text-[10px] font-bold px-2 py-0.5 bg-white/10 text-white/50 rounded border border-white/5">
+                 {v.username}
+               </span>
+             ))}
+           </div>
         </div>
       )}
     </div>
@@ -137,21 +139,21 @@ export default function EliminationPhase({
   const ava = getAvatarUrl(eliminatedPlayer?.avatarUrl) || getDefaultAvatarUrl(eliminatedPlayer?.username);
 
   return (
-    <div className="flex flex-col items-center justify-center h-full relative px-4 pt-10">
+    <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center h-full relative px-4 lg:px-10 pt-6 lg:pt-16 gap-6 lg:gap-12">
       {/* Background spotlight */}
       <div className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-[100px] transition-all duration-1000 ${
         flipped ? (isGirgitEliminated ? 'bg-pink-600/30' : 'bg-red-600/20') : 'bg-girgit-surface-2/50'
       }`} />
 
       {/* ── CARD REVEAL ── */}
-      <div className="relative w-64 h-80 perspective-1000 mb-8 z-10 shrink-0">
+      <div className="relative w-56 h-72 lg:w-64 lg:h-80 perspective-1000 z-10 shrink-0">
         <div className={`w-full h-full transition-transform duration-700 preserve-3d ${flipped ? 'rotate-y-180' : ''}`}>
           
           {/* Card Back (Question mark) */}
           <div className="absolute inset-0 backface-hidden flex flex-col items-center justify-center rounded-3xl bg-black/80 border-2 border-girgit-border shadow-[0_0_15px_var(--girgit-accent-glow)]">
-            <img src={ava} className="w-24 h-24 rounded-full mb-4 opacity-50 grayscale" alt="" />
-            <h3 className="text-xl font-black tracking-widest text-white/50">{eliminatedPlayer?.username}</h3>
-            <p className="text-xs font-bold text-white/30 uppercase tracking-[0.2em] mt-2">Revealing role...</p>
+            <img src={ava} className="w-20 h-20 lg:w-24 lg:h-24 rounded-full mb-4 opacity-50 grayscale" alt="" />
+            <h3 className="text-lg lg:text-xl font-black tracking-widest text-white/50">{eliminatedPlayer?.username}</h3>
+            <p className="text-[10px] lg:text-xs font-bold text-white/30 uppercase tracking-[0.2em] mt-2">Revealing role...</p>
           </div>
 
           {/* Card Front (Revealed Role) */}
@@ -165,12 +167,12 @@ export default function EliminationPhase({
           >
             <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay"></div>
             
-            <img src={ava} className="w-24 h-24 rounded-full mb-6 ring-4 ring-white/20 shadow-2xl relative z-10" alt="" />
+            <img src={ava} className="w-20 h-20 lg:w-24 lg:h-24 rounded-full mb-6 ring-4 ring-white/20 shadow-2xl relative z-10" alt="" />
             
-            <h2 className="text-3xl font-black text-white uppercase tracking-widest relative z-10 drop-shadow-md text-center px-4 leading-none mb-2">
+            <h2 className="text-2xl lg:text-3xl font-black text-white uppercase tracking-widest relative z-10 drop-shadow-md text-center px-4 leading-none mb-2">
               {isGirgitEliminated ? 'GIRGIT' : 'AGENT'}
             </h2>
-            <p className="text-xs text-white/60 font-bold uppercase tracking-[0.3em] relative z-10">
+            <p className="text-[10px] lg:text-xs text-white/60 font-bold uppercase tracking-[0.3em] relative z-10">
               {eliminatedPlayer?.username}
             </p>
           </div>
@@ -178,12 +180,12 @@ export default function EliminationPhase({
       </div>
 
       {/* ── AFTERMATH INFO ── */}
-      <div className={`w-full max-w-md transition-all duration-700 text-center flex-1 overflow-y-auto ${showBreakdown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}>
+      <div className={`w-full max-w-md lg:max-w-lg transition-all duration-700 text-center flex-1 overflow-y-auto ${showBreakdown ? 'opacity-100 translate-y-0 lg:translate-x-0' : 'opacity-0 translate-y-4 lg:-translate-x-4 lg:translate-y-0'}`}>
         
         {/* Breakdown */}
         {showBreakdown && (
-          <div className="p-8 bg-black/40 border border-white/10 rounded-3xl mb-8">
-            <h3 className="text-sm text-girgit-accent font-black uppercase tracking-widest mb-5">Vote Breakdown</h3>
+          <div className="p-5 lg:p-8 bg-black/40 border border-white/10 rounded-3xl mb-8">
+            <h3 className="text-xs lg:text-sm text-girgit-accent font-black uppercase tracking-widest mb-4 lg:mb-5">Vote Breakdown</h3>
             <BreakdownUI />
             
             {isGirgitEliminated && !isGameOver && currentUserId === eliminatedId ? (

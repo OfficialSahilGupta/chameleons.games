@@ -52,7 +52,7 @@ export default function VotingPhase({
   return (
     <div className="flex flex-col h-full overflow-hidden relative">
       {/* ── VOTING STATUS BAR ── */}
-      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-girgit-border rounded-xl px-4 py-2 mb-4">
+      <div className="shrink-0 flex items-center justify-between bg-black/40 border border-girgit-border rounded-xl px-4 py-3 mb-4 shadow-md">
         <div className="text-white/80 font-bold text-xs sm:text-sm">
           Whose clue was the vaguest?
         </div>
@@ -88,37 +88,38 @@ export default function VotingPhase({
                 key={p.id}
                 disabled={!!myVote || amIEliminated}
                 onClick={() => setSelectedId(p.id)}
-                className={`flex items-start gap-3 p-3 rounded-2xl border text-left transition-all ${
+                className={`flex items-center gap-4 p-4 rounded-3xl border text-left transition-all relative overflow-hidden shadow-md ${
                   isSelected 
-                    ? 'border-girgit-accent bg-girgit-surface-2/40 ring-2 ring-girgit-accent-glow' 
+                    ? 'border-girgit-accent bg-girgit-surface-2/40 shadow-[0_0_30px_rgba(188,166,255,0.15)] ring-2 ring-girgit-accent/50 scale-[1.02] z-10' 
                     : myVote 
                       ? 'border-white/5 bg-white/[0.02] opacity-50' 
-                      : 'border-white/10 bg-white/[0.05] hover:bg-white/10 hover:border-white/20'
+                      : 'border-white/10 bg-white/[0.03] hover:bg-white/10 hover:border-white/20 hover:shadow-lg'
                 }`}
               >
-                <img src={ava} className="w-10 h-10 rounded-full shrink-0 object-cover" alt="" />
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <div className="text-[10px] font-black tracking-widest uppercase text-white/60">
+                <img src={ava} className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full border shrink-0 object-cover ${isSelected ? 'border-girgit-accent' : 'border-white/10'}`} alt="" />
+                
+                <div className="flex-1 min-w-0 py-0.5">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-xs font-bold tracking-wide text-white/60 truncate">
                       {p?.username}
-                    </div>
+                    </span>
                     {(reveal?.isGirgit && reveal.girgitIds?.includes(p.id)) && (
-                      <span className="px-1 py-0.5 rounded-sm bg-girgit-accent/20 border border-girgit-accent/30 text-[8px] font-black uppercase tracking-widest text-girgit-accent">
+                      <span className="px-1.5 py-0.5 rounded-md bg-girgit-accent/20 border border-girgit-accent/30 text-[9px] font-black uppercase tracking-widest text-girgit-accent shrink-0">
                         Girgit
                       </span>
                     )}
                   </div>
-                  <div className={`text-sm font-bold break-words ${isSystemClue ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
+                  <div className={`text-sm sm:text-base font-bold break-words ${isSystemClue ? 'italic text-white/30 text-xs' : 'text-white/90'}`}>
                     {isSystemClue ? (clue?.text === '*time ran out*' ? 'No clue (Timeout)' : 'Offline') : clue.text}
                   </div>
                   
                   {votersForThisPlayer.length > 0 && (
-                    <div className="flex -space-x-1.5 mt-2">
+                    <div className="flex -space-x-2 mt-2.5">
                       {votersForThisPlayer.map((voter: any) => (
                         <img 
                           key={`voter-${voter.id}`}
                           src={getAvatarUrl(voter.avatarUrl) || getDefaultAvatarUrl(voter.username)}
-                          className="w-5 h-5 rounded-full border-2 border-girgit-bg object-cover"
+                          className="w-6 h-6 rounded-full border-2 border-[#161b22] object-cover relative z-10"
                           title={`${voter.username} voted for ${p?.username}`}
                           alt={voter.username}
                         />
@@ -127,11 +128,14 @@ export default function VotingPhase({
                   )}
                 </div>
                 
-                {isSelected && !myVote && (
-                  <div className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-girgit-accent text-white shadow-[0_0_15px_var(--girgit-accent-glow)] mt-2">
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
-                  </div>
-                )}
+                {/* Selection Checkmark */}
+                <div className={`shrink-0 flex items-center justify-center w-7 h-7 rounded-full border-2 transition-all ${
+                  isSelected 
+                    ? 'bg-girgit-accent border-girgit-accent text-white shadow-[0_0_15px_var(--girgit-accent-glow)] scale-100' 
+                    : 'bg-black/40 border-white/20 text-transparent scale-90 opacity-0 group-hover:opacity-50'
+                }`}>
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                </div>
               </button>
             );
           })}
