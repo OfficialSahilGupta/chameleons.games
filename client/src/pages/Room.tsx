@@ -415,6 +415,9 @@ export default function Room() {
                   user={user}
                   room={room}
                   onLeaveRoom={handleLeaveRoom}
+                  onKickPlayer={handleKickPlayer}
+                  onRemovePlayer={handleRemovePlayer}
+                  onPromoteHost={handlePromoteHost}
                 />
               )
             ) : room.status !== 'lobby' ? (

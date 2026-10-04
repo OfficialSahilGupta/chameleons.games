@@ -17,6 +17,7 @@ import VotingPhase from './phases/VotingPhase';
 import EliminationPhase from './phases/EliminationPhase';
 import GameOverPhase from './phases/GameOverPhase';
 import GirgitScoreboard from './components/GirgitScoreboard';
+import GamePlayersMenu from './components/GamePlayersMenu';
 import UserMenu from '../components/UserMenu';
 import { getAvatarUrl, getDefaultAvatarUrl } from '../utils/avatar';
 import FloatingChat from '../components/FloatingChat';
@@ -107,9 +108,12 @@ interface Props {
   user: any;
   room: any;
   onLeaveRoom: () => void;
+  onKickPlayer: (id: string) => void;
+  onRemovePlayer?: (id: string) => void;
+  onPromoteHost?: (id: string) => void;
 }
 
-export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom }: Props) {
+export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom, onKickPlayer, onRemovePlayer, onPromoteHost }: Props) {
   const currentUserId = (user as any)?._id || user?.id;
   const isHost = String(room.hostId._id || room.hostId) === String(currentUserId);
   const isCoHost = room.coHosts?.some((id: any) => String(id._id || id) === String(currentUserId));
@@ -255,7 +259,15 @@ export default function ModernGirgitGame({ socket, code, user, room, onLeaveRoom
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
           </button>
-          <div className="pl-1 sm:pl-1.5 flex items-center">
+          <div className="pl-1 sm:pl-1.5 flex items-center gap-1.5 sm:gap-2">
+            <GamePlayersMenu
+              room={room}
+              players={gameState.players || []}
+              currentUserId={currentUserId}
+              onKickPlayer={onKickPlayer}
+              onRemovePlayer={onRemovePlayer}
+              onPromoteHost={onPromoteHost}
+            />
             <UserMenu />
           </div>
         </div>
