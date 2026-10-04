@@ -68,7 +68,7 @@ class WordPairEngine {
    */
   _getFallbackRankings(secretWord, categoryWords) {
     return categoryWords
-      .filter(w => w.toLowerCase() !== secretWord.toLowerCase())
+      .filter(w => w.toLowerCase() !== secretWord.toLowerCase() && !/[\s-]/.test(w.trim()))
       .map(w => ({
         word: w,
         score: stringSimilarity(secretWord, w)
@@ -89,9 +89,13 @@ class WordPairEngine {
       ranked = this._getFallbackRankings(secretWord, allCategoryWords);
     }
 
-    // Filter out exactly identical/synonyms, the secret itself, and previously used
+    // Filter out exactly identical/synonyms, the secret itself, previously used, AND hyphens/spaces
     const banned = new Set([secretWord.toLowerCase(), ...previouslyUsed.map(w => w.toLowerCase())]);
-    ranked = ranked.filter(item => !banned.has(item.word.toLowerCase()) && item.score < 0.98);
+    ranked = ranked.filter(item => 
+      !banned.has(item.word.toLowerCase()) && 
+      item.score < 0.98 && 
+      !/[\s-]/.test(item.word.trim())
+    );
 
     // Band filtering
     // Easy: >= 0.8
