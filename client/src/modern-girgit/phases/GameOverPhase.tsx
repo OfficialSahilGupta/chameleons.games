@@ -22,11 +22,6 @@ const KEYFRAMES = `
 @keyframes go-float { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
 `;
 
-const GirgitSVG = ({ className = '' }: { className?: string }) => (
-  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-  </svg>
-);
 const AgentSVG = ({ className = '' }: { className?: string }) => (
   <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -86,14 +81,15 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
     const isMe = p.id === currentUserId;
     const isCluewinner = p.id === state.winnerClueUserId;
     const ava = getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username);
-    const dim = size === 'lg' ? 'w-24 h-24' : 'w-16 h-16';
-    const dimPx = size === 'lg' ? 96 : 64;
+    const dim = size === 'lg' ? 'w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24' : 'w-12 h-12 sm:w-16 sm:h-16';
+    
+    // We'll use CSS classes for responsive sizes rather than hardcoded px
     return (
       <div
-        className="flex flex-col items-center gap-3"
+        className="flex flex-col items-center gap-2 sm:gap-3"
         style={{ animation: `go-burst 0.9s ${delay}s cubic-bezier(0.16,1,0.3,1) both` }}
       >
-        <div className="relative" style={{ width: dimPx, height: dimPx, animation: `go-float 3s ${delay + 0.5}s ease-in-out infinite` }}>
+        <div className={`relative ${dim}`} style={{ animation: `go-float 3s ${delay + 0.5}s ease-in-out infinite` }}>
           {/* Ping rings */}
           <div className="absolute inset-0 rounded-full" style={{ animation: `go-ping 2.2s ${delay + 0.5}s ease-out infinite`, background: V.c1, opacity: 0 }} />
           <div className="absolute inset-0 rounded-full" style={{ animation: `go-ping 2.2s ${delay + 1.1}s ease-out infinite`, background: V.c1, opacity: 0 }} />
@@ -101,35 +97,35 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
           <div
             className="absolute left-1/2 -translate-x-1/2 z-20"
             style={{
-              top: size === 'lg' ? '-36px' : '-28px',
+              top: size === 'lg' ? '-32%' : '-36%',
               color: isCluewinner ? '#FBBF24' : `${V.c2}cc`,
               filter: isCluewinner ? 'drop-shadow(0 0 14px rgba(251,191,36,0.9))' : `drop-shadow(0 0 8px ${V.glow})`,
               animation: `go-burst 0.7s ${delay + 0.4}s both`,
             }}
           >
-            <CrownSVG className={size === 'lg' ? 'w-10 h-10' : 'w-7 h-7'} />
+            <CrownSVG className={size === 'lg' ? 'w-8 h-8 sm:w-10 sm:h-10' : 'w-6 h-6 sm:w-7 sm:h-7'} />
           </div>
           {/* Avatar */}
           <img
             src={ava}
             alt={p?.username}
-            className={`relative ${dim} rounded-full z-10`}
+            className={`absolute inset-0 w-full h-full rounded-full z-10 object-cover`}
             style={{
               border: `${size === 'lg' ? 4 : 3}px solid ${V.c2}`,
-              boxShadow: `0 0 0 ${size === 'lg' ? 8 : 5}px ${V.soft}, 0 0 ${size === 'lg' ? 60 : 35}px ${V.glow}`,
+              boxShadow: `0 0 0 ${size === 'lg' ? 8 : 5}px ${V.soft}, 0 0 ${size === 'lg' ? 40 : 25}px ${V.glow}`,
             }}
           />
           {/* "You" badge */}
           {isMe && (
             <div
-              className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 px-2 py-0.5 rounded-full text-[8px] font-black uppercase tracking-widest whitespace-nowrap"
+              className="absolute -bottom-2 sm:-bottom-3 left-1/2 -translate-x-1/2 z-20 px-1.5 sm:px-2 py-0.5 rounded-full text-[7px] sm:text-[8px] font-black uppercase tracking-widest whitespace-nowrap"
               style={{ background: V.c1, color: 'white', boxShadow: `0 0 10px ${V.glow}` }}
             >
               You
             </div>
           )}
         </div>
-        <p className={`font-black tracking-wider ${size === 'lg' ? 'text-base' : 'text-sm'}`} style={{ color: V.c2 }}>{p?.username}</p>
+        <p className={`font-black tracking-wider text-center max-w-[80px] sm:max-w-none truncate ${size === 'lg' ? 'text-xs sm:text-base' : 'text-[10px] sm:text-sm'}`} style={{ color: V.c2 }}>{p?.username}</p>
       </div>
     );
   };
@@ -140,7 +136,7 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
     const ava = getAvatarUrl(p?.avatarUrl) || getDefaultAvatarUrl(p?.username);
     return (
       <div
-        className="flex items-center gap-3 px-4 py-3.5 rounded-2xl border"
+        className="flex items-center gap-2 sm:gap-3 px-3 py-3 sm:px-4 sm:py-3.5 rounded-xl sm:rounded-2xl border"
         style={{
           background: highlight ? V.soft : 'rgba(255,255,255,0.02)',
           borderColor: highlight ? V.border : 'rgba(255,255,255,0.06)',
@@ -149,17 +145,17 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
         }}
       >
         <div className="relative shrink-0">
-          <img src={ava} alt={p?.username} className="w-10 h-10 rounded-full" style={{ border: `2px solid ${highlight ? V.border : 'rgba(255,255,255,0.08)'}` }} />
-          <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center" style={{ background: '#047857', border: '2px solid #0a0818' }}>
-            <AgentSVG className="w-2.5 h-2.5 text-emerald-200" />
+          <img src={ava} alt={p?.username} className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover" style={{ border: `2px solid ${highlight ? V.border : 'rgba(255,255,255,0.08)'}` }} />
+          <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full flex items-center justify-center" style={{ background: '#047857', border: '2px solid #0a0818' }}>
+            <AgentSVG className="w-2 h-2 sm:w-2.5 sm:h-2.5 text-emerald-200" />
           </div>
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="font-black text-sm text-white truncate">{p?.username}</span>
-            {isMe && <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.12)' }}>You</span>}
+            <span className="font-black text-xs sm:text-sm text-white truncate">{p?.username}</span>
+            {isMe && <span className="text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded-full" style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.12)' }}>You</span>}
           </div>
-          <p className="text-[10px] font-black uppercase tracking-widest mt-0.5 text-emerald-400/50">Agent</p>
+          <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-widest mt-0.5 text-emerald-400/50">Agent</p>
         </div>
         {highlight && <CrownSVG className="w-3.5 h-3.5 shrink-0" style={{ color: '#FBBF24' } as React.CSSProperties} />}
       </div>
@@ -176,7 +172,7 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
           className="absolute rounded-full"
           style={{
             top: '-10%', left: '50%', transform: 'translateX(-50%)',
-            width: 900, height: 900,
+            width: '100%', maxWidth: '900px', height: '900px',
             background: `radial-gradient(circle, ${V.c1}55 0%, ${V.c3}22 40%, transparent 70%)`,
             animation: 'go-burst 1.2s cubic-bezier(0.16,1,0.3,1) forwards',
           }}
@@ -195,18 +191,18 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
       </div>
 
       {/* Scrollable content */}
-      <div className="relative z-10 h-full overflow-y-auto">
+      <div className="relative z-10 h-full overflow-y-auto girgit-scroll">
         <div className="flex flex-col lg:flex-row min-h-full">
 
           {/* ═══════════════════════════════════
               LEFT / CENTER — Hero + Girgit Spotlight
           ═══════════════════════════════════ */}
-          <div className="flex-1 flex flex-col items-center justify-start px-6 sm:px-10 py-10 gap-7">
+          <div className="flex-1 flex flex-col items-center justify-start px-4 sm:px-8 py-6 sm:py-10 gap-5 sm:gap-7">
 
             {/* ── GIRGIT SPOTLIGHT (center stage) ── */}
             {girgitsWon && spotlightPlayers.length > 0 && (
               <div
-                className="flex flex-wrap items-end justify-center gap-8 mt-2"
+                className="flex flex-wrap items-end justify-center gap-4 sm:gap-6 md:gap-8 mt-2 w-full"
                 style={{ animation: 'go-sub 0.5s 0.2s both' }}
               >
                 {spotlightPlayers.map((p, i) => (
@@ -222,11 +218,11 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
             )}
 
             {/* Win title */}
-            <div className="text-center" style={{ animation: 'go-title 0.8s 0.4s cubic-bezier(0.16,1,0.3,1) both' }}>
+            <div className="text-center w-full" style={{ animation: 'go-title 0.8s 0.4s cubic-bezier(0.16,1,0.3,1) both' }}>
               <h1
                 className="font-black tracking-tight leading-none"
                 style={{
-                  fontSize: 'clamp(3rem, 7vw, 5.5rem)',
+                  fontSize: 'clamp(2rem, 8vw, 5.5rem)',
                   backgroundImage: `linear-gradient(135deg, ${V.c1}, ${V.c2}, white, ${V.c2})`,
                   backgroundSize: '200% auto',
                   WebkitBackgroundClip: 'text',
@@ -236,7 +232,7 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
               >
                 {V.name}s Win!
               </h1>
-              <p className="text-sm sm:text-base font-bold mt-2" style={{ color: iWon ? V.c2 : 'rgba(255,255,255,0.3)', animation: 'go-sub 0.5s 0.75s both' }}>
+              <p className="text-[11px] sm:text-base font-bold mt-2" style={{ color: iWon ? V.c2 : 'rgba(255,255,255,0.3)', animation: 'go-sub 0.5s 0.75s both' }}>
                 {iWon ? 'You are on the winning side!' : 'Better luck next time...'}
               </p>
             </div>
@@ -244,7 +240,7 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
             {/* Victory method card */}
             {isClueGuessWin && state.winnerClueUserId ? (
               <div
-                className="relative overflow-hidden w-full max-w-md rounded-2xl border px-6 py-5 flex items-start gap-4"
+                className="relative overflow-hidden w-full max-w-md rounded-2xl border px-4 py-4 sm:px-6 sm:py-5 flex items-start gap-3 sm:gap-4"
                 style={{
                   borderColor: V.border,
                   background: `linear-gradient(135deg, ${V.c3}28, ${V.soft})`,
@@ -253,23 +249,23 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
                 }}
               >
                 <div className="absolute top-0 bottom-0 w-20 pointer-events-none" style={{ background: 'linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent)', animation: 'go-shine 2.5s 1.5s ease-in-out infinite' }} />
-                <TargetSVG className="w-9 h-9 shrink-0 mt-0.5" style={{ color: V.c2 } as React.CSSProperties} />
-                <div>
-                  <p className="text-[9px] font-black tracking-[0.4em] uppercase mb-1.5" style={{ color: `${V.c2}80` }}>Victory Method · Instant Guess</p>
-                  <p className="text-sm sm:text-base font-bold text-white/90 leading-snug">
+                <TargetSVG className="w-7 h-7 sm:w-9 sm:h-9 shrink-0 mt-0.5" style={{ color: V.c2 } as React.CSSProperties} />
+                <div className="min-w-0">
+                  <p className="text-[8px] sm:text-[9px] font-black tracking-[0.4em] uppercase mb-1 sm:mb-1.5" style={{ color: `${V.c2}80` }}>Victory Method · Instant Guess</p>
+                  <p className="text-xs sm:text-sm md:text-base font-bold text-white/90 leading-snug break-words">
                     <span className="font-black" style={{ color: V.c2 }}>
                       {(state.players || []).find(p => p.id === state.winnerClueUserId)?.username}
                     </span>{' '}wrote the exact secret word as their clue!
                   </p>
                   {state.secretWord && (
-                    <p className="text-xs text-white/40 font-semibold mt-2">
-                      The word was: <span className="font-black text-sm" style={{ color: V.c2 }}>"{state.secretWord}"</span>
+                    <p className="text-[10px] sm:text-xs text-white/40 font-semibold mt-2">
+                      The word was: <span className="font-black text-xs sm:text-sm" style={{ color: V.c2 }}>"{state.secretWord}"</span>
                     </p>
                   )}
                 </div>
               </div>
             ) : state.secretWord ? (
-              <p className="text-sm font-semibold text-white/30" style={{ animation: 'go-sub 0.5s 1s both' }}>
+              <p className="text-xs sm:text-sm font-semibold text-white/30" style={{ animation: 'go-sub 0.5s 1s both' }}>
                 Secret word: <span className="font-black" style={{ color: V.c2 }}>"{state.secretWord}"</span>
               </p>
             ) : null}
@@ -278,7 +274,7 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
             {canControlGame && (
               <button
                 onClick={onPlayAgain}
-                className="relative overflow-hidden flex items-center gap-3 px-10 py-4 rounded-2xl font-black text-sm tracking-[0.3em] uppercase text-white transition-transform hover:scale-[1.04] active:scale-[0.97] mt-2"
+                className="relative overflow-hidden flex items-center gap-2 sm:gap-3 px-6 py-3.5 sm:px-10 sm:py-4 rounded-xl sm:rounded-2xl font-black text-xs sm:text-sm tracking-[0.3em] uppercase text-white transition-transform hover:scale-[1.04] active:scale-[0.97] mt-2 sm:mt-4 w-full sm:w-auto justify-center"
                 style={{
                   background: `linear-gradient(135deg, ${V.c3}, ${V.c1}, ${V.c2})`,
                   boxShadow: `0 0 50px ${V.glow}, 0 4px 20px rgba(0,0,0,0.5)`,
@@ -286,35 +282,35 @@ export default function GameOverPhase({ state, currentUserId, canControlGame, on
                 }}
               >
                 <div className="absolute top-0 bottom-0 w-24 pointer-events-none" style={{ background: 'linear-gradient(90deg,transparent,rgba(255,255,255,0.15),transparent)', animation: 'go-shine 2s 2s ease-in-out infinite' }} />
-                <RefreshSVG className="w-5 h-5" />
+                <RefreshSVG className="w-4 h-4 sm:w-5 sm:h-5" />
                 Play Again
               </button>
             )}
           </div>
 
           {/* ═══════════════════════════════════
-              RIGHT — Agent Team Panel
+              RIGHT / BOTTOM — Agent Team Panel
           ═══════════════════════════════════ */}
           <div
-            className="lg:w-72 xl:w-80 shrink-0 flex flex-col gap-3 px-5 py-8 lg:py-10 border-t lg:border-t-0 lg:border-l overflow-y-auto"
+            className="w-full lg:w-72 xl:w-80 shrink-0 flex flex-col gap-3 px-4 py-6 sm:px-5 sm:py-8 lg:py-10 border-t lg:border-t-0 lg:border-l overflow-visible lg:overflow-y-auto girgit-scroll relative z-20"
             style={{ borderColor: 'rgba(255,255,255,0.07)', background: 'rgba(0,0,0,0.25)', backdropFilter: 'blur(12px)' }}
           >
             {/* Agent Team header */}
-            <div className="flex items-center gap-2.5 shrink-0 mb-2" style={{ animation: 'go-sub 0.5s 1.1s both' }}>
-              <AgentSVG className="w-4 h-4 text-emerald-400" />
-              <span className="text-[10px] font-black tracking-[0.3em] uppercase text-emerald-400 flex-1">Agent Team</span>
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 mb-1 sm:mb-2" style={{ animation: 'go-sub 0.5s 1.1s both' }}>
+              <AgentSVG className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
+              <span className="text-[9px] sm:text-[10px] font-black tracking-[0.3em] uppercase text-emerald-400 flex-1">Agent Team</span>
               {!girgitsWon && (
-                <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full"
+                <span className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full"
                   style={{ background: 'rgba(5,150,105,0.3)', border: '1px solid rgba(110,231,183,0.4)', color: '#6EE7B7' }}>
                   Winners
                 </span>
               )}
             </div>
 
-            <div className="flex flex-col gap-2.5">
+            <div className="flex flex-col gap-2 sm:gap-2.5 pb-8 lg:pb-0">
               {agentPlayers.length > 0
                 ? agentPlayers.map((p, i) => <AgentRow key={p.id} p={p} delay={1.2 + i * 0.08} />)
-                : <p className="text-xs text-white/15 italic text-center py-8">No Agents</p>}
+                : <p className="text-[10px] sm:text-xs text-white/15 italic text-center py-6 sm:py-8">No Agents</p>}
             </div>
           </div>
 

@@ -312,8 +312,8 @@ export default function ModernGirgitLobbyModal({
             </div>
 
             {/* Word Category */}
-            <div className="flex flex-col flex-1 min-h-[400px]">
-              <div className="flex items-end justify-between mb-3 shrink-0">
+            <div className="flex flex-col flex-1 min-h-0">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-3 shrink-0 gap-2">
                 <label className="block text-[10px] text-girgit-accent/80 font-black tracking-[0.35em] uppercase">
                   Word Categories
                 </label>
@@ -549,31 +549,31 @@ export default function ModernGirgitLobbyModal({
         </div>
 
         {/* ── STICKY BOTTOM SUMMARY STRIP ── */}
-        <div className="shrink-0 border-t border-girgit-border bg-girgit-surface-2 px-6 sm:px-10 py-3.5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium text-white/70">
-          <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+        <div className="shrink-0 border-t border-girgit-border bg-girgit-surface-2 px-4 sm:px-10 py-3.5 flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs sm:text-sm font-medium text-white/70">
+          <span className="flex items-center gap-1 sm:gap-2">
+            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            {maxPlayers} max players
+            {maxPlayers} <span className="hidden sm:inline">max</span> players
           </span>
           <span className="text-white/20">•</span>
-          <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <span className="flex items-center gap-1 sm:gap-2">
+            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M7 21V10a5 5 0 0110 0v11l-2-2-2 2-2-2-2 2-2-2z" />
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 10h.01M15 10h.01" />
             </svg>
             {girgitCount} girgit{girgitCount > 1 ? 's' : ''}
           </span>
           <span className="text-white/20">•</span>
-          <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <span className="flex items-center gap-1 sm:gap-2">
+            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
-            {roundCount} rounds
+            {roundCount} <span className="hidden sm:inline">rounds</span>
           </span>
-          <span className="text-white/20">•</span>
-          <span className="flex items-center gap-2">
-            <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          <span className="text-white/20 hidden sm:inline">•</span>
+          <span className="items-center gap-1 sm:gap-2 hidden sm:flex">
+            <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             ~{estimatedMins} min
@@ -581,11 +581,11 @@ export default function ModernGirgitLobbyModal({
         </div>
 
         {/* ── FOOTER ── */}
-        <footer className="shrink-0 border-t border-girgit-border px-6 sm:px-10 py-4 flex items-center justify-between gap-4 bg-girgit-surface-2">
+        <footer className="shrink-0 border-t border-girgit-border px-4 sm:px-10 py-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-3 sm:gap-4 bg-girgit-surface-2 safe-bottom">
           <button
             type="button"
             onClick={onClose}
-            className="flex items-center gap-2 px-5 py-3 rounded-xl border border-girgit-border hover:border-girgit-border hover:bg-girgit-surface text-white/50 hover:text-white text-sm font-bold tracking-wider transition-all"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-girgit-border hover:border-girgit-border hover:bg-girgit-surface text-white/50 hover:text-white text-sm font-bold tracking-wider transition-all"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -593,7 +593,7 @@ export default function ModernGirgitLobbyModal({
             Back
           </button>
 
-          <div className="hidden sm:flex items-center gap-2 text-[9px] text-white/20 font-bold tracking-widest uppercase">
+          <div className="hidden lg:flex items-center gap-2 text-[9px] text-white/20 font-bold tracking-widest uppercase">
             <kbd className="px-1.5 py-0.5 rounded bg-girgit-surface border border-girgit-border font-mono text-white/30">ESC</kbd>
             to close
           </div>
@@ -602,7 +602,7 @@ export default function ModernGirgitLobbyModal({
             type="submit"
             onClick={handleCreate}
             disabled={isLoading}
-            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-black text-sm tracking-widest uppercase text-white transition-all duration-200 ${
+            className={`w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-black text-sm tracking-widest uppercase text-white transition-all duration-200 ${
               isLoading ? 'opacity-70 cursor-not-allowed scale-[0.98]' : 'hover:scale-[1.03] active:scale-[0.98]'
             }`}
             style={{
@@ -671,7 +671,7 @@ function SegmentedControl<T extends string | number>({
   format?: (val: T) => string;
 }) {
   return (
-    <div className="flex items-center p-1 rounded-xl bg-girgit-surface-2 border border-girgit-border backdrop-blur-md">
+    <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-girgit-surface-2 border border-girgit-border backdrop-blur-md">
       {options.map((opt) => {
         const val = typeof opt === 'object' ? opt.value : opt;
         const label = typeof opt === 'object' ? opt.label : format ? format(val) : `${val}${suffix}`;
@@ -681,7 +681,7 @@ function SegmentedControl<T extends string | number>({
             key={String(val)}
             type="button"
             onClick={() => onChange(val)}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
+            className={`flex-1 min-w-[70px] sm:min-w-0 px-2 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-200 whitespace-nowrap ${
               active
                 ? 'bg-girgit-accent text-[#0F1340] shadow-[0_2px_10px_var(--girgit-accent-glow)]'
                 : 'text-white/60 hover:text-white hover:bg-girgit-surface'

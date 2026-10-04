@@ -103,6 +103,81 @@ html, body {
   margin: 0;
   padding: 0;
   @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-white;
+  /* Prevent horizontal overflow on mobile */
+  overflow-x: hidden;
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+  /* Better text rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Safe area support for notched devices ── */
+.safe-bottom {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
+
+/* ── Touch-friendly tap targets ── */
+button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── Girgit Mobile Bottom Sheet ── */
+.girgit-sheet {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* ── Girgit scrollbar ── */
+.girgit-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--girgit-muted, #594D99) transparent;
+}
+.girgit-scroll::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+.girgit-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.girgit-scroll::-webkit-scrollbar-thumb {
+  background: var(--girgit-muted, #594D99);
+  border-radius: 2px;
+}
+.girgit-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--girgit-accent, #BCA6FF);
+}
+
+/* ── Fluid typography helper ── */
+.text-fluid-xs  { font-size: clamp(0.65rem, 1.5vw, 0.75rem); }
+.text-fluid-sm  { font-size: clamp(0.75rem, 2vw, 0.875rem); }
+.text-fluid-base{ font-size: clamp(0.875rem, 2.5vw, 1rem); }
+.text-fluid-lg  { font-size: clamp(1rem, 3vw, 1.125rem); }
+.text-fluid-xl  { font-size: clamp(1.125rem, 4vw, 1.25rem); }
+.text-fluid-2xl { font-size: clamp(1.25rem, 5vw, 1.5rem); }
+.text-fluid-3xl { font-size: clamp(1.5rem, 6vw, 1.875rem); }
+.text-fluid-4xl { font-size: clamp(1.875rem, 7vw, 2.25rem); }
+.text-fluid-5xl { font-size: clamp(2rem, 9vw, 3rem); }
+.text-fluid-6xl { font-size: clamp(2.5rem, 10vw, 3.75rem); }
+
+/* ── Mask fade edges (for horizontal scrollers) ── */
+.mask-fade-edges {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+/* ── Girgit bottom nav clearance ── */
+[data-theme="girgit"] .mobile-nav-clearance {
+  padding-bottom: max(80px, calc(72px + env(safe-area-inset-bottom)));
+}
+
+@media (min-width: 768px) {
+  [data-theme="girgit"] .mobile-nav-clearance {
+    padding-bottom: 0;
+  }
 }
 
 #root {
