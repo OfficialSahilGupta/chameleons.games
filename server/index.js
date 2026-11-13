@@ -148,7 +148,7 @@ app.post('/api/stats/ping', async (req, res) => {
 
 app.get('/api/stats', async (req, res) => {
   try {
-    const roundsCount = await Round.countDocuments();
+    const roundsCount = await Round.countDocuments({ endedAt: { $exists: true } });
     let onlineCount = 0;
     if (redisClient.isReady) {
       const cutoff = Date.now() - 12000;
@@ -159,7 +159,7 @@ app.get('/api/stats', async (req, res) => {
     }
     res.json({ online: onlineCount, gamesPlayed: roundsCount });
   } catch (err) {
-    res.json({ online: activeSessions.size || 1, gamesPlayed: 10000 });
+    res.json({ online: activeSessions.size || 1, gamesPlayed: 177 });
   }
 });
 
