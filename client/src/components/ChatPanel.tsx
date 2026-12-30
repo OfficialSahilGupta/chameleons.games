@@ -167,9 +167,9 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
         const isPlayer = players.some(p => p.toLowerCase() === name);
         
         if (isMe) {
-          return <span key={i} className="text-[var(--chat-accent,theme(colors.indigo.400))] font-black bg-indigo-900/40 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(99,102,241,0.2)]">{part}</span>;
+          return <span key={i} className="text-[var(--chat-accent,theme(colors.indigo.400))] font-black bg-[var(--chat-accent-soft,rgba(99,102,241,0.25))] px-1.5 py-0.5 rounded shadow-[0_0_8px_var(--glow,rgba(99,102,241,0.2))]">{part}</span>;
         } else if (isPlayer) {
-          return <span key={i} className="text-blue-400 font-black bg-blue-900/40 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(96,165,250,0.2)]">{part}</span>;
+          return <span key={i} className="text-sky-400 font-black bg-sky-900/40 px-1.5 py-0.5 rounded shadow-[0_0_8px_rgba(56,189,248,0.2)]">{part}</span>;
         }
       }
       return <span key={i}>{part}</span>;
@@ -213,8 +213,8 @@ export default function ChatPanel({ socket, code, disabled = false, players = []
 
                 <div className={`relative flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[85%]`}>
                   {msg.replyTo && (
-                    <div className={`mb-1 px-3 py-1.5 rounded-xl text-[11px] max-w-full border-l-2 border-indigo-400 bg-indigo-50 dark:bg-indigo-900/20 text-[var(--chat-pill-text,theme(colors.slate.600))] dark:text-[var(--chat-pill-text,theme(colors.slate.300))] truncate`}>
-                      <span className="font-bold text-indigo-600 dark:text-[var(--chat-accent,theme(colors.indigo.400))] block text-[10px]">@{msg.replyTo.username}</span>
+                    <div className={`mb-1 px-3 py-1.5 rounded-xl text-[11px] max-w-full border-l-2 border-[var(--chat-accent,theme(colors.indigo.400))] bg-[var(--chat-accent-soft,rgba(99,102,241,0.12))] text-[var(--chat-pill-text,theme(colors.slate.600))] dark:text-[var(--chat-pill-text,theme(colors.slate.300))] truncate`}>
+                      <span className="font-bold text-[var(--chat-accent,theme(colors.indigo.400))] block text-[10px]">@{msg.replyTo.username}</span>
                       {msg.replyTo.text}
                     </div>
                   )}

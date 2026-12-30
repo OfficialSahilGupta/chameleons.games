@@ -131,17 +131,17 @@ function GirgitArt() {
     <svg viewBox="0 0 340 260" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
       <defs>
         <linearGradient id="mg-body" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="var(--girgit-accent, #BCA6FF)" />
-          <stop offset="50%" stopColor="var(--girgit-muted, #594D99)" />
-          <stop offset="100%" stopColor="var(--girgit-surface-2, #282366)" />
+          <stop offset="0%" stopColor="var(--girgit-accent, #6366f1)" />
+          <stop offset="50%" stopColor="var(--girgit-muted, #4f46e5)" />
+          <stop offset="100%" stopColor="var(--girgit-surface-2, #1a2033)" />
         </linearGradient>
         <linearGradient id="mg-head" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="var(--girgit-accent, #BCA6FF)" />
-          <stop offset="100%" stopColor="var(--girgit-muted, #594D99)" />
+          <stop offset="0%" stopColor="var(--girgit-accent, #6366f1)" />
+          <stop offset="100%" stopColor="var(--girgit-muted, #4f46e5)" />
         </linearGradient>
         <linearGradient id="mg-accent" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="var(--girgit-accent, #BCA6FF)" />
-          <stop offset="100%" stopColor="var(--girgit-accent, #BCA6FF)" />
+          <stop offset="0%" stopColor="var(--girgit-accent, #6366f1)" />
+          <stop offset="100%" stopColor="var(--girgit-accent-2, #a5b4fc)" />
         </linearGradient>
         <filter id="mg-neon">
           <feGaussianBlur stdDeviation="4" result="blur" />
@@ -152,13 +152,13 @@ function GirgitArt() {
           <feComposite in="SourceGraphic" in2="blur" operator="over" />
         </filter>
         <filter id="mg-shadow">
-          <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="var(--girgit-surface-2, #282366)" floodOpacity="0.7" />
+          <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="var(--girgit-surface-2, #1a2033)" floodOpacity="0.7" />
         </filter>
       </defs>
 
       {/* ── Neon ground glow ── */}
-      <ellipse cx="170" cy="248" rx="120" ry="14" fill="var(--girgit-muted, #594D99)" opacity="0.2" />
-      <ellipse cx="170" cy="248" rx="80" ry="8" fill="var(--girgit-accent, #BCA6FF)" opacity="0.15" />
+      <ellipse cx="170" cy="248" rx="120" ry="14" fill="var(--girgit-muted, #4f46e5)" opacity="0.2" />
+      <ellipse cx="170" cy="248" rx="80" ry="8" fill="var(--girgit-accent, #6366f1)" opacity="0.15" />
 
       {/* ── Background hex grid (decorative) ── */}
       {[60,100,140,180,220,260,300].map((x, xi) =>
@@ -167,7 +167,7 @@ function GirgitArt() {
             key={`${xi}-${yi}`}
             points={`${x},${y-8} ${x+7},${y-4} ${x+7},${y+4} ${x},${y+8} ${x-7},${y+4} ${x-7},${y-4}`}
             fill="none"
-            stroke="var(--girgit-accent, #BCA6FF)"
+            stroke="var(--girgit-accent, #6366f1)"
             strokeWidth="0.4"
             opacity="0.12"
           />
@@ -188,7 +188,7 @@ function GirgitArt() {
       <polyline
         points="76,188 58,180 44,196 28,190 16,206 24,216 38,204 50,212 66,196 76,188"
         fill="none"
-        stroke="var(--girgit-accent, #BCA6FF)"
+        stroke="var(--girgit-accent, #6366f1)"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -202,12 +202,12 @@ function GirgitArt() {
         filter="url(#mg-shadow)"
       />
       {/* Body sheen */}
-      <polygon points="100,128 160,118 196,136 188,154 120,148" fill="var(--girgit-accent-soft, rgba(188,166,255,0.15))" opacity="0.12" />
+      <polygon points="100,128 160,118 196,136 188,154 120,148" fill="var(--girgit-accent-soft, rgba(99,102,241,0.16))" opacity="0.12" />
       {/* Body neon border */}
       <polygon
         points="80,210 68,148 108,110 186,108 226,140 218,210 178,228 118,222"
         fill="none"
-        stroke="var(--girgit-accent, #BCA6FF)"
+        stroke="var(--girgit-accent, #6366f1)"
         strokeWidth="1.5"
         opacity="0.5"
       />
@@ -222,9 +222,9 @@ function GirgitArt() {
         <polygon
           key={i}
           points={`${cx},${cy - 9} ${cx + 8},${cy - 4} ${cx + 8},${cy + 4} ${cx},${cy + 9} ${cx - 8},${cy + 4} ${cx - 8},${cy - 4}`}
-          fill="var(--girgit-accent, #BCA6FF)"
+          fill="var(--girgit-accent, #6366f1)"
           opacity="0.18"
-          stroke="var(--girgit-accent, #BCA6FF)"
+          stroke="var(--girgit-accent, #6366f1)"
           strokeWidth="0.5"
         />
       ))}
@@ -234,12 +234,12 @@ function GirgitArt() {
         <polygon
           key={i}
           points={`${x},${106 - 14 + i * 1.5} ${x + 6},${110} ${x - 6},${110}`}
-          fill="var(--girgit-accent, #BCA6FF)"
+          fill="var(--girgit-accent, #6366f1)"
           opacity={0.8 - i * 0.1}
         />
       ))}
       {/* Crest neon glow line */}
-      <path d="M 108 110 C 128 96 168 94 208 110" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" fill="none" opacity="0.4" strokeLinecap="round" />
+      <path d="M 108 110 C 128 96 168 94 208 110" stroke="var(--girgit-accent, #6366f1)" strokeWidth="1" fill="none" opacity="0.4" strokeLinecap="round" />
 
       {/* ── LEGS (angular, robot-like) ── */}
       {/* back legs */}
@@ -250,11 +250,11 @@ function GirgitArt() {
       {/* front legs */}
       <polyline points="104,148 88,128 78,108 80,90" stroke="url(#mg-body)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
       <polyline points="80,90 70,82 74,92 84,94" stroke="url(#mg-body)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="174,138 168,116 168,96 172,80" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-      <polyline points="172,80 164,72 170,82 178,82" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="174,138 168,116 168,96 172,80" stroke="var(--girgit-accent, #6366f1)" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+      <polyline points="172,80 164,72 170,82 178,82" stroke="var(--girgit-accent, #6366f1)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
       {/* neon edge on legs */}
-      <polyline points="108,216 96,232 86,248 78,256" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
-      <polyline points="168,224 164,240 162,254 158,260" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
+      <polyline points="108,216 96,232 86,248 78,256" stroke="var(--girgit-accent, #6366f1)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
+      <polyline points="168,224 164,240 162,254 158,260" stroke="var(--girgit-accent, #6366f1)" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
 
       {/* ── HEAD (hexagonal) ── */}
       <polygon
@@ -263,48 +263,48 @@ function GirgitArt() {
         filter="url(#mg-shadow)"
       />
       {/* Head sheen */}
-      <polygon points="232,136 264,126 280,138 270,146 238,144" fill="var(--girgit-accent-soft, rgba(188,166,255,0.15))" opacity="0.18" />
+      <polygon points="232,136 264,126 280,138 270,146 238,144" fill="var(--girgit-accent-soft, rgba(99,102,241,0.16))" opacity="0.18" />
       {/* Head neon border */}
       <polygon
         points="226,136 260,122 288,132 298,158 280,176 248,178 222,164"
         fill="none"
-        stroke="var(--girgit-accent, #BCA6FF)"
+        stroke="var(--girgit-accent, #6366f1)"
         strokeWidth="1.5"
         opacity="0.6"
       />
 
       {/* Head crest spikes */}
-      <polygon points="250,120 244,102 256,121" fill="var(--girgit-accent, #BCA6FF)" opacity="0.9" />
-      <polygon points="266,116 262,96 272,118" fill="var(--girgit-accent, #BCA6FF)" opacity="0.75" />
-      <polygon points="280,122 278,104 286,124" fill="var(--girgit-accent, #BCA6FF)" opacity="0.6" />
+      <polygon points="250,120 244,102 256,121" fill="var(--girgit-accent, #6366f1)" opacity="0.9" />
+      <polygon points="266,116 262,96 272,118" fill="var(--girgit-accent, #6366f1)" opacity="0.75" />
+      <polygon points="280,122 278,104 286,124" fill="var(--girgit-accent, #6366f1)" opacity="0.6" />
 
       {/* ── SNOUT ── */}
-      <polygon points="296,152 320,148 318,168 294,166" fill="var(--girgit-muted, #594D99)" />
-      <polygon points="296,152 320,148 318,168 294,166" fill="none" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1" opacity="0.5" />
+      <polygon points="296,152 320,148 318,168 294,166" fill="var(--girgit-muted, #4f46e5)" />
+      <polygon points="296,152 320,148 318,168 294,166" fill="none" stroke="var(--girgit-accent, #6366f1)" strokeWidth="1" opacity="0.5" />
       {/* nostril */}
-      <circle cx="316" cy="158" r="2.5" fill="var(--girgit-surface, #1B1B59)" />
+      <circle cx="316" cy="158" r="2.5" fill="var(--girgit-surface, #121624)" />
 
       {/* ── EYE (hexagonal neon) ── */}
-      <polygon points="248,136 260,130 272,136 272,148 260,154 248,148" fill="var(--girgit-bg, #0F1340)" />
-      <polygon points="250,138 260,133 270,138 270,146 260,151 250,146" fill="var(--girgit-muted, #594D99)" />
-      <circle cx="260" cy="144" r="7" fill="var(--girgit-surface-2, #282366)" />
-      <circle cx="260" cy="144" r="4" fill="#0c0a09" />
+      <polygon points="248,136 260,130 272,136 272,148 260,154 248,148" fill="var(--girgit-bg, #090b12)" />
+      <polygon points="250,138 260,133 270,138 270,146 260,151 250,146" fill="var(--girgit-muted, #4f46e5)" />
+      <circle cx="260" cy="144" r="7" fill="var(--girgit-surface-2, #1a2033)" />
+      <circle cx="260" cy="144" r="4" fill="#090b12" />
       {/* Glowing iris ring */}
-      <circle cx="260" cy="144" r="6" fill="none" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1.5" opacity="0.8" />
-      <circle cx="260" cy="144" r="8" fill="none" stroke="var(--girgit-muted, #594D99)" strokeWidth="0.8" opacity="0.4" />
+      <circle cx="260" cy="144" r="6" fill="none" stroke="var(--girgit-accent, #6366f1)" strokeWidth="1.5" opacity="0.8" />
+      <circle cx="260" cy="144" r="8" fill="none" stroke="var(--girgit-muted, #4f46e5)" strokeWidth="0.8" opacity="0.4" />
       {/* Eye shine */}
       <ellipse cx="262" cy="140" rx="2.5" ry="3" fill="white" opacity="0.75" />
 
       {/* ── TONGUE (neon beam) ── */}
       <path d="M 318 156 C 335 150 352 144 368 140" stroke="url(#mg-accent)" strokeWidth="4" strokeLinecap="round" fill="none" />
-      <ellipse cx="372" cy="138" rx="7" ry="5" fill="var(--girgit-accent, #BCA6FF)" filter="url(#mg-neon)" />
-      <path d="M 368 136 C 372 132 378 135 372 140" stroke="var(--girgit-accent, #BCA6FF)" strokeWidth="1.5" fill="none" />
+      <ellipse cx="372" cy="138" rx="7" ry="5" fill="var(--girgit-accent-2, #a5b4fc)" filter="url(#mg-neon)" />
+      <path d="M 368 136 C 372 132 378 135 372 140" stroke="var(--girgit-accent-2, #a5b4fc)" strokeWidth="1.5" fill="none" />
 
       {/* ── FLOATING DATA PARTICLES ── */}
       {[
-        [48, 96, "var(--girgit-accent, #BCA6FF)", 0.8], [312, 94, "var(--girgit-accent, #BCA6FF)", 0.7], [32, 168, "var(--girgit-accent, #BCA6FF)", 0.6],
-        [326, 200, "var(--girgit-accent, #BCA6FF)", 0.5], [58, 236, "var(--girgit-accent, #BCA6FF)", 0.55], [290, 228, "var(--girgit-accent, #BCA6FF)", 0.6],
-        [170, 86, "var(--girgit-accent, #BCA6FF)", 0.5],
+        [48, 96, "var(--girgit-accent, #6366f1)", 0.8], [312, 94, "var(--girgit-accent-2, #a5b4fc)", 0.7], [32, 168, "var(--girgit-accent, #6366f1)", 0.6],
+        [326, 200, "var(--girgit-accent-2, #a5b4fc)", 0.5], [58, 236, "var(--girgit-accent, #6366f1)", 0.55], [290, 228, "var(--girgit-accent-2, #a5b4fc)", 0.6],
+        [170, 86, "var(--girgit-accent, #6366f1)", 0.5],
       ].map(([x, y, color, op], i) => (
         <rect key={i} x={Number(x) - 3} y={Number(y) - 3} width="6" height="6" rx="1.5"
           fill={String(color)} opacity={Number(op)}
@@ -359,15 +359,15 @@ export default function GameVersionPicker({
         }}
       />
 
-      {/* Split ambient glows */}
+      {/* Split ambient glows — Classic Emerald (#22c55e) & Modern Girgit Indigo (#6366f1) */}
       <div
         className="absolute inset-0 pointer-events-none transition-all duration-700"
         style={{
           background: hovered === 'classic'
-            ? 'radial-gradient(ellipse 60% 80% at 25% 50%, rgba(16,185,129,0.18) 0%, transparent 70%)'
+            ? 'radial-gradient(ellipse 60% 80% at 25% 50%, rgba(34,197,94,0.16) 0%, transparent 70%)'
             : hovered === 'girgit'
-            ? 'radial-gradient(ellipse 60% 80% at 75% 50%, rgba(168,85,247,0.18) 0%, transparent 70%)'
-            : 'radial-gradient(ellipse 40% 60% at 25% 50%, rgba(16,185,129,0.08) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 75% 50%, rgba(168,85,247,0.08) 0%, transparent 60%)',
+            ? 'radial-gradient(ellipse 60% 80% at 75% 50%, rgba(99,102,241,0.18) 0%, transparent 70%)'
+            : 'radial-gradient(ellipse 40% 60% at 25% 50%, rgba(34,197,94,0.08) 0%, transparent 60%), radial-gradient(ellipse 40% 60% at 75% 50%, rgba(99,102,241,0.09) 0%, transparent 60%)',
         }}
       />
 
@@ -377,12 +377,9 @@ export default function GameVersionPicker({
       {/* ── TOP BAR ── */}
       <header className="relative z-20 flex items-center justify-between px-6 sm:px-10 py-6 shrink-0">
         <div>
-          <p className="text-[10px] text-white/30 font-bold tracking-[0.4em] uppercase mb-0.5">Create Room</p>
-          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-            Select Game{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">
-              Version
-            </span>
+          <p className="text-[10px] text-[#94a3b8] font-bold tracking-[0.4em] uppercase mb-0.5">Create Room</p>
+          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#f8fafc]">
+            Select Game Version
           </h1>
         </div>
 
@@ -414,7 +411,7 @@ export default function GameVersionPicker({
           }}
         >
           {/* Panel bg */}
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-[#05060f] to-[#05060f] transition-all duration-500 group-hover:from-emerald-900" />
+          <div className="absolute inset-0 bg-[#060b12] transition-all duration-300 group-hover:bg-[#0f1924]" />
 
           {/* Right border (center divider for desktop) */}
           <div className="absolute top-0 right-0 bottom-0 w-px bg-gradient-to-b from-transparent via-emerald-500/20 to-transparent md:block hidden" />
@@ -452,16 +449,16 @@ export default function GameVersionPicker({
           <div className="relative z-10 px-8 pb-8 w-full">
             {/* Title area */}
             <div className="mb-5">
-              <p className="text-[10px] text-emerald-500/80 font-black tracking-[0.4em] uppercase mb-2">Classic Edition · 2024</p>
-              <h2 className="text-3xl sm:text-4xl font-black text-white leading-none mb-3 tracking-tight">
+              <p className="text-[10px] text-[#86efac] font-black tracking-[0.4em] uppercase mb-2">Edition 01 · Tabletop</p>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#f8fafc] leading-none mb-3 tracking-tight">
                 Classic
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">
-                  Chameleons
+                <span className="text-[#22c55e]">
+                  Chameleon
                 </span>
               </h2>
-              <p className="text-[13.5px] text-white/60 leading-relaxed max-w-xs font-medium">
-                The original word-bluffing party game. One player is the secret chameleon — can they hide, or will the herd sniff them out?
+              <p className="text-[13.5px] text-[#cbd5e1] leading-relaxed max-w-xs font-medium">
+                3×3 word grid arena, simultaneous clues, and 1 random Agent hint peek for the blind Chameleon.
               </p>
             </div>
 
@@ -469,41 +466,35 @@ export default function GameVersionPicker({
             <div className="grid grid-cols-2 gap-x-4 gap-y-3 mb-6">
               {[
                 { 
-                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>, 
-                  label: '3 – 15 Players' 
+                  icon: <svg className="w-4 h-4 text-[#22c55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>, 
+                  label: '3+ Players' 
                 },
                 { 
-                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><rect x="4" y="4" width="16" height="16" rx="2" /><path strokeLinecap="round" strokeLinejoin="round" d="M9 8h6M9 12h6" /></svg>, 
-                  label: 'Word Clues' 
+                  icon: <svg className="w-4 h-4 text-[#22c55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><rect x="4" y="4" width="16" height="16" rx="2" /><path strokeLinecap="round" strokeLinejoin="round" d="M9 8h6M9 12h6" /></svg>, 
+                  label: '3×3 Word Grid' 
                 },
                 { 
-                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>, 
-                  label: 'Group Voting' 
+                  icon: <svg className="w-4 h-4 text-[#22c55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>, 
+                  label: 'Simultaneous Clues' 
                 },
                 { 
-                  icon: <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>, 
-                  label: 'Bluffing' 
+                  icon: <svg className="w-4 h-4 text-[#22c55e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>, 
+                  label: '1 Random Peek' 
                 },
               ].map(({ icon, label }) => (
                 <div key={label} className="flex items-center gap-2.5">
-                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/10 border border-emerald-500/20 shrink-0">
+                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-[#10b981]/15 border border-[#34d399]/35 shrink-0">
                     {icon}
                   </div>
-                  <span className="text-[12px] font-semibold tracking-wide text-white/75 leading-tight">{label}</span>
+                  <span className="text-[12px] font-semibold tracking-wide text-[#e2e8f0] leading-tight">{label}</span>
                 </div>
               ))}
             </div>
 
             {/* CTA */}
             <div className="flex items-center gap-4">
-              <div className="flex-1 h-px bg-gradient-to-r from-emerald-500/40 to-transparent" />
-              <div
-                className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-black transition-all duration-300"
-                style={{
-                  background: 'linear-gradient(135deg, #4ade80, #16a34a)',
-                  boxShadow: '0 0 30px rgba(74,222,128,0.5), inset 0 1px 0 rgba(255,255,255,0.2)',
-                }}
-              >
+              <div className="flex-1 h-px bg-[#22c55e]/35" />
+              <div className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase bg-[#22c55e] group-hover:bg-[#16a34a] text-[#04130b] transition-colors">
                 Play Now
                 <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -531,20 +522,26 @@ export default function GameVersionPicker({
           }}
         >
           {/* Panel bg */}
-          <div className="absolute inset-0 bg-[var(--girgit-bg,#0F1340)] transition-all duration-500" />
-          <div className="absolute inset-0 transition-all duration-500 pointer-events-none" style={{ background: 'radial-gradient(circle at center, var(--girgit-surface-2,#282366) 0%, transparent 70%), radial-gradient(circle at top right, var(--girgit-muted,#594D99) 0%, transparent 60%)' }} />
+          <div className="absolute inset-0 bg-[var(--girgit-bg,#090b12)] transition-all duration-500" />
+          <div
+            className="absolute inset-0 transition-all duration-500 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(circle at 75% 22%, color-mix(in srgb, var(--girgit-accent, #6366f1) 18%, transparent) 0%, transparent 55%), radial-gradient(circle at 25% 80%, color-mix(in srgb, var(--girgit-muted, #4f46e5) 24%, transparent) 0%, transparent 60%)',
+            }}
+          />
 
           {/* Bokeh circles */}
-          <div className="absolute top-[8%] right-[10%] w-56 h-56 rounded-full bg-girgit-surface-2 opacity-8 blur-3xl pointer-events-none group-hover:bg-girgit-surface-2 opacity-16 transition-all duration-700" />
-          <div className="absolute bottom-[15%] right-[22%] w-36 h-36 rounded-full bg-girgit-accent-glow opacity-6 blur-2xl pointer-events-none group-hover:bg-girgit-accent-glow opacity-12 transition-all duration-700" />
-          <div className="absolute top-[45%] left-[5%] w-24 h-24 rounded-full bg-girgit-accent-glow blur-xl pointer-events-none" />
+          <div className="absolute top-[8%] right-[10%] w-56 h-56 rounded-full bg-girgit-surface-2/40 blur-3xl pointer-events-none group-hover:bg-girgit-surface-2/60 transition-all duration-700" />
+          <div className="absolute bottom-[15%] right-[22%] w-36 h-36 rounded-full bg-girgit-accent-glow/40 blur-2xl pointer-events-none group-hover:bg-girgit-accent-glow/70 transition-all duration-700" />
+          <div className="absolute top-[45%] left-[5%] w-24 h-24 rounded-full bg-girgit-accent-glow/30 blur-xl pointer-events-none" />
 
           {/* Pixel grid bg */}
           <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none"
+            className="absolute inset-0 opacity-[0.05] pointer-events-none"
             style={{
               backgroundImage:
-                'linear-gradient(var(--girgit-muted,#594D99) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted,#594D99) 1px, transparent 1px)',
+                'linear-gradient(var(--girgit-muted,#4f46e5) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted,#4f46e5) 1px, transparent 1px)',
               backgroundSize: '28px 28px',
             }}
           />
@@ -571,16 +568,16 @@ export default function GameVersionPicker({
           {/* ── TEXT CONTENT ── */}
           <div className="relative z-10 px-8 pb-8 w-full">
             <div className="mb-5">
-              <p className="text-[10px] text-[var(--girgit-text-muted,rgba(188,166,255,0.65))] font-black tracking-[0.4em] uppercase mb-2">Modern Edition · 2025</p>
-              <h2 className="text-3xl sm:text-4xl font-black text-white leading-none mb-3 tracking-tight">
+              <p className="text-[10px] text-[#a5b4fc] font-black tracking-[0.4em] uppercase mb-2">Edition 02 · Decoy</p>
+              <h2 className="text-3xl sm:text-4xl font-black text-[#f8fafc] leading-none mb-3 tracking-tight">
                 Modern
                 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-girgit-muted to-girgit-accent">
+                <span className="text-[#6366f1]">
                   Girgit
                 </span>
               </h2>
-              <p className="text-[13.5px] text-white/60 leading-relaxed max-w-xs font-medium">
-                The definitive evolution of deception. Experience chaotic new map systems, hyper-dynamic evolving roles, and spectator missions in a high-stakes cyberpunk atmosphere.
+              <p className="text-[13.5px] text-[#cbd5e1] leading-relaxed max-w-xs font-medium">
+                No word board — separate secret vs decoy word pairs (4,245 curated), 30s sequential turns, and Girgit allies.
               </p>
             </div>
 
@@ -588,35 +585,27 @@ export default function GameVersionPicker({
             <div className="grid grid-cols-2 gap-x-4 gap-y-3 mb-6">
               {[
                 { 
-                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>, 
-                  label: 'Up to 30 Players' 
+                  icon: <svg className="w-4 h-4 text-[#a5b4fc]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>, 
+                  label: 'Multi-Girgit Allies' 
                 },
                 { 
-                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>, 
-                  label: 'Evolving Roles' 
+                  icon: <svg className="w-4 h-4 text-[#a5b4fc]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>, 
+                  label: 'Instant Win Rule' 
                 },
                 { 
-                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>, 
-                  label: 'Faction Comms' 
+                  icon: <svg className="w-4 h-4 text-[#a5b4fc]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>, 
+                  label: 'Girgit Comms' 
                 },
                 { 
-                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>, 
-                  label: 'Interactive Maps' 
-                },
-                { 
-                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>, 
-                  label: 'Spectator Missions' 
-                },
-                { 
-                  icon: <svg className="w-4 h-4 text-girgit-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>, 
-                  label: 'Sabotage Tools' 
+                  icon: <svg className="w-4 h-4 text-[#a5b4fc]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>, 
+                  label: '30s Sequential Turns' 
                 },
               ].map(({ icon, label }) => (
                 <div key={label} className="flex items-center gap-2.5">
-                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-girgit-accent/10 border border-girgit-accent/20 shrink-0">
+                  <div className="flex items-center justify-center w-7 h-7 rounded-full bg-[#6366f1]/15 border border-[#6366f1]/40 shrink-0">
                     {icon}
                   </div>
-                  <span className="text-[12px] font-semibold tracking-wide text-white/75 leading-tight">
+                  <span className="text-[12px] font-semibold tracking-wide text-[#e2e8f0] leading-tight">
                     {label}
                   </span>
                 </div>
@@ -625,14 +614,8 @@ export default function GameVersionPicker({
 
             {/* CTA */}
             <div className="flex items-center gap-4">
-              <div className="flex-1 h-px bg-gradient-to-l from-girgit-accent-glow to-transparent" />
-              <div
-                className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-white transition-all duration-300"
-                style={{
-                  background: 'linear-gradient(135deg, var(--girgit-muted,#594D99), var(--girgit-accent,#BCA6FF))',
-                  boxShadow: '0 0 30px var(--girgit-accent-glow,rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.15)',
-                }}
-              >
+              <div className="flex-1 h-px bg-[#6366f1]/40" />
+              <div className="flex items-center gap-3 px-6 py-3.5 rounded-2xl font-black text-sm tracking-widest uppercase text-[#ffffff] bg-[#6366f1] group-hover:bg-[#4f46e5] transition-colors">
                 Play Now
                 <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
@@ -642,7 +625,7 @@ export default function GameVersionPicker({
           </div>
 
           {/* Hover sweep overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--girgit-surface-2,#282366)] opacity-10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-girgit-surface-2/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
         </button>
       </div>
 

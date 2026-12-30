@@ -63,30 +63,36 @@ class RoomService {
       code = crypto.randomBytes(4).toString('hex').toLowerCase();
     }
 
+    const gameMode = roomData.gameMode === 'girgit' ? 'girgit' : 'classic';
+    const clampNum = (val, min, max, fallback) => {
+      const n = Number(val);
+      return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
+    };
+
     const room = new Room({
       code,
       name: roomData.name || `${roomData.hostName}'s Room`,
       hostId,
       settings: {
-        maxPlayers: roomData.maxPlayers || 8,
-        minPlayers: roomData.minPlayers || 3,
-        roundCount: roomData.roundCount || 3,
-        timerSeconds: roomData.timerSeconds || 30,
-        discussionSeconds: roomData.discussionSeconds || 180,
-        votingSeconds: roomData.votingSeconds || 30,
-        enabledCategories: roomData.enabledCategories || [],
-        isPrivate: roomData.isPrivate || false,
+        maxPlayers: clampNum(roomData.maxPlayers, 3, 30, 12),
+        minPlayers: 3,
+        roundCount: clampNum(roomData.roundCount, 1, 15, 3),
+        timerSeconds: clampNum(roomData.timerSeconds, 10, 300, gameMode === 'girgit' ? 30 : 45),
+        discussionSeconds: clampNum(roomData.discussionSeconds, 15, 600, 90),
+        votingSeconds: clampNum(roomData.votingSeconds, 15, 120, 30),
+        enabledCategories: Array.isArray(roomData.enabledCategories) ? roomData.enabledCategories : [],
+        isPrivate: Boolean(roomData.isPrivate),
         password: roomData.password || '',
-        turnMode: roomData.turnMode || 'simultaneous',
-        allowSpectators: roomData.allowSpectators || false,
-        gameMode: roomData.gameMode || 'classic',
-        girgitCount: roomData.girgitCount || 1,
-        girgitAwareness: roomData.girgitAwareness || 'aware',
-        girgitsKnowEachOther: roomData.girgitsKnowEachOther || false,
-        wordCloseness: roomData.wordCloseness || 'medium',
-        girgitWordAssignment: roomData.girgitWordAssignment || 'same',
-        tieVote: roomData.tieVote || 'no_elimination',
-        lastChanceGuess: roomData.lastChanceGuess || false
+        turnMode: gameMode === 'girgit' ? 'sequential' : 'simultaneous',
+        allowSpectators: Boolean(roomData.allowSpectators),
+        gameMode,
+        girgitCount: Math.max(1, clampNum(roomData.girgitCount, 1, 15, 1)),
+        girgitAwareness: 'aware',
+        girgitsKnowEachOther: true,
+        wordCloseness: ['easy', 'medium', 'hard'].includes(roomData.wordCloseness) ? roomData.wordCloseness : 'medium',
+        girgitWordAssignment: roomData.girgitWordAssignment === 'different' ? 'different' : 'same',
+        tieVote: roomData.tieVote === 'no_elimination' ? 'no_elimination' : 'revote',
+        lastChanceGuess: false
       },
 
       players: [{

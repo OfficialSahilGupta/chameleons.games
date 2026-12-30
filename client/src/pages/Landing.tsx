@@ -402,7 +402,7 @@ export default function Landing() {
   const [navScrolled, setNavScrolled] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [onlineCount, setOnlineCount] = useState<number>(0);
-  const [gamesPlayed, setGamesPlayed] = useState<number>(10000);
+  const [gamesPlayed, setGamesPlayed] = useState<number>(177);
   const [feedbackEmail, setFeedbackEmail] = useState('');
   const [feedbackMessage, setFeedbackMessage] = useState('');
   const [feedbackStatus, setFeedbackStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -943,11 +943,11 @@ export default function Landing() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 max-w-6xl mx-auto perspective-[1200px]">
             {[
               { name: 'Rahul', avatar: getDefaultAvatarUrl('Rahul'), quote: "My friends and I play every Friday. Someone always flips out when caught. 10/10." },
-              { name: 'Alisha', avatar: getDefaultAvatarUrl('Alisha'), quote: "I was the Chameleon and guessed the word at the last second. The room went insane!" },
+              { name: 'Shudarsan', avatar: getDefaultAvatarUrl('Alisha'), quote: "I was the Chameleon and guessed the word at the last second. The room went insane!" },
               { name: 'Bikash', avatar: getDefaultAvatarUrl('Bikash'), quote: "Best free party game online. No downloads, no ads. Just pure chaos with friends." },
               { name: 'Sumit', avatar: getDefaultAvatarUrl('Sumit'), quote: "Revealing the Chameleon feels like the best plot twist every single time." },
-              { name: 'Shudarsan', avatar: getDefaultAvatarUrl('Shudarsan'), quote: "We played 12 rounds in one sitting. Lost count of how many times I was accused." },
-              { name: 'Purnima', avatar: getDefaultAvatarUrl('Purnima'), quote: "Simple rules, deep strategy. Perfect for any group size. My whole family loves it!" },
+              { name: 'Alisha', avatar: getDefaultAvatarUrl('Shudarsan'), quote: "We played 12 rounds in one sitting. Lost count of how many times I was accused." },
+              { name: 'Irshad', avatar: getDefaultAvatarUrl('Purnima'), quote: "Simple rules, deep strategy. Perfect for any group size. My whole family loves it!" },
             ].map((t, i) => (
               <FameCard key={t.name} index={i} scrollYProgress={fameScroll}>
                 <div>

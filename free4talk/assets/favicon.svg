@@ -1,32 +1,75 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="chamGradFav" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2DD4BF"/>
-      <stop offset="100%" stop-color="#F5B942"/>
+    <clipPath id="fvCard">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+    <clipPath id="fvLeft">
+      <polygon points="0,0 38,0 26,64 0,64"/>
+    </clipPath>
+    <clipPath id="fvRight">
+      <polygon points="38,0 64,0 64,64 26,64"/>
+    </clipPath>
+    <radialGradient id="fvGreen" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="60%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#0f5132"/>
+    </radialGradient>
+    <radialGradient id="fvIndigo" cx="65%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#a5b4fc"/>
+      <stop offset="55%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </radialGradient>
+    <radialGradient id="fvRose" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#ffe4e6"/>
+      <stop offset="40%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </radialGradient>
+    <linearGradient id="fvRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0.82"/>
     </linearGradient>
   </defs>
 
-  <rect width="64" height="64" rx="14" fill="#1D1428"/>
+  <g clip-path="url(#fvCard)">
+    <rect width="64" height="64" fill="#071211" clip-path="url(#fvLeft)"/>
+    <rect width="64" height="64" fill="#0d1020" clip-path="url(#fvRight)"/>
 
-  <g transform="translate(-7.875, -11.5) scale(1.45)">
-    <!-- simplified curled chameleon: thick tail coil + body + head, no fine detail -->
-    <path d="
-      M 46 34
-      C 46 41 40 46 33 46
-      C 27 46 22 42 21 36
-      C 20 30 24 25 30 24
-      C 35 23 40 25 42 29
-      C 44 32 43 36 40 37
-      C 38 38 36 36 37 34
-      C 37 32 39 32 39 32
-      "
-      fill="none" stroke="url(#chamGradFav)" stroke-width="6.2" stroke-linecap="round"/>
+    <circle cx="14" cy="14" r="26" fill="#22c55e" opacity="0.18" clip-path="url(#fvLeft)"/>
+    <circle cx="52" cy="16" r="26" fill="#6366f1" opacity="0.24" clip-path="url(#fvRight)"/>
 
-    <!-- head -->
-    <circle cx="22" cy="27" r="13" fill="url(#chamGradFav)"/>
+    <!-- LEFT HALF: Classic Chameleon (organic emerald curl + expressive eye) -->
+    <g clip-path="url(#fvLeft)">
+      <path d="M 33 49 C 19 52 9 43 10 31 C 11 21 19 15 28 15 C 33 15 37 18 38 23"
+            fill="none" stroke="url(#fvGreen)" stroke-width="8.8" stroke-linecap="round"/>
+      <circle cx="32" cy="30" r="16.8" fill="url(#fvGreen)"/>
+      <path d="M 19 22.5 C 22.5 16.5 28.5 13.8 35.5 15"
+            fill="none" stroke="#86efac" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="24" cy="27" r="7.4" fill="#052e16"/>
+      <circle cx="24" cy="27" r="5.1" fill="#4ade80"/>
+      <circle cx="24" cy="27" r="2.2" fill="#052e16"/>
+      <circle cx="25.7" cy="25.1" r="1.4" fill="#ffffff" opacity="0.94"/>
+    </g>
 
-    <!-- eye: the single detail that must survive at tiny sizes -->
-    <circle cx="18" cy="24" r="6.4" fill="#1D1428"/>
-    <circle cx="18" cy="24" r="4.6" fill="#C1F11D"/>
+    <!-- RIGHT HALF: Modern Girgit (sleek indigo armored crest + rose cyber-lens) -->
+    <g clip-path="url(#fvRight)">
+      <path d="M 30 14 L 38 6.5 L 47.5 16 L 34 21 Z" fill="url(#fvIndigo)"/>
+      <path d="M 27 14 C 35 12 45 14 55 24 L 58 29 C 59 31 57 34 54 36 L 41 44 C 35 47 28 47 24 44 L 24 14 Z"
+            fill="url(#fvIndigo)"/>
+      <path d="M 24 41 C 32 45 43 44 50 38 L 46 51 C 39 54 30 54 23 51 Z" fill="#3730a3"/>
+      <path d="M 40 35 L 54 29" stroke="#c7d2fe" stroke-width="1.3" stroke-linecap="round" opacity="0.62"/>
+      <path d="M 34 14 L 44 16 L 54 24" fill="none" stroke="#e0e7ff" stroke-width="1.9" stroke-linecap="round" opacity="0.76"/>
+      <circle cx="40.5" cy="27" r="7.5" fill="#090b12"/>
+      <circle cx="40.5" cy="27" r="6.3" fill="none" stroke="#a5b4fc" stroke-width="1" opacity="0.72"/>
+      <circle cx="40.5" cy="27" r="4.8" fill="url(#fvRose)"/>
+      <circle cx="41.1" cy="27" r="2.1" fill="#090b12"/>
+      <circle cx="42.4" cy="25.1" r="1.3" fill="#ffffff" opacity="0.95"/>
+    </g>
+
+    <!-- Crisp diagonal fusion seam -->
+    <line x1="38" y1="0" x2="26" y2="64" stroke="#090b12" stroke-width="2.6"/>
+    <line x1="38" y1="0" x2="26" y2="64" stroke="#e2e8f0" stroke-width="0.9" opacity="0.48"/>
   </g>
+
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="url(#fvRim)" stroke-width="1.5"/>
 </svg>

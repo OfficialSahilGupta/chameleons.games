@@ -72,7 +72,8 @@
     blue: [['0%', '#7dd3fc'], ['50%', '#3b82f6'], ['100%', '#6366f1']],
     crimson: [['0%', '#fda4af'], ['50%', '#f43f5e'], ['100%', '#9f1239']],
     amber: [['0%', '#fde68a'], ['50%', '#f59e0b'], ['100%', '#ea580c']],
-    girgit: [['0%', '#ff6b35'], ['55%', '#ffb347'], ['100%', '#f97316']],
+    girgit: [['0%', '#6366f1'], ['100%', '#6366f1']],
+    indigo: [['0%', '#6366f1'], ['100%', '#6366f1']],
     gold: [['0%', '#fef08a'], ['50%', '#f59e0b'], ['100%', '#b45309']],
     silver: [['0%', '#f8fafc'], ['55%', '#cbd5e1'], ['100%', '#64748b']],
     bronze: [['0%', '#fed7aa'], ['55%', '#fb923c'], ['100%', '#9a3412']],
@@ -92,28 +93,76 @@
 
     switch (name) {
       case 'faviconMark': {
-        // Exact match of client/public/favicon.svg
-        const fg = uid('fav');
+        // Dual-edition fusion icon: Classic Chameleon (Emerald) + Modern Girgit (Indigo & Rose lens)
+        const cCard = uid('fvc');
+        const cLeft = uid('fvl');
+        const cRight = uid('fvr');
+        const gGreen = uid('fvg');
+        const gIndigo = uid('fvi');
+        const gRose = uid('fvrs');
+        const gRim = uid('fvrm');
         return makeSvg(
           '0 0 64 64',
           className,
           [
-            linGrad(fg, [['0%', '#2DD4BF'], ['100%', '#F5B942']]),
+            el('clipPath', { id: cCard }, [el('rect', { width: '64', height: '64', rx: '15' })]),
+            el('clipPath', { id: cLeft }, [el('polygon', { points: '0,0 38,0 26,64 0,64' })]),
+            el('clipPath', { id: cRight }, [el('polygon', { points: '38,0 64,0 64,64 26,64' })]),
+            radGrad(gGreen, [['0%', '#4ade80'], ['60%', '#16a34a'], ['100%', '#0f5132']], '35%', '28%', '72%'),
+            radGrad(gIndigo, [['0%', '#a5b4fc'], ['55%', '#6366f1'], ['100%', '#312e81']], '65%', '28%', '74%'),
+            radGrad(gRose, [['0%', '#ffe4e6'], ['40%', '#fb7185'], ['100%', '#be123c']], '42%', '38%', '65%'),
+            linGrad(gRim, [['0%', '#34d399', '0.78'], ['50%', '#94a3b8', '0.18'], ['100%', '#818cf8', '0.82']]),
           ],
           [
-            el('rect', { width: '64', height: '64', rx: '14', fill: '#1D1428' }),
-            el('g', { transform: 'translate(-7.875, -11.5) scale(1.45)' }, [
-              el('path', {
-                d: 'M 46 34 C 46 41 40 46 33 46 C 27 46 22 42 21 36 C 20 30 24 25 30 24 C 35 23 40 25 42 29 C 44 32 43 36 40 37 C 38 38 36 36 37 34 C 37 32 39 32 39 32',
-                fill: 'none',
-                stroke: 'url(#' + fg + ')',
-                'stroke-width': '6.2',
-                'stroke-linecap': 'round',
-              }),
-              el('circle', { cx: '22', cy: '27', r: '13', fill: 'url(#' + fg + ')' }),
-              el('circle', { cx: '18', cy: '24', r: '6.4', fill: '#1D1428' }),
-              el('circle', { cx: '18', cy: '24', r: '4.6', fill: '#C1F11D' }),
+            el('g', { 'clip-path': 'url(#' + cCard + ')' }, [
+              el('rect', { width: '64', height: '64', fill: '#071211', 'clip-path': 'url(#' + cLeft + ')' }),
+              el('rect', { width: '64', height: '64', fill: '#0d1020', 'clip-path': 'url(#' + cRight + ')' }),
+              el('circle', { cx: '14', cy: '14', r: '26', fill: '#22c55e', opacity: '0.18', 'clip-path': 'url(#' + cLeft + ')' }),
+              el('circle', { cx: '52', cy: '16', r: '26', fill: '#6366f1', opacity: '0.24', 'clip-path': 'url(#' + cRight + ')' }),
+              el('g', { 'clip-path': 'url(#' + cLeft + ')' }, [
+                el('path', {
+                  d: 'M 33 49 C 19 52 9 43 10 31 C 11 21 19 15 28 15 C 33 15 37 18 38 23',
+                  fill: 'none',
+                  stroke: 'url(#' + gGreen + ')',
+                  'stroke-width': '8.8',
+                  'stroke-linecap': 'round',
+                }),
+                el('circle', { cx: '32', cy: '30', r: '16.8', fill: 'url(#' + gGreen + ')' }),
+                el('path', {
+                  d: 'M 19 22.5 C 22.5 16.5 28.5 13.8 35.5 15',
+                  fill: 'none',
+                  stroke: '#86efac',
+                  'stroke-width': '2.4',
+                  'stroke-linecap': 'round',
+                  opacity: '0.8',
+                }),
+                el('circle', { cx: '24', cy: '27', r: '7.4', fill: '#052e16' }),
+                el('circle', { cx: '24', cy: '27', r: '5.1', fill: '#4ade80' }),
+                el('circle', { cx: '24', cy: '27', r: '2.2', fill: '#052e16' }),
+                el('circle', { cx: '25.7', cy: '25.1', r: '1.4', fill: '#ffffff', opacity: '0.94' }),
+              ]),
+              el('g', { 'clip-path': 'url(#' + cRight + ')' }, [
+                el('path', { d: 'M 30 14 L 38 6.5 L 47.5 16 L 34 21 Z', fill: 'url(#' + gIndigo + ')' }),
+                el('path', {
+                  d: 'M 27 14 C 35 12 45 14 55 24 L 58 29 C 59 31 57 34 54 36 L 41 44 C 35 47 28 47 24 44 L 24 14 Z',
+                  fill: 'url(#' + gIndigo + ')',
+                }),
+                el('path', {
+                  d: 'M 24 41 C 32 45 43 44 50 38 L 46 51 C 39 54 30 54 23 51 Z',
+                  fill: '#3730a3',
+                }),
+                el('path', { d: 'M 40 35 L 54 29', stroke: '#c7d2fe', 'stroke-width': '1.3', 'stroke-linecap': 'round', opacity: '0.62' }),
+                el('path', { d: 'M 34 14 L 44 16 L 54 24', fill: 'none', stroke: '#e0e7ff', 'stroke-width': '1.9', 'stroke-linecap': 'round', opacity: '0.76' }),
+                el('circle', { cx: '40.5', cy: '27', r: '7.5', fill: '#090b12' }),
+                el('circle', { cx: '40.5', cy: '27', r: '6.3', fill: 'none', stroke: '#a5b4fc', 'stroke-width': '1', opacity: '0.72' }),
+                el('circle', { cx: '40.5', cy: '27', r: '4.8', fill: 'url(#' + gRose + ')' }),
+                el('circle', { cx: '41.1', cy: '27', r: '2.1', fill: '#090b12' }),
+                el('circle', { cx: '42.4', cy: '25.1', r: '1.3', fill: '#ffffff', opacity: '0.95' }),
+              ]),
+              el('line', { x1: '38', y1: '0', x2: '26', y2: '64', stroke: '#090b12', 'stroke-width': '2.6' }),
+              el('line', { x1: '38', y1: '0', x2: '26', y2: '64', stroke: '#e2e8f0', 'stroke-width': '0.9', opacity: '0.48' }),
             ]),
+            el('rect', { x: '0.75', y: '0.75', width: '62.5', height: '62.5', rx: '14.25', fill: 'none', stroke: 'url(#' + gRim + ')', 'stroke-width': '1.5' }),
           ]
         );
       }
@@ -210,32 +259,209 @@
       }
 
       case 'girgitArt': {
-        // Sleek geometric Modern Girgit illustration
-        const g1 = uid('mg1');
-        const g2 = uid('mg2');
+        // Sleek sculpted Modern Girgit — futuristic armored chameleon (Graphite + Cool Indigo + Rose lens)
+        const bodyId = uid('mgb');
+        const headId = uid('mgh');
+        const tailId = uid('mgt');
+        const wingId = uid('mgw');
+        const crestId = uid('mgc');
+        const eyeId = uid('mge');
+        const rimId = uid('mgr');
+        const shdId = uid('mgs');
         return makeSvg(
           '0 0 220 140',
           className,
           [
-            linGrad(g1, [['0%', '#ff6b35'], ['55%', '#ffb347'], ['100%', '#7a4e40']]),
-            linGrad(g2, [['0%', '#fde68a'], ['100%', '#ff6b35']]),
+            radGrad(bodyId, [['0%', '#818cf8'], ['46%', '#4f46e5'], ['100%', '#1e1b4b']], '54%', '28%', '72%'),
+            radGrad(headId, [['0%', '#a5b4fc'], ['52%', '#6366f1'], ['100%', '#312e81']], '44%', '26%', '68%'),
+            linGrad(tailId, [['0%', '#312e81'], ['50%', '#6366f1'], ['100%', '#818cf8']]),
+            linGrad(wingId, [['0%', '#a5b4fc', '0.32'], ['100%', '#312e81', '0.04']]),
+            linGrad(crestId, [['0%', '#c7d2fe'], ['55%', '#6366f1'], ['100%', '#312e81']]),
+            radGrad(eyeId, [['0%', '#ffe4e6'], ['38%', '#fb7185'], ['100%', '#be123c']], '42%', '38%', '64%'),
+            linGrad(rimId, [['0%', '#e0e7ff', '0.88'], ['60%', '#818cf8', '0.45'], ['100%', '#6366f1', '0']]),
+            radGrad(shdId, [['0%', '#4338ca', '0.42'], ['65%', '#1e1b4b', '0.18'], ['100%', '#090b12', '0']], '50%', '50%', '50%'),
           ],
           [
-            el('ellipse', { cx: '112', cy: '125', rx: '70', ry: '8', fill: '#ff6b35', opacity: '0.18' }),
-            el('polygon', { points: '56,82 88,48 144,46 168,72 146,104 82,106', fill: 'url(#' + g1 + ')', opacity: '0.92' }),
-            el('polyline', {
-              points: '58,82 40,74 30,90 18,86 14,104 28,112 40,98 54,102',
-              stroke: 'url(#' + g2 + ')',
-              'stroke-width': '5',
+            // Soft indigo ambient ground shadow
+            el('ellipse', { cx: '112', cy: '126', rx: '78', ry: '9.5', fill: 'url(#' + shdId + ')' }),
+
+            // Far legs (depth layer behind body)
+            el('path', {
+              d: 'M98 102L92 117L99 122',
+              stroke: '#1e1b4b',
+              'stroke-width': '7',
               'stroke-linecap': 'round',
               'stroke-linejoin': 'round',
             }),
-            el('polygon', { points: '150,48 182,42 204,68 182,88 152,80', fill: 'url(#' + g2 + ')' }),
-            el('polygon', { points: '88,48 116,32 144,46', fill: '#ffb347', opacity: '0.85' }),
-            el('circle', { cx: '176', cy: '63', r: '10', fill: '#171311' }),
-            el('circle', { cx: '176', cy: '63', r: '5.5', fill: 'url(#' + g2 + ')' }),
-            el('circle', { cx: '176', cy: '63', r: '2.2', fill: '#171311' }),
-            el('path', { d: 'M86 106L78 124M132 105L124 124', stroke: '#ffb347', 'stroke-width': '5', 'stroke-linecap': 'round' }),
+            el('path', {
+              d: 'M140 100L148 117L155 121',
+              stroke: '#1e1b4b',
+              'stroke-width': '7',
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+            }),
+
+            // Sculpted sleek coiled spiral tail
+            el('path', {
+              d: 'M63 82C42 82 26 92 26 105C26 116 35 122 45 120C54 118 57 109 53 102C50 97 44 97 41 100C39 103 40 107 43 107',
+              stroke: 'url(#' + tailId + ')',
+              'stroke-width': '11.5',
+              'stroke-linecap': 'round',
+            }),
+            // Tail inner spine highlight
+            el('path', {
+              d: 'M59 78C40 78 25 87 24 99',
+              stroke: '#c7d2fe',
+              'stroke-width': '2',
+              'stroke-linecap': 'round',
+              opacity: '0.52',
+            }),
+
+            // Sleek main chameleon torso (aerodynamic arch)
+            el('path', {
+              d: 'M57 82C62 56 91 40 123 41C144 42 158 51 164 64L160 95C148 106 126 110 99 109C75 108 61 98 57 82Z',
+              fill: 'url(#' + bodyId + ')',
+            }),
+
+            // Modern lower flank stealth bevel
+            el('path', {
+              d: 'M66 88C84 99 116 102 154 91L152 80C122 86 92 84 68 78Z',
+              fill: 'url(#' + wingId + ')',
+            }),
+
+            // Sleek dorsal crest fins (modern tactical ridge)
+            el('path', {
+              d: 'M82 47L94 37L102 42L116 33L126 40L140 36L150 47',
+              fill: 'url(#' + crestId + ')',
+              opacity: '0.92',
+            }),
+
+            // Crisp angled armor plates / subtle chevron vents on flank
+            el('path', {
+              d: 'M84 60L76 80L83 82L91 61Z',
+              fill: '#0f172a',
+              opacity: '0.32',
+            }),
+            el('path', {
+              d: 'M105 56L96 81L103 83L113 57Z',
+              fill: '#0f172a',
+              opacity: '0.32',
+            }),
+            el('path', {
+              d: 'M126 57L117 82L124 84L134 59Z',
+              fill: '#0f172a',
+              opacity: '0.28',
+            }),
+            // Subtle glowing cyber seam lines on armor plates
+            el('path', {
+              d: 'M90 61L82 81M112 57L103 82M133 59L124 83',
+              stroke: '#a5b4fc',
+              'stroke-width': '1.2',
+              'stroke-linecap': 'round',
+              opacity: '0.45',
+            }),
+
+            // Top body rim highlight
+            el('path', {
+              d: 'M64 68C76 50 101 41 129 43C141 44 150 48 157 54',
+              stroke: 'url(#' + rimId + ')',
+              'stroke-width': '2.4',
+              'stroke-linecap': 'round',
+            }),
+
+            // Near legs (clean modern stance)
+            el('path', {
+              d: 'M84 99L78 119L86 123',
+              stroke: 'url(#' + tailId + ')',
+              'stroke-width': '8.2',
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+            }),
+            el('path', {
+              d: 'M126 101L133 119L141 123',
+              stroke: 'url(#' + headId + ')',
+              'stroke-width': '8.2',
+              'stroke-linecap': 'round',
+              'stroke-linejoin': 'round',
+            }),
+
+            // Tall iconic modern casque (helmet crest)
+            el('path', {
+              d: 'M144 51C148 31 163 23 176 28L182 47L153 56Z',
+              fill: 'url(#' + crestId + ')',
+            }),
+            // Casque sharp highlight edge
+            el('path', {
+              d: 'M149 48C153 33 163 27 173 29',
+              stroke: '#e0e7ff',
+              'stroke-width': '1.8',
+              'stroke-linecap': 'round',
+              opacity: '0.78',
+            }),
+
+            // Sleek sculpted angular head & tapered snout
+            el('path', {
+              d: 'M145 55C153 42 174 40 192 50L207 64C209 66 208 71 204 73L182 86C166 91 149 85 144 72Z',
+              fill: 'url(#' + headId + ')',
+            }),
+            // Lower jaw shadow plane
+            el('path', {
+              d: 'M148 76C159 86 175 88 190 80L204 72L179 75C165 76 155 74 148 76Z',
+              fill: '#1e1b4b',
+              opacity: '0.6',
+            }),
+            // Crisp jaw/mouth seam
+            el('path', {
+              d: 'M160 76C174 79 190 76 204 69',
+              stroke: '#c7d2fe',
+              'stroke-width': '1.3',
+              'stroke-linecap': 'round',
+              opacity: '0.52',
+            }),
+            // Snout top rim highlight
+            el('path', {
+              d: 'M158 46C170 43 183 46 194 53',
+              stroke: '#e0e7ff',
+              'stroke-width': '2',
+              'stroke-linecap': 'round',
+              opacity: '0.7',
+            }),
+            // Subtle nostril slit
+            el('path', {
+              d: 'M197 62L201 64',
+              stroke: '#090b12',
+              'stroke-width': '2',
+              'stroke-linecap': 'round',
+            }),
+
+            // Cyber-lens stealth eye turret
+            el('circle', { cx: '170', cy: '60', r: '13.5', fill: '#090b12' }),
+            el('circle', {
+              cx: '170',
+              cy: '60',
+              r: '11.4',
+              stroke: '#818cf8',
+              'stroke-width': '1.4',
+              opacity: '0.65',
+            }),
+            // Reticle arc around lens
+            el('path', {
+              d: 'M161 53.5A11 11 0 0 1 179 53.5',
+              stroke: '#e0e7ff',
+              'stroke-width': '1.6',
+              'stroke-linecap': 'round',
+              opacity: '0.85',
+            }),
+            // Glowing rose-crimson decoy iris
+            el('circle', { cx: '170', cy: '60', r: '7.8', fill: 'url(#' + eyeId + ')' }),
+            // Focused pupil
+            el('circle', { cx: '171', cy: '60', r: '3.6', fill: '#090b12' }),
+            // Crisp specular highlights
+            el('circle', { cx: '173.4', cy: '56.8', r: '2.1', fill: '#ffffff', opacity: '0.94' }),
+            el('circle', { cx: '167.2', cy: '63.2', r: '1', fill: '#ffe4e6', opacity: '0.75' }),
+
+            // Tiny sleek glowing accent dot on shoulder
+            el('circle', { cx: '140', cy: '72', r: '2.4', fill: '#fb7185' }),
           ]
         );
       }
@@ -421,6 +647,17 @@
         );
       }
 
+      case 'close': {
+        return makeSvg('0 0 24 24', className, [], [
+          el('path', {
+            d: 'M18 6L6 18M6 6l12 12',
+            stroke: 'currentColor',
+            'stroke-width': '2.4',
+            'stroke-linecap': 'round',
+          }),
+        ]);
+      }
+
       case 'send': {
         return makeSvg(
           '0 0 24 24',
@@ -542,6 +779,17 @@
               'stroke-width': '1.5',
               'stroke-linejoin': 'round',
             }),
+          ]
+        );
+      }
+
+      case 'arrowLeft': {
+        return makeSvg(
+          '0 0 24 24',
+          className,
+          [linGrad(g, resolveStops(palette || 'emerald'))],
+          [
+            el('path', { d: 'M19 12H5M11 18l-6-6 6-6', stroke: 'url(#' + g + ')', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
           ]
         );
       }
@@ -679,6 +927,31 @@
           el('path', { d: 'M9 17.5V6l11-2v11.5', stroke: 'url(#' + g + ')', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
           el('circle', { cx: '6.5', cy: '17.5', r: '2.5', fill: 'url(#' + g + ')' }),
           el('circle', { cx: '17.5', cy: '15.5', r: '2.5', fill: 'url(#' + g + ')' }),
+        ]);
+      case 'home':
+        return makeSvg('0 0 24 24', className, [linGrad(g, resolveStops(palette || 'girgit'))], [
+          el('path', { d: 'M3.5 11L12 3.5 20.5 11v9a1.5 1.5 0 0 1-1.5 1.5h-4.5V15h-5v6.5H5A1.5 1.5 0 0 1 3.5 20v-9Z', fill: 'url(#' + g + ')', 'fill-opacity': '0.2', stroke: 'url(#' + g + ')', 'stroke-width': '1.9', 'stroke-linejoin': 'round' }),
+        ]);
+      case 'heart':
+        return makeSvg('0 0 24 24', className, [linGrad(g, resolveStops(palette || 'crimson'))], [
+          el('path', { d: 'M12 20.5s-7.5-4.8-9-9.5A5.2 5.2 0 0 1 12 6.8a5.2 5.2 0 0 1 9 4.2c-1.5 4.7-9 9.5-9 9.5Z', fill: 'url(#' + g + ')', 'fill-opacity': '0.26', stroke: 'url(#' + g + ')', 'stroke-width': '1.9', 'stroke-linejoin': 'round' }),
+        ]);
+      case 'brain':
+        return makeSvg('0 0 24 24', className, [linGrad(g, resolveStops(palette || 'violet'))], [
+          el('path', { d: 'M9.5 4A3.5 3.5 0 0 0 6 7.5a3 3 0 0 0-2 5.2 3.2 3.2 0 0 0 2 5.3A3.5 3.5 0 0 0 9.5 20H12V4H9.5Zm5 0A3.5 3.5 0 0 1 18 7.5a3 3 0 0 1 2 5.2 3.2 3.2 0 0 1-2 5.3A3.5 3.5 0 0 1 14.5 20H12V4h2.5Z', fill: 'url(#' + g + ')', 'fill-opacity': '0.2', stroke: 'url(#' + g + ')', 'stroke-width': '1.8', 'stroke-linejoin': 'round' }),
+        ]);
+      case 'briefcase':
+        return makeSvg('0 0 24 24', className, [linGrad(g, resolveStops(palette || 'amber'))], [
+          el('rect', { x: '3.5', y: '7', width: '17', height: '13', rx: '2.2', fill: 'url(#' + g + ')', 'fill-opacity': '0.2', stroke: 'url(#' + g + ')', 'stroke-width': '1.9' }),
+          el('path', { d: 'M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3.5 12.5h17', stroke: 'url(#' + g + ')', 'stroke-width': '1.8', 'stroke-linecap': 'round' }),
+        ]);
+      case 'shirt':
+        return makeSvg('0 0 24 24', className, [linGrad(g, resolveStops(palette || 'blue'))], [
+          el('path', { d: 'M8.5 4L4 7.5 6.5 11l2-1.2V20h7V9.8l2 1.2L20 7.5 15.5 4a3.5 3.5 0 0 1-7 0Z', fill: 'url(#' + g + ')', 'fill-opacity': '0.2', stroke: 'url(#' + g + ')', 'stroke-width': '1.85', 'stroke-linejoin': 'round' }),
+        ]);
+      case 'book':
+        return makeSvg('0 0 24 24', className, [linGrad(g, resolveStops(palette || 'emerald'))], [
+          el('path', { d: 'M4.5 5.5A2 2 0 0 1 6.5 3.5H12v16H6.5a2 2 0 0 0-2 2v-16Zm15 0a2 2 0 0 0-2-2H12v16h5.5a2 2 0 0 1 2 2v-16Z', fill: 'url(#' + g + ')', 'fill-opacity': '0.2', stroke: 'url(#' + g + ')', 'stroke-width': '1.85', 'stroke-linejoin': 'round' }),
         ]);
 
       default:

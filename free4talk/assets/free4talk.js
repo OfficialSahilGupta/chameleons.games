@@ -126,21 +126,24 @@
 
       switch (msg.cmd) {
         case COMMAND.ME: {
-          if (msg.data && typeof msg.data.id === 'string') {
-            currentMe = {
-              id: msg.data.id,
-              role: msg.data.role === ROLE.OWNER ? ROLE.OWNER : ROLE.GUEST,
-            };
-            emit('me', currentMe);
+          if (msg.data && msg.data.id !== undefined && msg.data.id !== null) {
+            const normId = String(msg.data.id).trim();
+            if (normId) {
+              currentMe = {
+                id: normId,
+                role: msg.data.role === ROLE.OWNER ? ROLE.OWNER : ROLE.GUEST,
+              };
+              emit('me', currentMe);
+            }
           }
           break;
         }
         case COMMAND.PARTICIPANT_LIST: {
           if (Array.isArray(msg.data)) {
             currentParticipants = msg.data
-              .filter((p) => p && typeof p.id === 'string')
+              .filter((p) => p && p.id !== undefined && p.id !== null && String(p.id).trim())
               .map((p) => ({
-                id: p.id,
+                id: String(p.id).trim(),
                 role: p.role === ROLE.OWNER ? ROLE.OWNER : ROLE.GUEST,
               }));
             emit('participantList', currentParticipants);
