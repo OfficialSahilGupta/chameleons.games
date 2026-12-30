@@ -599,16 +599,27 @@ export default function Room() {
         </div>
       </div>
 
-      {!(room.settings?.gameMode === 'girgit') && (
+      <div data-theme={room.settings?.gameMode === 'girgit' ? 'girgit' : undefined}>
         <FloatingChat 
           socket={socket} 
           code={code as string} 
           players={room.players.map((p: any) => p?.userId?.username)}
           currentUsername={user?.username}
           currentUserId={currentUserId}
+          title="Room Chat"
           disabled={room.players.find((p: any) => String(p.userId._id || p.userId) === String(currentUserId))?.isSpectator}
+          buttonClassName={
+            room.settings?.gameMode === 'girgit'
+              ? 'bg-[#6366f1] hover:bg-[#4f46e5] shadow-xl'
+              : undefined
+          }
+          badgeClassName={
+            room.settings?.gameMode === 'girgit'
+              ? 'bg-[#fb7185] border-[#090b12]'
+              : undefined
+          }
         />
-      )}
+      </div>
 
       {isHost && (
         room.settings?.gameMode === 'girgit' ? (

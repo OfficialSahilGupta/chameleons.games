@@ -46,10 +46,10 @@ export default function PageLayout({ children, title, fullWidth = false, theme =
           <div className="absolute bottom-[-20%] right-[-10%] w-[60vw] h-[60vw] bg-teal-900/10 rounded-full blur-[40px] md:blur-[120px] mix-blend-screen" />
         </div>
       ) : (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden bg-[#0F1340]">
-          <div className="absolute -top-1/4 -left-1/4 w-[60vw] h-[60vw] bg-[#282366] opacity-15 rounded-full blur-[120px]" />
-          <div className="absolute -bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-[#594D99] opacity-10 rounded-full blur-[120px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] bg-[#1B1B59] opacity-10 rounded-full blur-[150px]" />
+        <div data-theme="girgit" className="absolute inset-0 pointer-events-none overflow-hidden bg-girgit-bg">
+          <div className="absolute -top-1/4 -left-1/4 w-[60vw] h-[60vw] bg-girgit-surface-2 opacity-35 rounded-full blur-[130px]" />
+          <div className="absolute -bottom-1/4 -right-1/4 w-[60vw] h-[60vw] bg-girgit-muted opacity-20 rounded-full blur-[130px]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] h-[70vw] bg-girgit-accent-glow opacity-20 rounded-full blur-[150px]" />
         </div>
       )}
 

@@ -71,13 +71,13 @@ class ChatService {
 
     await msg.save();
     
-    // Broadcast message to room
+    // Broadcast message: Girgit comms strictly to active Girgits when 2+ Girgits exist!
     if (this.io) {
       let eventName = 'chat:message';
       if (type === 'ghost') eventName = 'ghost:message';
       if (type === 'girgit') eventName = 'girgit:message';
 
-      this.io.to(`room:${roomCode}`).emit(eventName, {
+      const payload = {
         _id: msg._id,
         roomCode,
         userId,
@@ -87,7 +87,19 @@ class ChatService {
         replyTo,
         reactions: [],
         timestamp: msg.createdAt
-      });
+      };
+
+      if (type === 'girgit') {
+        const { GIRGIT_GAMES } = require('./GirgitEngine');
+        const g = GIRGIT_GAMES.get(roomCode);
+        if (g && Array.isArray(g.girgitIds) && g.girgitIds.length >= 2) {
+          g.girgitIds.forEach((gid) => {
+            this.io.to(`user:${gid}`).emit(eventName, payload);
+          });
+        }
+      } else {
+        this.io.to(`room:${roomCode}`).emit(eventName, payload);
+      }
     }
 
     return msg;
@@ -128,12 +140,24 @@ class ChatService {
       if (msg.type === 'ghost') eventName = 'ghost:reactionUpdated';
       if (msg.type === 'girgit') eventName = 'girgit:reactionUpdated';
 
-      this.io.to(`room:${roomCode}`).emit(eventName, {
+      const payload = {
         _id: msg._id,
         messageId: msg._id,
         roomCode,
         reactions: msg.reactions
-      });
+      };
+
+      if (msg.type === 'girgit') {
+        const { GIRGIT_GAMES } = require('./GirgitEngine');
+        const g = GIRGIT_GAMES.get(roomCode);
+        if (g && Array.isArray(g.girgitIds) && g.girgitIds.length >= 2) {
+          g.girgitIds.forEach((gid) => {
+            this.io.to(`user:${gid}`).emit(eventName, payload);
+          });
+        }
+      } else {
+        this.io.to(`room:${roomCode}`).emit(eventName, payload);
+      }
     }
 
     return msg;

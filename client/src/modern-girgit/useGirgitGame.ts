@@ -104,9 +104,9 @@ export function useGirgitGame(
         state.players?.forEach((p) => {
           deltas[p.id] = (p.score || 0) - (prevScoresRef.current[p.id] || 0);
         });
-        setScoreDeltas(deltas);
+        setScoreDeltas(state.scoreDeltas || deltas);
         setShowDeltas(true);
-      } else if (state.phase !== 'reveal') {
+      } else if (state.phase !== 'ELIMINATION') {
         setShowDeltas(false);
       }
 
@@ -187,8 +187,8 @@ export function useGirgitGame(
   );
 
   const callVote = useCallback(() => {
-    socket?.emit('girgit:callVote', { code });
-  }, [socket, code]);
+    // Disabled per canonical free4talk rules: voting starts when all online alive players click Ready to Vote or timer expires.
+  }, []);
 
   const submitClueReaction = useCallback((clueUserId: string, reactionType: string) => {
     socket?.emit('girgit:clue_reaction', { code, clueUserId, reactionType });

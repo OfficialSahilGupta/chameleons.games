@@ -68,3 +68,5 @@ deploy.sh
 project.tar.gz
 server/uploads/
 
+*.pem
+/aws-deploy

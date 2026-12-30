@@ -427,6 +427,7 @@ io.on('connection', (socket) => {
       
       // Notify game engine that the player left
       engine.handleDisconnect(code, socket.user.id);
+      girgit.handleDisconnect(code, socket.user.id);
       
       emitRoomState(code);
       broadcastRooms();
@@ -479,16 +480,28 @@ io.on('connection', (socket) => {
   });
 
   // GAME ENGINE EVENTS — Classic
+  socket.on('game:ready', ({ code }) => {
+    engine.handlePlayerReady(code, socket.user.id);
+  });
+
   socket.on('game:clue:submit', ({ code, text }) => {
     engine.handleClueSubmit(code, socket.user.id, text);
+  });
+
+  socket.on('game:clue_reaction', ({ code, clueUserId, reactionType }) => {
+    engine.handleClueReaction(code, socket.user.id, clueUserId, reactionType);
+  });
+
+  socket.on('game:discussion_ready', ({ code }) => {
+    engine.handleDiscussionReady(code, socket.user.id);
   });
 
   socket.on('game:vote:submit', ({ code, votedForId }) => {
     engine.handleVote(code, socket.user.id, votedForId);
   });
 
-  socket.on('game:callVote', ({ code }) => {
-    engine.callVote(code, socket.user.id);
+  socket.on('game:callVote', () => {
+    // Disabled per canonical rules: voting starts only when all online players are Ready to Vote or timer expires.
   });
 
   socket.on('game:chameleonGuess', ({ code, guess }) => {
@@ -508,8 +521,8 @@ io.on('connection', (socket) => {
     girgit.handleVote(code, socket.user.id, votedForId);
   });
 
-  socket.on('girgit:callVote', ({ code }) => {
-    girgit.callVote(code);
+  socket.on('girgit:callVote', () => {
+    // Disabled per canonical rules: voting starts only when all online alive players are Ready to Vote or timer expires.
   });
 
   socket.on('girgit:ready', ({ code }) => {
@@ -586,9 +599,15 @@ io.on('connection', (socket) => {
     }
   });
 
-  // GIRGIT CHAT EVENTS
+  // GIRGIT CHAT EVENTS (strictly restricted to active Girgits when 2+ Girgits exist)
   socket.on('girgit:history', async ({ code }, callback) => {
     try {
+      const { GIRGIT_GAMES } = require('./services/GirgitEngine');
+      const g = GIRGIT_GAMES.get(code);
+      if (!g || g.girgitIds.length < 2 || !g.girgitIds.includes(socket.user.id)) {
+        if (callback) callback({ success: true, history: [] });
+        return;
+      }
       const history = await chatService.getHistory(code, 'girgit');
       if (callback) callback({ success: true, history: history.reverse() });
     } catch (err) {
@@ -598,6 +617,12 @@ io.on('connection', (socket) => {
 
   socket.on('girgit:send', async ({ code, text, replyTo }, callback) => {
     try {
+      const { GIRGIT_GAMES } = require('./services/GirgitEngine');
+      const g = GIRGIT_GAMES.get(code);
+      if (!g || g.girgitIds.length < 2 || !g.girgitIds.includes(socket.user.id)) {
+        if (callback) callback({ success: false, message: 'Girgit comms unavailable.' });
+        return;
+      }
       await chatService.addMessage(code, socket.user.id, socket.user.username, text, 'girgit', replyTo);
       if (callback) callback({ success: true });
     } catch (err) {
@@ -607,6 +632,12 @@ io.on('connection', (socket) => {
 
   socket.on('girgit:react', async ({ code, messageId, emoji }, callback) => {
     try {
+      const { GIRGIT_GAMES } = require('./services/GirgitEngine');
+      const g = GIRGIT_GAMES.get(code);
+      if (!g || g.girgitIds.length < 2 || !g.girgitIds.includes(socket.user.id)) {
+        if (callback) callback({ success: false, message: 'Girgit comms unavailable.' });
+        return;
+      }
       await chatService.toggleReaction(code, messageId, socket.user.id, emoji);
       if (callback) callback({ success: true });
     } catch (err) {
@@ -812,10 +843,18 @@ setInterval(async () => {
           const ChatMessage = require('./models/ChatMessage');
           await ChatMessage.deleteMany({ roomId: room._id });
           
-          // Also cleanup game engine if it was active
-          const engine = require('./services/GameEngine');
-          if (engine.ACTIVE_GAMES) {
-            engine.ACTIVE_GAMES.delete(room.code);
+          // Also cleanup both game engines if active (clears timers & maps)
+          const engineMod = require('./services/GameEngine');
+          const girgitMod = require('./services/GirgitEngine');
+          if (engineMod.getInstance()) {
+            engineMod.getInstance().resetGame(room.code);
+          } else if (engineMod.ACTIVE_GAMES) {
+            engineMod.ACTIVE_GAMES.delete(room.code);
+          }
+          if (girgitMod.getInstance()) {
+            girgitMod.getInstance().resetGame(room.code);
+          } else if (girgitMod.GIRGIT_GAMES) {
+            girgitMod.GIRGIT_GAMES.delete(room.code);
           }
           cleanedCount++;
         }

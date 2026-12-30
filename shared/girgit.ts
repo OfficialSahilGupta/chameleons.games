@@ -81,11 +81,16 @@ export interface GirgitPublicState {
   currentClueTurnUserId: string | null;
   clues: GirgitClue[];
   pastRounds: any[];
+  pastClues?: { round: number; clues: { userId: string; text: string }[] }[];
   votes: GirgitVote[];
   players: GirgitPlayer[];
   settings: GirgitRoomSettings;
   deadlineTs: number | null;      // Unix ms timestamp; clients compute countdown
   readyPlayers?: string[];
+  eliminatedIds?: string[];
+  history?: any[];
+  scoreDeltas?: Record<string, number>;
+  outcome?: string | null;
 
   // Only non-null at reveal / game_over
   girgitIds: string[];
@@ -99,6 +104,7 @@ export interface GirgitPublicState {
   // Win state
   winner?: 'girgits' | 'agents' | null;
   winnerClueUserId?: string | null; // set when a Girgit wins by submitting the exact secret word as their clue
+  isRevote?: boolean;
 
   // Legacy compat fields (may be present from GirgitEngine.js)
   endsAt?: number;

@@ -7,47 +7,108 @@
   --animate-flip-in: flipIn 0.6s ease-out forwards;
   --animate-shake: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
 
-  --color-girgit-bg: var(--girgit-bg, #0F1340);
-  --color-girgit-surface: var(--girgit-surface, #1B1B59);
-  --color-girgit-surface-2: var(--girgit-surface-2, #282366);
-  --color-girgit-muted: var(--girgit-muted, #594D99);
-  --color-girgit-accent: var(--girgit-accent, #BCA6FF);
-  --color-girgit-accent-soft: var(--girgit-accent-soft, rgba(188,166,255,0.15));
-  --color-girgit-accent-glow: var(--girgit-accent-glow, rgba(188,166,255,0.35));
-  --color-girgit-border: var(--girgit-border, rgba(89,77,153,0.55));
-  --color-girgit-text: var(--girgit-text, #F8F8F8);
-  --color-girgit-text-muted: var(--girgit-text-muted, rgba(188,166,255,0.65));
-  --color-girgit-on-accent: var(--girgit-on-accent, #0F1340);
+  /* Modern Girgit — Canonical free4talk Graphite + Cool Indigo */
+  --color-girgit-bg: var(--girgit-bg, #090b12);
+  --color-girgit-surface: var(--girgit-surface, #121624);
+  --color-girgit-surface-2: var(--girgit-surface-2, #1a2033);
+  --color-girgit-surface-3: var(--girgit-surface-3, #242c44);
+  --color-girgit-muted: var(--girgit-muted, #64748b);
+  --color-girgit-accent: var(--girgit-accent, #6366f1);
+  --color-girgit-accent-2: var(--girgit-accent-2, #a5b4fc);
+  --color-girgit-accent-soft: var(--girgit-accent-soft, rgba(99, 102, 241, 0.16));
+  --color-girgit-accent-glow: var(--girgit-accent-glow, rgba(99, 102, 241, 0.28));
+  --color-girgit-danger: var(--girgit-danger, #fb7185);
+  --color-girgit-border: var(--girgit-border, rgba(165, 180, 252, 0.14));
+  --color-girgit-border-strong: var(--girgit-border-strong, rgba(129, 140, 248, 0.34));
+  --color-girgit-text: var(--girgit-text, #f8fafc);
+  --color-girgit-text-muted: var(--girgit-text-muted, #94a3b8);
+  --color-girgit-on-accent: var(--girgit-on-accent, #ffffff);
 }
 
+/* Classic Chameleon — Canonical free4talk Deep Slate + Solid Emerald */
+[data-theme="classic"] {
+  --classic-bg: #060b12;
+  --classic-bg-2: #0b121e;
+  --classic-surface: rgba(15, 23, 42, 0.84);
+  --classic-surface-solid: #0f172a;
+  --classic-surface-2: rgba(30, 41, 59, 0.72);
+  --classic-surface-3: rgba(51, 65, 85, 0.78);
+  --classic-border: rgba(148, 163, 184, 0.16);
+  --classic-border-strong: rgba(148, 163, 184, 0.28);
+  --classic-text: #f8fafc;
+  --classic-muted: #94a3b8;
+  --classic-subtle: #64748b;
+  --classic-accent: #22c55e;
+  --classic-accent-hover: #16a34a;
+  --classic-accent-active: #15803d;
+  --classic-accent-2: #2dd4bf;
+  --classic-accent-soft: rgba(16, 185, 129, 0.13);
+  --classic-accent-border: rgba(52, 211, 153, 0.42);
+  --classic-accent-glow: rgba(16, 185, 129, 0.30);
+  --classic-blue: #3b82f6;
+  --classic-blue-soft: rgba(59, 130, 246, 0.14);
+  --classic-blue-border: rgba(96, 165, 250, 0.38);
+  --classic-danger: #f43f5e;
+  --classic-danger-soft: rgba(244, 63, 94, 0.14);
+  --classic-danger-border: rgba(251, 113, 133, 0.42);
+  --classic-warn: #f59e0b;
+  --classic-warn-soft: rgba(245, 158, 11, 0.14);
+  --classic-warn-border: rgba(251, 191, 36, 0.42);
+  --classic-on-accent: #04130b;
+}
+
+/* Modern Girgit — Canonical free4talk Graphite + Cool Indigo */
 [data-theme="girgit"] {
-  --girgit-bg: #0F1340;
-  --girgit-surface: #1B1B59;
-  --girgit-surface-2: #282366;
-  --girgit-muted: #594D99;
-  --girgit-accent: #BCA6FF;
-  
-  --girgit-accent-soft: color-mix(in srgb, var(--girgit-accent) 15%, transparent);
-  --girgit-accent-glow: color-mix(in srgb, var(--girgit-accent) 35%, transparent);
-  --girgit-border: color-mix(in srgb, var(--girgit-muted) 55%, transparent);
-  
-  --girgit-text: #F8F8F8;
-  --girgit-text-muted: color-mix(in srgb, var(--girgit-accent) 65%, white);
-  --girgit-on-accent: #0F1340;
+  --girgit-bg: #090b12;
+  --girgit-bg-2: #0d101b;
+  --girgit-surface: #121624;
+  --girgit-surface-2: #1a2033;
+  --girgit-surface-3: #242c44;
+  --girgit-muted: #64748b;
+  --girgit-accent: #6366f1;
+  --girgit-accent-hover: #4f46e5;
+  --girgit-accent-active: #4338ca;
+  --girgit-accent-2: #a5b4fc;
+  --girgit-accent-soft: rgba(99, 102, 241, 0.16);
+  --girgit-accent-border: rgba(99, 102, 241, 0.52);
+  --girgit-accent-glow: rgba(99, 102, 241, 0.28);
+  --girgit-danger: #fb7185;
+  --girgit-danger-soft: rgba(251, 113, 133, 0.14);
+  --girgit-danger-border: rgba(251, 113, 133, 0.48);
+  --girgit-border: rgba(165, 180, 252, 0.14);
+  --girgit-border-strong: rgba(129, 140, 248, 0.34);
+  --girgit-text: #f8fafc;
+  --girgit-text-muted: #94a3b8;
+  --girgit-on-accent: #ffffff;
 
   /* Shared ChatOverrides */
+  --chat-bg: var(--girgit-bg);
   --chat-bg-light: var(--girgit-bg);
   --chat-bg-dark: var(--girgit-bg);
   --chat-surface: var(--girgit-surface);
   --chat-surface-2: var(--girgit-surface-2);
+  --chat-border: var(--girgit-border);
   --chat-border-light: var(--girgit-border);
   --chat-border-dark: var(--girgit-border);
+
+  --chat-my-from: var(--girgit-accent);
+  --chat-my-to: var(--girgit-accent);
+  --chat-my-text: var(--girgit-on-accent);
+  --chat-my-shadow: 0 4px 16px var(--girgit-accent-glow);
   --chat-bubble-me-from: var(--girgit-accent);
   --chat-bubble-me-to: var(--girgit-accent);
   --chat-bubble-me-text: var(--girgit-on-accent);
-  --chat-bubble-me-shadow: 0 0 15px var(--girgit-accent-glow);
-  --chat-bubble-them-bg: var(--girgit-surface);
+  --chat-bubble-me-shadow: 0 4px 16px var(--girgit-accent-glow);
+
+  --chat-their-bg-light: var(--girgit-surface-2);
+  --chat-their-bg-dark: var(--girgit-surface-2);
+  --chat-their-border-light: var(--girgit-border);
+  --chat-their-border-dark: var(--girgit-border);
+  --chat-their-text-light: var(--girgit-text);
+  --chat-their-text-dark: var(--girgit-text);
+  --chat-bubble-them-bg: var(--girgit-surface-2);
   --chat-bubble-them-border: var(--girgit-border);
+  --chat-bubble-them-text: var(--girgit-text);
 
   accent-color: var(--girgit-accent);
   --accent: var(--girgit-accent);
@@ -55,31 +116,41 @@
   --ring: var(--girgit-accent);
   --glow: var(--girgit-accent-glow);
 
-  --chat-bubble-them-text: var(--girgit-text);
   --chat-btn: var(--girgit-surface-2);
-  --chat-btn-hover: var(--girgit-muted);
+  --chat-btn-hover: var(--girgit-surface-3);
   --chat-icon: var(--girgit-text);
+  --chat-icon-light: var(--girgit-text-muted);
+  --chat-icon-dark: var(--girgit-text-muted);
+  --chat-label-light: var(--girgit-text-muted);
+  --chat-label-dark: var(--girgit-text-muted);
   --chat-menu-bg: var(--girgit-surface);
-  --chat-menu-border: var(--girgit-border);
-  --chat-pill-active-bg: var(--girgit-surface-2);
+  --chat-menu-border: var(--girgit-border-strong);
+  --chat-pill-active-bg: var(--girgit-accent-soft);
   --chat-pill-active-border: var(--girgit-accent);
-  --chat-pill-active-text: var(--girgit-text);
-  --chat-pill-bg: var(--girgit-surface);
+  --chat-pill-active-text: var(--girgit-accent-2);
+  --chat-pill-bg: var(--girgit-surface-2);
   --chat-pill-text: var(--girgit-text-muted);
   --chat-accent: var(--girgit-accent);
   --chat-accent-soft: var(--girgit-accent-soft);
   --chat-send-bg: var(--girgit-surface-2);
   --chat-text-muted: var(--girgit-text-muted);
   --chat-field-bg: var(--girgit-bg);
+  --chat-field-bg-light: var(--girgit-bg);
+  --chat-field-bg-dark: var(--girgit-bg);
   --chat-field-border: var(--girgit-border);
+  --chat-field-border-light: var(--girgit-border);
+  --chat-field-border-dark: var(--girgit-border);
   --chat-field-focus: var(--girgit-surface-2);
+  --chat-field-focus-border: var(--girgit-accent);
+  --chat-field-focus-bg-light: var(--girgit-surface);
+  --chat-field-focus-bg-dark: var(--girgit-surface);
   --chat-reply-bg: var(--girgit-surface);
   --chat-text: var(--girgit-text);
   --chat-input-bg-light: var(--girgit-surface);
   --chat-input-bg-dark: var(--girgit-surface);
-  --chat-btn-hover-bg: var(--girgit-surface-2);
+  --chat-btn-hover-bg: var(--girgit-accent);
   --chat-btn-bg-light: var(--girgit-surface-2);
-  --chat-btn-text-light: var(--girgit-text);
+  --chat-btn-text-light: var(--girgit-accent-2);
 }
 
 @layer utilities {
@@ -103,11 +174,8 @@ html, body {
   margin: 0;
   padding: 0;
   @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-white;
-  /* Prevent horizontal overflow on mobile */
   overflow-x: hidden;
-  /* Smooth scrolling */
   scroll-behavior: smooth;
-  /* Better text rendering */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -134,7 +202,7 @@ button, [role="button"] {
 /* ── Girgit scrollbar ── */
 .girgit-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--girgit-muted, #594D99) transparent;
+  scrollbar-color: var(--girgit-surface-3, #242c44) transparent;
 }
 .girgit-scroll::-webkit-scrollbar {
   width: 4px;
@@ -144,11 +212,11 @@ button, [role="button"] {
   background: transparent;
 }
 .girgit-scroll::-webkit-scrollbar-thumb {
-  background: var(--girgit-muted, #594D99);
+  background: var(--girgit-surface-3, #242c44);
   border-radius: 2px;
 }
 .girgit-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--girgit-accent, #BCA6FF);
+  background: var(--girgit-accent, #6366f1);
 }
 
 /* ── Fluid typography helper ── */
@@ -206,7 +274,6 @@ button, [role="button"] {
   40%, 60% { transform: translate3d(4px, 0, 0); }
 }
 
-/* ── Reduced-motion: disable all infinite CSS animations on low-power / accessibility preference ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -234,7 +301,6 @@ button, [role="button"] {
   background: rgba(34, 197, 94, 0.7);
 }
 
-
 [data-theme="girgit"] ::selection {
   background: var(--girgit-accent-glow);
   color: var(--girgit-text);
@@ -247,7 +313,7 @@ button, [role="button"] {
   background: transparent;
 }
 [data-theme="girgit"] ::-webkit-scrollbar-thumb {
-  background: var(--girgit-muted);
+  background: var(--girgit-surface-3);
 }
 [data-theme="girgit"] ::-webkit-scrollbar-thumb:hover {
   background: var(--girgit-accent);

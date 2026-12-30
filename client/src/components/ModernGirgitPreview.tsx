@@ -96,28 +96,28 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
             {/* ── BACKGROUND ── */}
       <div className="absolute inset-0 bg-girgit-bg" />
       
-      {/* Symmetrical Emerald glows in all 4 corners so the green is everywhere */}
-      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none animate-[pulse_8s_ease-in-out_infinite]" />
-      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none animate-[pulse_10s_ease-in-out_2s_infinite]" />
-      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none animate-[pulse_9s_ease-in-out_1s_infinite]" />
-      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2 opacity-15 blur-[120px] pointer-events-none animate-[pulse_11s_ease-in-out_3s_infinite]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-surface-2 opacity-5 blur-[150px] pointer-events-none" />
+      {/* Symmetrical Graphite Indigo glows */}
+      <div className="absolute -top-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2/40 blur-[120px] pointer-events-none animate-[pulse_8s_ease-in-out_infinite]" />
+      <div className="absolute -top-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-muted/20 blur-[120px] pointer-events-none animate-[pulse_10s_ease-in-out_2s_infinite]" />
+      <div className="absolute -bottom-1/4 -left-1/4 w-[60%] h-[60%] rounded-full bg-girgit-muted/20 blur-[120px] pointer-events-none animate-[pulse_9s_ease-in-out_1s_infinite]" />
+      <div className="absolute -bottom-1/4 -right-1/4 w-[60%] h-[60%] rounded-full bg-girgit-surface-2/40 blur-[120px] pointer-events-none animate-[pulse_11s_ease-in-out_3s_infinite]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-girgit-accent-glow/20 blur-[150px] pointer-events-none" />
 
       {/* Pixel grid */}
       <div
-        className="absolute inset-0 opacity-[0.02] pointer-events-none"
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
           backgroundImage:
-            'linear-gradient(var(--girgit-muted, #594D99) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted, #594D99) 1px, transparent 1px)',
+            'linear-gradient(var(--girgit-muted, #4f46e5) 1px, transparent 1px), linear-gradient(90deg, var(--girgit-muted, #4f46e5) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
         }}
       />
 
       {/* Scanlines */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-[0.2]"
+        className="absolute inset-0 pointer-events-none opacity-[0.06]"
         style={{
-          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, var(--girgit-muted, #594D99) 3px, var(--girgit-muted, #594D99) 4px)',
+          backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 3px, var(--girgit-muted, #4f46e5) 3px, var(--girgit-muted, #4f46e5) 4px)',
         }}
       />
 
@@ -136,11 +136,11 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
             <div
               className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
               style={{
-                background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-surface-2, #282366))',
-                boxShadow: '0 0 30px var(--girgit-accent-glow, rgba(188,166,255,0.35)), inset 0 1px 0 rgba(255,255,255,0.1)',
+                background: '#6366f1',
+                boxShadow: '0 0 30px var(--girgit-accent-glow, rgba(99,102,241,0.28)), inset 0 1px 0 rgba(255,255,255,0.25)',
               }}
             >
-              <svg viewBox="0 0 100 100" className="w-8 h-8 text-white" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+              <svg viewBox="0 0 100 100" className="w-8 h-8 text-girgit-on-accent" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
                 <polygon points="50,8 92,32 92,68 50,92 8,68 8,32" fill="rgba(255,255,255,0.12)" stroke="currentColor" strokeWidth="7" />
                 <circle cx="50" cy="50" r="10" fill="currentColor" stroke="none" />
                 <line x1="50" y1="8" x2="50" y2="40" />
@@ -154,18 +154,18 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
 
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">Modern Edition · 2025</span>
-                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-girgit-surface-2 opacity-15 border border-girgit-border">
+                <span className="text-[9px] text-girgit-accent font-black tracking-[0.4em] uppercase">Modern Edition · Graphite Indigo</span>
+                <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-girgit-accent/15 border border-girgit-border">
                   <span className="flex h-1.5 w-1.5 relative">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
-                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-girgit-accent opacity-60" />
+                    <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-girgit-accent" />
                   </span>
                   <span className="text-[9px] text-girgit-text font-bold tracking-widest uppercase">In Dev</span>
                 </div>
               </div>
               <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white leading-none">
                 Modern{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-girgit-muted to-girgit-accent">
+                <span className="text-girgit-accent">
                   Girgit
                 </span>
               </h1>
@@ -198,9 +198,9 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
             {/* ── FEATURE GRID ── */}
             <div>
               <div className="flex items-center gap-4 mb-6">
-                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-emerald-500/30" />
+                <div className="h-px flex-1 bg-gradient-to-r from-transparent to-girgit-accent/40" />
                 <h2 className="text-[11px] text-girgit-accent font-black tracking-[0.4em] uppercase">What's Coming</h2>
-                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-emerald-500/30" />
+                <div className="h-px flex-1 bg-gradient-to-l from-transparent to-girgit-accent/40" />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -235,12 +235,7 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
                   <p className="text-xs text-white/30">Core mechanics & game loop · Engine v2</p>
                 </div>
                 <span
-                  className="text-xs font-black px-3 py-1.5 rounded-full"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(168,85,247,0.3), rgba(109,40,217,0.3))',
-                    border: '1px solid rgba(168,85,247,0.3)',
-                    color: '#d8b4fe',
-                  }}
+                  className="text-xs font-black px-3 py-1.5 rounded-full bg-girgit-accent-soft border border-girgit-accent/35 text-girgit-accent-2"
                 >
                   ~42% Complete
                 </span>
@@ -249,10 +244,10 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
               {/* Multi-segment progress bar */}
               <div className="space-y-3">
                 {[
-                  { label: 'Game Engine', pct: 70, color: "var(--girgit-accent, #BCA6FF)" },
-                  { label: 'Role System', pct: 45, color: "var(--girgit-accent, #BCA6FF)" },
+                  { label: 'Game Engine', pct: 70, color: "var(--girgit-accent, #6366f1)" },
+                  { label: 'Role System', pct: 45, color: "var(--girgit-accent-2, #a5b4fc)" },
                   { label: 'Map System', pct: 30, color: '#38bdf8' },
-                  { label: 'UI / UX Design', pct: 55, color: '#f472b6' },
+                  { label: 'UI / UX Design', pct: 55, color: '#fb7185' },
                 ].map(({ label, pct, color }) => (
                   <div key={label} className="flex items-center gap-3">
                     <span className="text-[10px] text-white/35 font-bold tracking-wider uppercase w-28 shrink-0">{label}</span>
@@ -276,13 +271,12 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
 
             {/* ── NOTIFY BAND (placeholder) ── */}
             <div
-              className="rounded-2xl p-5 flex items-center gap-4 border border-girgit-border"
+              className="rounded-2xl p-5 flex items-center gap-4 border border-girgit-border bg-girgit-surface/70"
               style={{
-                background: 'linear-gradient(135deg, rgba(168,85,247,0.08), rgba(109,40,217,0.05))',
-                boxShadow: '0 0 40px rgba(168,85,247,0.08)',
+                boxShadow: '0 0 40px var(--girgit-accent-soft, rgba(99,102,241,0.16))',
               }}
             >
-              <div className="w-10 h-10 rounded-xl bg-girgit-surface-2 opacity-20 flex items-center justify-center shrink-0 text-xl">🔔</div>
+              <div className="w-10 h-10 rounded-xl bg-girgit-accent/15 border border-girgit-accent/30 flex items-center justify-center shrink-0 text-xl">🔔</div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-bold text-white/70 leading-snug">Want to be notified when Modern Girgit launches?</p>
                 <p className="text-xs text-white/30 mt-0.5">Early access & beta testing invites will go out first.</p>
@@ -313,10 +307,10 @@ export default function ModernGirgitPreview({ isOpen, onClose, onCreateRoom }: M
             {MODERN_GIRGIT_ENABLED ? (
               <button
                 onClick={() => { onClose(); onCreateRoom?.(); }}
-                className="flex items-center gap-2.5 px-5 py-3 rounded-xl font-black text-sm tracking-widest uppercase text-white transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
+                className="flex items-center gap-2.5 px-5 py-3 rounded-xl font-black text-sm tracking-widest uppercase text-girgit-on-accent transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
                 style={{
-                  background: 'linear-gradient(135deg, var(--girgit-muted, #594D99), var(--girgit-accent, #BCA6FF))',
-                  boxShadow: '0 0 24px var(--girgit-accent-glow, rgba(188,166,255,0.35))',
+                  background: '#6366f1',
+                  boxShadow: '0 0 24px var(--girgit-accent-glow, rgba(99,102,241,0.28))',
                 }}
               >
                 Create Room

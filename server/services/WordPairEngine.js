@@ -37,7 +37,74 @@ function stringSimilarity(a, b) {
 class WordPairEngine {
   constructor() {
     this.dataDir = path.join(__dirname, '../../server/data/pairs');
+    this.excelBankPath = path.join(__dirname, '../data/girgit-pairs.json');
     this.cache = new Map();
+    this.excelBank = null;
+  }
+
+  /**
+   * Load the canonical 23-category Excel word pair bank (4,245 deduplicated pairs).
+   */
+  loadExcelBank() {
+    if (this.excelBank) return this.excelBank;
+    if (fs.existsSync(this.excelBankPath)) {
+      try {
+        this.excelBank = JSON.parse(fs.readFileSync(this.excelBankPath, 'utf8'));
+        return this.excelBank;
+      } catch (err) {
+        console.error('Error reading girgit-pairs.json:', err.message);
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Pick an exact [Word1, Word2] pair from the Excel bank using a non-repeating shuffle bag.
+   * Agents receive Word 1 (secretWord); Girgit(s) receive Word 2 (decoyWord).
+   */
+  getGirgitRoundPair(enabledCategories, girgitCount = 1, usedPairKeys = []) {
+    const bank = this.loadExcelBank();
+    if (!bank) return null;
+
+    const allNames = Object.keys(bank);
+    const valid = Array.isArray(enabledCategories)
+      ? enabledCategories.filter((c) => bank[c] && Array.isArray(bank[c].pairs) && bank[c].pairs.length > 0)
+      : [];
+    const activeCats = valid.length > 0 ? valid : allNames;
+
+    const pool = [];
+    for (const cat of activeCats) {
+      const pairs = bank[cat].pairs;
+      for (const [w1, w2] of pairs) {
+        pool.push({
+          category: cat,
+          w1,
+          w2,
+          key: `${cat}::${w1.toLowerCase()}::${w2.toLowerCase()}`,
+        });
+      }
+    }
+    if (pool.length === 0) return null;
+
+    const used = new Set(Array.isArray(usedPairKeys) ? usedPairKeys : []);
+    let candidates = pool.filter((item) => !used.has(item.key));
+    let bagReset = false;
+    if (candidates.length === 0) {
+      candidates = pool;
+      bagReset = true;
+    }
+
+    const picked = candidates[Math.floor(Math.random() * candidates.length)];
+    const count = Math.max(1, girgitCount || 1);
+    return {
+      category: picked.category,
+      secretWord: picked.w1,
+      decoyWord: picked.w2,
+      decoys: Array(count).fill(picked.w2),
+      pairKey: picked.key,
+      bagReset,
+      boardWords: [],
+    };
   }
 
   /**
