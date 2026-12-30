@@ -16,7 +16,6 @@
     "@socket.io/redis-adapter": "^8.3.0",
     "bcryptjs": "^3.0.3",
     "connect-redis": "^10.0.0",
-    "corpora-project": "^0.2.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
